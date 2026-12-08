@@ -8,7 +8,7 @@
 - [x] 29 大手の次の一手
 - [x] 12 カメラ・動画
 - [x] 27 最新スタートアップ
-- [>] 21 カジュアルゲーム
+- [x] 21 カジュアルゲーム
 - [ ] 11 音楽・音声
 - [ ] 13 学習・教育
 - [ ] 14 健康・睡眠・心
@@ -30,7 +30,7 @@
 - [>] 32 Build: Cursor, GitHub, Vercel, Netlify
 - [>] 33 Automation: n8n, Make, Zapier, Firecrawl
 - [>] 34 Content: Higgsfield, CapCut, Instagram, Fish Audio
-- [ ] 35 Marketing: Meta Ads, Instantly, Apollo, Google Maps
+- [>] 35 Marketing: Meta Ads, Instantly, Apollo, Google Maps
 - [ ] 36 Sales: HighLevel, Fathom, Calendly, Google Meet
 - [ ] 37 Business: Stripe, Notion, Obsidian, Google Drive
 
