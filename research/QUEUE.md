@@ -29,10 +29,10 @@
 - [x] 31 AI: Claude, ChatGPT, Gemini, Perplexity
 - [>] 32 Build: Cursor, GitHub, Vercel, Netlify
 - [>] 33 Automation: n8n, Make, Zapier, Firecrawl
-- [>] 34 Content: Higgsfield, CapCut, Instagram, Fish Audio
+- [x] 34 Content: Higgsfield, CapCut, Instagram, Fish Audio
 - [>] 35 Marketing: Meta Ads, Instantly, Apollo, Google Maps
 - [>] 36 Sales: HighLevel, Fathom, Calendly, Google Meet
-- [ ] 37 Business: Stripe, Notion, Obsidian, Google Drive
+- [>] 37 Business: Stripe, Notion, Obsidian, Google Drive
 
 ## まとめ（全部そろったら）
 - [ ] SUMMARY.md（指示役）
