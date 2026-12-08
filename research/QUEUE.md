@@ -11,7 +11,7 @@
 - [x] 21 カジュアルゲーム
 - [>] 11 音楽・音声
 - [>] 13 学習・教育
-- [ ] 14 健康・睡眠・心
+- [>] 14 健康・睡眠・心
 - [ ] 15 生産性・メモ
 - [ ] 16 お金・ポイ活
 - [ ] 17 位置情報・地図
@@ -30,7 +30,7 @@
 - [x] 32 Build: Cursor, GitHub, Vercel, Netlify
 - [x] 33 Automation: n8n, Make, Zapier, Firecrawl
 - [x] 34 Content: Higgsfield, CapCut, Instagram, Fish Audio
-- [>] 35 Marketing: Meta Ads, Instantly, Apollo, Google Maps
+- [x] 35 Marketing: Meta Ads, Instantly, Apollo, Google Maps
 - [>] 36 Sales: HighLevel, Fathom, Calendly, Google Meet
 - [>] 37 Business: Stripe, Notion, Obsidian, Google Drive
 
