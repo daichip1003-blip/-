@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>NEON DRIFT</title>
+<meta name="claude:search" content="A neon arena shooter game played in the browser. Move with the keyboard or touch, aim with the mouse while the ship fires automatically, and survive waves of glowing geometric enemies and bosses. Glowing vector graphics on a dark grid, with combos, power-ups and bombs, in the style of twin-stick shooters.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #05010d; font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; color: #fff; touch-action: none; user-select: none; }
@@ -109,7 +110,7 @@ function handleTouch(e) {
 
 // ---------- Game state ----------
 let state = 'title', player, bullets, enemies, particles, pickups, rings, stars, texts;
-let score, best = +(localStorage.getItem('neondrift-best') || 0), wave, waveTimer, spawnQueue, combo, comboTimer, shake, bombs, time, hitStop;
+let score, best = (() => { try { return +(localStorage.getItem('neondrift-best') || 0); } catch (e) { return 0; } })(), wave, waveTimer, spawnQueue, combo, comboTimer, shake, bombs, time, hitStop;
 $('best').textContent = best;
 
 stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), z: rand(.2, 1) }));
@@ -311,7 +312,7 @@ function damage(n) {
 function gameOver() {
   state = 'over'; burst(player.x, player.y, '#00f0ff', 200, 12, 5); sfx.bomb();
   const isBest = score > best;
-  if (isBest) { best = score; localStorage.setItem('neondrift-best', best); $('best').textContent = best; }
+  if (isBest) { best = score; try { localStorage.setItem('neondrift-best', best); } catch (e) {} $('best').textContent = best; }
   $('final').textContent = score;
   $('overMsg').innerHTML = (isBest ? '🎉 新記録！<br>' : '') + `WAVE ${wave} まで到達`;
   setTimeout(() => $('over').classList.remove('hidden'), 900);
