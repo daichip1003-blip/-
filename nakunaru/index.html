@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ナクナル予報</title>
+<meta name="claude:search" content="A household consumables tracker shown as a weather forecast. You log when you buy items like toilet paper, detergent or contact lenses, and it learns how long each lasts and forecasts the day each will run out across a 7-day board with sun, cloud and rain icons. It builds a shopping list of what will run out soon. Also known as a pantry or supplies reminder, restock predictor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, practical, like the morning TV weather segment
+   IDEA: a weather forecast board, but for when household things run out
+   PICTURE: the 7-day forecast strip with sun / cloud / rain glyphs per day
+   COLOUR and TYPE: broadcast blue field, white cards, sun yellow, rain coral; M PLUS Rounded + Noto Sans JP
+   LAYOUT: title band, forecast board, then item list + shopping list side by side, stacking on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0b1424);--ink:light-dark(#10213f,#e8eefa);--sub:light-dark(#5a6b88,#9fb0cc);--card:light-dark(#fff,#13213a);--line:light-dark(#dde5f2,#24375a);--blue:#0b4fb3;--blue2:light-dark(#0b4fb3,#4d8dff);--sun:#ffc20e;--rain:#ff5a4e;--cloud:light-dark(#8ea3c4,#7f95ba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.r{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+.top{background:linear-gradient(160deg,#0b4fb3,#0a3a86 70%);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 96px}
+.wrap{max-width:1180px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800}
+.top p{margin:8px 0 0;opacity:.9;max-width:60ch}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.today{font-size:15px;opacity:.9;text-align:right}
+.today b{display:block;font-size:22px;font-family:"M PLUS Rounded 1c",sans-serif}
+.board{margin:-72px auto 0;max-width:1180px;padding:0 max(5vw,16px)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--card);border-radius:20px;box-shadow:0 12px 32px #0b2a6022;overflow:hidden}
+.day{padding:14px 8px 16px;text-align:center;border-left:1px solid var(--line);min-height:210px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.day:first-child{border-left:0;background:light-dark(#fff8dc,#2a2610)}
+.dn{font-weight:700;font-size:15px}.dd{font-size:13px;color:var(--sub)}
+.day.sun .dn,.day.sat .dn{color:var(--blue2)}.day.hol .dn{color:var(--rain)}
+.day svg{width:52px;height:52px}
+.tags{display:flex;flex-direction:column;gap:4px;width:100%}
+.tag{font-size:13px;line-height:1.3;padding:4px 6px;border-radius:8px;background:light-dark(#ffe9e7,#3a1c1c);color:light-dark(#b0261c,#ffb3ac);overflow-wrap:anywhere}
+.calm{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;max-width:1180px;margin:28px auto 0;padding:0 max(5vw,16px) 48px}
+.panel{background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.panel h2{margin:0 0 12px;font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item svg{width:40px;height:40px}
+.nm{font-weight:700;overflow-wrap:anywhere}.nm small{font-weight:400;color:var(--sub);margin-left:6px;font-size:13px}
+.meter{height:8px;border-radius:4px;background:var(--line);margin:6px 0 4px;overflow:hidden}.meter i{display:block;height:100%;border-radius:4px}
+.meta{font-size:13px;color:var(--sub)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button,input,select{font:inherit}
+button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button.ghost{border-color:transparent;background:transparent;color:var(--sub);padding:0 10px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select{min-height:44px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;margin-top:14px}
+label.s{font-size:13px;color:var(--sub);display:block;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{min-height:36px;font-size:14px;font-weight:500;border-radius:999px;padding:0 12px}
+.shop li{padding:8px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
+.shop ul{list-style:none;margin:0;padding:0}.shop li:first-child{border-top:0}
+.shop .when{color:var(--rain);font-weight:700;white-space:nowrap;font-size:14px}
+.empty{color:var(--sub);text-align:center;padding:24px 8px}
+.note{font-size:13px;color:var(--sub);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#10213f;color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px #0005;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;pointer-events:auto}.toast button{background:transparent;color:var(--sun);border:0}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:8px;grid-column:1/-1}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .days{grid-template-columns:minmax(0,1fr)}
+ .day{flex-direction:row;min-height:0;border-left:0;border-top:1px solid var(--line);text-align:left;padding:10px 14px;gap:12px}
+ .day:first-child{border-top:0}.day svg{width:36px;height:36px;flex:none}.day>div:first-child{width:56px;flex:none}
+ .tags{flex-direction:row;flex-wrap:wrap}
+ form,.edit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form button,.edit button{grid-column:span 1}
+ .item{grid-template-columns:36px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}
+ .today{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes spin{to{transform:rotate(360deg)}}.rays{transform-origin:32px 32px;animation:spin 24s linear infinite}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap head">
+  <div><h1>ナクナル予報</h1><p>日用品が「なくなる日」を天気予報のようにお知らせ。補充するたびに使い切るペースを学習して、予報が正確になっていきます。</p></div>
+  <div class="today r" id="today"></div>
+</div></header>
+
+<section class="board"><div class="days" id="days" aria-label="7日間の予報"></div></section>
+
+<main class="grid">
+  <section class="panel">
+    <h2>ストック一覧 <span class="meta" id="sync">保存先を確認中…</span></h2>
+    <div id="list"></div>
+    <form id="add">
+      <div><label class="s" for="nName">品目</label><input id="nName" placeholder="例: トイレットペーパー" required maxlength="30"></div>
+      <div><label class="s" for="nDays">何日もつ？</label><input id="nDays" type="number" min="1" max="999" value="30" required></div>
+      <div style="align-self:end"><button class="main" type="submit">追加</button></div>
+    </form>
+    <div class="chips" id="presets"></div>
+  </section>
+  <aside class="panel shop">
+    <h2>買い物リスト <button class="ghost" id="copy" type="button">コピー</button></h2>
+    <p class="meta" style="margin-top:-6px">7日以内になくなる予報のもの</p>
+    <div id="shop"></div>
+    <p class="note">「補充した」を押した日付から次の予報を出します。2回以上補充すると、実際の間隔から周期を自動で学習します。</p>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">元に戻す</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const diff = (a, b) => Math.round((b - a) / 86400000);
+const WD = ['日','月','火','水','木','金','土'];
+const PRESETS = [['トイレットペーパー',30],['ティッシュ',21],['洗濯洗剤',45],['食器用洗剤',40],['シャンプー',50],['歯みがき粉',40],['コンタクト',14],['ゴミ袋',30],['お米',30],['コーヒー豆',14],['ハンドソープ',35],['ラップ',60]];
+
+let items = [], db = null, uid = null, last = null;
+
+// ---- forecast logic ----
+function cycleOf(it) {
+  const h = (it.history || []).slice(-6);
+  if (h.length < 2) return { days: it.cycle, learned: false };
+  let sum = 0; for (let i = 1; i < h.length; i++) sum += diff(parse(h[i-1]), parse(h[i]));
+  const avg = Math.max(1, Math.round(sum / (h.length - 1)));
+  return { days: avg, learned: true };
+}
+function forecast(it) {
+  const c = cycleOf(it), out = addDays(parse(it.last), c.days), left = diff(today(), out);
+  return { ...c, out, left, pct: Math.max(0, Math.min(1, left / c.days)) };
+}
+const state = left => left <= 1 ? 'rain' : left <= 7 ? 'cloud' : 'sun';
+
+// ---- icons ----
+const SUN = `<svg viewBox="0 0 64 64" aria-hidden="true"><g class="rays" stroke="#ffc20e" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="32" y1="6" x2="32" y2="13" transform="rotate(${a} 32 32)"/>`).join('')}</g><circle cx="32" cy="32" r="13" fill="#ffc20e"/><circle cx="28" cy="28" r="5" fill="#fff" opacity=".45"/></svg>`;
+const CLOUD = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="42" cy="22" r="10" fill="#ffc20e"/><path d="M18 48h30a10 10 0 0 0 0-20 14 14 0 0 0-27 3 9 9 0 0 0-3 17z" fill="var(--cloud)"/><path d="M21 31a14 14 0 0 1 12-9" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/></svg>`;
+const RAIN = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 40h32a10 10 0 0 0 0-20 14 14 0 0 0-27 3 9 9 0 0 0-5 17z" fill="var(--cloud)"/>${[20,31,42].map(x=>`<line x1="${x}" y1="46" x2="${x-4}" y2="56" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg>`;
+const ICON = { sun: SUN, cloud: CLOUD, rain: RAIN };
+const COLOR = { sun: '#3cb46e', cloud: '#ffb400', rain: '#ff5a4e' };
+
+// ---- render ----
+function render() {
+  const t = today();
+  $('today').innerHTML = `<b>${t.getMonth()+1}月${t.getDate()}日(${WD[t.getDay()]})</b>${summary()}`;
+  const fc = items.map(it => ({ it, f: forecast(it) }));
+  // 7-day board
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(t, i);
+    const hits = fc.filter(x => i === 0 ? x.f.left <= 0 : x.f.left === i);
+    const near = fc.some(x => x.f.left >= i && x.f.left <= i + 2);
+    const st = hits.length ? 'rain' : near ? 'cloud' : 'sun';
+    const cls = d.getDay() === 0 ? 'hol' : d.getDay() === 6 ? 'sat' : '';
+    html += `<div class="day ${cls}"><div><div class="dn">${i === 0 ? '今日' : i === 1 ? '明日' : WD[d.getDay()] + '曜'}</div><div class="dd">${d.getMonth()+1}/${d.getDate()}</div></div>${ICON[st]}<div class="tags">${hits.length ? hits.map(x => `<span class="tag">${esc(x.it.name)}${i === 0 && x.f.left < 0 ? ' (切れ)' : ''}</span>`).join('') : `<span class="calm">${st === 'sun' ? '心配なし' : 'そろそろ'}</span>`}</div></div>`;
+  }
+  $('days').innerHTML = html;
+  // list
+  fc.sort((a, b) => a.f.left - b.f.left);
+  $('list').innerHTML = fc.length ? fc.map(({ it, f }) => {
+    const st = state(f.left);
+    const msg = f.left < 0 ? `${-f.left}日前に切れた予報` : f.left === 0 ? '今日なくなる予報' : `あと${f.left}日 ・ ${f.out.getMonth()+1}/${f.out.getDate()}ごろ`;
+    const editing = it.id === editId;
+    return `<div class="item" data-id="${esc(it.id)}">${ICON[st]}<div><div class="nm">${esc(it.name)}<small>${f.learned ? `学習済み ${f.days}日周期` : `目安 ${f.days}日`}</small></div><div class="meter"><i style="width:${Math.round(f.pct*100)}%;background:${COLOR[st]}"></i></div><div class="meta">${msg}</div></div><div class="acts"><button class="main" data-a="refill">補充した</button><button class="ghost" data-a="edit" aria-label="${esc(it.name)}を編集">編集</button></div>${editing ? `<div class="edit"><input data-f="name" value="${esc(it.name)}" maxlength="30" aria-label="品目名"><input data-f="cycle" type="number" min="1" max="999" value="${it.cycle}" aria-label="目安の日数"><button class="main" data-a="save">保存</button><button data-a="del">削除</button><div class="meta" style="grid-column:1/-1">最後に補充: ${esc(it.last)} ・ 記録 ${(it.history||[]).length}回 <button class="ghost" data-a="lastback" style="min-height:32px">補充日を1日前にずらす</button></div></div>` : ''}</div>`;
+  }).join('') : `<div class="empty">まだ何も登録されていません。<br>下の候補をタップするか、品目を入力して追加してください。<br><br><button data-a="sample" type="button">サンプルで試す</button></div>`;
+  // shopping
+  const soon = fc.filter(x => x.f.left <= 7);
+  $('shop').innerHTML = soon.length ? `<ul>${soon.map(({ it, f }) => `<li><span>${esc(it.name)}</span><span class="when">${f.left <= 0 ? '今すぐ' : f.left === 1 ? '明日' : f.left + '日後'}</span></li>`).join('')}</ul>` : `<div class="empty">今週は買い足し不要。快晴です。</div>`;
+  $('presets').innerHTML = PRESETS.filter(p => !items.some(i => i.name === p[0])).map(p => `<button type="button" data-p="${esc(p[0])}" data-d="${p[1]}">＋ ${esc(p[0])}</button>`).join('');
+}
+function summary() {
+  const fc = items.map(forecast);
+  const r = fc.filter(f => f.left <= 1).length, c = fc.filter(f => f.left > 1 && f.left <= 7).length;
+  if (!items.length) return '登録待ち';
+  return r ? `雨 ・ ${r}品が今日明日で切れそう` : c ? `くもり ・ 今週${c}品がなくなる予報` : '快晴 ・ 今週は心配なし';
+}
+
+// ---- storage: db (synced, private) with localStorage fallback ----
+const LKEY = 'nakunaru-items';
+function loadLocal() { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch (e) { return []; } }
+function saveLocal() { try { localStorage.setItem(LKEY, JSON.stringify(items)); } catch (e) {} }
+async function put(it) {
+  const i = items.findIndex(x => x.id === it.id); if (i >= 0) items[i] = it; else items.push(it);
+  render(); saveLocal();
+  if (db) try { await db.collection('data/users/' + uid).doc(it.id).set(it); } catch (e) { setSync('保存に失敗しました。この端末には保存済み'); }
+}
+async function drop(id) {
+  items = items.filter(x => x.id !== id); render(); saveLocal();
+  if (db) try { await db.collection('data/users/' + uid).doc(id).delete(); } catch (e) { setSync('削除に失敗しました'); }
+}
+const setSync = s => $('sync').textContent = s;
+
+// ---- actions ----
+let editId = null, toastT;
+function toast(msg, undoFn) {
+  last = undoFn; $('tmsg').textContent = msg; $('toast').classList.add('on'); $('undo').hidden = !undoFn;
+  clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 6000);
+}
+$('undo').onclick = () => { if (last) last(); last = null; $('toast').classList.remove('on'); };
+const newId = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function addItem(name, cycle) {
+  name = name.trim().slice(0, 30); if (!name) return;
+  const it = { id: newId(), name, cycle: Math.max(1, Math.min(999, +cycle || 30)), last: ymd(today()), history: [ymd(today())] };
+  put(it); toast(`「${name}」を追加しました`, () => drop(it.id));
+}
+$('add').onsubmit = e => { e.preventDefault(); addItem($('nName').value, $('nDays').value); $('nName').value = ''; };
+$('presets').onclick = e => { const b = e.target.closest('[data-p]'); if (b) addItem(b.dataset.p, b.dataset.d); };
+$('list').onclick = e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  if (b.dataset.a === 'sample') return sample();
+  const row = b.closest('.item'), it = items.find(x => x.id === row.dataset.id); if (!it) return;
+  const prev = JSON.parse(JSON.stringify(it));
+  const a = b.dataset.a;
+  if (a === 'refill') {
+    const d = ymd(today()), h = (it.history || []).filter(x => x !== d).concat(d).slice(-12);
+    put({ ...it, last: d, history: h }); toast(`「${it.name}」を補充しました`, () => put(prev));
+  } else if (a === 'edit') { editId = editId === it.id ? null : it.id; render(); }
+  else if (a === 'save') {
+    const name = row.querySelector('[data-f=name]').value.trim() || it.name, cycle = Math.max(1, Math.min(999, +row.querySelector('[data-f=cycle]').value || it.cycle));
+    editId = null; put({ ...it, name: name.slice(0, 30), cycle }); toast('保存しました', () => put(prev));
+  } else if (a === 'del') { editId = null; drop(it.id); toast(`「${it.name}」を削除しました`, () => put(prev)); }
+  else if (a === 'lastback') {
+    const nl = ymd(addDays(parse(it.last), -1)), h = (it.history || []).slice(); if (h.length) h[h.length - 1] = nl;
+    put({ ...it, last: nl, history: h });
+  }
+};
+function sample() {
+  const t = today(), mk = (name, cycle, ago, hist) => ({ id: newId(), name, cycle, last: ymd(addDays(t, -ago)), history: hist.map(n => ymd(addDays(t, -n))) });
+  [mk('トイレットペーパー', 30, 27, [87, 57, 27]), mk('コンタクト', 14, 9, [9]), mk('洗濯洗剤', 45, 40, [40]), mk('コーヒー豆', 14, 4, [32, 18, 4]), mk('シャンプー', 50, 10, [10]), mk('ゴミ袋', 30, 31, [31])].forEach(put);
+  toast('サンプルを追加しました。不要なら編集から削除できます');
+}
+$('copy').onclick = async () => {
+  const lines = items.map(it => ({ it, f: forecast(it) })).filter(x => x.f.left <= 7).sort((a, b) => a.f.left - b.f.left).map(x => '・' + x.it.name);
+  try { await navigator.clipboard.writeText(lines.length ? '買い物リスト\n' + lines.join('\n') : '買い足し不要'); toast('コピーしました'); } catch (e) { toast('コピーできませんでした'); }
+};
+
+// ---- boot ----
+items = loadLocal(); render(); setSync('この端末に保存');
+setInterval(render, 60 * 60 * 1000);
+(async () => {
+  try {
+    if (!window.claude || !claude.use) return;
+    const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; uid = id; setSync('同期中…');
+    const timer = setTimeout(() => setSync('同期に時間がかかっています'), 10000);
+    db.collection('data/users/' + uid).onSnapshot(snap => {
+      if (snap.metadata && snap.metadata.fromCache && !snap.docs.length) return;
+      clearTimeout(timer);
+      items = snap.docs.map(s => ({ ...s.data() })).filter(x => x && x.id && x.name && x.last);
+      saveLocal(); render(); setSync('アカウントに保存・同期済み');
+    }, () => { clearTimeout(timer); db = null; setSync('この端末に保存'); });
+  } catch (e) { db = null; setSync('この端末に保存'); }
+})();
+}
+</script>
+</body>
+</html>
