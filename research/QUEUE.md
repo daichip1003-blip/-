@@ -26,12 +26,12 @@
 
 ## ウェーブ3（ユーザー指定のツール群 ref/tool-stack.jpg。新規に起動）
 各アプリについて徹底調査: 機能 / デザイン・UI・操作感 / 中身（コンテンツ・出力の質） / 料金 / 評価（App Store・Google Play・G2・Product Hunt・Reddit・X の評判、良い点・不満） / 運営会社・創業者・主要人物（公開情報のみ）・資金調達・成長の経緯 / 盗めるポイント。
-- [>] 31 AI: Claude, ChatGPT, Gemini, Perplexity
+- [x] 31 AI: Claude, ChatGPT, Gemini, Perplexity
 - [>] 32 Build: Cursor, GitHub, Vercel, Netlify
 - [>] 33 Automation: n8n, Make, Zapier, Firecrawl
 - [>] 34 Content: Higgsfield, CapCut, Instagram, Fish Audio
 - [>] 35 Marketing: Meta Ads, Instantly, Apollo, Google Maps
-- [ ] 36 Sales: HighLevel, Fathom, Calendly, Google Meet
+- [>] 36 Sales: HighLevel, Fathom, Calendly, Google Meet
 - [ ] 37 Business: Stripe, Notion, Obsidian, Google Drive
 
 ## まとめ（全部そろったら）
