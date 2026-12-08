@@ -14,7 +14,7 @@
 - [>] 14 健康・睡眠・心
 - [>] 15 生産性・メモ
 - [>] 16 お金・ポイ活
-- [ ] 17 位置情報・地図
+- [>] 17 位置情報・地図
 - [ ] 18 恋愛・友達づくり
 - [ ] 19 推し活・ファンダム
 - [ ] 20 クリエイター経済
@@ -32,7 +32,7 @@
 - [x] 34 Content: Higgsfield, CapCut, Instagram, Fish Audio
 - [x] 35 Marketing: Meta Ads, Instantly, Apollo, Google Maps
 - [>] 36 Sales: HighLevel, Fathom, Calendly, Google Meet
-- [>] 37 Business: Stripe, Notion, Obsidian, Google Drive
+- [x] 37 Business: Stripe, Notion, Obsidian, Google Drive
 
 ## まとめ（全部そろったら）
 - [ ] SUMMARY.md（指示役）
