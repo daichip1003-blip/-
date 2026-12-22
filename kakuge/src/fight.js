@@ -194,7 +194,7 @@ function stepGame(){G.tick++;for(const f of G.f)f.fl0=f.fl;
  if(G.slow>0){G.slow--;if(G.tick%3){stepFx(.34);return}}
  G.t++;for(const q of G.later)q.t--;for(const q of G.later.filter(q=>q.t<=0))q.f();if(!G)return;G.later=G.later.filter(q=>q.t>0);const[a,b]=G.f;
  if(G.fin){finStep();stepFx(1);return}
- if(G.phase=='intro'){if(G.t==1){for(const f of G.f)f.set('intro')}const fast=G.round>1||G.opt.quick;if(G.t==(fast?20:110)){UI.big(G.round>2||G.round==G.opt.need*2-1?'FINAL ROUND':'ROUND '+G.round,'rd',62);sfx('round')}if(G.t==(fast?88:178)){UI.big('FIGHT!','ft',46);sfx('fight');G.phase='fight';G.t=0;for(const f of G.f)f.set('idle');SND.music('battle',.05)}}
+ if(G.phase=='intro'){if(G.t==1){for(const f of G.f)f.set('intro')}const fast=G.round>1||G.opt.quick;if(G.run?G.t==1&&!fast:G.t==(fast?20:110)){UI.big(G.round>2||G.round==G.opt.need*2-1?'FINAL ROUND':'ROUND '+G.round,'rd',62);sfx('round')}if(G.t==(fast?G.run?80:88:178)){UI.big('FIGHT!','ft',46);sfx('fight');G.phase='fight';G.t=0;for(const f of G.f)f.set('idle');SND.music('battle',.05)}}
  else if(G.phase=='fight'){if(G.slowE>0)G.slowE--;if(G.opt.run)RUN.tick();else if(G.tw)stepTwin();if(!G.opt.free&&!G.opt.run&&G.time>0&&!--G.time)timeup();if(G.opt.free){const d=G.f[1];if(d.sinceHit>50){d.hp=Math.min(d.max,d.hp+30)}a.hp=Math.max(a.hp,a.max*.3);a.gauge=100;if(a.ch=='n'&&!a.gold&&!a.wth)a.goldUsed=false;if(d.hp<d.max*.15)d.hp=d.max*.15}}
  else if(G.phase=='ko'){{const d=G.f[1-G.kow];if(d.c.sh&&(G.opt.nofin||!G.last)&&G.t>36){d.diss=Math.min(1,d.diss+.018);if(G.t%2)flames(d.x+rnd(-90,90),GY-d.y-rnd(20,300),2,70,PAL.shad,2,5,34)}}if(G.last&&!G.opt.nofin&&G.t==40){startFin();return}if(!G.last&&G.t==60){G.f[G.kow].set('win')}if(G.t==(G.last?120:150))nextRound()}
  clash();
@@ -202,7 +202,7 @@ function stepGame(){G.tick++;for(const f of G.f)f.fl0=f.fl;
  // body push
  if(!G.bonus&&Math.abs(a.y-b.y)<380&&!['thrown','throw','down','launch'].includes(a.st)&&!['thrown','throw','down','launch'].includes(b.st)&&a.alpha>.9&&b.alpha>.9){const d=b.x-a.x,m=a.c.w+b.c.w-12;if(Math.abs(d)<m){const s=d==0?1:sgn(d),q=(m-Math.abs(d))/2*.6;a.x-=s*q*1.4;b.x+=s*q*1.4;if(Math.abs(a.x)>STG){b.x+=s*q;a.x=cl(a.x,-STG,STG)}if(Math.abs(b.x)>STG){a.x-=s*q;b.x=cl(b.x,-STG,STG)}}}
  const lim=1560;if(!G.bonus){const d=b.x-a.x;if(Math.abs(d)>lim){const q=(Math.abs(d)-lim)/2*sgn(d);a.x+=q;b.x-=q}}
- stepPj();stepFx(1)}
+ stepPj();stepFx(1);if(G.run)RUN.orbs()}
 function timeup(){const[a,b]=G.f,ra=a.hp/a.max,rb=b.hp/b.max;G.phase='ko';G.t=0;const w=ra>=rb?0:1;G.kow=w;G.f[w].wins++;G.last=G.f[w].wins>=G.opt.need;G.opt.nofin=G.last;sfx('round');UI.big('TIME UP','rd',90);G.f[w].set('win');UI.hud();SND.music(null,.4)}
 function nextRound(){if(G.last)return finishGame();G.round++;G.phase='intro';G.t=0;G.time=3600;G.pj=[];G.f.forEach(f=>{f.dead=0;f.reset()});UI.hud()}
 function finishGame(){if(G.over)return;G.over=true;G.opt.run&&G.mode!='sim'?RUN.won(G.kow==0):UI.result()}
