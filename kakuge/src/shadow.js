@@ -5,10 +5,10 @@ pD=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D fd;uniform vec4 
 float h2(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float eye(vec4 e,float sl){vec2 q=v-e.xy;q.y-=q.x*sl;return length(q/e.zw);}
 void main(){vec4 F=texture2D(fd,(v-box.xy)/(box.zw-box.xy));float d=mix((F.x-.5)*.14,F.y*.8-.2,step(.49,abs(F.x-.5)));vec2 N=F.zw*2.-1.;
- float n=ns(v*7.+vec2(tm*.4,-tm*1.6)),n2=ns(v*17.+vec2(-tm*.7,-tm*2.6));float dd=d+(n-.5)*.022+(n2-.5)*.010;float a=smoothstep(.005,-.005,dd);
- float up=smoothstep(-.1,1.,v.y);vec3 c=vec3(.012,.006,.02)+rim*.06*n*smoothstep(-.12,0.,d);float li=smoothstep(-.15,.95,dot(N,vec2(-.42,.9)));c+=rim*exp(-pow((dd+.004)*(a>.0?95.:95.),2.))*(.10+1.05*li)*(.55+.6*n2);c+=rim*.16*li*smoothstep(-.05,-.004,dd);
+ float n=ns(v*7.+vec2(tm*.4,-tm*1.6)),n2=ns(v*17.+vec2(-tm*.7,-tm*2.6));float dd=d+(n-.5)*.022+(n2-.5)*.010;float a=dn(.005,-.005,dd);
+ float up=smoothstep(-.1,1.,v.y);vec3 c=vec3(.012,.006,.02)+rim*.06*n*smoothstep(-.12,0.,d);float li=smoothstep(-.15,.95,dot(N,vec2(-.42,.9)));c+=rim*exp(-sq((dd+.004)*95.))*(.10+1.05*li)*(.55+.6*n2);c+=rim*.16*li*smoothstep(-.05,-.004,dd);
  float sm=exp(-max(dd,0.)*15.)*smoothstep(.34,.85,n*.7+n2*.45)*.85*(1.-a);
- float E1=eye(e1,slant),E2=eye(e2,-slant),E=min(E1,E2);c=mix(c,ec,smoothstep(1.1,.8,E)*a);c=mix(c,vec3(1.,.95,.9),smoothstep(.55,.2,E)*a);vec3 g=ec*exp(-E*.55)*.75;
+ float E1=eye(e1,slant),E2=eye(e2,-slant),E=min(E1,E2);c=mix(c,ec,dn(1.1,.8,E)*a);c=mix(c,vec3(1.,.95,.9),dn(.55,.2,E)*a);vec3 g=ec*exp(-E*.55)*.75;
  float keep=diss>0.?smoothstep(diss*1.25-.12,diss*1.25,n*.6+n2*.4+(1.-v.y)*.12):1.;c+=rim*2.*(diss>0.?(1.-smoothstep(0.,.10,abs(n*.6+n2*.4+(1.-v.y)*.12-diss*1.25))):0.);
  c=mix(c,flash.rgb,flash.a*.8);float A=(a+sm)*keep;gl_FragColor=vec4(c*a*keep+g*keep*(.5+a),A)*alpha*k.a;}`);
 // hip, chest, head, handFront, handBack, footFront, footBack  (body height = 1, facing right, y up)
