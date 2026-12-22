@@ -68,9 +68,16 @@ function eAtk(f,o){const t=f.t,m=f.mv,F_=f.face,toO=sgn(o.x-f.x);if(t==2)warn(f,
 // shadows think: keep a distance, pick a move that reaches, rest, repeat
 function aiE(f,o){const A=f.ai||(f.ai={cd:50,g:0,last:0,wm:0}),I=blank(),c=f.c,R=Math.random,L=G.opt.en;f.inp=I;if(G.phase!='fight')return;
  if(c.last&&!f.ph2&&f.hp<f.max*.5&&free(f)){f.ph2=1;f.inv=70;f.set('land');f.stun=70;sfx('gold',.6,.8);ring(f.x,GY-330,800,PAL.gold,34,2.4);impact(f.x,GY-400,5,PAL.gold[0],.14);shake(30);flames(f.x,GY-300,30,170,PAL.gold,20,8,40);UI.talk(f,'……本気、出すで');return}
+
+ // held in a long combo: it bursts out
+ if(f.st=='hurt'||f.st=='launch'){A.cd=Math.min(A.cd,8);if(o.combo>=(L.br||99)&&!(A.bt>G.tick)&&f.st=='hurt'&&!f.ice&&!f.bnd&&o.st!='rush'){A.bt=G.tick+420;f.set('idle');f.inv=26;A.cd=4;sfx('ko',.4,1.3);ring(f.x,GY-300,560,PAL.shad,22,1.6);boom(f.x,GY-300,330,PAL.shad,26);o.mv=o.m=null;o.set('gstun');o.stun=16;o.vx=sgn(o.x-f.x||1)*26;UI.say('ふりほどいた','ctr',50,f.side)}return}
+ if(f.st=='atk'&&f.touch==2)A.cd=Math.min(A.cd,10/L.ag);
  if(c.twin&&!G.tw&&f.hp>0)G.tw={x:-f.x*.6,y:0,face:1,t:0,st:'idle',cd:150,c,sc:1,mv:null,m:null,sk:null,vx:0,wp:0,al:0,ch:f.ch,pose:'w00',tk:0};
  if(!free(f))return;const dx=o.x-f.x,d=Math.abs(dx),fw=dx>0?'r':'l',bw=dx>0?'l':'r';
- if(o.st=='atk'&&o.t<3&&d<430&&A.sn!=o.mvId){A.sn=o.mvId;if(R()<c.gd*(L.sm||1))A.g=24}
+ if(o.st=='atk'&&o.t<3&&d<430&&A.sn!=o.mvId){A.sn=o.mvId;if(R()<(c.gd+.10)*(L.sm||1))A.g=24}
+ {const p=G.pj.find(p=>p.own!=f.side&&p.kind!='trap'&&p.kind!='wall'&&!p.seen&&Math.abs(p.x-f.x)<470);if(p){p.seen=1;if(R()<.34*(L.sm||1)){if(c.heavy||c.shield||R()<.4)A.g=26;else{I.u=1;I[fw]=1;return}}}}
+ // a missed swing is an invitation
+ if(o.st=='atk'&&!o.touch&&o.m&&o.m.h&&o.t>o.m.h[0].b&&d<620&&A.wp!=o.mvId){A.wp=o.mvId;if(R()<.4*(L.sm||1))A.cd=0}
  if(A.g>0&&!c.shield){A.g--;I.g=1;return}
  const go=()=>{if(A.wm){if(d<c.pref+(A.wm>0?0:120)&&A.wm>0||d>c.pref-20&&A.wm<0)A.wm=0;else I[A.wm>0?fw:bw]=1}else if(d>c.pref+70)A.wm=1;else if(d<c.pref-140&&d<420)A.wm=-1};
  if(A.cd>0){A.cd-=L.ag;go();return}
@@ -109,7 +116,7 @@ function field(f,n){if(!f.sk)skel(f);const c=f.c.sh,k=f.sk,t=G.tick,q=f.pose.sli
  while(jn<NC)cap(0,-9,0,-9,.001,.001);
  let x0=9,y0=9,x1=-9,y1=-9;for(let i=0;i<NC;i++){const r=Math.max(JR[i*2],JR[i*2+1]);if(JS[i*4+1]<-8)continue;for(const e of[0,2]){const X=JS[i*4+e],Y=JS[i*4+e+1];x0=Math.min(x0,X-r);x1=Math.max(x1,X+r);y0=Math.min(y0,Y-r);y1=Math.max(y1,Y+r)}}
  const g=.17,F=FLD[n]||(FLD[n]=target(FW,FW));f.fb=[x0-g,Math.max(-.16,y0-g),x1+g,y1+g];f.fe=[ex,ey];f.ft=F.t;f.fk=t;flush();gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,F.f);gl.viewport(0,0,FW,FW);gl.useProgram(pF0.p);gl.uniform4fv(pF0.U.box,f.fb);gl.uniform4fv(pF0.U.s,JS);gl.uniform2fv(pF0.U.r,JR);full();gl.enable(gl.BLEND)}
-const fields=()=>{G.f.forEach((f,i)=>{if(f.c.sh&&!f.gone)field(f,i)});if(G.tw)field(G.tw,2)};
+let fields=()=>{G.f.forEach((f,i)=>{if(f.c.sh&&!f.gone)field(f,i)});if(G.tw)field(G.tw,2)};
 function body(f,d){flush();const c=f.c.sh,t=G.tick,ball=f.pose.slice(1)=='bl',[ex,ey]=f.fe,[X0,Y0,X1,Y1]=f.fb;const Hh=c.H*(d.sc||1),cr=Math.cos(d.rot||0),sr=Math.sin(d.rot||0),cyy=(ball?.25:.45)*Hh;let o=0;for(const[u,v]of[[X0,Y1],[X1,Y1],[X0,Y0],[X1,Y0]]){let X=u*Hh*d.face,Y=v*Hh-cyy;const x2=X*cr+Y*sr,y2=-X*sr+Y*cr;dV.set([d.x+x2,GY-d.y-(y2+cyy),u,v,1,1,1,1],o);o+=8}
  gl.useProgram(pD.p);const U=pD.U,ph=f.ph2?1:0;gl.uniform4fv(U.cam,camU());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,f.ft);gl.uniform1i(U.fd,0);gl.uniform4fv(U.box,f.fb);const es=c.ey,wn=f.st=='atk'&&f.m&&f.m.h&&f.t<f.m.h[0].a?1.5:1,cl0=f.st=='hurt'||f.st=='launch'||f.st=='down'?.35:1;gl.uniform4f(U.e1,ex+c.hr*.12,ey+.004,es*1.5*wn,es*.8*wn*cl0);gl.uniform4f(U.e2,ex+c.hr*.72,ey+.004,es*1.3*wn,es*.8*wn*cl0);gl.uniform1f(U.slant,-.45);
  gl.uniform3fv(U.rim,ph?[1,.8,.25]:c.rim);gl.uniform3fv(U.ec,wn>1&&(f.m.arm||f.mv=='q2')?[1,.8,.15]:c.ec);gl.uniform4fv(U.flash,d.flash||[0,0,0,0]);gl.uniform1f(U.tm,t/60%600);gl.uniform1f(U.diss,f.diss||0);gl.uniform1f(U.alpha,d.alpha??1);
