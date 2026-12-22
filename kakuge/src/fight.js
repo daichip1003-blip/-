@@ -271,7 +271,7 @@ function camera(){const[a,b]=G.f;let x=(a.x+b.x)/2,d=Math.abs(a.x-b.x),z=cl(1920
   else if(t<150){x=mix(w.x,l.x,.62);z=1.3;y=GY-370}else{x=(w.x+l.x)/2;z=1.15;y=GY-354}}
  const lx=1420-960/z;CAM.x=mix(CAM.x,G.field>.5?x:cl(x,-lx,lx),k);CAM.y=mix(CAM.y,y,k);CAM.z=mix(CAM.z,z,k);const s=G.shk;CAM.sx=rnd(-s,s)/CAM.z*.6;CAM.sy=rnd(-s,s)/CAM.z*.6}
 const BGW=2900,BGH=BGW*9/16;
-function drawGame(al=0){const dk=1-G.dark*.93,slow=G.cine&&G.cine.type=='cut'?.32:1,b=dk*slow;begin();
+function drawGame(al=0){const dk=1-G.dark*.93,slow=G.cine&&G.cine.type=='cut'?.32:1,b=dk*slow;fields();begin();
  quad(ART.stage,0,GY-.885*BGH+BGH/2,BGW,BGH,0,0,0,1,1,b,b,b,1,0);{const T=GY-.885*BGH;if(CAM.y-540/CAM.z<T+676)quad(SKY,CAM.x*.6,T-304,2900,1960,0,0,0,1,1,b,b,b,1,0)}if(G.field>0){const z=1;quad(FIELD,CAM.x,CAM.y+20,2060/CAM.z,1160/CAM.z,0,0,0,1,1,1,1,1,G.field,0)}
  // golden backdrop
  const gf=G.f.find(f=>f.ch=='n'&&(f.gold>0||G.cine&&G.cine.type=='gold'&&G.cine.own==f.side&&G.cine.t>=112));if(gf&&!G.fin){const X=gf.x,Y=GY-330;cellQ(GLOW,X,Y,1900,1500,0,.75,.42,.08,.42,1);for(let i=0;i<14;i++){const an=i/14*TAU+G.tick*.002*(i%2?1:-.7);cellQ(RAY,X+Math.cos(an)*640,Y+Math.sin(an)*640,1280,220+90*Math.sin(i*3+G.tick*.02),an,1,.7,.25,.10,1)}}
