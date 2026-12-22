@@ -43,10 +43,10 @@ for n,src in(('k',D+'cut5/kousei%s.png'),('n',D+'out3/nasubi_%s.png')):
         ax+=DX.get(n+p,0)
         a=out(n+p,im,ax,n)
         if n=='n':normal(n+p,a)
-    for i in range(20):
+    for i in range(40):
         im=Image.open(f'{D}bk/{n}w{i:02d}.png').convert('RGBA');a=out(f'{n}w{i:02d}',im,750,n);J[f'{n}w{i:02d}']['c']=0;J[f'{n}w{i:02d}']['by']=0
         if n=='n':normal(f'{n}w{i:02d}',a)
-S=json.load(open(D+'bk/s.json'));J['_']=dict(NX=NX,NY=NY,stride=S)
+S=json.load(open(D+'bk/s.json'));J['_']=dict(NX=NX,NY=NY,WN=40,stride=S)
 for nm,f,b in(('bk',D+'cut5/kousei30.png',(60,0,662,640)),('bn',D+'out3/nasubi_00.png',(0,0,515,600)),('bg_n',D+'out3/nasubi_12.png',(0,0,709,600))):
     Image.open(f).convert('RGBA').crop(b).save(f'{OUT}{nm}.webp',quality=86,method=6)
 bg=Image.open(D+'../mh/w/bg.png').convert('RGB');bg.save(OUT+'stage.webp',quality=84,method=6)
