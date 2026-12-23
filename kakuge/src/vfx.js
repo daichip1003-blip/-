@@ -1,5 +1,5 @@
 // ---------- filmed effects: fire, blasts, whirlwinds and dust were simulated and rendered in Blender, so the phone only has to show pictures
-const VM={swirl:0,blast:1,shock:2,jet:3,comet:4,hole:5,crystal:6,rock:7,slash:8,dust:9};
+const VM={swirl:0,blast:1,shock:2,jet:3,comet:4,hole:5,crystal:6,rock:7,slash:8,dust:9,hit:10};
 // sheet: r = light of the flame, g = lit smoke, b = how thick it is. two neighbouring frames are blended so 24 pictures look smooth
 const pV=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D t;uniform vec4 fa;uniform vec2 fs;uniform vec2 fr;uniform vec3 p0,p1,p2,sm;
 void main(){vec2 q=clamp(v,.01,.99)*fs;vec3 c=mix(texture2D(t,fa.xy+q).rgb,texture2D(t,fa.zw+q).rgb,fr.x);float F=c.r*fr.y;
@@ -8,7 +8,7 @@ void main(){vec2 q=clamp(v,.01,.99)*fs;vec3 c=mix(texture2D(t,fa.xy+q).rgb,textu
 const SHT={},vB=gl.createBuffer(),vD=new Float32Array(32),SMK=[.62,.57,.55];
 function vquad(x,y,w,h,rot,a){const c=Math.cos(rot)*.5,s=Math.sin(rot)*.5,ax=c*w,ay=s*w,bx=-s*h,by=c*h;for(let i=0,o=0;i<4;i++,o+=8){const p=i&1?1:-1,q=i&2?1:-1;vD[o]=x+p*ax+q*bx;vD[o+1]=y+p*ay+q*by;vD[o+2]=i&1;vD[o+3]=i>>1;vD[o+4]=vD[o+5]=vD[o+6]=1;vD[o+7]=a}}
 function sheet(n,x,y,w,h,rot,u,pal,a=1,sm=SMK){const S=SHT[n];if(!S||a<.01)return;flush();const U=pV.U,N=S.n,q=S.loop?(u%1+1)%1*N:Math.min(N-1.001,u*(N-1)),i=Math.floor(q),j=S.loop?(i+1)%N:Math.min(N-1,i+1);vquad(x,y,w,h,rot,a);
- gl.useProgram(pV.p);gl.uniform4fv(U.cam,camU());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.t);gl.uniform1i(U.t,0);gl.uniform4f(U.fa,(i%S.c)/S.c,Math.floor(i/S.c)/S.r,(j%S.c)/S.c,Math.floor(j/S.c)/S.r);gl.uniform2f(U.fs,1/S.c,1/S.r);gl.uniform2f(U.fr,q-i,n=='dust'||n=='wals'?0:n=='boom'?.86:1);gl.uniform3fv(U.p0,pal[0]);gl.uniform3fv(U.p1,pal[1]);gl.uniform3fv(U.p2,pal[2]);gl.uniform3fv(U.sm,sm);
+ gl.useProgram(pV.p);gl.uniform4fv(U.cam,camU());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.t);gl.uniform1i(U.t,0);gl.uniform4f(U.fa,(i%S.c)/S.c,Math.floor(i/S.c)/S.r,(j%S.c)/S.c,Math.floor(j/S.c)/S.r);gl.uniform2f(U.fs,1/S.c,1/S.r);gl.uniform2f(U.fr,q-i,n=='dust'||n=='wals'?0:n=='boom'?.86:n=='hit'?.80+.2*cl(u*4):1);gl.uniform3fv(U.p0,pal[0]);gl.uniform3fv(U.p1,pal[1]);gl.uniform3fv(U.p2,pal[2]);gl.uniform3fv(U.sm,sm);
  gl.bindBuffer(gl.ARRAY_BUFFER,vB);gl.bufferData(gl.ARRAY_BUFFER,vD,gl.STREAM_DRAW);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);gl.vertexAttribPointer(0,2,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,8);gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);curT=null}
 // a still picture standing on its foot: grow 0..1 pushes it up out of the ground
 function still(n,x,y,w,h,rot,g=1,a=1,flip=0,c=1){const t=SHT[n];if(!t||g<=.01)return;if(n[0]=='i')c*=.86;const H=h*g,s=Math.sin(rot),k=Math.cos(rot);quad(t.t,x+s*H/2,y-k*H/2,flip?-w:w,H,rot,0,0,1,g,c,c,c,a,0)}
@@ -16,6 +16,7 @@ const cold=p=>p==PAL.ice||p==PAL.wind||p==PAL.iron||p==PAL.yarn||p==PAL.white||p
 function drawV(m,x,y,w,h,rot,u,pal,a=1,sd=0,tm=G.tick/60){switch(m){
  case 0:return cold(pal)?sheet('wals',x,y,w,h,rot,tm*1.3+sd,pal,a,puffC(pal)):sheet('nado',x,y,w,h,rot,tm*1.3+sd,pal,a);
  case 1:return cold(pal)?sheet('dust',x,y-h*.05,w*1.25,h*.72,rot,u,pal,a*cl((1-u)*3),puffC(pal)):sheet('boom',x,y-h*.06,w*1.12,h*1.12,rot,u,pal,a*cl((1-u)*2.6));
+ case 10:return sheet('hit',x+w*.14*Math.cos(rot),y+Math.abs(w)*.14*Math.sin(rot)*(w<0?-1:1),w,h,rot,u,pal,a,puffC(pal));
  case 9:return sheet('dust',x,y,w,h,rot,u,pal,a*cl((1-u)*3),puffC(pal));
  case 3:case 4:{const f=w<0?-1:1,L=Math.abs(w);if(cold(pal))return;return sheet('fire',x,y,h*1.15,L*1.25,rot-f*Math.PI/2,tm*1.5+sd,pal,a*(m==3?cl((1-u)*3):1))}
  case 5:return quad(SHT.hole.t,x,y,w,h,-tm*2.4,0,0,1,1,pal==PAL.purp?1:1.1,1,1,a,0);
@@ -23,7 +24,7 @@ function drawV(m,x,y,w,h,rot,u,pal,a=1,sd=0,tm=G.tick/60){switch(m){
 let VF=[];function vfx(m,x,y,w,h,l,pal,o){if(m=='shock')return;const mx=Q.parts>.5?14:9;if(VF.length>=mx)VF.shift();VF.push({m:VM[m],x,y,w,h,l,pal,t:0,rot:0,sd:Math.random(),a:1,back:false,dl:0,...o})}
 const boom=(x,y,r,pal,l=34,o)=>vfx('blast',x,y,r*2,r*2,l,pal,o);
 // crystals and rocks burst up, stand, then sink. more than three become one wide field
-function spikes(kind,x,n,H,pal,l=60,o={}){const ice=kind=='crystal';if(n>3)vfx(kind,x,GY+30,H*2.5,H*1.25,l,pal,{img:ice?'iceF':'rockF',grow:1});else vfx(kind,x,GY+30,H*.92,H*1.3,l,pal,{img:(ice?'ice':'rock')+(Math.random()<.5?1:2),grow:1,flip:Math.random()<.5});vfx('dust',x,GY-H*.22,H*(n>3?2.6:1.6),H*(n>3?1.1:.7),Math.min(l,44),ice?PAL.ice:PAL.iron)}
+function spikes(kind,x,n,H,pal,l=60,o={}){const ice=kind=='crystal';if(n>3)vfx(kind,x,GY+30,H*2.5,H*1.25,l,pal,{img:ice?'iceF':'rockF',grow:1,back:!!o.back});else vfx(kind,x,GY+30,H*.92,H*1.3,l,pal,{img:(ice?'ice':'rock')+(Math.random()<.5?1:2),grow:1,flip:Math.random()<.5});vfx('dust',x,GY-H*.22,H*(n>3?2.6:1.6),H*(n>3?1.1:.7),Math.min(l,44),ice?PAL.ice:PAL.iron)}
 function stepV(sp){for(const e of VF){if(e.dl>0){e.dl-=sp;continue}e.t+=sp;if(e.vx)e.x+=e.vx*sp;if(e.vy)e.y+=e.vy*sp}VF=VF.filter(e=>e.t<e.l)}
 const rise=(t,l)=>t<6?1-(1-t/6)**3:cl((l-t)/Math.min(16,l*.3));
 function drawVF(back){for(const e of VF){if(e.back!=back||e.dl>0)continue;const u=e.t/e.l;if(e.img)still(e.img,e.x,e.y,e.w,e.h,e.rot,rise(e.t,e.l),1,e.flip);else{if(e.fol){e.x=e.fol.x+e.dx;e.y=GY-e.fol.y-e.dy}drawV(e.m,e.x,e.y,e.w,e.h,e.rot,u,e.pal,e.m?e.a:e.a*cl(Math.min(e.t/5,(e.l-e.t)/9)),e.sd,e.t/60)}}}
@@ -33,7 +34,7 @@ const jet=(x,y,f,L,H,pal,l=14,o)=>vfx('jet',x-f*L*.18,y,f*L,H,l,pal,o);
 function filmCells(x,at,IM){const cv=document.createElement('canvas');cv.width=cv.height=252;const z=cv.getContext('2d',{willReadFrequently:true}),grab=(n,i,f)=>{const S=SHT[n],im=IM[S.src],w=im.width/S.c,h=im.height/S.r;z.clearRect(0,0,252,252);z.drawImage(im,(i%S.c)*w,Math.floor(i/S.c)*h,w,h,0,0,252,252);const d=z.getImageData(0,0,252,252);for(let j=0;j<d.data.length;j+=4){const[a,b]=f(d.data[j]/255,d.data[j+1]/255,d.data[j+2]/255);d.data[j]=d.data[j+1]=d.data[j+2]=a*255;d.data[j+3]=b*255}z.putImageData(d,0,0);return cv};
  for(let i=0;i<4;i++){at(SMOKE+i,()=>x.drawImage(grab('boom',14+i,(F,S,D)=>[D>.02?cl(S/D*1.05):0,cl(D*1.35)]),-126,-126));at(FLAME+i,()=>x.drawImage(grab('fire',i*6,F=>[1,cl(F*1.3-.04)]),-126,-126))}
  for(const[n,c]of[['iceP',16],['rockP',24]]){const im=IM[SHT[n].src],w=im.width/4,h=im.height/2;for(let i=0;i<8;i++)at(c+i,()=>x.drawImage(im,(i%4)*w,(i>>2)*h,w,h,-126,-126,252,252))}}
-const FILM={boom:[5,4,0],fire:[8,3,1],nado:[8,3,1],wals:[8,3,1],dust:[6,4,0]};
+const FILM={boom:[5,4,0],fire:[8,3,1],nado:[8,3,1],wals:[8,3,1],dust:[6,4,0],hit:[6,4,0]};
 function buildFilm(IM){for(const n in FILM){const[c,r,loop]=FILM[n];SHT[n]={t:tex(IM['v_'+n],{raw:1}),c,r,n:c*r,loop,src:'v_'+n}}for(const n of['ice1','ice2','rock1','rock2','iceF','rockF','hole','slash'])SHT[n]={t:tex(IM['v_'+n])};for(const n of['iceP','rockP'])SHT[n]={src:'v_'+n}}
 // touch every picture and program once while loading, so the first hit of the first fight never waits
 function warm(){try{begin();for(const n in FILM)sheet(n,0,0,4,4,0,0,PAL.fire,1);for(const n in SHT)if(SHT[n].t&&!SHT[n].n)quad(SHT[n].t,0,0,4,4,0,0,0,1,1,1,1,1,1,0);cellQ(GLOW,0,0,4,4,0,1,1,1,1,1);for(const k in SP)if(SP[k].t)quad(SP[k].t,0,0,4,4,0,0,0,1,1,1,1,1,1,0);end();gl.finish()}catch(e){console.warn(e)}}

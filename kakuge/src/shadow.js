@@ -1,6 +1,6 @@
 // ---------- shadow enemies: living silhouettes drawn from a moving skeleton (distance field), never from pictures
 // two steps: the distance field goes once into a small texture that hugs the body, then the screen only reads it
-const NC=24,FW=272,pF0=prog(QV,HP+`varying vec2 v;uniform vec4 box;uniform vec4 s[${NC}];uniform vec2 r[${NC}];void main(){vec2 V=mix(box.xy,box.zw,v);float d=9.;vec2 N=vec2(0.);for(int i=0;i<${NC};i++){vec2 p=V-s[i].xy,b=s[i].zw-s[i].xy;float h=clamp(dot(p,b)/(dot(b,b)+1e-5),0.,1.),q=length(p-b*h)-mix(r[i].x,r[i].y,h);float w=clamp(.5+.5*(d-q)/.024,0.,1.);d=mix(d,q,w)-.024*w*(1.-w);N=mix(N,(p-b*h)/max(length(p-b*h),1e-4),w);}gl_FragColor=vec4(d/.14+.5,(d+.2)/.8,N*.5+.5);}`),
+const NC=24,FW=MB?208:272,pF0=prog(QV,HP+`varying vec2 v;uniform vec4 box;uniform vec4 s[${NC}];uniform vec2 r[${NC}];void main(){vec2 V=mix(box.xy,box.zw,v);float d=9.;vec2 N=vec2(0.);for(int i=0;i<${NC};i++){vec2 p=V-s[i].xy,b=s[i].zw-s[i].xy;float h=clamp(dot(p,b)/(dot(b,b)+1e-5),0.,1.),q=length(p-b*h)-mix(r[i].x,r[i].y,h);float w=clamp(.5+.5*(d-q)/.024,0.,1.);d=mix(d,q,w)-.024*w*(1.-w);N=mix(N,(p-b*h)/max(length(p-b*h),1e-4),w);}gl_FragColor=vec4(d/.14+.5,(d+.2)/.8,N*.5+.5);}`),
 pD=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D fd;uniform vec4 box;uniform vec4 e1,e2;uniform vec3 rim,ec;uniform vec4 flash;uniform float tm,diss,alpha,slant;
 float h2(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float eye(vec4 e,float sl){vec2 q=v-e.xy;q.y-=q.x*sl;return length(q/e.zw);}
@@ -10,7 +10,7 @@ void main(){vec4 F=texture2D(fd,(v-box.xy)/(box.zw-box.xy));float d=mix((F.x-.5)
  float sm=exp(-max(dd,0.)*15.)*smoothstep(.34,.85,n*.7+n2*.45)*.85*(1.-a);
  float E1=eye(e1,slant),E2=eye(e2,-slant),E=min(E1,E2);c=mix(c,ec,dn(1.1,.8,E)*a);c=mix(c,vec3(1.,.95,.9),dn(.55,.2,E)*a);vec3 g=ec*exp(-E*.55)*.75;
  float keep=diss>0.?smoothstep(diss*1.25-.12,diss*1.25,n*.6+n2*.4+(1.-v.y)*.12):1.;c+=rim*2.*(diss>0.?(1.-smoothstep(0.,.10,abs(n*.6+n2*.4+(1.-v.y)*.12-diss*1.25))):0.);
- c=mix(c,flash.rgb,flash.a*.8);float A=(a+sm)*keep;gl_FragColor=vec4(c*a*keep+g*keep*(.5+a),A)*alpha*k.a;}`);
+ c+=flash.rgb*flash.a*(1.9*exp(-sq((dd+.012)*34.))+.10);float A=(a+sm)*keep;gl_FragColor=vec4(c*a*keep+g*keep*(.5+a),A)*alpha*k.a;}`);
 // hip, chest, head, handFront, handBack, footFront, footBack  (body height = 1, facing right, y up)
 const PO={'00':[0,.47,.04,.72,.09,.89,.25,.62,.13,.55,.16,0,-.15,0],'03':[-.03,.45,0,.70,.03,.86,.18,.84,.15,.73,.17,0,-.17,0],'20':[0,.28,.08,.50,.14,.66,.25,.40,.05,.35,.17,0,-.16,0],'21':[0,.5,.05,.74,.1,.9,.22,.88,-.16,.76,.15,.24,-.08,.16],'32':[0,.46,-.1,.68,-.2,.82,.13,.80,-.22,.5,.2,.02,-.09,0],'33':[0,.075,-.24,.075,-.4,.08,-.1,.03,-.52,.03,.42,.03,.36,.06],'31':[0,.48,-.02,.75,0,.93,.32,1.02,-.32,1.0,.16,0,-.16,0],
 wP:[-.04,.44,-.07,.68,0,.85,-.25,.66,.2,.72,.18,0,-.2,0],xP:[.08,.44,.2,.68,.27,.84,.63,.72,-.02,.56,.3,0,-.24,0],xQ:[.10,.44,.2,.69,.27,.85,.02,.6,.64,.70,.3,0,-.24,0],wK:[-.02,.40,.02,.64,.08,.8,.18,.66,-.1,.56,.1,.1,-.12,0],xK:[.04,.5,-.06,.72,-.08,.88,.1,.72,-.2,.6,.62,.6,-.02,0],wO:[-.03,.46,-.07,.74,0,.9,.02,1.16,-.1,1.12,.17,0,-.2,0],xO:[.1,.36,.28,.52,.37,.64,.52,.10,.45,.13,.28,0,-.2,0],
@@ -90,15 +90,16 @@ function stepTwin(){const w=G.tw;if(!w)return;const f=G.f[1],o=G.f[0];w.t++;w.al
  else{w.pose=w.t<26?'wwP':'wxP';if(w.t==24)sfx('swL',.7);if(w.t>=20&&w.t<30)w.x+=w.face*9;if(w.t==28){const b=[w.x-120,w.x+120].map(v=>v+w.face*130);if(over([...b,250,500],hurtbox(o)))hurt(f,o,{d:34,k:'m',hs:23,bs:13,kb:9},o.x,GY-400,{sp:1,px:w.x})}if(w.t>56){w.st='idle';w.cd=rnd(130,220)}}w.x=cl(w.x,-STG,STG);skel(w)}
 // ---- skeleton: ease toward the pose of the moment
 function skel(f){const c=f.c.sh,q=f.pose.slice(1),wk=/^w\d/.test(q);let T=(PO[wk||q=='00'?c.idle||'00':q]||PO['00']).slice();const tk=G.tick;
- if(wk||q=='ru'){const a=(f.wp||0)*TAU+(q=='ru'?tk*.42:0),A=q=='ru'?.26:.17;T[10]=Math.cos(a)*A+.02;T[11]=Math.max(0,-Math.sin(a))*.11;T[12]=-Math.cos(a)*A;T[13]=Math.max(0,Math.sin(a))*.11;const bob=Math.abs(Math.sin(a))*.016;T[1]+=bob;T[3]+=bob;T[5]+=bob;if(!c.idle&&wk){T[6]-=Math.cos(a)*.07;T[8]+=Math.cos(a)*.07}}
+ if(wk){const n=RIG.walk.length,p=((f.wp||0)%1+1)%1*n,i=p|0,A=RIG.walk[i%n],B=RIG.walk[(i+1)%n],W=A.map((v,z)=>mix(v,B[z],p-i)),sx=c.st/(RIG.step*c.H),g=c.idle?.9:.55;for(let z=0;z<14;z++){const y=z&1;W[z]*=y?z>9?.9:.86:z>9?sx:1}W[2]+=.05;W[4]+=.09;for(let z=6;z<10;z++)W[z]=mix(W[z],T[z]+(z&1?0:(W[z]-.02)*.35),g);T=W}
+ else if(q=='ru'){const a=(f.wp||0)*TAU+(q=='ru'?tk*.42:0),A=q=='ru'?.26:.17;T[10]=Math.cos(a)*A+.02;T[11]=Math.max(0,-Math.sin(a))*.11;T[12]=-Math.cos(a)*A;T[13]=Math.max(0,Math.sin(a))*.11;const bob=Math.abs(Math.sin(a))*.016;T[1]+=bob;T[3]+=bob;T[5]+=bob;if(!c.idle&&wk){T[6]-=Math.cos(a)*.07;T[8]+=Math.cos(a)*.07}}
  else if(q=='00'){const s=Math.sin(tk*.07+(f.side||0));T[3]+=.008*s;T[5]+=.012*s;T[7]+=.016*s;T[9]+=.013*s}
  if(q=='31'||q[0]=='w'&&!wk){const s=Math.sin(tk*1.4)*.006;T[6]+=s;T[8]-=s}
- if(!f.sk)f.sk=T.slice();const fast=q[0]=='x'||q=='hx'||q=='hu',r=fast?.62:wk?.5:f.st=='hurt'||f.st=='launch'?.4:.2;for(let i=0;i<14;i++)f.sk[i]+=(T[i]-f.sk[i])*r;f.s1=mix(f.s1||0,cl(-(f.vx||0)*.012,-.2,.2),.12);f.s2=mix(f.s2||0,f.s1*1.5,.1)}
+ if(!f.sk)f.sk=T.slice();const fast=q[0]=='x'||q=='hx'||q=='hu',r=fast?.62:wk?.5:f.st=='hurt'||f.st=='launch'?.4:.2;for(let i=0;i<14;i++)f.sk[i]+=(T[i]-f.sk[i])*r;{const w=f.wh||0;if(Math.abs(w)>.004&&!f.whk){f.sk[4]-=w*.26;f.sk[5]-=Math.abs(w)*.05;f.sk[2]-=w*.12;f.sk[6]+=w*.12;f.sk[8]+=w*.10}}f.s1=mix(f.s1||0,cl(-(f.vx||0)*.012,-.2,.2),.12);f.s2=mix(f.s2||0,f.s1*1.5,.1)}
 const JS=new Float32Array(NC*4),JR=new Float32Array(NC*2);let jn=0;const cap=(x0,y0,x1,y1,a,b)=>{if(jn<NC){JS.set([x0,y0,x1,y1],jn*4);JR.set([a,b],jn*2);jn++}};
 function ik(ax,ay,bx,by,l1,l2,s){const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||1e-4;if(d>=l1+l2)return[ax+dx*l1/(l1+l2),ay+dy*l1/(l1+l2)];const a=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-a*a))*s;return[ax+dx*a/d-dy*h/d,ay+dy*a/d+dx*h/d]}
 const dGeo=gl.createBuffer(),dV=new Float32Array(32);
 const FLD=[];
-function field(f,n){if(!f.sk)skel(f);const c=f.c.sh,k=f.sk,t=G.tick,q=f.pose.slice(1);jn=0;const[hx,hy,cx,cy,ex,ey,fx,fy,bx,by,px,py,rx,ry]=k,ball=q=='bl',[t0,t1]=c.t;
+function geom(f){if(!f.sk)skel(f);const c=f.c.sh,k=f.sk,t=G.tick,q=f.pose.slice(1);jn=0;const[hx,hy,cx,cy,ex,ey,fx,fy,bx,by,px,py,rx,ry]=k,ball=q=='bl',[t0,t1]=c.t;
  cap(hx,hy,cx,cy,t0,t1);cap(cx,cy,ex,ey,c.hr*.55,c.hr*.6);cap(ex,ey,ex+.012,ey-.012,c.hr,c.hr*.92);
  const arm=(X,Y,s,o=0)=>{const S=[cx+o,cy+t1*.35-Math.abs(o)],m=ik(S[0],S[1],X,Y,...c.al,s);cap(S[0],S[1],m[0],m[1],c.q[0]*1.75,c.q[0]*1.12);cap(m[0],m[1],X,Y,c.q[0]*1.42,c.q[1]);cap(X,Y,X+.012,Y,c.q[2],c.q[2]*.92)};arm(fx,fy,1);arm(bx,by,1);
  const leg=(X,Y,o)=>{const m=ik(hx+o,hy-.01,X,Y+.045,...c.ll,1);cap(hx+o,hy-.01,m[0],m[1],c.g[0]*1.45,c.g[0]*.95);cap(m[0],m[1],X,Y+.045,c.g[0]*1.12,c.g[1]);cap(X-.02,Y+.03,X+.085,Y+.024,c.g[2]*.85,c.g[2]*.5)};leg(px,py,.03);leg(rx,ry,-.03);
@@ -114,7 +115,8 @@ function field(f,n){if(!f.sk)skel(f);const c=f.c.sh,k=f.sk,t=G.tick,q=f.pose.sli
  case'q':{const a=Math.sin(t*.11)*.03;arm(q=='xP'?fx-.06:q=='xQ'?bx-.08:fx*.7-.05,q=='xP'||q=='xQ'?.5:fy+.26+a,-1,.02);arm(q=='xQ'?bx-.1:bx-.22,q=='xQ'?.86:by+.24-a,-1,-.03);cap(ex-.04,ey+.06,ex-.1,ey+.12,.03,.03);cap(ex-.1,ey+.12,ex-.26+sw*2,ey-.02+wv(1),.03,.004);break}
  case'f':cap(ex-.19,ey+.028,ex+.21,ey+.05,.013,.013);cap(ex-.04,ey+.06,ex+.05,ey+.07,.062,.056);cap(cx-.05,cy+.12,cx-.2+sw,cy+.02+wv(1),.035,.006);{const a=Math.atan2(fy-by,fx-bx),C=Math.cos(a),S=Math.sin(a),X=fx+C*.36,Y=fy+S*.36;cap(bx-C*.24,by-S*.24,X,Y,.012,.013);cap(X,Y,X+S*.17+C*.02,Y-C*.17+S*.02,.03,.022)}}
  while(jn<NC)cap(0,-9,0,-9,.001,.001);
- let x0=9,y0=9,x1=-9,y1=-9;for(let i=0;i<NC;i++){const r=Math.max(JR[i*2],JR[i*2+1]);if(JS[i*4+1]<-8)continue;for(const e of[0,2]){const X=JS[i*4+e],Y=JS[i*4+e+1];x0=Math.min(x0,X-r);x1=Math.max(x1,X+r);y0=Math.min(y0,Y-r);y1=Math.max(y1,Y+r)}}
+ return[ex,ey]}
+function field(f,n){const[ex,ey]=geom(f),t=G.tick;let x0=9,y0=9,x1=-9,y1=-9;for(let i=0;i<NC;i++){const r=Math.max(JR[i*2],JR[i*2+1]);if(JS[i*4+1]<-8)continue;for(const e of[0,2]){const X=JS[i*4+e],Y=JS[i*4+e+1];x0=Math.min(x0,X-r);x1=Math.max(x1,X+r);y0=Math.min(y0,Y-r);y1=Math.max(y1,Y+r)}}
  const g=.17,F=FLD[n]||(FLD[n]=target(FW,FW));f.fb=[x0-g,Math.max(-.16,y0-g),x1+g,y1+g];f.fe=[ex,ey];f.ft=F.t;f.fk=t;flush();gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,F.f);gl.viewport(0,0,FW,FW);gl.useProgram(pF0.p);gl.uniform4fv(pF0.U.box,f.fb);gl.uniform4fv(pF0.U.s,JS);gl.uniform2fv(pF0.U.r,JR);full();gl.enable(gl.BLEND)}
 let fields=()=>{G.f.forEach((f,i)=>{if(f.c.sh&&!f.gone)field(f,i)});if(G.tw)field(G.tw,2)};
 function body(f,d){flush();const c=f.c.sh,t=G.tick,ball=f.pose.slice(1)=='bl',[ex,ey]=f.fe,[X0,Y0,X1,Y1]=f.fb;const Hh=c.H*(d.sc||1),cr=Math.cos(d.rot||0),sr=Math.sin(d.rot||0),cyy=(ball?.25:.45)*Hh;let o=0;for(const[u,v]of[[X0,Y1],[X1,Y1],[X0,Y0],[X1,Y0]]){let X=u*Hh*d.face,Y=v*Hh-cyy;const x2=X*cr+Y*sr,y2=-X*sr+Y*cr;dV.set([d.x+x2,GY-d.y-(y2+cyy),u,v,1,1,1,1],o);o+=8}
