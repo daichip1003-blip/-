@@ -5,7 +5,7 @@ Object.assign(CH,{
 o:{name:'こうしろう',hero:1,hp:980,walk:6.6,back:5.8,jump:27,dash:26,w:72,h:540,pal:'sword',line:'斬った……はず。',sup:'無明一刀',sup2:'剣閃百裂'},
 r:{name:'みらい',hero:1,hp:960,walk:6.6,back:6.2,jump:27,dash:25,w:68,h:550,pal:'time',line:'それ、もう見た',sup:'世界停止',sup2:'秒針百裂'},
 p:{name:'たっぴー',hero:1,hp:900,walk:9.2,back:7.6,jump:29,dash:33,w:66,h:545,pal:'volt',line:'遅い遅い遅い!',sup:'万雷',sup2:'電撃百裂'},
-y:{name:'ひでいち',hero:1,hp:1020,walk:7,back:6.2,jump:28,dash:27,w:70,h:560,pal:'cloud',line:'お前の技、もらった',sup:'百影繚乱',sup2:'黒影百裂'}});
+y:{name:'ひでいち',hero:1,hp:1100,walk:7.2,back:6.2,jump:28,dash:27,w:70,h:560,pal:'cloud',line:'お前の技、もらった',sup:'百影繚乱',sup2:'黒影百裂'}});
 {const S=(a,b,x0,x1,y0,y1,d,k,o)=>hb(a,b,x0,x1,y0,y1,d,k,o);
 MV.o=mvs(1.08,{a1:{p:[[0,'11'],[4,'10']],T:22,h:[S(5,8,20,390,340,540,34,'l',{hs:19,bs:12,kb:7})]},a2:{p:[[0,'11'],[7,'12']],T:29,h:[S(8,11,0,340,150,480,48,'m',{hs:24,bs:14,kb:9})]},a3:{p:[[0,'12'],[8,'22']],T:42,h:[S(9,14,-20,320,200,700,74,'h',{up:15,kb:14})]},
  fk:{p:[[0,'00'],[8,'30']],T:38,h:[S(9,13,0,390,220,470,68,'h',{up:11,kb:18})]},up:{p:[[0,'20'],[5,'22']],T:38,h:[S(5,14,-90,240,260,820,66,'h',{up:25,kb:4})]},aj:{p:[[0,'21'],[4,'23']],T:32,h:[S(5,18,-30,320,-40,300,52,'m',{kb:9})]},aj2:{p:[[0,'11'],[5,'12']],T:34,h:[S(6,16,-20,340,-40,440,66,'h',{hs:24,bs:16,kb:9,up:12,dn:1})]},
@@ -18,7 +18,7 @@ MV.r=mvs(.98,{s1:{p:[[0,'31'],[10,'30']],T:40,name:'時の針'},s2:{p:[[0,'11'],
  s5:{p:[[0,'30'],[16,'31']],T:36,name:'巻き戻し'},su:{p:[[0,'31'],[14,'30']],T:46,sp:1}});
 MV.p=mvs(.86,{a1:{p:[[0,'11'],[2,'10']],T:16,h:[S(3,6,10,285,330,520,30,'l',{hs:19,bs:12,kb:7})]},s1:{p:[[0,'11'],[9,'12']],T:36,name:'雷球'},s2:{p:[[0,'30'],[25,'13']],T:46,name:'電光石火'},s3:{p:[[0,'20'],[5,'22']],T:46,name:'昇り雷',h:[S(5,12,-110,310,60,800,66,'h',{up:29,kb:3})]},
  s4:{p:[[0,'21'],[7,'23']],T:99,name:'落雷蹴り',h:[S(8,60,-40,260,-50,260,46,'m',{kb:8})]},s5:{p:[[0,'20'],[8,'31']],T:32,name:'避雷針'},su:{p:[[0,'31']],T:92,sp:1}});
-MV.y=mvs(1.02,{s1:{p:[[0,'11'],[10,'10']],T:40,name:'影写し'},s2:{p:[[0,'20'],[8,'30'],[16,'13']],T:48,name:'影渡り',h:[S(17,22,-10,340,220,540,76,'h',{up:14,kb:17})]},s3:{p:[[0,'30'],[10,'22']],T:48,name:'影柱',h:[S(10,18,-130,260,40,820,70,'h',{up:28,kb:3})]},
+MV.y=mvs(1.3,{s1:{p:[[0,'11'],[10,'10']],T:40,name:'影写し'},s2:{p:[[0,'20'],[8,'30'],[16,'13']],T:48,name:'影渡り',h:[S(17,22,-10,340,220,540,76,'h',{up:14,kb:17})]},s3:{p:[[0,'30'],[10,'22']],T:48,name:'影柱',h:[S(10,18,-130,260,40,820,70,'h',{up:28,kb:3})]},
  s4:{p:[[0,'21'],[8,'23']],T:99,name:'影落とし',h:[S(9,60,-60,260,-50,270,56,'h',{up:11,kb:9})]},s5:{p:[[0,'31']],T:30,name:'影分身'},su:{p:[[0,'31'],[16,'30'],[96,'22']],T:126,sp:1}});
 MV.o.s5b.sp=1}
 Object.assign(LEAD,{o:{s1:9,s2:7,s3:3,s4:7,s5:0,su:10,th:0},r:{s1:8,s2:3,s3:4,s4:6,s5:9,su:8},p:{s1:8,s2:3,s3:4,s4:6,s5:7,su:8},y:{s1:9,s2:7,s3:6,s4:7,s5:9,su:10}});
@@ -88,7 +88,7 @@ hOver=(old=>f=>{const o=f.op,pal=pal0(f),y=GY-f.y;
  if(f.ch=='r'){if(f.st=='atk'&&f.mv=='s3'&&f.t<20){const q=mix(-1.3,1.9,ss(3,15,f.t))*f.face,px=f.x+f.face*70,py=y-900,L=760;const ex=px+Math.sin(q)*L,ey=py+Math.cos(q)*L;cellQ(WHITE,(px+ex)/2,(py+ey)/2,L,12,Math.atan2(ey-py,ex-px),1,.84,.42,1,0);cellQ(GLOW,ex,ey,420,420,0,...pal[1],.8,1);cellQ(GLOW,ex,ey,240,240,0,.5,.28,.06,1,0);clockF(ex,ey,104,1,G.tick*.4,PAL.gold)}
   if(f.fs>=480&&f.st!='down'){const X=f.x-f.face*4,Y=y-f.c.h-66;clockF(X,Y,30,.85,G.tick*.05,pal)}
   if(f.st=='atk'&&f.mv=='s4'&&f.t<24)clockF(f.x,y-290,280,cl(f.t/6)*cl((24-f.t)/6)*.7,f.t*.3,pal)}
- if(f.clk>0)clockF(f.x,y-300,250+(60-f.clk)*9,cl(f.clk/26)*.9,-f.clk*.5,PAL.time);
+ if(f.clk>0&&!G.fin)clockF(f.x,y-300,250+(60-f.clk)*9,cl(f.clk/26)*.9,-f.clk*.5,PAL.time);
  if(f.ch=='o'&&f.ki>=110&&f.st!='down'&&!G.fin){const z=.5+.5*Math.sin(G.tick*.16);cellQ(STAR,f.x+f.face*48,y-290,110+90*z,110+90*z,G.tick*.03,...pal[0],.8,1);cellQ(GLOW,f.x,y-250,420,620,0,...pal[1],.12+.08*z,1)}
  if(f.ch=='p'&&f.vol>=100&&f.st!='down'){cellQ(GLOW,f.x,y-270,460,660,0,...pal[1],.22+.1*Math.sin(G.tick*.7),1)}
  old(f)})(hOver);
@@ -110,7 +110,7 @@ const gimmick=f=>{switch(f.ch){case'k':return f.heat?'火力 '+'▲'.repeat(f.he
 // 「もう見た」: a hit he has already seen simply misses
 function foresee(a,d,h,o){if(d.ch!='r'||!(d.fs>=480)||h.d<12||!['idle','walk','crouch','land'].includes(d.st)||G.phase!='fight')return false;d.fs=0;d.inv=26;d.clk=34;const x=d.x;d.trail.push({x,y:d.y,k:d.pose,f:d.face,a:.9,ec:1});d.set('dash');d.dd=-1;d.vx=-d.face*20;sfx('just',.9,1.2,x);UI.say('もう見た','just',50,d.side);if(o.px==null&&a.st=='atk')a.T0=Math.max(a.m.T,a.t+16);gain(d,8);d.st_.just++;return true}
 stepV=(old=>sp=>{for(const s of SLT)s.t+=sp;SLT=SLT.filter(s=>s.t<s.l);old(sp)})(stepV);
-hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,mid=(a.x+d.x)/2;if(!'orpy'.includes(c))return old(t,a,d,pal);F.cam=t<14?[mid,GY-300,1.35]:F.cam;const say=()=>{F.cam=[a.x,GY-330,1.25];a.fp='31';UI.talk(a,CH[c].line)};
+hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,mid=(a.x+d.x)/2;if(!'orpy'.includes(c))return old(t,a,d,pal);F.cam=t<14?[mid,GY-300,1.35]:F.cam;const say=()=>{F.cam=[a.x,GY-400,1.2];a.fp='31';UI.talk(a,CH[c].line)};
  if(c=='o'){if(t==1){d.st='hurt';d.y=0;d.rot=0;a.fp='00'}if(!d.gone)d.pose=d.ch+(t<118?'32':'33');if(t==14){UI.name('奥義・無明',a);sfx('grav',.8,1.4)}if(t>14&&t<118){G.dark=mix(G.dark,.96,.08);F.cam=[mid,GY-320,1.2]}
   if(t==58){F.x0=a.x;a.x=cl(d.x+a.face*330,-STG+60,STG-60);a.fp='30';sfx('cut',1,.8);sfx('swH',1,1.5);slit(F.x0-a.face*200,GY-200,a.x+a.face*300,GY-420,pal,30,30);rgbF([1,1,1],.7);F.cam=[d.x,GY-320,1.1]}if(t==92){a.fp='31';sfx('just',1,1.1);flashAt(a.x,GY-300,50,pal)}
   if(t>96&&t<118&&t%3==0){const q=rnd(TAU);slit(d.x-Math.cos(q)*560,GY-300-Math.sin(q)*380,d.x+Math.cos(q)*560,GY-300+Math.sin(q)*380,pal,18,18);sfx('cut',.4,rnd(1.2,1.8))}
@@ -127,8 +127,8 @@ hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,mid=(a.x+d.x)/2;if(!'orpy'.include
  if(c=='y'){if(t==1){d.st='hurt';d.y=0;d.rot=0;a.fp='00';F.hole=0}if(!d.gone)d.pose=d.ch+'32';if(t==14){a.fp='30';UI.name('影の底',a);sfx('grav',1,.7)}if(t>14&&t<196){G.dark=mix(G.dark,.82,.06);F.hole=t<150?ss(14,50,t):1-ss(168,192,t);F.cam=[mid,GY-300,1.25];if(t%3==0&&F.hole>.2)flames(d.x+rnd(-240,240)*F.hole,GY-6,1,80,pal,2,6,26)}
   if(t>54&&t<160){const u=(t-54)/106;d.y=0;d.sq=u*.55;d.sc=1-.35*u;d.alpha=cl((1-u)*2.2);d.dim=1-u*.9;d.lean=.06*Math.sin(t*.5);if(t%14==0){sfx('throw',.6,.7);shake(8)}F.hand=u}
   if(t==160){d.gone=1;F.hand=0;sfx('drop',1,.6);sfx('quake',.6)}if(t==196){sfx('don',.9,.8);F.hole=0}if(t==205)say()}
- if(t==330)finishGame()})(hFin);
+ if(a.clk>0)a.clk--;if(t>200)G.dark=mix(G.dark,.18,.07);if(t==330)finishGame()})(hFin);
 hFinDraw=(old=>()=>{old();for(const s of SLT){const u=s.t/s.l,L=Math.hypot(s.x1-s.x0,s.y1-s.y0),r=Math.atan2(s.y1-s.y0,s.x1-s.x0),g=u<.18?u/.18:1,x=mix(s.x0,s.x1,g*.5),y=mix(s.y0,s.y1,g*.5),w=s.w*(1-u)**1.5;cellQ(GLOW,x,y,L*1.25*g,w*9,r,...s.pal[1],(1-u)*.8,1);cellQ(GLOW,x,y,L*1.15*g,w*2.4,r,1,1,1,1-u*.4,1);cellQ(WHITE,x,y,L*g*.94,w*.5,r,1,1,1,1,1)}
  for(const f of G.f)if(f.tst>0){const a=cl(f.tst/20)*cl(((f.ts0||150)-f.tst)/8+.3);clockF(f.x,GY-f.y-290,330,a*.55,f.tst*.1,PAL.time)}
  const F=G.fin;if(F&&F.hand>0){const d=G.f[F.own].op;for(let i=0;i<7;i++){const x=d.x+(i-3)*52,h=(230+90*Math.sin(i*2.1))*cl(F.hand*4),q=.18*Math.sin(G.tick*.12+i);cellQ(18+i%4,x,GY+20-h*.45,46,h,q,.05,.0,.04,1,0)}}})(hFinDraw);
-const drawHole=()=>{const F=G.fin;if(F&&F.hole>0){const d=G.f[F.own].op,h=F.hole;cellQ(GLOW,d.x,GY+8,980*h,190*h,0,...PAL.cloud[1],.8,1);cellQ(GLOW,d.x,GY+8,760*h,140*h,0,0,0,0,1,0);cellQ(GLOW,d.x,GY+8,760*h,140*h,0,0,0,0,1,0)}const T=G.f.find(f=>f.tst>0);if(T){const o=T.op;clockF(CAM.x,CAM.y-40,470/CAM.z,.42*cl(T.tst/20),T.tst*.06,PAL.time)}};
+const drawHole=()=>{const F=G.fin;if(F&&G.f[F.own].ch=='r'&&F.n!=null&&F.t0!=0){const a=G.f[F.own];F.cl=mix(F.cl||0,F.rw?1:a.st&&G.dark>.4?.62:.12,.12);clockF(CAM.x,CAM.y,440/CAM.z,F.cl*.6,(F.rw?-1:1)*G.tick*(F.rw?.35:.03),PAL.time)}if(F&&F.hole>0){const d=G.f[F.own].op,h=F.hole;cellQ(GLOW,d.x,GY+8,980*h,190*h,0,...PAL.cloud[1],.8,1);cellQ(GLOW,d.x,GY+8,760*h,140*h,0,0,0,0,1,0);cellQ(GLOW,d.x,GY+8,760*h,140*h,0,0,0,0,1,0)}const T=G.f.find(f=>f.tst>0);if(T){const o=T.op;clockF(CAM.x,CAM.y-40,470/CAM.z,.42*cl(T.tst/20),T.tst*.06,PAL.time)}};

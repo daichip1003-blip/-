@@ -61,7 +61,7 @@ html{height:100%;background:#07040f;overflow:hidden;color:#fff;font-family:NJ,sa
 #fnm{position:absolute;right:70px;bottom:110px;font-size:120px;opacity:0;text-shadow:0 7px 0 #000;letter-spacing:4px}
 #fnm.on{animation:fn 1.9s}
 @keyframes fn{0%{opacity:0;transform:translateX(200px)}14%,82%{opacity:1;transform:none}100%{opacity:0}}
-#tk{position:absolute;left:50%;top:150px;transform:translateX(-50%);background:#fff;color:#1a0d2b;font-size:84px;padding:26px 60px;border-radius:26px;opacity:0;transition:opacity .15s}
+#tk{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#fff;color:#1a0d2b;font-size:76px;padding:16px 60px 22px;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);opacity:0;transition:opacity .15s}
 #tk.on{opacity:1}
 .scr{position:absolute;inset:0;display:none}
 .scr.on{display:block}
