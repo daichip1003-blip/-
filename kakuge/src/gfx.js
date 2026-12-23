@@ -1,5 +1,6 @@
+const MB=/*MB*/0;
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
-const VW=1920,VH=1080,GY=965,TAU=Math.PI*2;
+let VW=1920;const VH=1080,GY=965,TAU=Math.PI*2;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const u=cl((x-a)/(b-a));return u*u*(3-2*u)},rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),sgn=v=>v<0?-1:1;
 const $=s=>document.querySelector(s);
 const cv=$('#gl'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});
@@ -34,7 +35,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,VD.byteLength,gl
 function tex(src,o={}){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,o.raw?false:true);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,o.w,o.h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t}
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 // ---- batch
-let nq=0,curT=null;const CAM={x:0,y:540,z:1,sx:0,sy:0};let SQ=0;const camU=()=>[CAM.x+CAM.sx,CAM.y+CAM.sy,CAM.z/960,CAM.z/(SQ?960:540)];
+let nq=0,curT=null;const CAM={x:0,y:540,z:1,sx:0,sy:0};let SQ=0;const camU=()=>[CAM.x+CAM.sx,CAM.y+CAM.sy,CAM.z/(SQ?960:VW/2),CAM.z/(SQ?960:540)];
 function flush(){if(!nq)return;gl.useProgram(pS.p);gl.uniform4fv(pS.U.cam,camU());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,curT);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,VD.subarray(0,nq*32),gl.STREAM_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);for(const i of[0,1,2])gl.enableVertexAttribArray(i);gl.vertexAttribPointer(0,2,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,8);gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16);gl.drawElements(gl.TRIANGLES,nq*6,gl.UNSIGNED_SHORT,0);nq=0}
 function quad(t,x,y,w,h,rot,u0,v0,u1,v1,r,g,b,a,add){if(t!==curT||nq>=MAXQ){flush();curT=t}const c=Math.cos(rot)*.5,s=Math.sin(rot)*.5,ax=c*w,ay=s*w,bx=-s*h,by=c*h;let o=nq++*32;const A=add?0:a;r*=a;g*=a;b*=a;
  for(let i=0;i<4;i++){const p=i&1?1:-1,q=i&2?1:-1;VD[o]=x+p*ax+q*bx;VD[o+1]=y+p*ay+q*by;VD[o+2]=i&1?u1:u0;VD[o+3]=i&2?v1:v0;VD[o+4]=r;VD[o+5]=g;VD[o+6]=b;VD[o+7]=A;o+=8}}
@@ -54,11 +55,11 @@ let DATA_IM;function buildAtlas(IM){DATA_IM=IM;const c=document.createElement('c
 // ---- targets & quality
 let FB=null,Q={w:1280,post:true,parts:1};
 function target(w,h){const t=tex(null,{w,h}),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h}}
-function setQ(){const w=Math.round(Q.w/16)*16,h=Math.round(w*9/16);cv.width=w;cv.height=h;if(FB)for(const k in FB){gl.deleteTexture(FB[k].t);gl.deleteFramebuffer(FB[k].f)}FB=Q.post?{s:target(w,h),a:target(w>>3,h>>3),b:target(w>>3,h>>3)}:null}
+function setQ(){const w=Math.round(Q.w*Math.sqrt(VW/1920)/16)*16,h=Math.round(w*1080/VW);cv.width=w;cv.height=h;if(FB)for(const k in FB){gl.deleteTexture(FB[k].t);gl.deleteFramebuffer(FB[k].f)}FB=Q.post?{s:target(w,h),a:target(w>>3,h>>3),b:target(w>>3,h>>3)}:null}
 const POST={ln:0,lx:0,ly:0,lc:[1,1,1],sat:1,flash:[1,1,1,0],vig:.55,bl:.55};
 function begin(){gl.bindFramebuffer(gl.FRAMEBUFFER,FB?FB.s.f:null);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.01,.005,.03,1);gl.clear(gl.COLOR_BUFFER_BIT)}
 function full(){gl.bindBuffer(gl.ARRAY_BUFFER,qb);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3)}
-function end(){flush();const fl=POST.flash;if(!FB){if(fl[3]>.01){const c=camU();quad(FXT,c[0],c[1],2400/CAM.z,1400/CAM.z,0,.8,.4,.95,.47,fl[0],fl[1],fl[2],fl[3],0);flush()}return}
+function end(){flush();const fl=POST.flash;if(!FB){if(fl[3]>.01){const c=camU();quad(FXT,c[0],c[1],(VW+480)/CAM.z,1400/CAM.z,0,.8,.4,.95,.47,fl[0],fl[1],fl[2],fl[3],0);flush()}return}
  gl.disable(gl.BLEND);gl.useProgram(pB.p);gl.activeTexture(gl.TEXTURE0);const pass=(s,d,x,y,th)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.w,d.h);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform2f(pB.U.d,x,y);gl.uniform1f(pB.U.th,th);full()};pass(FB.s,FB.a,2/FB.s.w,2/FB.s.h,.66);pass(FB.a,FB.b,1.5/FB.a.w,0,0);pass(FB.b,FB.a,0,1.5/FB.a.h,0);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);const pP=pL;gl.useProgram(pP.p);gl.bindTexture(gl.TEXTURE_2D,FB.s.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,FB.a.t);gl.uniform1i(pP.U.t,0);gl.uniform1i(pP.U.b,1);gl.uniform4fv(pP.U.flash,fl);gl.uniform1f(pP.U.sat,POST.sat);gl.uniform1f(pP.U.bl,POST.bl);gl.uniform1f(pP.U.vig,POST.vig);gl.uniform1f(pP.U.gt,(G?G.tick:0)*.0137);gl.uniform2f(pP.U.px,.8/cv.width,.8/cv.height);full();gl.enable(gl.BLEND)}
 // ---- sprites

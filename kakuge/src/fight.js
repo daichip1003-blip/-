@@ -266,17 +266,17 @@ function aiS(f,o,L){ai(f,o,L);const A=f.ai,I=f.inp,any=I.a||I.k||I.g||I.s||I.q||
 // one fixed step, remembering where everything was so drawing can glide between steps
 let CP=null;function tick(){for(const f of G.f){f.ox=f.x;f.oy=f.y}for(const p of G.pj){p.ox=p.x;p.oy=p.y}CP=[CAM.x,CAM.y,CAM.z];stepGame();if(G)camera()}
 function render(al){if(!CP)return drawGame(0);const S=[],sw=(o,k,ok)=>{const v=o[k],w=o[ok];S.push([o,k,v]);if(w!==undefined&&Math.abs(v-w)<130)o[k]=w+(v-w)*al};for(const f of G.f){sw(f,'x','ox');sw(f,'y','oy')}for(const p of G.pj){sw(p,'x','ox');sw(p,'y','oy')}const c=[CAM.x,CAM.y,CAM.z];if(Math.abs(c[0]-CP[0])<200&&Math.abs(c[1]-CP[1])<200){CAM.x=mix(CP[0],c[0],al);CAM.y=mix(CP[1],c[1],al);CAM.z=mix(CP[2],c[2],al)}drawGame(al);for(const[o,k,v]of S)o[k]=v;[CAM.x,CAM.y,CAM.z]=c}
-function camera(){const[a,b]=G.f;let x=(a.x+b.x)/2,d=Math.abs(a.x-b.x),z=cl(1920/(d+860),1,b.c.h>650?1.04:b.c.h>600?1.14:1.3),y=GY+116-540/z-Math.max(0,Math.max(a.y,b.y)-190)*.45,k=.13;const c=G.cine;
+function camera(){const[a,b]=G.f;let x=(a.x+b.x)/2,d=Math.abs(a.x-b.x),z=cl(VW/(d+860+(VW-1920)*.5),1,b.c.h>650?1.04:b.c.h>600?1.14:1.3),y=GY+116-540/z-Math.max(0,Math.max(a.y,b.y)-190)*.45,k=.13;const c=G.cine;
  if(G.phase=='intro'&&G.round==1&&!G.opt.quick){const f=G.t<55?a:b;if(G.t<105){x=f.x;z=1.7;y=GY-330;k=G.t<3||G.t==55?1:.1}}
  if(c){const f=G.f[c.own];if(c.type=='gold'){const t=c.t;x=f.x;z=t<34?1.9:t<92?1.45:t<112?3.1:1.25;y=t<34?GY-470:t<92?GY-330:t<112?GY-520:GY-350;k=t==92||t==112?1:.14}else{x=f.x+f.face*120;z=1.5;y=GY-330;k=.2}}
  else if(G.phase=='ko'&&!G.fin&&G.t<40){const f=G.f[1-G.kow];x=mix(f.x,x,.3);z=1.45;y=GY-300-f.y*.5}
  if(G.bonus){x=a.x;z=1;y=GY-424}
  if(G.fin&&G.fin.cam){[x,y,z]=G.fin.cam;k=.12}else if(G.fin){const t=G.fin.t,w=G.f[G.fin.own],l=w.op;if(w.ch=='k'){if(t<62){x=(w.x+l.x)/2;z=1.35;y=GY-290}else if(t<250){x=l.x;z=1;y=t<104?Math.min(GY-l.y,GY-420):t<150?-250:-420;k=.12}else{x=mix(w.x,l.x,.25);z=1.02;y=t<290?-420:GY-424}}
   else if(t<150){x=mix(w.x,l.x,.62);z=1.3;y=GY-370}else{x=(w.x+l.x)/2;z=1.15;y=GY-354}}
- const lx=1420-960/z;CAM.x=mix(CAM.x,G.field>.5?x:cl(x,-lx,lx),k);CAM.y=mix(CAM.y,y,k);CAM.z=mix(CAM.z,z,k);const s=G.shk;CAM.sx=rnd(-s,s)/CAM.z*.6;CAM.sy=rnd(-s,s)/CAM.z*.6}
+ const lx=1420-VW/2/z;CAM.x=mix(CAM.x,G.field>.5?x:cl(x,-lx,lx),k);CAM.y=mix(CAM.y,y,k);CAM.z=mix(CAM.z,z,k);const s=G.shk;CAM.sx=rnd(-s,s)/CAM.z*.6;CAM.sy=rnd(-s,s)/CAM.z*.6}
 const BGW=2900,BGH=BGW*9/16;
 function drawGame(al=0){const dk=1-G.dark*.93,slow=G.cine&&G.cine.type=='cut'?.32:1,b=dk*slow;fields();begin();
- quad(ART.stage,0,GY-.885*BGH+BGH/2,BGW,BGH,0,0,0,1,1,b,b,b,1,0);{const T=GY-.885*BGH;if(CAM.y-540/CAM.z<T+676)quad(SKY,CAM.x*.6,T-304,2900,1960,0,0,0,1,1,b,b,b,1,0)}if(G.field>0){const z=1;quad(FIELD,CAM.x,CAM.y+20,2060/CAM.z,1160/CAM.z,0,0,0,1,1,1,1,1,G.field,0)}
+ quad(ART.stage,0,GY-.885*BGH+BGH/2,BGW,BGH,0,0,0,1,1,b,b,b,1,0);{const T=GY-.885*BGH;if(CAM.y-540/CAM.z<T+676)quad(ART.sky||SKY,ART.sky?0:CAM.x*.6,T-304,BGW,1960,0,0,0,1,1,b,b,b,1,0)}if(G.field>0){const z=1;quad(FIELD,CAM.x,CAM.y+20,(VW+140)/CAM.z,1160/CAM.z,0,0,0,1,1,1,1,1,G.field,0)}
  // golden backdrop
  const gf=G.f.find(f=>f.ch=='n'&&(f.gold>0||G.cine&&G.cine.type=='gold'&&G.cine.own==f.side&&G.cine.t>=112));if(gf&&!G.fin){const X=gf.x,Y=GY-330;cellQ(GLOW,X,Y,1900,1500,0,.75,.42,.08,.42,1);for(let i=0;i<14;i++){const an=i/14*TAU+G.tick*.002*(i%2?1:-.7);cellQ(RAY,X+Math.cos(an)*640,Y+Math.sin(an)*640,1280,220+90*Math.sin(i*3+G.tick*.02),an,1,.7,.25,.10,1)}}
  if(G.crack){const c=G.crack,a=cl((150-c.t)/40);let s=c.x*7.13;const R=()=>{s=Math.sin(s*91.7+3.1)*4375.5;return s-Math.floor(s)};for(let i=0;i<13;i++){let an=i/13*TAU+R()*.4,x=c.x,y=GY+6,L=5;while(L--){const l=34+R()*46;an+=(R()-.5)*.8;const nx=x+Math.cos(an)*l*1.3,ny=y+Math.sin(an)*l*.26;const w=2+L*1.3,q=Math.atan2(ny-y,nx-x),D=Math.hypot(nx-x,ny-y)+3;cellQ(WHITE,(x+nx)/2,(y+ny)/2,D,w,q,.02,.01,.03,a*.85,0);if(c.t<70)cellQ(WHITE,(x+nx)/2,(y+ny)/2,D,w*.5,q,c.g?1:.7,c.g?.7:.3,c.g?.2:1,(1-c.t/70)*.8,1);x=nx;y=ny}}}
