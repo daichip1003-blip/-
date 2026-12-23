@@ -3,7 +3,7 @@ const MB=/*MB*/0;
 let VW=1920;const VH=1080,GY=965,TAU=Math.PI*2;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const u=cl((x-a)/(b-a));return u*u*(3-2*u)},rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),sgn=v=>v<0?-1:1;
 const $=s=>document.querySelector(s);
-const cv=$('#gl'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});
+const cv=$('#gl'),GO={alpha:false,antialias:false,depth:false,powerPreference:'high-performance'},gl=(()=>{let g=null;try{g=cv.getContext('webgl2',GO)}catch(e){}return g||cv.getContext('webgl',GO)})(),GL2=!!(window.WebGL2RenderingContext&&gl instanceof WebGL2RenderingContext);
 if(!gl){$('#load').innerHTML='<p>このブラウザではWebGLが使えないため、遊べません。<br>ChromeかEdgeの新しい版で開いてください。</p>';throw new Error('no webgl')}
 function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
  gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'u');gl.bindAttribLocation(p,2,'c');gl.linkProgram(p);const U={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name.replace('[0]','');U[k]=gl.getUniformLocation(p,k)}return{p,U}}
@@ -13,7 +13,7 @@ const HP0=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precisio
 const pS=prog(VSH,HP+'varying vec2 v;varying vec4 k;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v)*k;}');
 const pF=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D t,nm;uniform vec4 tint,flash,lit;uniform vec3 ac;uniform float alt,gp,sw,face,wth,alpha,dim;
 float h2(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-void main(){vec4 c=texture2D(t,v);if(c.a<.012)discard;vec3 b=c.rgb/c.a;
+void main(){vec4 c=texture2D(t,v,-.7);if(c.a<.004){gl_FragColor=vec4(0.);return;}vec3 b=c.rgb/c.a;
  if(alt>.5){float q=smoothstep(1.7,2.5,b.r/(b.g+.02))*step(.12,b.r);b=mix(b,vec3(b.b*.6,b.g*.9,0.)+b.r*ac,q);}
  float lum=dot(b,vec3(.3,.59,.11));vec3 o=b*mix(1.,.62,smoothstep(.5,1.,v.y));float r1=1.-texture2D(t,v+vec2(-.030*face,-.010)).a,r2=1.-texture2D(t,v+vec2(.030*face,-.010)).a;o=o*mix(1.,.80,dn(.9,.2,v.x*face+(face<0.?1.:0.))*.6)+(vec3(1.,.58,.34)*r1*.38+vec3(.42,.66,1.)*r2*.42)*dn(1.02,.25,v.y)*(.25+lum)*step(gp,.001);
  if(gp>0.){vec3 n=texture2D(nm,v).rgb*2.-1.;n.x*=face;n=normalize(n);vec3 r=reflect(vec3(0,0,-1),n);float up=-r.y;
@@ -32,7 +32,7 @@ const pL=prog(QV,HP+'varying vec2 v;uniform sampler2D t,b;uniform vec4 flash;uni
 const vb=gl.createBuffer(),ib=gl.createBuffer(),qb=gl.createBuffer(),mb=gl.createBuffer(),mi=gl.createBuffer();
 const MAXQ=3000,VD=new Float32Array(MAXQ*32);{const I=new Uint16Array(MAXQ*6);for(let i=0;i<MAXQ;i++)I.set([0,1,2,2,1,3].map(v=>v+i*4),i*6);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW)}
 gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,VD.byteLength,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-function tex(src,o={}){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,o.raw?false:true);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,o.w,o.h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t}
+function tex(src,o={}){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,o.raw?false:true);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,o.w,o.h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);if(o.mip&&GL2&&src){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}return t}
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 // ---- batch
 let nq=0,curT=null;const CAM={x:0,y:540,z:1,sx:0,sy:0};let SQ=0;const camU=()=>[CAM.x+CAM.sx,CAM.y+CAM.sy,CAM.z/(SQ?960:VW/2),CAM.z/(SQ?960:540)];

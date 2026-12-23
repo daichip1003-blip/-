@@ -12,7 +12,7 @@ function sheet(n,x,y,w,h,rot,u,pal,a=1,sm=SMK){const S=SHT[n];if(!S||a<.01)retur
  gl.bindBuffer(gl.ARRAY_BUFFER,vB);gl.bufferData(gl.ARRAY_BUFFER,vD,gl.STREAM_DRAW);for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);gl.vertexAttribPointer(0,2,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,8);gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);curT=null}
 // a still picture standing on its foot: grow 0..1 pushes it up out of the ground
 function still(n,x,y,w,h,rot,g=1,a=1,flip=0,c=1){const t=SHT[n];if(!t||g<=.01)return;if(n[0]=='i')c*=.86;const H=h*g,s=Math.sin(rot),k=Math.cos(rot);quad(t.t,x+s*H/2,y-k*H/2,flip?-w:w,H,rot,0,0,1,g,c,c,c,a,0)}
-const cold=p=>p==PAL.ice||p==PAL.wind||p==PAL.iron||p==PAL.yarn||p==PAL.white||p==PAL.grd,puffC=p=>p==PAL.ice||p==PAL.white||p==PAL.grd?[.80,.95,1.1]:p==PAL.wind?[.76,.90,.82]:p==PAL.yarn?[.85,.62,.74]:SMK;
+for(const k of['white','grd'])PAL[k].cold=1;const cold=p=>!!p.cold,puffC=p=>p.puff||puff0(p),puff0=p=>p==PAL.ice||p==PAL.white||p==PAL.grd?[.80,.95,1.1]:p==PAL.wind?[.76,.90,.82]:p==PAL.yarn?[.85,.62,.74]:SMK;
 function drawV(m,x,y,w,h,rot,u,pal,a=1,sd=0,tm=G.tick/60){switch(m){
  case 0:return cold(pal)?sheet('wals',x,y,w,h,rot,tm*1.3+sd,pal,a,puffC(pal)):sheet('nado',x,y,w,h,rot,tm*1.3+sd,pal,a);
  case 1:return cold(pal)?sheet('dust',x,y-h*.05,w*1.25,h*.72,rot,u,pal,a*cl((1-u)*3),puffC(pal)):sheet('boom',x,y-h*.06,w*1.12,h*1.12,rot,u,pal,a*cl((1-u)*2.6));

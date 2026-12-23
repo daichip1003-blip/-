@@ -1,21 +1,35 @@
-"""Build the single-file game. usage: python3 build.py <dir holding the source fonts>"""
-import base64,json,os,re,subprocess,sys,tempfile
+"""Build the game. usage: python3 build.py [dir holding the source fonts] [--single]
+index.html (PC) and sp.html (phone) share the packs in data/: base = pictures every screen needs, snd = sound, c_<id> = one fighter.
+A fighter's pack is fetched only when that fighter is needed. --single also writes one.html / one_sp.html with everything inside."""
+import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
-b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
-html=rd(S+'index.html');code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','rig.js','fight.js','shadow.js','heroes.js','nasu.js','run.js','meta.js','look.js','loop.js','sp.js','ui.js'))
-if len(sys.argv)>1:
-    D=sys.argv[1];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'
+b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
+IDS='kmaieorpyn'
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','rig.js','fight.js','shadow.js','heroes.js','heroes2.js','nasu.js','run.js','meta.js','look.js','skin.js','loop.js','sp.js','ui.js'))
+if args:
+    D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
         subprocess.run([sys.executable,'-m','fontTools.subset',D+'/'+p,'--text='+jp,'--flavor=woff2','--layout-features=kern','--output-file='+A+fam+'.woff2'],check=True)
     open(A+'AN.woff2','wb').write(open(D+'/fnt/anton/package/files/anton-latin-400-normal.woff2','rb').read())
 fonts=''.join(f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b64(A+f+'.woff2')}) format('woff2');font-weight:1 1000}}\n" for f in('NJ','NS','DG','RG','AN'))
-im={f[:-5]:'data:image/webp;base64,'+b64(A+f) for f in sorted(os.listdir(A)) if f.endswith('.webp')}
-sp=json.loads(rd(A+'sprites.json'))
-for c in'maie':
+sp=json.loads(rd(A+'sprites.json'));sp['_']['stride']={}
+for c in IDS:
     j=json.loads(rd(A+c+'.json'));sp['_']['stride'][c]=j.pop('_s');sp.update(j)
-data={'im':im,'sp':sp,'rig':json.loads(rd(A+'rig.json')),'aj':json.loads(rd(A+'audio.json')),'au':{k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')}}
-out=html.replace('/*FONTS*/',fonts).replace('/*DATA*/','const DATA='+json.dumps(data,separators=(',',':'),ensure_ascii=False)+';').replace('/*CODE*/',code)
-open(R+'/index.html','w',encoding='utf8').write(out);print(len(out)//1024,'KB')
-# the phone edition: same game, one switch
-sp=out.replace('/*MB*/0','1',1).replace('initial-scale=1,user-scalable=no">','initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#07040f">',1).replace('<title>俺らの格ゲー（仮）</title>','<title>俺らの格ゲー（仮）スマホ版</title>',1)
-assert sp!=out;open(R+'/sp.html','w',encoding='utf8').write(sp);print('sp',len(sp)//1024,'KB')
+own=lambda k:k[0] if re.match(r'^['+IDS+r']w?\d\d(_n)?$',k) else None
+P={c:{} for c in IDS};base={}
+for f in sorted(os.listdir(A)):
+    if f.endswith('.webp'):k=f[:-5];(P[own(k)] if own(k) else base)[k]=b64(A+f)
+J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
+os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+rd(A+'rig.json')+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
+for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
+for k,v in packs.items():open(f'{R}/data/{k}.js','w',encoding='utf8').write(v)
+print({k:len(v)//1024 for k,v in packs.items()},'KB, all',sum(map(len,packs.values()))//1024)
+page=html.replace('/*FONTS*/',fonts)
+def phone(h):
+    o=h.replace('/*MB*/0','1',1).replace('initial-scale=1,user-scalable=no">','initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#07040f">',1).replace('<title>俺らの格ゲー（仮）</title>','<title>俺らの格ゲー（仮）スマホ版</title>',1)
+    assert o!=h;return o
+def emit(name,packed):
+    h=page.replace('<!--DATA-->',packed);h=h.replace('/*CODE*/',code)
+    for f,o in((name+'.html' if name!='index' else 'index.html',h),({'index':'sp.html','one':'one_sp.html'}[name],phone(h))):open(R+'/'+f,'w',encoding='utf8').write(o);print(f,len(o)//1024,'KB')
+emit('index','<script src="data/base.js"></script>')
+if single:emit('one',''.join('<script>'+packs[k]+'</script>' for k in packs)+'<script>var ONE=1</script>')

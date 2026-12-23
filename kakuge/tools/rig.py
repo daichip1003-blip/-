@@ -7,7 +7,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from bvh import load
 A=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/assets/';LM,BV=sys.argv[1:3]
 sp=json.load(open(A+'sprites.json'))
-for c in 'maie':sp.update({k:v for k,v in json.load(open(A+c+'.json')).items() if k!='_s'})
+for c in 'nkmaieorpy':sp.update({k:v for k,v in json.load(open(A+c+'.json')).items() if k!='_s'})
 NR=40;out={'NR':NR,'j':{},'e':{}}
 def rows(k):
     m=sp[k];a=np.array(Image.open(A+k+'.webp').convert('RGBA'))[...,3]>110;s=m['w']/a.shape[1];R=[];L=[]
@@ -15,7 +15,7 @@ def rows(k):
         y1=a.shape[0]*(1-i/NR);y0=a.shape[0]*(1-(i+1)/NR);q=np.where(a[int(y0):max(int(y0)+1,int(y1))].any(0))[0]
         R.append(round((q[-1]+1)*s-m['ax']) if len(q) else -999);L.append(round(q[0]*s-m['ax']) if len(q) else 999)
     return R,L
-for c in 'nkmaie':
+for c in 'nkmaieorpy':
     d=json.load(open(f'{LM}/lm_{c}.json'));w=json.load(open(f'{LM}/lw_{c}.json'))
     # the walk is a loop: smooth the joints round it
     q=np.array([w[k]['p'] for k in sorted(w)]);q=(np.roll(q,1,0)+2*q+np.roll(q,-1,0))/4

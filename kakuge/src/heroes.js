@@ -1,5 +1,5 @@
 // ---------- the friends: wind, iron, ice and yarn
-Object.assign(PAL,{wind:[[.88,1,.9],[.35,.95,.6],[.05,.4,.3]],iron:[[1,.95,.85],[.85,.78,.62],[.35,.3,.3]],ice:[[.95,1,1],[.45,.82,1],[.1,.35,.85]],yarn:[[1,.9,.96],[1,.42,.72],[.55,.08,.4]]});
+Object.assign(PAL,{wind:[[.88,1,.9],[.35,.95,.6],[.05,.4,.3]],iron:[[1,.95,.85],[.85,.78,.62],[.35,.3,.3]],ice:[[.95,1,1],[.45,.82,1],[.1,.35,.85]],yarn:[[1,.9,.96],[1,.42,.72],[.55,.08,.4]]});for(const k of['ice','wind','iron','yarn'])PAL[k].cold=1;
 Object.assign(CH,{
 m:{name:'めぐる',hero:1,hp:900,walk:8.6,back:7.2,jump:29,dash:29,w:64,h:510,pal:'wind',line:'あ、もう終わり?',sup:'大旋風',sup2:'疾風百裂'},
 a:{name:'たいせい',hero:1,hp:1250,walk:5.6,back:4.6,jump:25,dash:22,w:90,h:560,pal:'iron',line:'…効かん',sup:'鉄山崩し',sup2:'鉄拳百裂',heavy:1},
@@ -88,7 +88,7 @@ function hOver(f){const y=GY-f.y,h=f.c.h;if(f.ice>0){const a=.8,w=f.c.w*2+130;ce
 function hAfter(a,d,h,o){const pal=pal0(a);STY.hit(a,o);if(d.st_&&d.side==0)d.sty=(d.sty||0)*.62;if(a.hp<=0||d.hp<=0)return;if(a.ch=='i'&&!d.ice&&!(d.frc>0)&&!(a.mv||'').startsWith('su')){d.frz=(d.frz||0)+1;d.frt=260;if(d.frz>=3)freeze(a,d,56)}}
 function hStep(f){if(f.hst>0){f.hst--;if(G.tick%4==0)P({x:f.x-f.face*rnd(20,120),y:GY-f.y-rnd(60,520),vx:-f.vx*.3,l:12,s0:150,s1:40,asp:.08,k:STREAK,pal:pal0(f),a:.35})}if(f.ste>0){f.ste--;if(G.tick%5==0)P({x:f.x+rnd(-90,90),y:GY-f.y-rnd(80,520),l:14,s0:rnd(20,60),s1:4,k:STAR,pal:PAL.iron})}
  if(f.ice>0){if(f.st!='hurt')thaw(f);else if(--f.ice<=0){f.ice=1;thaw(f)}}if(f.frc>0)f.frc--;if(f.frt>0&&!--f.frt)f.frz=0;if(f.bnd>0){f.bnd--;if(f.st!='hurt')f.bnd=0}if(f.pul>0){f.pul--;if(f.st=='hurt'&&Math.abs(f.op.x-f.x)>220)f.vx/=.86;else f.vx*=.6}STY.step(f)}
-const hMul=(a,d)=>{let m=1;if(d.ste>0)m*=.55;if(d.ice>0){m*=1.25+.55*AB.has(a,'i2');thaw(d)}if(d.bnd>0)m*=1.1+.45*AB.has(a,'e2');if(a.ste>0&&AB.has(a,'a2'))m*=1.35;return m};
+const hMul=(a,d)=>{let m=1;if(d.ste>0)m*=.55;if(d.ice>0){m*=1.25+.55*AB.has(a,'i2');thaw(d)}if(d.bnd>0)m*=1.1+.45*AB.has(a,'e2');if(a.ste>0&&AB.has(a,'a2'))m*=1.35;return m*hMul2(a,d)};
 // ---- style: new moves raise the rank, repeating yourself lets it fall
 const SRK=['','D','C','B','A','S','SS','SSS'],STH=[0,8,20,34,50,66,82,95];
 const STY={rk:f=>{let r=0;while(r<7&&(f.sty||0)>=STH[r+1])r++;return r},hit(a,o){if(a.c.sh)return;const k=a.mv||(o.px!=null?'pj':a.st),h=a.his||(a.his=[]);const r0=this.rk(a);let g=1;if(a.sid!=a.mvId||k=='pj'){a.sid=a.mvId;const i=h.lastIndexOf(k);g=i<0?8.5:Math.min(8,(h.length-1-i)*2);h.push(k);if(h.length>6)h.shift()}a.sty=Math.min(100,(a.sty||0)+g);a.sth=0;const r=this.rk(a);if(r>r0){if(r>(a.sbest||0))a.sbest=r;if(r>=5&&a.side==0){sfx('gold',.35,1+r*.08);ring(a.x,GY-a.y-300,420+r*40,PAL.gold,20,.8)}}},
