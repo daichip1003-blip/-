@@ -41,7 +41,6 @@ html{height:100%;background:#07040f;overflow:hidden;color:#fff;font-family:NJ,sa
 #eye{position:absolute;left:0;right:0;top:400px;text-align:center;opacity:0}
 #eye i{display:inline-block;width:150px;height:44px;margin:0 60px;background:#c46bff;box-shadow:0 0 70px 24px #8a2be2;border-radius:0 100% 0 100%;transform:rotate(12deg)}
 #eye i+i{border-radius:100% 0 100% 0;transform:rotate(-12deg)}
-#blk.eye #eye{animation:ey 2.3s .3s both}
 @keyframes ey{0%{opacity:0;transform:scale(.7,0)}30%,42%{opacity:1;transform:scale(.8,1)}46%{transform:scale(.8,0)}52%{transform:scale(.8,1)}92%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.5)}}
 #kb{position:absolute;right:36px;top:36px;width:84px;height:64px;background:#1b1030;border:3px solid #4a3a68;border-radius:10px;display:none}
 #kb input{position:absolute;inset:0;width:100%;height:100%;opacity:.01;font-size:30px;border:0}
@@ -82,32 +81,4 @@ html{height:100%;background:#07040f;overflow:hidden;color:#fff;font-family:NJ,sa
 #cut.g p{text-shadow:0 0 50px #ffa500,0 9px 0 #2a1300}
 #cut.n.on p,#cut.g.on p{animation:cq .95s both}
 @keyframes cq{0%,14%{opacity:0;transform:scale(2.2)}26%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
-#blk .rv{position:absolute;inset:0;overflow:hidden;pointer-events:auto;opacity:0;animation:rv0 .5s 2.3s both}
-@keyframes rv0{to{opacity:1}}
-.rv .sk{position:absolute;inset:0;animation:rvk .7s 6s both,rvk .3s 6.95s 6}
-@keyframes rvk{0%,100%{transform:none}15%{transform:translate(-26px,16px)}30%{transform:translate(22px,-18px)}50%{transform:translate(-14px,-9px)}70%{transform:translate(9px,7px)}}
-.rv .h{position:absolute;left:50%;top:50%;width:2600px;height:2600px;margin:-1340px 0 0 -1300px;background-size:100% 100%;animation:hv 9s linear infinite,rvh 3.6s 2.3s both cubic-bezier(.2,.7,.2,1)}
-@keyframes rvh{from{opacity:0;scale:.04}30%{opacity:1}to{opacity:1;scale:1}}
-.rv .ry{position:absolute;left:50%;top:46%;width:2800px;height:2800px;margin:-1400px 0 0 -1400px;background:repeating-conic-gradient(#e9c6ff00 0 7deg,#e2b8ff66 9deg,#e9c6ff00 12deg 24deg);-webkit-mask:radial-gradient(#000 8%,#0000 62%);mask:radial-gradient(#000 8%,#0000 62%);opacity:0;animation:hv 26s linear infinite reverse,rvo .5s 6s forwards}
-@keyframes rvo{to{opacity:.8}}
-.rv .fl img{position:absolute;top:0;left:0;transform:translateY(-400px);animation:rvf 1.3s linear infinite;opacity:.9}
-@keyframes rvf{from{transform:translateY(-400px) rotate(0)}to{transform:translateY(1500px) rotate(var(--r))}}
-.rv svg{position:absolute;inset:0;width:100%;height:100%}
-.rv path{fill:none;stroke:#f3e6ff;stroke-width:9;opacity:0;animation:rvb .55s linear both}
-@keyframes rvb{0%,100%{opacity:0}6%,20%{opacity:1}28%{opacity:.2}34%,60%{opacity:1}}
-.rv .b,.rv .c{position:absolute;left:50%;top:40px;height:1120px;margin-left:-430px;width:860px;object-fit:contain}
-.rv .b{filter:brightness(0) drop-shadow(0 0 26px #c98aff);animation:rvi 3.2s 2.9s both cubic-bezier(.2,.6,.2,1)}
-@keyframes rvi{0%{opacity:0;transform:translateY(620px) scale(.8)}35%{opacity:1}100%{opacity:1;transform:none}}
-.rv .c{animation:rvc 5s 6s both cubic-bezier(.1,.8,.2,1)}
-@keyframes rvc{0%{opacity:0;transform:scale(1.22)}4%{opacity:1}14%{transform:scale(1.02)}100%{opacity:1;transform:scale(1.07)}}
-.rv .sw{position:absolute;left:50%;top:46%;width:900px;height:900px;margin:-450px;border-radius:50%;border:26px solid #f0dcff;box-sizing:border-box;opacity:0;animation:rvw .9s 6s forwards cubic-bezier(.1,.7,.3,1)}
-@keyframes rvw{0%{opacity:1;transform:scale(.1)}100%{opacity:0;transform:scale(3.4)}}
-.rv p{position:absolute;left:0;right:0;top:690px;margin:0;text-align:center;font-size:250px;line-height:1.2;white-space:nowrap;color:#f6edff;text-shadow:0 0 46px #a044ff,0 12px 0 #16032b}
-.rv p span{display:inline-block;animation:rvp .42s both cubic-bezier(.2,.9,.3,1)}
-@keyframes rvp{0%{opacity:0;transform:scale(4)}45%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:none}}
-.rv q{position:absolute;left:0;right:0;top:985px;text-align:center;quotes:none;font-size:54px;color:#fff;letter-spacing:10px;text-shadow:0 0 18px #000,0 3px 0 #000;animation:rvq .6s 9.3s both}
-@keyframes rvq{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.rv s{position:absolute;inset:0;background:#efe0ff;opacity:0;pointer-events:none;animation:rvs 1s 6s forwards}.rv.cm s{display:none}
-.rv s.z{animation:rvz .7s 10.6s forwards}
-@keyframes rvs{0%{opacity:.9}100%{opacity:0}}
-@keyframes rvz{0%{opacity:0}100%{opacity:1}}
+#blk .rv{position:absolute;inset:0;overflow:hidden;pointer-events:auto}.rv canvas{width:100%;height:100%;display:block}
