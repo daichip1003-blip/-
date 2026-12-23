@@ -38,3 +38,6 @@
 /* a size smaller: the fight is the picture, the numbers only frame it */
 #hud .p0,#hud .p1{scale:.9;bottom:auto;height:1200px;width:calc((960px + var(--x)*.86)/.9)}#hud .p0{transform-origin:0 0}#hud .p1{transform-origin:100% 0}#tm{scale:.88;transform-origin:50% 0}
 #big{font-size:230px;top:370px}#big.rd{font-size:160px;top:420px}#big.ko{font-size:340px;top:320px}
+/* picking a fighter: the dotted wall in the fighter's colour */
+#sel .shade{background:linear-gradient(97deg,#0b0c11 0 1010px,#0000 1011px),linear-gradient(97deg,#0000 1660px,#0b0c11 1661px),radial-gradient(circle,#0003 34%,#0000 37%) 0 0/30px 30px,linear-gradient(100deg,var(--c) 45%,var(--d) 80%)}
+#sel .wm{left:660px;top:30px;width:620px;font-size:600px;color:#fff;opacity:.17;-webkit-text-stroke:0}
