@@ -83,3 +83,24 @@
 .nm q{quotes:none;color:var(--y);margin-right:.5em}
 #cod.nk .keys .one{grid-column:auto;font-size:34px}
 #mnu .menu.mny{zoom:.84}
+.logo{top:26px}.logo b{font-size:168px;letter-spacing:0}
+
+/* cast metal frames round the bars and the faces: both ends keep their shape, only the middle stretches. a full gauge gets the same frame in gold */
+.bar{top:36px;height:50px}.p0 .bar{left:172px;clip-path:polygon(33px 0,100% 0,calc(100% - 33px) 100%,0 100%)}.p1 .bar{right:172px;clip-path:polygon(0 0,calc(100% - 33px) 0,100% 100%,33px 100%)}.bar i,.bar:after{inset:9px 0}
+.bar:before,.sp .gg:after{content:"";position:absolute;inset:0;z-index:2;opacity:1;background:none;border:0 solid #0000;pointer-events:none}
+.bar:before{border-image:url(/*fbar*/) 0 95 0 95 fill/0 47.5px stretch}
+.sp .gg{height:42px;bottom:8px}.p0 .gg{clip-path:polygon(27px 0,100% 0,calc(100% - 27px) 100%,0 100%)}.p1 .gg{clip-path:polygon(0 0,calc(100% - 27px) 0,100% 100%,27px 100%)}.sp .gg i,.sp .gg:before{inset:8px 0}
+.sp .gg:after{border-image:url(/*fgg*/) 0 76 0 76 fill/0 40px stretch}.sp .full .gg:after{border-image-source:url(/*fggG*/)}
+.p1 .bar:before,.sp .p1 .gg:after{transform:scaleX(-1)}
+.face:after{content:"";position:absolute;inset:0;z-index:2;background:url(/*fface*/) 100% 0/auto 100% no-repeat}
+
+/* the super gauge gives off light: four bright cells, a halo that grows brighter when full, one gleam running through, big letters at its outer end.
+   nothing here is repainted while it moves: only opacity and transform change */
+.sp .gg{overflow:visible;background:none;clip-path:none!important;animation:none;filter:none}.sp .gg:before{display:none}
+.gg u,.gg b,.gg b:before,.gg b:after{position:absolute}.sp .gg u{inset:3px 14px;transform:skewX(-33deg);background:#05070ce0;box-shadow:0 0 14px 2px #2fc4ff66}.sp .p1 .gg u{transform:skewX(33deg)}
+.sp .full .gg u{box-shadow:0 0 34px 9px #ffb300,0 0 10px 3px #fff2b0;animation:glo .7s infinite alternate ease-in-out}@keyframes glo{from{opacity:.5}to{opacity:1}}
+.gg b{inset:0;overflow:hidden}.sp .p0 .gg b{clip-path:polygon(27px 0,100% 0,calc(100% - 27px) 100%,0 100%)}.sp .p1 .gg b{clip-path:polygon(0 0,calc(100% - 27px) 0,100% 100%,27px 100%)}
+.sp .gg i,.sp .full .gg i{opacity:1;background:linear-gradient(#fff,#d4f8ff 30%,#4fd2ff 75%,#1a9df0)}.sp .full .gg i,.sp .goldm .gg i{background:linear-gradient(#fff,#fff3b8 30%,#ffd021 72%,#ff9d00)}
+.gg b:after{content:"";inset:0 14px;transform:skewX(-33deg);background:linear-gradient(90deg,#0000 calc(100% - 6px),#05070c 0) 0 0/25% 100%}.p1 .gg b:after{transform:skewX(33deg)}
+.full .gg b:before{content:"";z-index:1;top:0;bottom:0;left:0;width:90px;background:linear-gradient(90deg,#fff0,#fff,#fff0);animation:glm 1.3s infinite linear}@keyframes glm{from{transform:translateX(-120px) skewX(-33deg)}to{transform:translateX(560px) skewX(-33deg)}}
+.sp .gt{bottom:6px;font:400 34px/1.2 DG;transform:skewX(-10deg);color:#bdf1ff}.sp .p0 .gt{right:512px}.sp .p1 .gt{left:512px}.sp .full .gt{font-size:46px;bottom:2px;color:#ffd62b}

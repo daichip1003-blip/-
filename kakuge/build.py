@@ -11,6 +11,7 @@ if args:
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
         subprocess.run([sys.executable,'-m','fontTools.subset',D+'/'+p,'--text='+jp,'--flavor=woff2','--layout-features=kern','--output-file='+A+fam+'.woff2'],check=True)
     open(A+'AN.woff2','wb').write(open(D+'/fnt/anton/package/files/anton-latin-400-normal.woff2','rb').read())
+for f in os.listdir(A+'ui'):html=html.replace('/*'+f[:-5]+'*/','data:image/webp;base64,'+b64(A+'ui/'+f))   # frames of the bars, inside the CSS
 fonts=''.join(f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b64(A+f+'.woff2')}) format('woff2');font-weight:1 1000}}\n" for f in('NJ','NS','DG','RG','AN'))
 sp=json.loads(rd(A+'sprites.json'));sp['_']['stride']={}
 for c in IDS:
@@ -32,7 +33,7 @@ page=html.replace('/*FONTS*/',fonts)
 # the page looks at the device itself (MB in gfx.js), so both files are the same game under two names
 # the PC page also reaches the rooms of the phone page's link, so friends may open either one
 LINK='https://claude.ai/artifact/EdxUaQC5u2qYSMBpNuvhfJ'
-phone=lambda h:h.replace('<title>俺らの格ゲー（仮）</title>','<title>俺らの格ゲー（仮）スマホ版</title>',1)
+phone=lambda h:h.replace('<title>俺格</title>','<title>俺格 スマホ版</title>',1)
 pc=lambda h:h.replace("const VIA='';","const VIA='"+LINK+"';",1)
 import hashlib,time
 BV=hashlib.sha256((page+code+''.join(packs[k] for k in sorted(packs))).encode()).hexdigest()[:8];t=time.gmtime(time.time()+9*3600);BD=f'{t.tm_mon}/{t.tm_mday} {t.tm_hour}:{t.tm_min:02}'
