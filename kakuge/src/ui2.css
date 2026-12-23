@@ -38,6 +38,35 @@
 /* a size smaller: the fight is the picture, the numbers only frame it */
 #hud .p0,#hud .p1{scale:.9;bottom:auto;height:1200px;width:calc((960px + var(--x)*.86)/.9)}#hud .p0{transform-origin:0 0}#hud .p1{transform-origin:100% 0}#tm{scale:.88;transform-origin:50% 0}
 #big{font-size:230px;top:370px}#big.rd{font-size:160px;top:420px}#big.ko{font-size:340px;top:320px}
-/* picking a fighter: the dotted wall in the fighter's colour */
-#sel .shade{background:linear-gradient(97deg,#0b0c11 0 1010px,#0000 1011px),linear-gradient(97deg,#0000 1660px,#0b0c11 1661px),radial-gradient(circle,#0003 34%,#0000 37%) 0 0/30px 30px,linear-gradient(100deg,var(--c) 45%,var(--d) 80%)}
-#sel .wm{left:660px;top:30px;width:620px;font-size:600px;color:#fff;opacity:.17;-webkit-text-stroke:0}
+/* ================= title and fighter select: ink plates in front of a dotted wall in the fighter's colour ================= */
+#ui{--pap:#f3f1ec;--dot:radial-gradient(circle,#0003 34%,#0000 37%) 0 0/30px 30px}
+@keyframes sl_{0%{opacity:0;translate:-140px 0}}@keyframes sr_{0%{opacity:0;translate:160px 0}}
+/* ---- title */
+#ttl .shade{background:linear-gradient(83deg,#0000 1270px,var(--pap) 1271px 1280px,#0b0c11 1281px),linear-gradient(0deg,#0b0c11e6,#0b0c1170 36%,#0b0c1138),var(--dot),linear-gradient(100deg,var(--c) 20%,var(--d) 72%)}
+#ttl .wm{top:-190px;font-size:1100px;color:#fff;opacity:.10;-webkit-text-stroke:0}
+#tim{height:1160px;filter:drop-shadow(0 0 30px #0008)}#ttl.on #tim{animation:sl_ .5s cubic-bezier(.1,.8,.2,1)}
+.logo{top:38px}.logo b{font-size:120px;transform:skewX(-6deg);text-shadow:none}.logo b s{color:var(--y)}.logo small{display:none}.logo em{position:absolute;left:-74px;bottom:10px;font-size:28px}
+.who{left:calc(-40px - var(--x));bottom:46px;gap:20px;padding:12px 64px 14px calc(110px + var(--x)*.4);background:#0b0c11;clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%)}.who .md{width:92px;height:92px}.who b{font-size:56px;text-shadow:none}.who q{text-shadow:none}
+#ttl .menu{top:206px;width:850px;gap:16px 18px;transform:none}
+.tl{height:172px;background:#232732;box-shadow:none;transform:skewX(-6deg)}.tl>*{transform:skewX(6deg)}.tl em{display:none}
+.tl:first-child{height:300px;background:linear-gradient(96deg,var(--pap) 0 63%,#0000 63.2%),var(--dot),linear-gradient(100deg,var(--c) 50%,var(--d) 120%)}
+.tl b{left:34px;bottom:28px;font-size:50px;z-index:1}.tl small{left:36px;top:24px;font-size:24px;opacity:.6;z-index:1}
+.tl:first-child b{left:40px;bottom:96px;font-size:80px}.tl:first-child small{left:44px;bottom:42px;font-size:28px;opacity:.75}
+.tl:first-child i{right:0;width:400px;background:none;clip-path:none}.tl:first-child i img{left:auto;right:-80px;top:-26px;height:410px;filter:brightness(.25)}.tl:first-child i img+img{right:96px;top:60px;height:280px}.tl:nth-child(3) b{letter-spacing:-3px}.tl:nth-child(3) i.f{right:-34px}
+.tl i.f{right:-10px;width:210px}.tl i.f img{position:absolute;right:0;top:4px;height:236px;filter:saturate(.8) brightness(.9);-webkit-mask:linear-gradient(90deg,#0000 4%,#000 34%);mask:linear-gradient(90deg,#0000 4%,#000 34%)}
+.tl i.p{width:118px;height:118px;right:26px;top:26px;opacity:.16}.tl:last-child{grid-column:1/3;height:88px}.tl:last-child b{font-size:38px;bottom:24px}.tl:last-child small{left:auto;right:150px;top:30px}.tl:last-child i.p{width:72px;height:72px;top:8px}
+.tl:after{transform:none}#ttl.on .tl{animation:sr_ .36s backwards cubic-bezier(.1,.8,.2,1)}
+/* ---- pick a fighter */
+#sel .shade{background:linear-gradient(97deg,#0b0c11 0 1040px,var(--pap) 1041px 1049px,#0000 1050px),linear-gradient(97deg,#0000 1610px,#0b0c11 1611px),linear-gradient(0deg,#0b0c1199,#0b0c1118 40%),var(--dot),linear-gradient(100deg,var(--c) 45%,var(--d) 85%)}
+#sel .wm{left:680px;top:50px;width:560px;font-size:530px;color:#fff;opacity:.15;-webkit-text-stroke:0}
+#sel .hd{left:calc(-60px - var(--x));top:30px;height:84px;padding:0 64px 6px calc(130px + var(--x)*.4);font-size:50px;color:#0b0c11;background:var(--pap);text-shadow:none;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);z-index:2}#sel .hd:before,#sel .hd em{display:none}
+.slot{background:linear-gradient(170deg,var(--sc),var(--sd) 150%);box-shadow:none}.slot .md{width:44px;height:44px}
+.slot b{padding:5px 0 8px;background:#0b0c11d9}.slot:after{box-shadow:none;border:8px solid var(--y)}.slot.on{transform:scale(1.07)}.slot.on b{background:var(--y);color:#0b0c11}#nslot b,#nslot.on b{background:none;color:#fff}
+#art{left:945px;bottom:82px;height:850px;filter:drop-shadow(0 0 22px #0007)}
+#inf{left:calc(1310px + var(--x)*.6);top:58px;width:560px}#inf .tp{height:104px;gap:18px}#inf .tp .md{width:88px;height:88px}#inf h2{font-size:78px;letter-spacing:-3px}#inf h2.lg{font-size:60px}
+#inf q{font-size:36px;margin:6px 0 10px}#inf p{font-size:29px;line-height:1.4;min-height:122px;margin-bottom:8px}#inf .st{height:38px;font-size:27px}#inf .st i{height:17px;background:#343947}#inf .st b{background:var(--c)}
+#inf .mvb{display:flex;align-items:center;justify-content:space-between;width:100%;height:54px;margin-top:16px;padding:0 18px 3px;border:0;background:var(--pap);color:#0b0c11;font:900 28px NJ;cursor:pointer}#inf .mvb i{font-style:normal;font-size:24px}#inf .mvb i:after{content:"ぜんぶ見る ＋"}#inf.all .mvb i:after{content:"とじる －"}
+#inf ul{margin-top:6px}#inf li,#inf li:nth-child(odd){height:60px;font-size:31px;padding:0 18px 3px;background:#262a35;margin-bottom:5px;white-space:nowrap}#inf li b{font-size:26px}#inf li.x{display:none}#inf li.su,#inf li.su:nth-child(odd){background:var(--c);text-shadow:0 2px 0 #0007}#inf li.su b{color:#fff}
+#inf.all p{display:none}#inf.all li{display:flex;height:42px;font-size:25px;margin-bottom:2px}#inf.all li b{font-size:22px}
+#go{left:calc(1300px + var(--x)*.6);width:570px;height:108px;font-size:56px;text-indent:18px;background:var(--y)}#clr{background:#0b0c11;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+#sel .foot{padding:12px 46px 16px;background:#2c303c;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}#sel.nb .foot{left:calc(560px - var(--x)*.6);right:auto;top:36px;z-index:3}
