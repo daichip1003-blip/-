@@ -118,3 +118,5 @@
 .sp .cmb{top:316px}.sp .sty{top:300px}.sp .p0 .sty{left:272px}.sp .p1 .sty{left:232px}.sp .say{top:190px}.sp .nm{font-size:27px}
 .sp #fs{top:184px;height:70px;width:700px;margin-left:-350px}.sp #fs b{font-size:42px;line-height:64px}.sp #fs p{font-size:32px;line-height:64px;right:46px}.sp #fs:before{width:96px;font-size:66px;line-height:66px}.sp #fs b{left:114px}
 .sp .gg{width:min(560px,calc(470px + var(--x)*.6))}.sp #fs{width:660px;margin-left:-330px}
+/* the way back is easy to hit: the finger's area is larger than the word */
+.sp #cod .foot:before,.sp #how .foot:before,.sp #sel .foot:before{content:"";position:absolute;inset:-34px -50px}
