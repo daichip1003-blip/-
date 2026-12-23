@@ -1,5 +1,5 @@
 // ---------- fighting rules. y = height above the ground, 60 steps per second
-const CH={k:{name:'こうせい',hp:1000,walk:7.4,back:5.8,jump:28,dash:25,w:74,h:530,pal:'fire',line:'まだまだ燃えるぞ!',sup:'紅蓮大竜巻',sup2:'爆炎百裂拳'},n:{name:'なすびボーイ',hp:2000,walk:10,back:8.5,jump:30,dash:39,w:88,h:590,pal:'purp',line:'なす。',sup:'終焉の大なすび'}};
+const CH={k:{name:'こうせい',hp:1000,walk:7.4,back:5.8,jump:28,dash:25,w:74,h:530,pal:'fire',line:'まだまだ燃えるぞ!',sup:'紅蓮大竜巻',sup2:'爆炎百裂拳'},n:{name:'なすびボーイ',hp:2000,walk:8,back:6.8,jump:29,dash:32,w:88,h:590,pal:'purp',line:'なす。',sup:'終焉の大なすび'}};
 const STG=1180,GR=1.42;
 // p: pose timeline, T: length, h: hits {a..b active, x,y box, d damage, k kind l/m/h, hs hitstun, bs blockstun, kb push, up launch}
 const MV={k:{

@@ -5,8 +5,8 @@ const PB={};let PR=0,HOME=[0,0],ST0=[0,0];
 function placePad(){const W=rot?innerHeight:innerWidth,H=rot?innerWidth:innerHeight,c=pcfg();
  // four wide-spaced buttons under the thumb, the big one where it rests. [from the right, from the bottom, radius] in screen heights
  const D={a:[.24,.235,.142],k:[.265,.565,.118],g:[.60,.185,.122],q:[.575,.485,.108],s:[.50,.775,.098],o:[.215,.835,.092],t:[2,2,.01]};
- for(const k in D){const e=document.querySelector(`.tb[data-k=${k}]`),[dx,dy,z]=D[k],o=c.pos[k]||[0,0],r=H*z*c.sz,x=cl(W-dx*H+o[0]*H,r,W-r),y=cl(H-dy*H+o[1]*H,r,H-r);PB[k]=k=='t'?[-999,-999,1]:[x,y,r];Object.assign(e.style,{left:x-r+'px',top:y-r+'px',width:2*r+'px',height:2*r+'px',fontSize:r*(e.textContent.length>3?.40:.48)+'px',opacity:c.op})}
- PR=H*.20*c.sz;const o=c.pos.stk||[0,0];HOME=[cl(H*.40+o[0]*H,PR,W-PR),cl(H*.69+o[1]*H,PR,H-PR)];stickAt(HOME);$('#stk').style.opacity=c.op;
+ for(const k in D){const e=document.querySelector(`.tb[data-k=${k}]`),[dx,dy,z]=D[k],o=c.pos[k]||[0,0],r=H*z*c.sz,x=cl(W-dx*H+o[0]*H,r,W-r),y=cl(H-dy*H+o[1]*H,r,H-r);PB[k]=k=='t'?[-999,-999,1]:[x,y,r];const v=r*.78;Object.assign(e.style,{left:x-v+'px',top:y-v+'px',width:2*v+'px',height:2*v+'px',fontSize:v*(e.textContent.length>3?.40:.48)+'px',opacity:c.op})}
+ PR=H*.165*c.sz;const o=c.pos.stk||[0,0];HOME=[cl(H*.40+o[0]*H,PR,W-PR),cl(H*.69+o[1]*H,PR,H-PR)];stickAt(HOME);$('#stk').style.opacity=c.op;
  const z=$('#pz').style;Object.assign(z,{left:W/2-H*.09+'px',top:H*.915+'px',width:H*.18+'px',height:H*.072+'px',fontSize:H*.036+'px'})}
 function stickAt(p){ST0=p;Object.assign($('#stk').style,{left:p[0]-PR+'px',top:p[1]-PR+'px',width:2*PR+'px',height:2*PR+'px'})}
 function wirePad(){const p=$('#pad'),st=$('#stk'),kn=st.firstChild,own={};let sid=null;p.style.pointerEvents='auto';p.style.touchAction='none';p.querySelectorAll('.tb,#stk').forEach(e=>{e.style.pointerEvents='none';e.style.background=''});const under=e=>{p.style.display='none';const t=document.elementFromPoint(e.clientX,e.clientY);p.style.display='';t&&t.closest('button')&&t.closest('button').click()};

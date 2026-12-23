@@ -5,7 +5,7 @@
 // so nothing here has to travel to the other device. v: speed from a step on, iv/thru: [step, length], air + dv: a dive
 const NUL=[0,0,1],kf=(K,t,s)=>{let a=K[0];if(t<=a[0])return a[1];for(let i=1;i<K.length;i++){const b=K[i];if(t<b[0]){let u=(t-a[0])/(b[0]-a[0]);if(s)u=u*u*(3-2*u);return a[1]+(b[1]-a[1])*u}a=b}return a[1]};
 function mvPose(f,al){const m=f.m;if(f.st!='atk'||!m||!m.nu||!(m.r||m.yo||m.tw))return NUL;const t=G.stop>0?f.t:Math.max(0,f.t-1+al);let c=1;if(m.tw){c=Math.cos(kf(m.tw,t)*TAU);if(Math.abs(c)<.5)c=c<0?-.5:.5}return[m.r?kf(m.r,t)*TAU*f.face:0,m.yo?kf(m.yo,t,1):0,c]}
-const eqN=f=>f.ch=='n'&&G.opt.eq?.72:1;
+const eqN=f=>(f.ch=='n'&&G.opt.eq?.72:1)*(G.mod=='fast'?1.2:1);
 // ---- which move does this press mean?
 const mvIf=(f,k,e)=>MV[f.ch][k]?k:e,FLY=o=>o.st=='launch'&&o.y>50&&o.inv<=0&&o.hp>0;
 const atWall=(f,o)=>(o.x*f.face)>STG-150;

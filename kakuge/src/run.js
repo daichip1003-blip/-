@@ -29,7 +29,7 @@ const AB={has:(f,k)=>f.ab&&f.ab[k]||0,duo:(f,n)=>f.ab&&f.duo&&f.duo.includes(n),
  step(f){if(f.gr)f.aj=0;if(f.burn>0&&G.phase=='fight'){f.burn--;if(f.burn%15==0)AB.raw(f.op,f,4+3*(f.bl||1));if(G.tick%3==0)flames(f.x+rnd(-70,70),GY-f.y-rnd(60,460),1,64,PAL.fire,2,4,24)}
   if(!f.ab||G.phase!='fight')return;f.lh=(f.lh||0)+1;if(AB.has(f,'c3')&&f.lh>90&&f.lh%6==0&&f.hp>f.max*.12)f.hp-=1;if(AB.has(f,'heat')&&f.heat)f.heatT=170;const n=AB.has(f,'nasu');if(n&&G.t%Math.round(480/n)==200)AB.drop(f,0);if(AB.has(f,'x_nasu')&&G.t%480==400)shoot(f,'nasu',{x:cl(f.op.x+f.op.vx*8,-STG,STG),y:1500,vy:-6,sc:.8,d:170,life:160})}};
 // ---------- the ten fights
-const MODS={low:['低重力','みんなフワフワ飛ぶ'],fast:['倍速','すべてが速い'],dark:['暗闇','周りがほとんど見えない'],rain:['なす注意報','空からなすが降る。両方に当たる'],ice:['氷の床','足がすべる'],big:['巨大な敵','敵がデカくて強い'],mate:['おともつき','ちびが、うしろから殴ってくる'],heal:['キノコつき','キノコが敵を回復する。先になぐれ']};
+const MODS={low:['低重力','みんなフワフワ飛ぶ'],fast:['早足','歩きとダッシュが少し速い'],dark:['暗闇','周りがほとんど見えない'],rain:['なす注意報','空からなすが降る。両方に当たる'],ice:['氷の床','足がすべる'],big:['巨大な敵','敵がデカくて強い'],mate:['おともつき','ちびが、うしろから殴ってくる'],heal:['キノコつき','キノコが敵を回復する。先になぐれ']};
 // who may stand in each of the ten places. a run also never meets the same face twice while there are others left
 const POOL=[['z','u','j'],['z','t','c','u','j'],['s','d','b','x','c'],['d','l','v','C','G'],['h','S'],['l','w','T','N','s','x'],['g','M','G','v','C','b'],['q','Y'],['w','T','N','M','g','v','G','l'],['f']];
 const DEEP=[...'zutcjsdbxlvCGwTNgM'],LORD=['Y','S','f','q','h'];
