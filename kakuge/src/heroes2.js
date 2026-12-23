@@ -2,7 +2,7 @@
 Object.assign(PAL,{sword:[[.96,.98,1],[.45,.66,1],[.08,.16,.55]],time:[[1,.93,.72],[.72,.46,1],[.28,.08,.6]],volt:[[1,1,.86],[.42,.74,1],[.10,.28,.95]],cloud:[[1,.50,.52],[.80,.03,.16],[.12,0,.12]]});
 for(const[k,c]of[['sword',[.74,.80,.92]],['time',[.80,.72,.98]],['volt',[.78,.90,1.05]],['cloud',[.13,.05,.15]]]){PAL[k].cold=1;PAL[k].puff=c}
 Object.assign(CH,{
-o:{name:'こうしろう',hero:1,hp:980,walk:6.6,back:5.8,jump:27,dash:26,w:72,h:540,pal:'sword',line:'斬った……はず。',sup:'無明一刀',sup2:'剣閃百裂'},
+o:{name:'こうしろう',hero:1,hp:980,walk:6.6,back:5.8,jump:27,dash:26,w:72,h:540,pal:'sword',line:'お前ケツ出せっ!',sup:'無明一刀',sup2:'剣閃百裂'},
 r:{name:'みらい',hero:1,hp:960,walk:6.6,back:6.2,jump:27,dash:25,w:68,h:550,pal:'time',line:'やめろお前!',sup:'世界停止',sup2:'秒針百裂'},
 p:{name:'たっぴー',hero:1,hp:900,walk:9.2,back:7.6,jump:29,dash:33,w:66,h:545,pal:'volt',line:'ハゲちゃうわ!',sup:'万雷',sup2:'電撃百裂'},
 y:{name:'ひでいち',hero:1,hp:1100,walk:7.2,back:6.2,jump:28,dash:27,w:70,h:560,pal:'cloud',line:'お前の技、もらった',sup:'百影繚乱',sup2:'黒影百裂'}});
