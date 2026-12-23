@@ -3,17 +3,17 @@
 const RIG=DATA.rig,RBN=[[1,0,1.15],[14,1,1.6],[2,3,.8],[3,4,.8],[5,6,.8],[6,7,.8],[8,9,1.05],[9,10,.95],[11,12,1.05],[12,13,.95]];
 const hipm=J=>[(J[16]+J[22])/2,(J[17]+J[23])/2],wrapA=a=>a-Math.round(a/TAU)*TAU;
 function bones(J){const h=hipm(J),P=i=>i==14?h:[J[i*2],J[i*2+1]];return RBN.map(([a,b])=>{const p=P(a),q=P(b),dx=q[0]-p[0],dy=q[1]-p[1];return[p[0],p[1],Math.atan2(dy,dx),Math.hypot(dx,dy)||1]})}
-// turn skeleton J by r towards O. a bone never turns or stretches so far that the picture would tear
+// turn skeleton J by r towards O. what is too far to turn like a real joint is simply the next pose, never a melted one. a bone never turns or stretches so far that the picture would tear
 const CHN=[[14,1],[1,0],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[14,8],[8,9],[9,10],[14,11],[11,12],[12,13]];
-function toward(J,O,r,mx=.85){if(r==0)return J;const S=new Float32Array(30),j=[...J,...hipm(J)],o=[...O,...hipm(O)];const cx=cl(o[28]-j[28],-70,70),cy=cl(o[29]-j[29],-60,60);S[28]=j[28]+cx*r;S[29]=j[29]+cy*r;
- for(const[a,b]of CHN){const x=j[b*2]-j[a*2],y=j[b*2+1]-j[a*2+1],X=o[b*2]-o[a*2],Y=o[b*2+1]-o[a*2+1];let vx,vy;if(b==2||b==5||b==8||b==11){vx=x+cl(X-x,-34,34)*r;vy=y+cl(Y-y,-34,34)*r}else{const l=Math.hypot(x,y)||1,q=cl(wrapA(Math.atan2(Y,X)-Math.atan2(y,x)),-mx,mx)*r,s=Math.pow(cl((Math.hypot(X,Y)||1)/l,.72,1.3),r),c=Math.cos(q)*s,n=Math.sin(q)*s;vx=x*c-y*n;vy=x*n+y*c}S[b*2]=S[a*2]+vx;S[b*2+1]=S[a*2+1]+vy}
+function toward(J,O,r,mx=.6){if(r==0)return J;const S=new Float32Array(30),j=[...J,...hipm(J)],o=[...O,...hipm(O)];const cx=cl(o[28]-j[28],-70,70),cy=cl(o[29]-j[29],-60,60);S[28]=j[28]+cx*r;S[29]=j[29]+cy*r;
+ for(const[a,b]of CHN){const x=j[b*2]-j[a*2],y=j[b*2+1]-j[a*2+1],X=o[b*2]-o[a*2],Y=o[b*2+1]-o[a*2+1];let vx,vy;if(b==2||b==5||b==8||b==11){vx=x+cl(X-x,-9,9)*r;vy=y+cl(Y-y,-9,9)*r}else{const l=Math.hypot(x,y)||1,q0=wrapA(Math.atan2(Y,X)-Math.atan2(y,x)),m=b>7&&b<14?mx*.5:mx,q=(Math.abs(q0)>m?sgn(q0)*m*m/Math.abs(q0):q0)*r,s=Math.pow(cl((Math.hypot(X,Y)||1)/l,.96,1.04),r),c=Math.cos(q)*s,n=Math.sin(q)*s;vx=x*c-y*n;vy=x*n+y*c}S[b*2]=S[a*2]+vx;S[b*2+1]=S[a*2+1]+vy}
  // the standing foot stays on the ground (not for somebody lying down)
  const f=Math.min(j[21],j[27]),g=Math.min(S[21],S[27]);if(f<70&&j[1]>200){const d=f-g;for(let i=1;i<30;i+=2)S[i]+=d}return S}
 // turn single bones by small angles: [head, torso, armA x2, armB x2, legA x2, legB x2]
 function bend(J,A,k){const S=new Float32Array(J),turn=(a,ids,q)=>{if(!q)return;const c=Math.cos(q),s=Math.sin(q),x=a==14?hipm(J)[0]:S[a*2],y=a==14?hipm(J)[1]:S[a*2+1];for(const i of ids){const X=S[i*2]-x,Y=S[i*2+1]-y;S[i*2]=x+X*c-Y*s;S[i*2+1]=y+X*s+Y*c}};
  turn(14,[1,0,2,3,4,5,6,7],-A[1]*k);turn(1,[0],-A[0]*k);turn(2,[3,4],-A[2]*k);turn(3,[4],-A[3]*k);turn(5,[6,7],-A[4]*k);turn(6,[7],-A[5]*k);return S}
 const RW={};
-function weigh(k){const m=META[k],J=RIG.j[k],nx=META._.NX,ny=META._.NY,n=(nx+1)*(ny+1),B=bones(J),W=RW[k]={n,ix:new Uint8Array(n*4),w:new Float32Array(n*12),B};for(let j=0,i=0;j<=ny;j++)for(let q=0;q<=nx;q++,i++){const X=q/nx*m.w-m.ax,Y=m.h*(1-j/ny),L=B.map((b,z)=>{const c=Math.cos(b[2]),s=Math.sin(b[2]),dx=X-b[0],dy=Y-b[1],u=dx*c+dy*s,p=-dx*s+dy*c,o=u<0?-u:u>b[3]?u-b[3]:0;return[(12+Math.hypot(p,o))/RBN[z][2],z,u,p]}).sort((a,b)=>a[0]-b[0]).slice(0,4);let t=0;for(const l of L)t+=l[4]=l[0]**-4;L.forEach((l,z)=>{W.ix[i*4+z]=l[1];W.w.set([l[4]/t,l[2],l[3]],i*12+z*3)})}return W}
+function weigh(k){const m=META[k],J=RIG.j[k],nx=META._.NX,ny=META._.NY,n=(nx+1)*(ny+1),B=bones(J),W=RW[k]={n,ix:new Uint8Array(n*4),w:new Float32Array(n*12),B};for(let j=0,i=0;j<=ny;j++)for(let q=0;q<=nx;q++,i++){const X=q/nx*m.w-m.ax,Y=m.h*(1-j/ny),L=B.map((b,z)=>{const c=Math.cos(b[2]),s=Math.sin(b[2]),dx=X-b[0],dy=Y-b[1],u=dx*c+dy*s,p=-dx*s+dy*c,o=u<0?-u:u>b[3]?u-b[3]:0;return[(12+Math.hypot(p,o))/RBN[z][2],z,u,p]}).sort((a,b)=>a[0]-b[0]).slice(0,4);const e=-4-5*cl(1.35-L[0][0]/70);let t=0;for(const l of L)t+=l[4]=(l[0]/L[0][0])**e;L.forEach((l,z)=>{W.ix[i*4+z]=l[1];W.w.set([l[4]/t,l[2],l[3]],i*12+z*3)})}return W}
 const DFB=[0,1].map(()=>new Float32Array(1400)),TB=new Float32Array(60);
 function deform(f){const J=RIG.j[f.pose],S=f.rs;if(!J||!S||S.k!=f.pose||!S.s)return null;const W=RW[f.pose]||weigh(f.pose),N=bones(S.s),o=DFB[f.side&1];for(let b=0;b<10;b++){const n=N[b],c=Math.cos(n[2]),s=Math.sin(n[2]),r=n[3]/W.B[b][3];TB.set([n[0],n[1],c*r,s*r,-s,c],b*6)}
  for(let i=0,a=0,q=0;i<W.n;i++,a+=4){let x=0,y=0;for(let z=0;z<4;z++,q+=3){const w=W.w[q],u=W.w[q+1],p=W.w[q+2],t=W.ix[a+z]*6;x+=w*(TB[t]+u*TB[t+2]+p*TB[t+4]);y+=w*(TB[t+1]+u*TB[t+3]+p*TB[t+5])}o[i*2]=x;o[i*2+1]=y}return o}
@@ -28,11 +28,11 @@ function rigStep(f){const k=f.pose,J=RIG.j[k];f.wh=(f.wh||0)+(f.whv||0);f.whv=((
  // an attack loads before it leaves: lean into the next picture
  if(f.st=='atk'&&f.m&&f.m.p){const n=f.m.p.find(q=>q[0]>f.t);if(n&&n[0]-f.t<4&&RIG.j[f.ch+n[1]])S=toward(S,RIG.j[f.ch+n[1]],.10*(4-n[0]+f.t),.7)}
  // after the blow the limb flows back on its own instead of hanging in the air
- if(f.st=='atk'&&f.m&&f.m.h&&f.gr&&!f.m.sp&&!G.stop){const e=f.m.h[f.m.h.length-1].b+3,I=RIG.j[f.ch+'00'];if(f.t>e&&I)S=toward(S,I,ss(e,Math.max(e+8,f.m.T),f.t)*.7,1.2)}
+ if(f.st=='atk'&&f.m&&f.m.h&&f.gr&&!f.m.sp&&!G.stop){const e=f.m.h[f.m.h.length-1].b+3,I=RIG.j[f.ch+'00'];if(f.t>e&&I)S=toward(S,I,ss(e,Math.max(e+8,f.m.T),f.t)*.7,.75)}
  if(!G.fin&&(calmLook(f)||f.lk)){const o=f.op,e=calmLook(f)?cl((o.y-f.y+(o.st=='down'?-330:0))/Math.max(260,Math.abs(o.x-f.x)),-.5,.9):0;f.lk=mix(f.lk||0,e,.14);if(Math.abs(f.lk)>.01)S=bend(S,[-f.lk*.55,-f.lk*.16,0,0,0,0],1);else f.lk=0}
  if(f.hp<f.max*.25&&f.hp>0&&calmLook(f)){const u=Math.sin(G.tick*.11);S=bend(S,[.10,.10+.035*u,.05*u,0,.05*u,0],1)}
  const calmS=f.st=='idle'||f.st=='guard'||f.st=='crouch'||f.st=='intro'||f.st=='win'?1:f.st=='walk'?.35:0;R.a=mix(R.a||0,calmS*(f.wth>0?.3:1),.12);if(R.a>.02){const n=RIG.sway.length,q=(G.tick/156*n+f.side*17)%n,i=q|0,A=RIG.sway[i],B=RIG.sway[(i+1)%n],u=q-i;S=bend(S,A.map((v,z)=>mix(v,B[z],u)),R.a*(k[1]+k[2]=='00'?1.25:.8));const d=mix(A[11],B[11],u)*f.c.h*R.a;for(let i=1;i<16;i+=2)S[i]+=d;S[17]+=d;S[23]+=d}
- if(Math.abs(f.wh)>.004){const w=f.wh;S=bend(S,[w*1.5,w*.55,-w*.9,-w*.8,-w*.9,-w*.8],1)}
+ if(Math.abs(f.wh)>.004){const w=f.wh;S=bend(S,[w*1.2,w*.7,-w*.6,-w*.4,-w*.6,-w*.4],1)}
  R.s=S===J?null:S}
 // ---------- outlines: how far a body reaches at each height (16 px steps), so a fist and a jaw really meet
 const NB=64,EC={};

@@ -4,13 +4,13 @@ const MO={
  hang:5,hangG:.72,fallG:1.12,            // jump: floats while |speed| < hang, then drops a little faster
  slip:.80,dashSlip:.86,dashSlipT:10,     // how a walk and a dash run out
  kbN:.86,kbH:.80,kbB:.86*.20/(.14*.80),  // a heavy blow bursts out and brakes hard, over the same distance as before
- land:[1.15,.85],jump:[.93,1.10],reach:[1.06,.985],
- hit:{l:[.975,1.01],m:[.94,1.025],h:[.86,1.06]},hitUp:[1.07,.88],
+ land:[1.03,.955],jump:[.985,1.02],reach:[1.012,1],
+ hit:{l:[1,1],m:[.99,1.005],h:[.975,1.01]},hitUp:[1.012,.98],
  gh:3,ghA:[.24,.13],ghX:20};             // two ghosts, 3 and 6 steps behind
 // how much of a squash is left, step by step
 const MC={land:[.75,1,.9,.66,.4,.18,.04,-.04,0],jump:[.5,1,1,.82,.58,.34,.15,.04,0],hit:[1,.6,.25,0],reach:[1,.72,.42,.16,0]};
 const moSet=(f,c,s,k=1,hold=0)=>{f.im={c:MC[c],n:c,sx:(s[0]-1)*k,sy:(s[1]-1)*k,t:0,hold}};
-const moScale=(f,al=1)=>{const m=f.im,q=f.sq||0;let x=1+q*.35,y=1-q;if(m){const e=m.t?mix(m.c[m.t-1],m.c[m.t]||0,al):m.c[0];x*=1+m.sx*e;y*=1+m.sy*e}return[x,y]};
+const moScale=(f,al=1)=>{const m=f.im,q=f.sq||0;let x=1+q*.1,y=1-q*.4;if(m){const e=m.t?mix(m.c[m.t-1],m.c[m.t]||0,al):m.c[0];x*=1+m.sx*e;y*=1+m.sy*e}return[x,y]};
 const heavyNow=(f,a=2,b=2)=>f.st=='atk'&&f.m&&f.m.h&&f.m.h.find(h=>h.k=='h'&&f.t>=h.a-a&&f.t<=h.b+b);
 // a state begins
 function moOn(f,s,was){
