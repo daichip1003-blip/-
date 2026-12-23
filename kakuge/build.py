@@ -34,8 +34,11 @@ page=html.replace('/*FONTS*/',fonts)
 LINK='https://claude.ai/artifact/EdxUaQC5u2qYSMBpNuvhfJ'
 phone=lambda h:h.replace('<title>俺らの格ゲー（仮）</title>','<title>俺らの格ゲー（仮）スマホ版</title>',1)
 pc=lambda h:h.replace("const VIA='';","const VIA='"+LINK+"';",1)
+import hashlib,time
+BV=hashlib.sha256((page+code+''.join(packs[k] for k in sorted(packs))).encode()).hexdigest()[:8];t=time.gmtime(time.time()+9*3600);BD=f'{t.tm_mon}/{t.tm_mday} {t.tm_hour}:{t.tm_min:02}'
+open(R+'/ver.txt','w').write(BV)
 def emit(name,packed):
-    h=page.replace('<!--DATA-->',packed);h=h.replace('/*CODE*/',code)
+    h=page.replace('<!--DATA-->',packed);h=h.replace('/*CODE*/',code.replace('/*BV*/',BV).replace('/*BD*/',BD))
     for f,o in((name+'.html' if name!='index' else 'index.html',pc(h)),({'index':'sp.html','one':'one_sp.html'}[name],phone(h))):open(R+'/'+f,'w',encoding='utf8').write(o);print(f,len(o)//1024,'KB')
-emit('index','<script src="data/base.js"></script>')
+emit('index',"<script>document.write('<script src=\"data/base.js'+(/github\\.io$/.test(location.hostname)?'?v="+BV+"':'')+'\"><\\/script>')</script>")
 if single:emit('one',''.join('<script>'+packs[k]+'</script>' for k in packs)+'<script>var ONE=1</script>')

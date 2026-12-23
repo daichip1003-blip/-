@@ -70,3 +70,6 @@
 #inf.all p{display:none}#inf.all li{display:flex;height:42px;font-size:25px;margin-bottom:2px}#inf.all li b{font-size:22px}
 #go{left:calc(1300px + var(--x)*.6);width:570px;height:108px;font-size:56px;text-indent:18px;background:var(--y)}#clr{background:#0b0c11;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 #sel .foot{padding:12px 46px 16px;background:#2c303c;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}#sel.nb .foot{left:calc(560px - var(--x)*.6);right:auto;top:36px;z-index:3}
+
+/* when this copy was made: tells at a glance whether a phone still shows an old one */
+.logo small{display:block;position:absolute;right:calc(100% + 26px);top:18px;margin:0;font:900 24px NJ;letter-spacing:0;color:#fff9}
