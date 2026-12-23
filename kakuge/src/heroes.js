@@ -1,10 +1,10 @@
 // ---------- the friends: wind, iron, ice and yarn
 Object.assign(PAL,{wind:[[.88,1,.9],[.35,.95,.6],[.05,.4,.3]],iron:[[1,.95,.85],[.85,.78,.62],[.35,.3,.3]],ice:[[.95,1,1],[.45,.82,1],[.1,.35,.85]],yarn:[[1,.9,.96],[1,.42,.72],[.55,.08,.4]]});for(const k of['ice','wind','iron','yarn'])PAL[k].cold=1;
 Object.assign(CH,{
-m:{name:'めぐる',hero:1,hp:900,walk:8.6,back:7.2,jump:29,dash:29,w:64,h:510,pal:'wind',line:'このお煎餅うまっ!',sup:'大旋風',sup2:'疾風百裂'},
-a:{name:'たいせい',hero:1,hp:1150,walk:5.6,back:4.6,jump:25,dash:22,w:90,h:560,pal:'iron',line:'…効かん',sup:'鉄山崩し',sup2:'鉄拳百裂',heavy:1},
-i:{name:'せいじ',hero:1,hp:950,walk:6.6,back:5.8,jump:27,dash:25,w:66,h:560,pal:'ice',line:'お前ら頭悪っ',sup:'絶対零度',sup2:'氷刃百裂'},
-e:{name:'けいと',hero:1,hp:1040,walk:7,back:6,jump:27,dash:25,w:68,h:530,pal:'yarn',line:'もっとアグレッシブに行けよ!',sup:'操り人形',sup2:'毛糸百裂'}});
+m:{name:'めぐる',hero:1,hp:900,walk:8.6,back:7.2,jump:29,dash:29,w:64,h:510,pal:'wind',line:'このお煎餅うまっ!',sup:'大旋風',sup2:'天空八艘'},
+a:{name:'たいせい',hero:1,hp:1150,walk:5.6,back:4.6,jump:25,dash:22,w:90,h:560,pal:'iron',line:'…効かん',sup:'鉄山崩し',sup2:'鉄人大車輪',heavy:1},
+i:{name:'せいじ',hero:1,hp:950,walk:6.6,back:5.8,jump:27,dash:25,w:66,h:560,pal:'ice',line:'お前ら頭悪っ',sup:'絶対零度',sup2:'氷河砲'},
+e:{name:'けいと',hero:1,hp:1040,walk:7,back:6,jump:27,dash:25,w:68,h:530,pal:'yarn',line:'もっとアグレッシブに行けよ!',sup:'操り人形',sup2:'大玉ころがし'}});
 const mvs=(d,o)=>{const r=JSON.parse(JSON.stringify(MV.k));for(const k in o)r[k]={...r[k],...o[k]};for(const k in r)if(r[k].h)for(const h of r[k].h)h.d=Math.round(h.d*d);return r};
 const land={d:0,k:'m',hs:24,bs:15,kb:10};
 MV.m=mvs(.8,{s1:{p:[[0,'11'],[8,'12']],T:34,name:'風刃'},
@@ -15,7 +15,7 @@ MV.m=mvs(.8,{s1:{p:[[0,'11'],[8,'12']],T:34,name:'風刃'},
 MV.a=mvs(1.16,{a1:{p:[[0,'11'],[5,'10']],T:22,h:[hb(6,9,10,300,330,540,30,'l',{hs:20,bs:13,kb:9})]},a3:{p:[[0,'11'],[11,'13']],T:44,h:[hb(12,16,0,300,160,440,70,'h',{up:12,kb:18})]},fk:{p:[[0,'11'],[13,'12']],T:42,arm:1,h:[hb(14,18,0,330,280,540,76,'h',{up:11,kb:24})]},
  s1:{p:[[0,'30'],[19,'20']],T:52,name:'地鳴り',h:[hb(19,23,-160,280,-10,260,56,'h',{up:18,kb:10})]},
  s2:{p:[[0,'03'],[12,'11'],[17,'12']],T:54,arm:1,name:'鉄の突進',h:[hb(13,34,0,290,200,540,78,'h',{up:14,kb:27})]},
- s3:{p:[[0,'20'],[8,'22']],T:46,arm:1,name:'かち上げ',h:[hb(8,17,-90,240,150,780,82,'h',{up:28,kb:4})]},
+ s3:{p:[[0,'20'],[8,'22']],T:46,arm:1,name:'引っこ抜き',h:[hb(8,17,-90,240,150,780,82,'h',{up:28,kb:4})]},
  s4:{p:[[0,'23'],[12,'20']],T:99,name:'鉄塊落とし',h:[hb(12,60,-140,160,-60,220,56,'h',{up:9,kb:8})]},
  s5:{p:[[0,'20'],[8,'31']],T:34,arm:1,name:'鋼体'},su:{p:[[0,'30'],[22,'20']],T:86,sp:1,arm:1}});
 MV.i=mvs(.98,{s1:{p:[[0,'11'],[11,'30']],T:42,name:'氷槍'},s2:{p:[[0,'20']],T:44,name:'氷上滑走',h:[hb(7,26,-20,270,-10,190,58,'h',{up:16,kb:10})]},
@@ -31,7 +31,7 @@ function thaw(d){if(!d.ice)return;d.ice=0;sfx('hanabi',.35,1.8,d.x);shards(d.x,G
 function hAtk(f,o){const t=f.t,m=f.mv,F_=f.face,c=f.ch,pal=pal0(f),X=f.x,Y=GY-f.y;
  if(m=='su2'){if(t==1)sfx('dash',1,.8);if(t>4&&t<24&&!f.touch){f.vx=F_*36;if(t%5==0)jet(X+F_*120,GY-300,F_,900,560,pal,16)}if(f.touch==2&&o.hp>0&&(o.st=='hurt'||o.st=='launch')){thaw(o);f.set('rush');f.mv=f.m=null;o.mv=o.m=null;o.set('thrown');o.held=1;o.y=0;o.vx=o.vy=0;o.rot=0}return}
  if(c=='m'){const gust=(n,s)=>{for(let i=0;i<n;i++)P({x:X+rnd(-150,150),y:Y-rnd(40,560),vx:F_*rnd(4,22),vy:-rnd(0,9),l:rnd(9,18),s0:rnd(120,260)*s,s1:60,asp:.16,rot:rnd(-.3,.3),k:STREAK,pal:[[.8,.86,.84],[.6,.7,.66],[.4,.5,.46]],a:.5})};
-  if(m=='s1'){if(t==9){const n=1+AB.has(f,'multi');for(let i=0;i<n;i++)shoot(f,'blade',{x:X+F_*170,y:390+(i%2?1:-1)*i*48,vx:F_*(25-i),hits:AB.has(f,'m2')?3:1,life:60});sfx('swH',.9,1.4,X);f.vx=-F_*4}}
+  if(m=='s1'){if(t==9){const n=1+AB.has(f,'multi');for(let i=0;i<n;i++)shoot(f,'blade',{x:X+F_*170,y:390+(i%2?1:-1)*i*48,vx:F_*(30-i),bk:F_,hits:AB.has(f,'m2')?4:2,life:76});sfx('swH',.9,1.4,X);f.vx=-F_*4}}
   if(m=='s2'){if([6,14,20,28].includes(t)){f.hitIx=[6,14,20,28].indexOf(t)-1;sfx('swL',.8,1.2)}if(t==4)vfx('swirl',0,0,520,680,32,pal,{fol:f,dx:F_*50,dy:290});if(t>4&&t<34){f.vx=F_*(Math.abs(o.x-X)>150?18:7);gust(2,1)}}
   if(m=='s3'){if(t==1)f.inv=8;if(t==4){f.vy=31;f.y=3;f.vx=F_*5;sfx('swH',1,1.3);sfx('tornado',.35,1.7);vfx('swirl',X+F_*40,GY-420,560,900,30,pal);vfx('dust',X,GY-70,560,190,34,PAL.iron)}if(t>3&&t<26){gust(1,.8);if(t%2)ring(X,Y-60,200,pal,14,0,.3)}if(t>22&&!f.gr){f.mv=f.m=null;f.set('air');f.ads=0;return}if(t>8&&f.gr){f.set('land');f.stun=12;f.mv=f.m=null}}
   if(m=='s4'){if(t<7){f.vx*=.8;f.vy=2.2}else{f.vx=F_*21;f.vy=-21;gust(1,.8)}if(t==7){sfx('dash',.9,1.2);vfx('swirl',0,0,380,620,16,pal,{fol:f,dx:-F_*150,dy:480,rot:-F_*.8})}if(t>7&&f.touch){f.vy=20;f.y+=8;f.vx=-F_*4;f.ads=0;f.mv=f.m=null;f.set('air');ring(X,Y-80,220,pal,14,.4);return}if(t>7&&f.gr){f.vx=0;dust(X,5);f.set('land');f.stun=12;f.mv=f.m=null}}
@@ -45,7 +45,7 @@ function hAtk(f,o){const t=f.t,m=f.mv,F_=f.face,c=f.ch,pal=pal0(f),X=f.x,Y=GY-f.
   if(m=='s5'&&t==12){f.ste=330;sfx('guard',1,.6);sfx('just',.6,.7);impact(X,GY-330,2,pal[0],.06);ring(X,GY-300,420,pal,22,1);sparks(X,GY-320,0,50,1,pal);UI.say('鋼体!','just',50,f.side)}
   if(m=='su'){if(t<20&&t%2)flames(X+rnd(-140,140),GY-rnd(500,760),1,70,pal,3,3,18);if(t==22){slam_(X+F_*150,1.7);rgbF([1,.95,.8],.4);impact(X+F_*150,GY-60,5,pal[0],.16);boom(X+F_*200,GY-80,560,PAL.fire,40);spikes('rock',X+F_*230,5,360,PAL.fire,80,{back:true});for(let i=0;i<9;i++)shoot(f,'rock',{x:X+F_*(260+i*200),y:0,dl:3+i*4,life:80,big:i%3==2})}}
  }else if(c=='i'){
-  if(m=='s1'&&t==12){for(let i=0;i<=AB.has(f,'multi');i++)shoot(f,'ice',{x:X+F_*200,y:430+(i%2?1:-1)*i*46,vx:F_*(22-i*1.5),life:80});sfx('cut',.5,1.6,X);flashAt(X+F_*200,GY-430,60,pal)}
+  if(m=='s1'&&t==12){for(let i=0;i<=AB.has(f,'multi');i++)for(const v of[-3.2,0,3.2])shoot(f,'ice',{x:X+F_*200,y:400+v*12+i*30,vx:F_*(22-i*1.5),vy:v,sm:1,life:80});sfx('cut',.5,1.6,X);flashAt(X+F_*200,GY-430,60,pal)}
   if(m=='s2'){if(t==6)sfx('dash',.9,1.3);if(t>5&&t<28){f.vx=F_*23;for(let i=0;i<2;i++)P({x:X-F_*rnd(20,130),y:GY-rnd(16),vx:-F_*rnd(4,14),vy:-rnd(2,9),g:.5,l:22,s0:rnd(14,30),s1:4,k:SHARD,pal,fl:1});cellQ&&t%2&&scorch(X,110,pal,40)}}
   if(m=='s3'&&t==9){for(let i=0;i<2+AB.has(f,'multi');i++)shoot(f,'pillar',{x:X+F_*(190+i*170),y:0,dl:i*7,life:60})}
   if(m=='s4'){if(t<10){f.vx*=.8;f.vy=2.6}if(t==9){for(let i=0;i<3;i++)shoot(f,'ice',{x:X+F_*90,y:f.y+330,vx:F_*(9+i*6),vy:-17,life:60});sfx('cut',.5,1.7);f.vy=9;f.vx=-F_*5}if(f.gr&&t>10){f.set('land');f.stun=8;f.mv=f.m=null}}
@@ -54,6 +54,7 @@ function hAtk(f,o){const t=f.t,m=f.mv,F_=f.face,c=f.ch,pal=pal0(f),X=f.x,Y=GY-f.
  }else if(c=='e'){
   if(m=='s1'&&t==10){for(let i=0;i<=AB.has(f,'multi');i++)shoot(f,'yarn',{x:X+F_*200,y:430+i*70*(i%2?1:-1),vx:F_*30,life:24});sfx('swL',1,1.4,X)}
   if(m=='s2'){if(t==9){f.zx=cl(o.x-F_*170,-STG,STG);sfx('swH',.8,1.5);f.inv=9}if(t>8&&t<20){f.vx=(f.zx-X)*.3;f.y=Math.max(f.y,1);f.vy=t<15?5:-6}}
+  if(m=='s3'&&t==6){const x=o.x,d=Math.abs(x-X);if(d>190&&d<760&&(x-X)*F_>0){for(const s of[-26,26])slit(x+s,GY-1300,x+s*.4,GY-160,pal,9,20);G.later.push({t:9,f:()=>{if(G.phase!='fight'||Math.abs(o.x-x)>130||!hurtable(o))return;hurt(f,o,{d:58,k:'h',hs:28,bs:18,kb:-7,up:29},o.x,GY-o.y-420,{sp:1,px:X})}})}}
   if(m=='s4'){if(t<7){f.vx*=.8;f.vy=2}else{f.vx=F_*24;f.vy=-20}if(t==7)sfx('swH',.8,1.5);if(t>8&&f.gr){f.vx=F_*6;f.set('land');f.stun=12;f.mv=f.m=null}}
   if(m=='s5'&&t==10){const mine=G.pj.filter(p=>p.kind=='trap'&&p.own==f.side),mx=3+3*AB.has(f,'e1');if(mine.length>=mx)mine[0].dead=1;shoot(f,'trap',{x:cl(X+F_*140,-STG,STG),y:0,life:720});sfx('move',1,.8,X);sfx('swL',.6,1.6)}
   if(m=='su'){if(t==1)f.cg=0;if(t==12){sfx('throw',1,1.2);sfx('cut',.7,1.3);if(hurtable(o)&&!(o.st=='guard'||o.st=='gstun')){f.cg=1;thaw(o);o.mv=o.m=null;o.set('thrown');o.held=1;o.vx=o.vy=0;o.rot=0;f.inv=110}else if(hurtable(o))hurt(f,o,{d:90,k:'h',hs:26,bs:26,kb:12},o.x,GY-300,{sp:1,px:X})}
@@ -62,8 +63,8 @@ function hAtk(f,o){const t=f.t,m=f.mv,F_=f.face,c=f.ch,pal=pal0(f),X=f.x,Y=GY-f.
  }}
 // projectiles of the four. returns the hit description like the older ones
 function hPj(p,a,d,pal,Y){const u=p.t-(p.dl||0);
- if(p.kind=='blade'){if(G.tick%2)P({x:p.x,y:Y+rnd(-60,60),vx:p.vx*.3,l:12,s0:100,s1:30,asp:.1,k:STREAK,pal,a:.4});return{r:84,ev:4,h:{d:44,k:'m',hs:24,bs:14,kb:11}}}
- if(p.kind=='ice'){if(G.tick%2)P({x:p.x,y:Y,vx:rnd(-2,2),vy:rnd(-2,2),l:18,s0:rnd(14,34),s1:4,k:STAR,pal,a:.8});if(p.vy&&p.y<20){p.dead=1;shards(p.x,GY-10,6,[.7,.92,1],.6)}return{r:58,h:{d:46,k:'m',hs:25,bs:15,kb:11}}}
+ if(p.kind=='blade'){if(p.bk)p.vx-=p.bk*.86;if(G.tick%2)P({x:p.x,y:Y+rnd(-60,60),vx:p.vx*.3,l:12,s0:100,s1:30,asp:.1,k:STREAK,pal,a:.4});return{r:84,ev:p.bk?22:4,h:{d:p.bk?30:44,k:'m',hs:24,bs:14,kb:11}}}
+ if(p.kind=='ice'){if(G.tick%2)P({x:p.x,y:Y,vx:rnd(-2,2),vy:rnd(-2,2),l:18,s0:rnd(14,34),s1:4,k:STAR,pal,a:.8});if(p.vy&&p.y<20){p.dead=1;shards(p.x,GY-10,6,[.7,.92,1],.6)}return{r:58,h:{d:p.sm?24:46,k:'m',hs:25,bs:15,kb:11}}}
  if(p.kind=='yarn')return{r:60,pull:1,h:{d:32,k:'m',hs:34,bs:13,kb:0}};
  if(p.kind=='pillar'){if(u==0){sfx('cut',.6,1.3,p.x);shards(p.x,GY-20,9,[.7,.92,1],.9);shake(6)}if(u>40)p.dead=1;return u>=0&&u<9?{r:80,tall:1,H:520,h:{d:58,k:'h',hs:26,bs:16,kb:4,up:21}}:null}
  if(p.kind=='rock'){if(u==0&&p.big)boom(p.x,GY-70,300,PAL.fire,34);if(u<0){if(G.tick%3==0)dust(p.x,1,.5);return null}if(u==0){sfx('quake',.5,1.2+rnd(.3),p.x);shards(p.x,GY-20,10,[.45,.4,.4],1.2);dust(p.x,5,1.3);shake(p.big?18:10)}if(u>44)p.dead=1;return u<10?{r:110,tall:1,H:p.big?640:480,h:{d:p.big?96:74,k:'h',hs:28,bs:18,kb:7,up:p.big?24:20}}:null}
