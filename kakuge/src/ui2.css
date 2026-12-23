@@ -194,3 +194,12 @@ i.pc{position:relative;display:block;width:230px;height:230px;margin:0 auto 62px
 @keyframes bubc{from{transform:translateY(16px) scale(1.5);opacity:0}to{transform:none;opacity:1}}
 /* the one talking leans in and laughs */
 .tk{transform-origin:50% 100%;animation:tkb .17s 6 alternate ease-in-out!important}@keyframes tkb{from{translate:0 0;scale:1}to{translate:0 -9px;scale:1.018}}
+/* the warning is one slim line right under the gauges, above everybody's head */
+#fs,.sp #fs{top:172px;height:78px;width:820px;margin-left:-410px}#fs:before{width:112px;font-size:76px;line-height:74px;padding-left:20px}#fs b{left:132px;top:-1px;font-size:50px;line-height:72px}#fs p{left:auto;right:56px;top:0;font-size:36px;line-height:72px;font-weight:900;margin:0}#fs i{height:9px}
+/* somebody stands under the buttons: they thin out so the fight stays visible */
+#pad .tb{transition:background .15s}#pad.thin .tb{background:#0b0c1140}
+/* darkness: a still picture over the fight, under every gauge and button */
+#ui.dkn:before{content:"";position:absolute;top:0;bottom:0;left:calc(0px - var(--x));right:calc(0px - var(--x));pointer-events:none;background:radial-gradient(ellipse 46% 74% at 50% 62%,#0000 30%,#020106c0 72%,#020106ee)}
+.heat{top:178px}
+/* phones: what belongs to the right side is written left of the buttons, not under them */
+.sp .p1 .say{right:auto;left:-20px;top:330px}.sp .p1 .cmb{right:auto;left:40px;top:262px;text-align:left}.sp .p1 .cmb b{font-size:120px;transform-origin:0 100%}

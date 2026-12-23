@@ -21,7 +21,10 @@ function drawV(m,x,y,w,h,rot,u,pal,a=1,sd=0,tm=G.tick/60){switch(m){
  case 3:case 4:{const f=w<0?-1:1,L=Math.abs(w);if(cold(pal))return;return sheet('fire',x,y,h*1.15,L*1.25,rot-f*Math.PI/2,tm*1.5+sd,pal,a*(m==3?cl((1-u)*3):1))}
  case 5:return quad(SHT.hole.t,x,y,w,h,-tm*2.4,0,0,1,1,pal==PAL.purp?1:1.1,1,1,a,0);
  case 8:return quad(SHT.slash.t,x,y,w,h,rot,0,0,1,1,pal[0][0],pal[0][1],pal[0][2],a*(1-u*u)*.62,0)}}
-let VF=[];function vfx(m,x,y,w,h,l,pal,o){if(m=='shock')return;const mx=Q.parts>.5?14:9;if(VF.length>=mx)VF.shift();VF.push({m:VM[m],x,y,w,h,l,pal,t:0,rot:0,sd:Math.random(),a:1,back:false,dl:0,...o})}
+let VF=[];function vfx(m,x,y,w,h,l,pal,o){if(m=='shock')return;const mx=Q.parts>.5?14:9;if(VF.length>=mx)VF.shift();
+ // quick blows in a row: the newest burst takes over, the older ones make room (phones)
+ if(MB&&(m=='hit'||m=='blast'||m=='dust')){const l=VF.filter(e=>e.m==VM[m]);if(l.length>1)VF.splice(VF.indexOf(l[0]),1);if(m=='hit'&&VF.some(e=>e.m==VM.hit&&e.t<9&&e.back==!!(o&&o.back))){w*=.8;h*=.8}}
+ VF.push({m:VM[m],x,y,w,h,l,pal,t:0,rot:0,sd:Math.random(),a:1,back:false,dl:0,...o})}
 const boom=(x,y,r,pal,l=34,o)=>vfx('blast',x,y,r*2,r*2,l,pal,o);
 // crystals and rocks burst up, stand, then sink. more than three become one wide field
 function spikes(kind,x,n,H,pal,l=60,o={}){const ice=kind=='crystal';if(n>3&&n<7||n>8)vfx(kind,x,GY+34,H*(ice?.94:1.5),H*(ice?1.16:1.66),l,pal,{img:ice?'iceB':'rockB',grow:1,back:!!o.back,flip:Math.random()<.5});else if(n>3)vfx(kind,x,GY+30,H*2.5,H*1.25,l,pal,{img:ice?'iceF':'rockF',grow:1,back:!!o.back});else vfx(kind,x,GY+30,H*.92,H*1.3,l,pal,{img:(ice?'ice':'rock')+(Math.random()<.5?1:2),grow:1,flip:Math.random()<.5});vfx('dust',x,GY-H*.22,H*(n>3?2.6:1.6),H*(n>3?1.1:.7),Math.min(l,44),ice?PAL.ice:PAL.iron)}
