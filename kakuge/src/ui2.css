@@ -104,3 +104,8 @@
 .gg b:after{content:"";inset:0 14px;transform:skewX(-33deg);background:linear-gradient(90deg,#0000 calc(100% - 6px),#05070c 0) 0 0/25% 100%}.p1 .gg b:after{transform:skewX(33deg)}
 .full .gg b:before{content:"";z-index:1;top:0;bottom:0;left:0;width:90px;background:linear-gradient(90deg,#fff0,#fff,#fff0);animation:glm 1.3s infinite linear}@keyframes glm{from{transform:translateX(-120px) skewX(-33deg)}to{transform:translateX(560px) skewX(-33deg)}}
 .sp .gt{bottom:6px;font:400 34px/1.2 DG;transform:skewX(-10deg);color:#bdf1ff}.sp .p0 .gt{right:512px}.sp .p1 .gt{left:512px}.sp .full .gt{font-size:46px;bottom:2px;color:#ffd62b}
+
+/* right under the life bar, where the eyes already are. name to the left of it, rounds and its number below */
+.sp .gg{bottom:auto;top:94px;height:44px;width:560px}.sp .p0 .gg{right:128px}.sp .p1 .gg{left:128px}#hud .gdb{top:86px;height:7px;z-index:3}
+.sp .pips{top:154px}.sp .gt{bottom:auto;top:142px;font-size:32px}.sp .full .gt{bottom:auto;top:138px;font-size:42px}.sp .p0 .gt{right:214px}.sp .p1 .gt{left:214px}
+@keyframes glm{from{transform:translateX(-120px) skewX(-33deg)}to{transform:translateX(760px) skewX(-33deg)}}
