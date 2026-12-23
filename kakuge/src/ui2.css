@@ -185,11 +185,12 @@ i.pc{position:relative;display:block;width:230px;height:230px;margin:0 auto 62px
 /* the practice list steps aside while a menu is open */
 .pau #lst{display:none}
 /* their own words */
-.qt{position:absolute;z-index:8;pointer-events:none;background:var(--pap);color:var(--ink);border-left:22px solid var(--sc);font:400 74px/1.2 RG;padding:16px 54px 22px 40px;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);animation:sayi .2s cubic-bezier(.1,.8,.2,1) both}
-.qt i,#vs .nmv q i{font-style:normal;display:inline-block;animation:sayc .24s cubic-bezier(.2,1.3,.4,1) both}
-.qt b{display:block;font:900 32px/1.2 NJ}
-.qt.pk{left:50%;bottom:180px;translate:-50% 0}.qt.wn{left:46.5%;bottom:170px;translate:-50% 0}.qt.rs{right:calc(50px - var(--x)*.6);bottom:200px;font-size:62px}
-.qt.out{animation:sayo .18s ease-in both}
-@keyframes sayi{from{transform:translateX(-120px) skewX(-14deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes sayo{to{transform:translateX(90px) skewX(-10deg);opacity:0}}
-@keyframes sayc{from{transform:translateY(-34px) scale(1.7) rotate(-9deg);opacity:0}to{transform:none;opacity:1}}
+.bub{position:absolute;z-index:12;pointer-events:none;white-space:nowrap;color:var(--ink);font:400 78px/1.16 RG;padding:30px 58px 36px;text-align:center;animation:bubi .26s cubic-bezier(.2,1.5,.4,1) both}
+.bub svg{position:absolute;overflow:visible}.bub p{position:relative;margin:0}.bub.vs{font-size:66px}.bub.wn{font-size:70px}
+.bub i{font-style:normal;display:inline-block;animation:bubc .2s cubic-bezier(.2,1.4,.4,1) both}
+.bub.out{animation:bubo .16s ease-in both}
+@keyframes bubi{from{transform:scale(.2) rotate(-7deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes bubo{to{transform:scale(.5);opacity:0}}
+@keyframes bubc{from{transform:translateY(16px) scale(1.5);opacity:0}to{transform:none;opacity:1}}
+/* the one talking leans in and laughs */
+.tk{transform-origin:50% 100%;animation:tkb .17s 6 alternate ease-in-out!important}@keyframes tkb{from{translate:0 0;scale:1}to{translate:0 -9px;scale:1.018}}
