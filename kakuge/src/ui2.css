@@ -109,3 +109,12 @@
 .sp .gg{bottom:auto;top:94px;height:44px;width:560px}.sp .p0 .gg{right:128px}.sp .p1 .gg{left:128px}#hud .gdb{top:86px;height:7px;z-index:3}
 .sp .pips{top:154px}.sp .gt{bottom:auto;top:142px;font-size:32px}.sp .full .gt{bottom:auto;top:138px;font-size:42px}.sp .p0 .gt{right:214px}.sp .p1 .gt{left:214px}
 @keyframes glm{from{transform:translateX(-120px) skewX(-33deg)}to{transform:translateX(760px) skewX(-33deg)}}
+
+/* a place of its own for every word: nothing lies on another word or under a button (kt/ovl.js measures it) */
+.sp .p0 .nm{left:190px}.sp .p1 .nm{right:190px}.nm q{margin:0}.sp .nm{top:94px}.sp .p0 .heat{left:192px}.sp .p1 .heat{right:192px}
+.sp .sty{top:258px;font-size:62px}.sp .p0 .sty{left:262px}.sp .p1 .sty{left:222px}
+.sp .say{top:196px;font-size:46px}.sp .p0 .say{right:auto;left:80px}.sp .p1 .say{left:auto;right:30px}
+.sp .p1 .mvn{top:256px;right:30px;font-size:36px}
+.sp .cmb{top:316px}.sp .sty{top:300px}.sp .p0 .sty{left:272px}.sp .p1 .sty{left:232px}.sp .say{top:190px}.sp .nm{font-size:27px}
+.sp #fs{top:184px;height:70px;width:700px;margin-left:-350px}.sp #fs b{font-size:42px;line-height:64px}.sp #fs p{font-size:32px;line-height:64px;right:46px}.sp #fs:before{width:96px;font-size:66px;line-height:66px}.sp #fs b{left:114px}
+.sp .gg{width:min(560px,calc(470px + var(--x)*.6))}.sp #fs{width:660px;margin-left:-330px}
