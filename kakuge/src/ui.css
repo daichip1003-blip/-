@@ -309,3 +309,6 @@ i.pc.R{--k:#e8301a}i.pc.G{--k:#159a48}i.pc.B{--k:#1672e8}i.pc.Y{--k:#e08a00}i.pc
 .sp .gg{width:280px}.sp .p0 .gg{right:104px}.sp .p1 .gg{left:104px}.sp .gg:after{background:repeating-linear-gradient(90deg,#0000 0 67px,#0b0c11 67px 70px)}.sp .p0 .gt{right:112px}.sp .p1 .gt{left:112px}
 /* the entrance is drawn small and stretched over the whole screen: never remove this line */
 #blk .rv{animation:none;opacity:1}.rv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* a note must never sit on the buttons of the result page */
+#res.on~#toast{top:auto;bottom:auto;left:auto;right:40px;top:40px;transform:translate(0,-300px)}#res.on~#toast.on{animation:tsr 2.6s}
+@keyframes tsr{0%,100%{transform:translate(0,-300px)}10%,88%{transform:none}}
