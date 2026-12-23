@@ -1,11 +1,11 @@
 """Build the game. usage: python3 build.py [dir holding the source fonts] [--single]
-index.html (PC) and sp.html (phone) share the packs in data/: base = pictures every screen needs, snd = sound, c_<id> = one fighter.
+index.html (PC) and sp.html (phone) share the packs in data/: base = pictures every screen needs, snd = sound, c_<id> = one fighter, g_<n> = one stage.
 A fighter's pack is fetched only when that fighter is needed. --single also writes one.html / one_sp.html with everything inside."""
 import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
 IDS='kmaieorpyn'
-html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','rig.js','fight.js','shadow.js','heroes.js','heroes2.js','nasu.js','run.js','meta.js','look.js','skin.js','loop.js','sp.js','ui.js'))
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','nasu.js','run.js','meta.js','look.js','skin.js','loop.js','sp.js','ui.js'))
 if args:
     D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
@@ -18,10 +18,13 @@ for c in IDS:
 own=lambda k:k[0] if re.match(r'^['+IDS+r']w?\d\d(_n)?$',k) else None
 P={c:{} for c in IDS};base={}
 for f in sorted(os.listdir(A)):
-    if f.endswith('.webp'):k=f[:-5];(P[own(k)] if own(k) else base)[k]=b64(A+f)
+    if f.endswith('.webp') and not re.match(r'stage\d',f):k=f[:-5];(P[own(k)] if own(k) else base)[k]=b64(A+f)
 J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
 os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+rd(A+'rig.json')+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
 for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
+for f in sorted(os.listdir(A)):
+    m=re.match(r'stage(\d)\.webp$',f)
+    if m:packs['g_'+m[1]]='PACK('+J({'stage'+m[1]:b64(A+f)})+');'
 for k,v in packs.items():open(f'{R}/data/{k}.js','w',encoding='utf8').write(v)
 print({k:len(v)//1024 for k,v in packs.items()},'KB, all',sum(map(len,packs.values()))//1024)
 page=html.replace('/*FONTS*/',fonts)

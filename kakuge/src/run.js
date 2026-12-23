@@ -34,7 +34,7 @@ const POOL=[['z','t'],['z','t','s'],['s','d','t'],['d','l','s'],['h'],['l','w','
 const COL=['ふつう','蒼炎','黒炎','翠炎','白炎'];
 let SEED=0,R0=()=>{if(!SEED)return Math.random();SEED=(SEED*1664525+1013904223)>>>0;return SEED/4294967296},pickN=(a,n)=>{a=a.slice();const o=[];while(o.length<n&&a.length)o.push(a.splice(R0()*a.length|0,1)[0]);return o};
 let RUN={s:null,sd(){const d=store.d;d.hsc=d.hsc||{};d.hs=d.hs||0;d.far=d.far||0;return d},
- go(){const s=this.s,n=s.next,c=CH[n.k||'z'],i=s.i,el=n.type=='e',tu=s.tut&&!i,nas=s.ch=='n'?1.45:1;if(n.type=='b')return this.bonus();
+ go(){const s=this.s,n=s.next;if(n.k=='f')prepStage(FARM);const c=CH[n.k||'z'],i=s.i,el=n.type=='e',tu=s.tut&&!i,nas=s.ch=='n'?1.45:1;if(n.type=='b')return this.bonus();
   const hp=Math.round(c.hp*(1.15+i*.12+Math.max(0,i-9)*.16)*1.1**Math.max(0,i-9)*(el?1.3:1)*nas*(tu?2:1)),dm=(.78+i*.072)*1.08**Math.max(0,i-9)*(el?1.12:1)*(s.ch=='n'?1.25:1)*(1+(s.curse||0))*(tu?.5:1);if(!SP[s.ch+'00']||s.al&&!SP[s.al+'00']){const w=s;loadCh([s.ch,s.al].filter(Boolean)).then(()=>this.s===w&&this.go());return}
   LASTO={p:[s.ch,n.k],ctl:['p','cpu'],need:1,mode:'run',run:1,nofin:!c.boss,quick:!c.boss,lv:AI[1],eq:false,hpN:1500,alt:s.alt,en:{hp,dm,ag:Math.min(2.1,.95+i*.06),sm:Math.min(2.2,1.15+i*.05),ld:tu?0:Math.min(18,4+i*1.1),br:tu||i<3?99:Math.max(5,9-(i>>1))}};SND.music(null);const o=LASTO;launch(o,o.quick);const[a,b]=G.f;G.mod=n.mod||null;b.dm=dm;b.ld=LASTO.en.ld;if(G.mod=='big'){b.sc=1.28;b.c={...b.c,w:b.c.w*1.25,h:b.c.h*1.25}}this.dress(a);G.time=0;G.run=1;G.bud=(24+i*2)*(el?1.6:1)*(c.boss?2:1)*(i>9?1.3:1);G.paid=G.got=0;G.orb=[];G.sd=0;UI.hud();
   $('#nm2').classList.remove('on');if(c.boss){UI.bossIn(c)}else UI.name2(`${i+1}番`,c.name+(el?'・強敵':'')+(G.mod?`　${MODS[G.mod][0]}`:''))},
