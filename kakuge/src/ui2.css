@@ -73,3 +73,13 @@
 
 /* when this copy was made: tells at a glance whether a phone still shows an old one */
 .logo small{display:block;position:absolute;right:calc(100% + 26px);top:18px;margin:0;font:900 24px NJ;letter-spacing:0;color:#fff9}
+
+/* the super gauge can be read without looking for it: a thick bar on the floor with its share in it, and a ring that closes round the button */
+.sp .gg{height:38px;bottom:12px;width:400px;background:#0b0c11e6;box-shadow:none}.sp .gg i{inset:5px 0}.sp .gg:after{background:repeating-linear-gradient(90deg,#0000 0 97px,#0b0c1199 97px 100px)}
+.sp .gt{bottom:14px;font:900 27px NJ;z-index:1}.sp .p0 .gt{right:auto;left:auto}.sp .p0 .gt{right:124px}.sp .p1 .gt{left:124px}
+.full .gg i{background:linear-gradient(#fff8d0,#ffd21f 45%,#f09a00)}
+.tb[data-k=s] u{display:none}.tb[data-k=s]{overflow:visible}.tb[data-k=s]:before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#46c4ff var(--g,0deg),#0b0c11a6 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 11px),#000 calc(100% - 10px));mask:radial-gradient(closest-side,#0000 calc(100% - 11px),#000 calc(100% - 10px))}
+.tb[data-k=s] em{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,60%);font:900 .72em NJ;font-style:normal;padding:.16em .5em;border-radius:99px;background:#0b0c11;color:#7fd8ff}.tb[data-k=s].rdy:before{background:#ffd21f}.tb[data-k=s].rdy u{display:block}.tb[data-k=s].rdy em{color:#ffd21f}
+.nm q{quotes:none;color:var(--y);margin-right:.5em}
+#cod.nk .keys .one{grid-column:auto;font-size:34px}
+#mnu .menu.mny{zoom:.84}

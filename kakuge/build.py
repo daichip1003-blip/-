@@ -5,7 +5,7 @@ import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
 IDS='kmaieorpyn'
-html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','nasu.js','poses.js','foes.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','net.js','sp.js','ui.js'))
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','nasu.js','poses.js','foes.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','acc.js','net.js','sp.js','ui.js'))
 if args:
     D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'+''.join(map(chr,[*range(0x3041,0x3097),*range(0x30a1,0x30fb)]))+'　☆★♪〜＆＋＝'
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
