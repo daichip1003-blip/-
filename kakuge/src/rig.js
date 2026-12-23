@@ -7,8 +7,8 @@ function bones(J){const h=hipm(J),P=i=>i==14?h:[J[i*2],J[i*2+1]];return RBN.map(
 const CHN=[[14,1],[1,0],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[14,8],[8,9],[9,10],[14,11],[11,12],[12,13]];
 function toward(J,O,r,mx=.85){if(r==0)return J;const S=new Float32Array(30),j=[...J,...hipm(J)],o=[...O,...hipm(O)];const cx=cl(o[28]-j[28],-70,70),cy=cl(o[29]-j[29],-60,60);S[28]=j[28]+cx*r;S[29]=j[29]+cy*r;
  for(const[a,b]of CHN){const x=j[b*2]-j[a*2],y=j[b*2+1]-j[a*2+1],X=o[b*2]-o[a*2],Y=o[b*2+1]-o[a*2+1];let vx,vy;if(b==2||b==5||b==8||b==11){vx=x+cl(X-x,-34,34)*r;vy=y+cl(Y-y,-34,34)*r}else{const l=Math.hypot(x,y)||1,q=cl(wrapA(Math.atan2(Y,X)-Math.atan2(y,x)),-mx,mx)*r,s=Math.pow(cl((Math.hypot(X,Y)||1)/l,.72,1.3),r),c=Math.cos(q)*s,n=Math.sin(q)*s;vx=x*c-y*n;vy=x*n+y*c}S[b*2]=S[a*2]+vx;S[b*2+1]=S[a*2+1]+vy}
- // the standing foot stays on the ground
- const f=Math.min(j[21],j[27]),g=Math.min(S[21],S[27]);if(f<70){const d=f-g;for(let i=1;i<30;i+=2)S[i]+=d}return S}
+ // the standing foot stays on the ground (not for somebody lying down)
+ const f=Math.min(j[21],j[27]),g=Math.min(S[21],S[27]);if(f<70&&j[1]>200){const d=f-g;for(let i=1;i<30;i+=2)S[i]+=d}return S}
 // turn single bones by small angles: [head, torso, armA x2, armB x2, legA x2, legB x2]
 function bend(J,A,k){const S=new Float32Array(J),turn=(a,ids,q)=>{if(!q)return;const c=Math.cos(q),s=Math.sin(q),x=a==14?hipm(J)[0]:S[a*2],y=a==14?hipm(J)[1]:S[a*2+1];for(const i of ids){const X=S[i*2]-x,Y=S[i*2+1]-y;S[i*2]=x+X*c-Y*s;S[i*2+1]=y+X*s+Y*c}};
  turn(14,[1,0,2,3,4,5,6,7],-A[1]*k);turn(1,[0],-A[0]*k);turn(2,[3,4],-A[2]*k);turn(3,[4],-A[3]*k);turn(5,[6,7],-A[4]*k);turn(6,[7],-A[5]*k);return S}
@@ -17,13 +17,20 @@ function weigh(k){const m=META[k],J=RIG.j[k],nx=META._.NX,ny=META._.NY,n=(nx+1)*
 const DFB=[0,1].map(()=>new Float32Array(1400)),TB=new Float32Array(60);
 function deform(f){const J=RIG.j[f.pose],S=f.rs;if(!J||!S||S.k!=f.pose||!S.s)return null;const W=RW[f.pose]||weigh(f.pose),N=bones(S.s),o=DFB[f.side&1];for(let b=0;b<10;b++){const n=N[b],c=Math.cos(n[2]),s=Math.sin(n[2]),r=n[3]/W.B[b][3];TB.set([n[0],n[1],c*r,s*r,-s,c],b*6)}
  for(let i=0,a=0,q=0;i<W.n;i++,a+=4){let x=0,y=0;for(let z=0;z<4;z++,q+=3){const w=W.w[q],u=W.w[q+1],p=W.w[q+2],t=W.ix[a+z]*6;x+=w*(TB[t]+u*TB[t+2]+p*TB[t+4]);y+=w*(TB[t+1]+u*TB[t+3]+p*TB[t+5])}o[i*2]=x;o[i*2+1]=y}return o}
+// the same bones after the whole body has turned in the air, so a fall ends in the lying picture without a jump
+function laid(J,r,h){const S=new Float32Array(J),c=Math.cos(r),s=Math.sin(r);for(let i=0;i<S.length;i+=2){const x=J[i],y=J[i+1]-h*.45;S[i]=x*c+y*s;S[i+1]=-x*s+y*c+78}return S}
 // once per step: where are the bones now?
-const SNAP=[1,.52,.2,.05],BACK=[1,.86,.70,.55,.42,.31,.22,.15,.09,.05,.02];
+const SNAP=[1,.52,.2,.05],FALLN=[.36,.26,.17,.09,.04],BACK=[1,.86,.70,.55,.42,.31,.22,.15,.09,.05,.02];
+const calmLook=f=>f.st=='idle'||f.st=='walk'||f.st=='guard'||f.st=='crouch'||f.st=='land'||f.st=='air';
 function rigStep(f){const k=f.pose,J=RIG.j[k];f.wh=(f.wh||0)+(f.whv||0);f.whv=((f.whv||0)-f.wh*.20)*.80;if(f.c.sh||!J)return;let R=f.rs;if(!R)R=f.rs={k,s:null,t:99,o:J,c:BACK};const wk=k[1]=='w';
- if(R.k!=k){const w0=R.k&&R.k[1]=='w';if(!(wk&&w0&&R.t>8)){R.o=R.s||RIG.j[R.k]||J;R.t=wk&&w0?R.t:0;R.c=f.st=='atk'&&f.t<=(f.m&&f.m.h?f.m.h[0].b:20)||f.st=='hurt'||f.st=='launch'||f.st=='throw'||f.st=='rush'?SNAP:BACK}R.k=k}else if(!G.stop)R.t++;
+ if(R.k!=k){const w0=R.k&&R.k[1]=='w';if(!(wk&&w0&&R.t>8)){R.o=R.s||RIG.j[R.k]||J;if(f.q_&&f.q_.r&&f.st=='down')R.o=laid(R.o,f.q_.r*f.face,META[R.k].h);R.t=wk&&w0?R.t:0;R.c=f.st=='atk'&&f.t<=(f.m&&f.m.h?f.m.h[0].b:20)||f.st=='hurt'||f.st=='launch'||f.st=='throw'||f.st=='rush'?SNAP:f.st=='down'?FALLN:BACK}R.k=k}else if(!G.stop)R.t++;
  let S=J,r=R.c[Math.min(R.t,R.c.length-1)];if(R.t>=R.c.length||G.stop&&f.st=='atk'&&f.touch)r=0;if(r>0&&R.o)S=toward(J,R.o,r*(R.c==SNAP?.62:.95));
  // an attack loads before it leaves: lean into the next picture
  if(f.st=='atk'&&f.m&&f.m.p){const n=f.m.p.find(q=>q[0]>f.t);if(n&&n[0]-f.t<4&&RIG.j[f.ch+n[1]])S=toward(S,RIG.j[f.ch+n[1]],.10*(4-n[0]+f.t),.7)}
+ // after the blow the limb flows back on its own instead of hanging in the air
+ if(f.st=='atk'&&f.m&&f.m.h&&f.gr&&!f.m.sp&&!G.stop){const e=f.m.h[f.m.h.length-1].b+3,I=RIG.j[f.ch+'00'];if(f.t>e&&I)S=toward(S,I,ss(e,Math.max(e+8,f.m.T),f.t)*.7,1.2)}
+ if(!G.fin&&(calmLook(f)||f.lk)){const o=f.op,e=calmLook(f)?cl((o.y-f.y+(o.st=='down'?-330:0))/Math.max(260,Math.abs(o.x-f.x)),-.5,.9):0;f.lk=mix(f.lk||0,e,.14);if(Math.abs(f.lk)>.01)S=bend(S,[-f.lk*.55,-f.lk*.16,0,0,0,0],1);else f.lk=0}
+ if(f.hp<f.max*.25&&f.hp>0&&calmLook(f)){const u=Math.sin(G.tick*.11);S=bend(S,[.10,.10+.035*u,.05*u,0,.05*u,0],1)}
  const calmS=f.st=='idle'||f.st=='guard'||f.st=='crouch'||f.st=='intro'||f.st=='win'?1:f.st=='walk'?.35:0;R.a=mix(R.a||0,calmS*(f.wth>0?.3:1),.12);if(R.a>.02){const n=RIG.sway.length,q=(G.tick/156*n+f.side*17)%n,i=q|0,A=RIG.sway[i],B=RIG.sway[(i+1)%n],u=q-i;S=bend(S,A.map((v,z)=>mix(v,B[z],u)),R.a*(k[1]+k[2]=='00'?1.25:.8));const d=mix(A[11],B[11],u)*f.c.h*R.a;for(let i=1;i<16;i+=2)S[i]+=d;S[17]+=d;S[23]+=d}
  if(Math.abs(f.wh)>.004){const w=f.wh;S=bend(S,[w*1.5,w*.55,-w*.9,-w*.8,-w*.9,-w*.8],1)}
  R.s=S===J?null:S}
