@@ -72,7 +72,7 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
  // ---- choosing
  met(){this.wt=0;SND.play('just',.9);toast('相手が入ってきた!',1);this.pick()},
  pick(){this.pk=this.opk=null;this.raw=null;this.end=0;this.play=0;this.sl=0;this.key=null;this.send({pk:null});twoP=false;select('net');this.say()},
- lock(c){if(c=='n'&&this.opk=='n'){SND.play('back',.8);document.querySelector('#inf p').textContent='なすびボーイは、この世にひとりだけ。';return}this.pk=c;SL.lock=1;SND.play('ok',.9);if(c!='n'){store.d.lc=c;store.save()}this.send({pk:c});this.say();loadCh([c]).catch(()=>{});this.raw=null;this.read()},
+ lock(c){if(c=='n'&&this.opk=='n'){SND.play('back',.8);document.querySelector('#inf p').textContent='なすびボーイは、この世にひとりだけ。';return}this.pk=c;SL.lock=1;SND.play('ok',.9);SAY.go(c,'pk');if(c!='n'){store.d.lc=c;store.save()}this.send({pk:c});this.say();loadCh([c]).catch(()=>{});this.raw=null;this.read()},
  unpick(t){if(!this.pk||scr!='sel')return;this.pk=null;SL.lock=0;this.send({pk:null});if(t)document.querySelector('#inf p').textContent=t;this.say()},
  say(){if(scr=='sel')this.note(this.pk?this.opk?'':'けってい!　相手がえらぶのを待ってる…（もどる で えらび直し）':this.opk?'相手はもう決まった。あとは君だけ':'相手もえらんでる…');else if(scr=='res'){const c=this.cur,a=this.raw&&c&&this.raw.ag===c.i;this.note(this.ag===c.i?'相手の返事を待ってる…':a?'相手が「もう1回」と言ってる!':'')}},
  // ---- a match. the host decides everything that is decided by chance
