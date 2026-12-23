@@ -1,10 +1,10 @@
 // ---------- the friends: wind, iron, ice and yarn
 Object.assign(PAL,{wind:[[.88,1,.9],[.35,.95,.6],[.05,.4,.3]],iron:[[1,.95,.85],[.85,.78,.62],[.35,.3,.3]],ice:[[.95,1,1],[.45,.82,1],[.1,.35,.85]],yarn:[[1,.9,.96],[1,.42,.72],[.55,.08,.4]]});for(const k of['ice','wind','iron','yarn'])PAL[k].cold=1;
 Object.assign(CH,{
-m:{name:'めぐる',hero:1,hp:900,walk:8.6,back:7.2,jump:29,dash:29,w:64,h:510,pal:'wind',line:'あ、もう終わり?',sup:'大旋風',sup2:'疾風百裂'},
+m:{name:'めぐる',hero:1,hp:900,walk:8.6,back:7.2,jump:29,dash:29,w:64,h:510,pal:'wind',line:'このお煎餅うまっ!',sup:'大旋風',sup2:'疾風百裂'},
 a:{name:'たいせい',hero:1,hp:1250,walk:5.6,back:4.6,jump:25,dash:22,w:90,h:560,pal:'iron',line:'…効かん',sup:'鉄山崩し',sup2:'鉄拳百裂',heavy:1},
-i:{name:'せいじ',hero:1,hp:950,walk:6.6,back:5.8,jump:27,dash:25,w:66,h:560,pal:'ice',line:'計算どおりだ',sup:'絶対零度',sup2:'氷刃百裂'},
-e:{name:'けいと',hero:1,hp:1040,walk:7,back:6,jump:27,dash:25,w:68,h:530,pal:'yarn',line:'はい、引っかかった',sup:'操り人形',sup2:'毛糸百裂'}});
+i:{name:'せいじ',hero:1,hp:950,walk:6.6,back:5.8,jump:27,dash:25,w:66,h:560,pal:'ice',line:'お前ら頭悪っ',sup:'絶対零度',sup2:'氷刃百裂'},
+e:{name:'けいと',hero:1,hp:1040,walk:7,back:6,jump:27,dash:25,w:68,h:530,pal:'yarn',line:'もっとアグレッシブに行けよ!',sup:'操り人形',sup2:'毛糸百裂'}});
 const mvs=(d,o)=>{const r=JSON.parse(JSON.stringify(MV.k));for(const k in o)r[k]={...r[k],...o[k]};for(const k in r)if(r[k].h)for(const h of r[k].h)h.d=Math.round(h.d*d);return r};
 const land={d:0,k:'m',hs:24,bs:15,kb:10};
 MV.m=mvs(.8,{s1:{p:[[0,'11'],[8,'12']],T:34,name:'風刃'},

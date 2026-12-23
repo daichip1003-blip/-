@@ -180,3 +180,5 @@ i.pc{position:relative;display:block;width:230px;height:230px;margin:0 auto 62px
 #mnu .menu:has(.mi:nth-child(9)){top:138px;gap:8px}#mnu .menu:has(.mi:nth-child(9)) .mi{min-height:88px}
 /* the note under the room number sits on the yellow, clear of the slanted edge */
 #cod.wt .out{top:170px}#cod.wt .msg{top:588px}
+/* what a fighter says stays on one line, below the clock */
+#tk{white-space:nowrap}
