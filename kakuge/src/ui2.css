@@ -175,3 +175,8 @@ i.pc{position:relative;display:block;width:230px;height:230px;margin:0 auto 62px
 /* the super button sits at the top right: long words stay to its left */
 .sp #nm2{right:570px;left:-30px}.sp #nm2 b{font-size:54px}.sp #nm2 span{font-size:42px}.sp #fs{margin-left:-600px;top:214px}.sp #tut{left:auto;right:590px;transform:none;font-size:42px}.sp #toast{top:800px}
 .ped #mnu .pan{background:#0b0c11a0}.ped #mnu .menu{left:260px;right:640px;top:140px;min-width:0;z-index:9;display:grid;grid-template-columns:1fr 1fr}.ped #mnu .mi{min-height:88px;font-size:38px}.ped #mnu .mi.on{translate:none}.ped .tb[data-k=o]{display:flex}
+
+/* nine rows or more: tighter, so the last one stays off the edge of a phone */
+#mnu .menu:has(.mi:nth-child(9)){top:138px;gap:8px}#mnu .menu:has(.mi:nth-child(9)) .mi{min-height:88px}
+/* the note under the room number sits on the yellow, clear of the slanted edge */
+#cod.wt .out{top:170px}#cod.wt .msg{top:588px}
