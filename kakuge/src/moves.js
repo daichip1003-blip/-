@@ -152,7 +152,7 @@ hOver=(old=>f=>{old(f);if(f.st=='atk'&&f.m&&f.m.dr)f.m.dr(f,f.op,f.t,f.x,GY-f.y,
 // ---- what a blow leaves behind
 hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);if(d.hp<=0)return;d.gbn=h.gbn&&d.spk?1:0;if(h.tie&&d.st=='hurt'&&d.gr&&!d.tied&&!d.ice){d.tied=1;bind(a,d,h.tie)}})(hAfter);
 const HELD=new Set(['hurt','launch','thrown']);
-hStep=(old=>f=>{if(HELD.has(f.st))f.lk++;else if(f.st!='down'){f.lk=0;f.gbu=0;f.xg=0;f.tied=0;f.gbn=0}if(f.alpha<1&&f.st!='atk'&&!f.c.sh&&!G.fin&&G.phase!='intro')f.alpha=1;old(f)})(hStep);
+hStep=(old=>f=>{if(HELD.has(f.st))f.hlk++;else if(f.st!='down'){f.hlk=0;f.gbu=0;f.xg=0;f.tied=0;f.gbn=0}if(f.alpha<1&&f.st!='atk'&&!f.c.sh&&!G.fin&&G.phase!='intro')f.alpha=1;old(f)})(hStep);
 // ---- the list on the pause, choose and practice screens. m is shown, x waits for a screen with more room
 const HOWTO={bk:'後ろ＋攻撃',da:'ダッシュ中に攻撃',x:'技を当てて もう1回技',ef:'連打の途中で前＋攻撃',af:'空中で前＋攻撃',ad:'空中で下＋攻撃',jg:'浮いた相手に攻撃',wl:'壁ぎわで攻撃連打'};
-quick=(old=>c=>{old(c);const i=INFO[c],S=MV[c];if(!i||i.x||!S.da)return;const r=k=>[S[k].name,HOWTO[k],k],at=i.m.findIndex(q=>q[2]=='su');i.m.splice(at<0?i.m.length:at,0,...['bk','da','x'].map(r));i.x=['ef','af','ad','jg','wl'].map(r)})(quick);
+quick=(old=>c=>{old(c);const i=INFO[c],S=MV[c];if(!i||i.x||!S.da)return;const r=k=>[S[k].name,HOWTO[k],k],at=i.m.findIndex(q=>q[2]=='su');i.m.splice(at<0?i.m.length:at,0,...['bk','da','x'].map(r));i.x=['ef','af','ad','jg','wl'].map(r);i.rep=[c=='n'?'gold':'s1','da','bk','su']})(quick);

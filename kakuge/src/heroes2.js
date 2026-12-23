@@ -105,7 +105,7 @@ hStep=(old=>f=>{if(f.thru>0)f.thru--;if(f.clk>0)f.clk--;if(f.rwc>0)f.rwc--;const
  if(f.ch=='y'){if(f.cln>0){f.cln--;if(G.tick%9==0)flames(f.x-f.face*150+rnd(-50,50),GY-f.y-rnd(60,440),1,60,PAL.cloud,2,3,20)}if(f.shd_)for(const s of f.shd_)s.t++;for(const p of G.pj)if(p.own!=f.side&&CPY[p.kind]&&f.cpk!=p.kind&&!p.dead){f.cpk=p.kind;sfx('just',.5,.7);UI.say('もらった!','just',44,f.side)}}
  old(f)})(hStep);
 // a gentle trim so that the ten stand in their agreed order
-const BAL={m:1.08,k:.92,a:.64,i:1.03,e:1.2,o:1.16,r:1.15,p:1.17,y:1.08,n:1.13},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
+const BAL={m:1.08,k:.92,a:.64,i:1.03,e:1.2,o:1.12,r:1.18,p:1.17,y:1.08,n:1.13},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
 // what the little text over the gauge says
 const gimmick=f=>{switch(f.ch){case'k':return f.heat?'火力 '+'▲'.repeat(f.heat):'';case'o':return f.ki>=110?'研ぎ澄まし　次の一撃 1.5倍':'';case'r':return(f.fs>=480?'先読み OK':'')+(f.rwc>0?'':'　巻き戻し OK');case'p':return f.vol>=100?'帯電 MAX':'帯電 '+'▲'.repeat((f.vol||0)/25|0);case'y':return'コピー：'+CPN[f.cpk||'orb'];case'i':return'';default:return''}};
 // 「もう見た」: a hit he has already seen simply misses
