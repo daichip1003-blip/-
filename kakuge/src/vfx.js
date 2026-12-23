@@ -29,11 +29,11 @@ function stepV(sp){for(const e of VF){if(e.dl>0){e.dl-=sp;continue}e.t+=sp;if(e.
 const rise=(t,l)=>t<6?1-(1-t/6)**3:cl((l-t)/Math.min(16,l*.3));
 function drawVF(back){for(const e of VF){if(e.back!=back||e.dl>0)continue;const u=e.t/e.l;if(e.pop){const k=1-(1-Math.min(1,e.t/9))**3;quad(SHT[e.img].t,e.x,e.y+e.t*.7,e.w*(.25+.75*k+u*.06),e.h*(.25+.75*k+u*.06),0,0,0,1,1,.95,.95,.95,cl((1-u)*2.2),1)}else if(e.img)still(e.img,e.x,e.y,e.w,e.h,e.rot,rise(e.t,e.l),1,e.flip);else{if(e.fol){e.x=e.fol.x+e.dx;e.y=GY-e.fol.y-e.dy}drawV(e.m,e.x,e.y,e.w,e.h,e.rot,u,e.pal,e.m?e.a:e.a*cl(Math.min(e.t/5,(e.l-e.t)/9)),e.sd,e.t/60)}}}
 // the wave of fire that curls over whoever stands in front (only for red fire: the blue one has its own look)
-const fireWave=(f,x,H,l=30)=>pal0(f)==PAL.fire?vfx('wave',x,GY+36,H*.94,H,l,PAL.fire,{img:'wave',grow:1,flip:f.face>0}):0;
+const fireWave=(f,x,H,l=30)=>pal0(f)==PAL.fire?vfx('wave',x,GY+36,H*.94,H,l,PAL.fire,{img:'wave',grow:1,flip:f.face>0,back:true}):0;
 // a bolt frozen in glass, its foot at x
 const glassBolt=(x,H,pal,l=13)=>{const q=Math.random()<.5;vfx('volt',x+(q?1:-1)*H*.41,GY+30,H*1.377,H,l,pal,{img:'volt',grow:1,flip:q})};
 // a rush of flame behind something fast
-const jet=(x,y,f,L,H,pal,l=14,o)=>vfx('jet',x-f*L*.18,y,f*L,H,l,pal,o);
+const jet=(x,y,f,L,H,pal,l=14,o)=>vfx('jet',x-f*L*.18,y,f*L,H,l,pal,{back:true,...o});
 // the small particle pictures come from the same films
 function filmCells(x,at,IM){const cv=document.createElement('canvas');cv.width=cv.height=252;const z=cv.getContext('2d',{willReadFrequently:true}),grab=(n,i,f)=>{const S=SHT[n],im=IM[S.src],w=im.width/S.c,h=im.height/S.r;z.clearRect(0,0,252,252);z.drawImage(im,(i%S.c)*w,Math.floor(i/S.c)*h,w,h,0,0,252,252);const d=z.getImageData(0,0,252,252);for(let j=0;j<d.data.length;j+=4){const[a,b]=f(d.data[j]/255,d.data[j+1]/255,d.data[j+2]/255);d.data[j]=d.data[j+1]=d.data[j+2]=a*255;d.data[j+3]=b*255}z.putImageData(d,0,0);return cv};
  for(let i=0;i<4;i++){at(SMOKE+i,()=>x.drawImage(grab('boom',14+i,(F,S,D)=>[D>.02?cl(S/D*1.05):0,cl(D*1.35)]),-126,-126));at(FLAME+i,()=>x.drawImage(grab('fire',i*6,F=>[1,cl(F*1.3-.04)]),-126,-126))}
