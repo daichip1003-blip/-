@@ -21,6 +21,7 @@ for f in sorted(os.listdir(A)):
     if f.endswith('.webp') and not re.match(r'stage\d',f):k=f[:-5];(P[own(k)] if own(k) else base)[k]=b64(A+f)
 J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
 os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+rd(A+'rig.json')+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
+packs['peer']=rd(A+'peerjs.min.js')   # MIT, only loaded on the plain web page
 for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
 for f in sorted(os.listdir(A)):
     m=re.match(r'stage(\d)\.webp$',f)
