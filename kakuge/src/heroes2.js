@@ -56,7 +56,7 @@ hAtk=(old=>(f,o)=>{const t=f.t,m=f.mv,F_=f.face,c=f.ch,X=f.x,Y=GY-f.y,pal=pal0(f
   if(m=='s3'&&t==5){sfx('explode',.6,1.6);f.vx=F_*8;G.later.push({t:9,f:()=>{if(Math.abs(o.x-f.x)<420&&o.st=='launch'){sky(o.x,pal,1.4);AB.raw(f,o,24)}}});for(let i=0;i<3;i++)bolt(X+F_*60,GY,X+F_*rnd(0,200),GY-rnd(600,900),pal,1,13)}
   if(m=='s4'){if(t<8){f.vx*=.8;f.vy=2}if(t==8)sfx('dash',.9,1.5);if(t>=8){f.vx=F_*27;f.vy=-25;if(t%2)bolt(X-F_*30,Y-200,X-F_*260,Y-480,pal,.6,8)}if(t>8&&f.gr){f.vx=0;sky(X+F_*90,pal,1.6);sfx('explode',.8,1.5);shake(16);shoot(f,'nova',{x:X+F_*90,y:120,r:230,life:9,h:{d:42,k:'h',hs:24,bs:16,kb:8,up:17}});f.set('land');f.stun=14;f.mv=f.m=null}}
   if(m=='s5'&&t==9){for(const p of G.pj)if(p.kind=='rod'&&p.own==f.side)p.dead=1;shoot(f,'rod',{x:cl(X+F_*190,-STG,STG),y:0,life:330+150*AB.has(f,'p2')});sfx('guard',.6,1.4);dust(X+F_*190,4,.8)}
-  if(m=='su'){if(t==3)vfx('hole',CAM.x,GY-1010,1900,420,92,pal,{back:true});if(t>6&&t<74&&t%5==0)shoot(f,'strike',{x:cl(mix(X+F_*200,o.x+rnd(-240,240),t<16?.5:.88),-STG,STG),dl:9,life:34});if(t==76)shoot(f,'strike',{x:cl(o.x,-STG,STG),dl:8,big:1,life:40})}
+  if(m=='su'){if(t==3)vfx('hole',CAM.x,GY-1010,1900,420,92,pal,{back:true});if(t>6&&t<74&&t%5==0)shoot(f,'strike',{x:cl(mix(X+F_*200,o.x+grnd(-240,240),t<16?.5:.88),-STG,STG),dl:9,life:34});if(t==76)shoot(f,'strike',{x:cl(o.x,-STG,STG),dl:8,big:1,life:40})}
  }else{
   if(m=='s1'&&t==11){const k=f.cpk||'orb';for(let i=0;i<=AB.has(f,'multi');i++){const q=CPY[k];shoot(f,k,{x:X+F_*200,...q,y:q.y+i*64,vx:F_*q.vx,vv:F_*34,dl:0})}sfx('swH',.8,.8,X);sfx('grav',.35,1.8);flames(X+F_*190,GY-420,8,90,pal,6,2,18)}
   if(m=='s2'){if(t==5){flames(X,GY-120,12,130,pal,6,3,24);sfx('grav',.5,1.7);f.inv=16}if(t>=5&&t<15)f.alpha=cl(1-(t-4)/4);if(t==14){f.x=cl(o.x-o.face*170,-STG+30,STG-30);f.faceOp();f.thru=6;sfx('dash',.8,.9);flames(f.x,GY-140,10,120,pal,6,3,22)}if(t>14)f.alpha=1;if(t==17){f.vx=f.face*13;sfx('swH')}}
@@ -72,7 +72,7 @@ hPj=(old=>(p,a,d,pal,Y)=>{const u=p.t-(p.dl||0);
  if(p.kind=='needle'){if(u<0)return null;if(u==0||!p.go){p.go=1;p.vx=p.vv;sfx('cut',.4,1.8,p.x)}return{r:50,h:{d:27,k:'m',hs:24,bs:12,kb:9}}}
  if(p.kind=='ball'){if(G.tick%4==0){const q=rnd(TAU);bolt(p.x,Y,p.x+Math.cos(q)*rnd(120,200),Y+Math.sin(q)*rnd(120,200),pal,.55,7)}return{r:82,ev:11,h:{d:26,k:'m',hs:25,bs:11,kb:3}}}
  if(p.kind=='rod'){if(p.t%62==56)P({x:p.x,y:GY-470,l:10,s0:240,s1:60,k:STAR,pal});if(p.t>20&&p.t%62==0){sky(p.x,pal,1.2);sfx('explode',.4,1.9,p.x);if(Math.abs(d.x-p.x)<215&&d.y<620&&hurtable(d)&&G.phase=='fight'){const r=hurt(a,d,{d:38,k:'m',hs:30,bs:15,kb:3},d.x,GY-d.y-320,{sp:1,px:p.x-(d.x-p.x)*.01});if(r=='hit')bolt(p.x,GY-440,d.x,GY-d.y-300,pal,1.2,14)}}return null}
- if(p.kind=='strike'){if(u==0){sky(p.x,pal,p.big?2.6:1.5);sfx('explode',p.big?1:.5,p.big?1:rnd(1.4,1.9),p.x);shake(p.big?40:11);if(p.big){rgbF([.8,.9,1],.6);impact(p.x,GY-250,6,pal[0],.16);for(let i=0;i<6;i++)sky(p.x+rnd(-420,420),pal,1.4);boom(p.x,GY-120,420,pal,30)}}return u>=0&&u<7?{r:p.big?250:118,tall:1,H:900,h:{d:p.big?150:36,k:p.big?'h':'m',hs:28,bs:12,kb:p.big?16:1,up:p.big?24:9}}:null}
+ if(p.kind=='strike'){if(u==0){sky(p.x,pal,p.big?2.6:1.5);sfx('explode',p.big?1:.5,p.big?1:rnd(1.4,1.9),p.x);shake(p.big?40:11);if(p.big){rgbF([.8,.9,1],.6);impact(p.x,GY-250,6,pal[0],.16);for(let i=0;i<6;i++)sky(p.x+rnd(-420,420),pal,1.4);boom(p.x,GY-120,420,pal,30);glassBolt(p.x,820,pal,24)}}return u>=0&&u<7?{r:p.big?250:118,tall:1,H:900,h:{d:p.big?150:36,k:p.big?'h':'m',hs:28,bs:12,kb:p.big?16:1,up:p.big?24:9}}:null}
  if(p.kind=='spine'){if(u==0){sfx('cut',.5,.8,p.x);sfx('quake',.3,1.6);shake(p.big?20:7);flames(p.x,GY-40,6,90,pal,5,6,22)}if(u>40)p.dead=1;return u>=0&&u<9?{r:86,tall:1,H:560,h:{d:52,k:'h',hs:26,bs:16,kb:4,up:21}}:null}
  return old(p,a,d,pal,Y)})(hPj);
 hDraw=(old=>p=>{const y=GY-p.y,a=G.f[p.own],pal=pal0(a),s=sgn(p.vx||p.vv)||1,u=p.t-(p.dl||0);
@@ -95,7 +95,7 @@ hOver=(old=>f=>{const o=f.op,pal=pal0(f),y=GY-f.y;
 hHitPj=(old=>(p,a,d)=>{if(p.kind=='needle')shards(p.x,GY-p.y,5,[1,.8,.4],.7);old(p,a,d)})(hHitPj);
 hAfter=(old=>(a,d,h,o)=>{const pal=pal0(a);
  if(a.ch=='o'&&a.ki>=110&&!o.ec){a.ki=0;sfx('cut',.8,1.1);const y=GY-d.y-300;slit(d.x-a.face*360,y+120,d.x+a.face*360,y-120,pal,26,18)}
- if(a.ch=='p'&&a.vol>=100&&!o.ec){a.vol=0;const y=GY-d.y-300;for(let i=0;i<4;i++)bolt(d.x,y,d.x+rnd(-340,340),y+rnd(-320,300),pal,1,14);sky(d.x,pal,1.4);sfx('explode',.6,1.7);if(d.st=='hurt')d.stun+=16;if(d.hp>0)AB.raw(a,d,42*(1+.6*AB.has(a,'p1')));UI.say('放電!','just',44,a.side)}
+ if(a.ch=='p'&&a.vol>=100&&!o.ec){a.vol=0;const y=GY-d.y-300;for(let i=0;i<4;i++)bolt(d.x,y,d.x+rnd(-340,340),y+rnd(-320,300),pal,1,14);glassBolt(d.x,560,pal);sky(d.x,pal,1.4);sfx('explode',.6,1.7);if(d.st=='hurt')d.stun+=16;if(d.hp>0)AB.raw(a,d,42*(1+.6*AB.has(a,'p1')));UI.say('放電!','just',44,a.side)}
  if(a.ch=='y'&&a.cln>0&&!o.ec&&o.px==null&&a.st=='atk'){const k=a.pose,v=h.d*(.34+.16*AB.has(a,'y1'));G.later.push({t:9,f:()=>{if(G.phase!='fight'||Math.abs(d.x-a.x)>560)return;a.trail.push({x:d.x-a.face*190,y:a.y,k,f:a.face,a:1,ec:1});const y=GY-d.y-rnd(240,380);cellBurst(d.x,y,a.face,.6,pal);hitFx(d.x,y,a.face,'l',pal);sfx('hitL',.7,.9,d.x);AB.raw(a,d,v);a.combo++;a.comboT=90;UI.combo(a)}})}
  old(a,d,h,o)})(hAfter);
 hStep=(old=>f=>{if(f.thru>0)f.thru--;if(f.clk>0)f.clk--;if(f.rwc>0)f.rwc--;const fr=['idle','walk','crouch','guard'].includes(f.st);

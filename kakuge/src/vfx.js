@@ -24,10 +24,14 @@ function drawV(m,x,y,w,h,rot,u,pal,a=1,sd=0,tm=G.tick/60){switch(m){
 let VF=[];function vfx(m,x,y,w,h,l,pal,o){if(m=='shock')return;const mx=Q.parts>.5?14:9;if(VF.length>=mx)VF.shift();VF.push({m:VM[m],x,y,w,h,l,pal,t:0,rot:0,sd:Math.random(),a:1,back:false,dl:0,...o})}
 const boom=(x,y,r,pal,l=34,o)=>vfx('blast',x,y,r*2,r*2,l,pal,o);
 // crystals and rocks burst up, stand, then sink. more than three become one wide field
-function spikes(kind,x,n,H,pal,l=60,o={}){const ice=kind=='crystal';if(n>3)vfx(kind,x,GY+30,H*2.5,H*1.25,l,pal,{img:ice?'iceF':'rockF',grow:1,back:!!o.back});else vfx(kind,x,GY+30,H*.92,H*1.3,l,pal,{img:(ice?'ice':'rock')+(Math.random()<.5?1:2),grow:1,flip:Math.random()<.5});vfx('dust',x,GY-H*.22,H*(n>3?2.6:1.6),H*(n>3?1.1:.7),Math.min(l,44),ice?PAL.ice:PAL.iron)}
+function spikes(kind,x,n,H,pal,l=60,o={}){const ice=kind=='crystal';if(n>3&&n<7||n>8)vfx(kind,x,GY+34,H*(ice?.94:1.5),H*(ice?1.16:1.66),l,pal,{img:ice?'iceB':'rockB',grow:1,back:!!o.back,flip:Math.random()<.5});else if(n>3)vfx(kind,x,GY+30,H*2.5,H*1.25,l,pal,{img:ice?'iceF':'rockF',grow:1,back:!!o.back});else vfx(kind,x,GY+30,H*.92,H*1.3,l,pal,{img:(ice?'ice':'rock')+(Math.random()<.5?1:2),grow:1,flip:Math.random()<.5});vfx('dust',x,GY-H*.22,H*(n>3?2.6:1.6),H*(n>3?1.1:.7),Math.min(l,44),ice?PAL.ice:PAL.iron)}
 function stepV(sp){for(const e of VF){if(e.dl>0){e.dl-=sp;continue}e.t+=sp;if(e.vx)e.x+=e.vx*sp;if(e.vy)e.y+=e.vy*sp}VF=VF.filter(e=>e.t<e.l)}
 const rise=(t,l)=>t<6?1-(1-t/6)**3:cl((l-t)/Math.min(16,l*.3));
-function drawVF(back){for(const e of VF){if(e.back!=back||e.dl>0)continue;const u=e.t/e.l;if(e.img)still(e.img,e.x,e.y,e.w,e.h,e.rot,rise(e.t,e.l),1,e.flip);else{if(e.fol){e.x=e.fol.x+e.dx;e.y=GY-e.fol.y-e.dy}drawV(e.m,e.x,e.y,e.w,e.h,e.rot,u,e.pal,e.m?e.a:e.a*cl(Math.min(e.t/5,(e.l-e.t)/9)),e.sd,e.t/60)}}}
+function drawVF(back){for(const e of VF){if(e.back!=back||e.dl>0)continue;const u=e.t/e.l;if(e.pop){const k=1-(1-Math.min(1,e.t/9))**3;quad(SHT[e.img].t,e.x,e.y+e.t*.7,e.w*(.25+.75*k+u*.06),e.h*(.25+.75*k+u*.06),0,0,0,1,1,.95,.95,.95,cl((1-u)*2.2),1)}else if(e.img)still(e.img,e.x,e.y,e.w,e.h,e.rot,rise(e.t,e.l),1,e.flip);else{if(e.fol){e.x=e.fol.x+e.dx;e.y=GY-e.fol.y-e.dy}drawV(e.m,e.x,e.y,e.w,e.h,e.rot,u,e.pal,e.m?e.a:e.a*cl(Math.min(e.t/5,(e.l-e.t)/9)),e.sd,e.t/60)}}}
+// the wave of fire that curls over whoever stands in front (only for red fire: the blue one has its own look)
+const fireWave=(f,x,H,l=30)=>pal0(f)==PAL.fire?vfx('wave',x,GY+36,H*.94,H,l,PAL.fire,{img:'wave',grow:1,flip:f.face>0}):0;
+// a bolt frozen in glass, its foot at x
+const glassBolt=(x,H,pal,l=13)=>{const q=Math.random()<.5;vfx('volt',x+(q?1:-1)*H*.41,GY+30,H*1.377,H,l,pal,{img:'volt',grow:1,flip:q})};
 // a rush of flame behind something fast
 const jet=(x,y,f,L,H,pal,l=14,o)=>vfx('jet',x-f*L*.18,y,f*L,H,l,pal,o);
 // the small particle pictures come from the same films
@@ -35,6 +39,6 @@ function filmCells(x,at,IM){const cv=document.createElement('canvas');cv.width=c
  for(let i=0;i<4;i++){at(SMOKE+i,()=>x.drawImage(grab('boom',14+i,(F,S,D)=>[D>.02?cl(S/D*1.05):0,cl(D*1.35)]),-126,-126));at(FLAME+i,()=>x.drawImage(grab('fire',i*6,F=>[1,cl(F*1.3-.04)]),-126,-126))}
  for(const[n,c]of[['iceP',16],['rockP',24]]){const im=IM[SHT[n].src],w=im.width/4,h=im.height/2;for(let i=0;i<8;i++)at(c+i,()=>x.drawImage(im,(i%4)*w,(i>>2)*h,w,h,-126,-126,252,252))}}
 const FILM={boom:[5,4,0],fire:[8,3,1],nado:[8,3,1],wals:[8,3,1],dust:[6,4,0],hit:[6,4,0]};
-function buildFilm(IM){for(const n in FILM){const[c,r,loop]=FILM[n];SHT[n]={t:tex(IM['v_'+n],{raw:1}),c,r,n:c*r,loop,src:'v_'+n}}for(const n of['ice1','ice2','rock1','rock2','iceF','rockF','hole','slash'])SHT[n]={t:tex(IM['v_'+n])};for(const n of['iceP','rockP'])SHT[n]={src:'v_'+n}}
+function buildFilm(IM){for(const n in FILM){const[c,r,loop]=FILM[n];SHT[n]={t:tex(IM['v_'+n],{raw:1}),c,r,n:c*r,loop,src:'v_'+n}}for(const n of['ice1','ice2','rock1','rock2','iceF','rockF','hole','slash','slam','wave','iceB','volt','hana','rockB'])SHT[n]={t:tex(IM['v_'+n])};for(const n of['iceP','rockP'])SHT[n]={src:'v_'+n}}
 // touch every picture and program once while loading, so the first hit of the first fight never waits
 function warm(){try{begin();for(const n in FILM)sheet(n,0,0,4,4,0,0,PAL.fire,1);for(const n in SHT)if(SHT[n].t&&!SHT[n].n)quad(SHT[n].t,0,0,4,4,0,0,0,1,1,1,1,1,1,0);cellQ(GLOW,0,0,4,4,0,1,1,1,1,1);for(const k in SP)if(SP[k].t)quad(SP[k].t,0,0,4,4,0,0,0,1,1,1,1,1,1,0);end();gl.finish()}catch(e){console.warn(e)}}

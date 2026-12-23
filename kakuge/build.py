@@ -5,7 +5,7 @@ import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
 IDS='kmaieorpyn'
-html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','nasu.js','run.js','meta.js','look.js','skin.js','loop.js','sp.js','ui.js'))
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','nasu.js','run.js','meta.js','look.js','skin.js','loop.js','net.js','sp.js','ui.js'))
 if args:
     D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
@@ -28,9 +28,8 @@ for f in sorted(os.listdir(A)):
 for k,v in packs.items():open(f'{R}/data/{k}.js','w',encoding='utf8').write(v)
 print({k:len(v)//1024 for k,v in packs.items()},'KB, all',sum(map(len,packs.values()))//1024)
 page=html.replace('/*FONTS*/',fonts)
-def phone(h):
-    o=h.replace('/*MB*/0','1',1).replace('initial-scale=1,user-scalable=no">','initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#07040f">',1).replace('<title>俺らの格ゲー（仮）</title>','<title>俺らの格ゲー（仮）スマホ版</title>',1)
-    assert o!=h;return o
+# the page looks at the device itself (MB in gfx.js), so both files are the same game under two names
+phone=lambda h:h.replace('<title>俺らの格ゲー（仮）</title>','<title>俺らの格ゲー（仮）スマホ版</title>',1)
 def emit(name,packed):
     h=page.replace('<!--DATA-->',packed);h=h.replace('/*CODE*/',code)
     for f,o in((name+'.html' if name!='index' else 'index.html',h),({'index':'sp.html','one':'one_sp.html'}[name],phone(h))):open(R+'/'+f,'w',encoding='utf8').write(o);print(f,len(o)//1024,'KB')
