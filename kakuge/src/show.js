@@ -23,7 +23,7 @@ function shStep(f){const s=SHW(),q=shF(f),fin=!!G.fin,o=f.op,g=GR*.92;q.r0=q.r;q
  const slow=G.slow>0||G.slowE>0&&f.side==1;if(q.cx!=f.x||q.cy!=f.y){q.cx=f.x;q.cy=f.y;q.n=0}else q.n++;
  if(q.x==null||!slow||Math.abs(q.x-f.x)>160||Math.abs(q.y-f.y)>160){q.x=f.x;q.y=f.y}else{const k=1/Math.max(1,3-q.n);q.x+=(f.x-q.x)*k;q.y+=(f.y-q.y)*k}
  if(f.st!=q.st){const w=q.st;q.st=f.st;if(f.st=='intro'){q.r=q.r0=q.h=q.h0=q.hv=q.s=q.sv=0;q.tr=[];q.tier=0}
-  if(f.st=='down'&&w=='launch'&&!fin){if(q.tier>1)shLand(f,q);if(f.c.sh&&f.sk){const r=q.r*f.face,c=Math.cos(r),z=Math.sin(r),k=f.sk;for(let i=0;i<14;i+=2){const x=k[i],y=k[i+1]-.45;k[i]=x*c+y*z;k[i+1]=Math.max(.02,-x*z+y*c+.16)}}q.r=q.r0=0}if(f.st=='win'){q.hv=15;q.wn=3}}
+  if(f.st=='down'&&w=='launch'&&!fin){if(q.tier>1)shLand(f,q);if(f.c.sh&&f.sk&&!f.c.sh.po){const r=q.r*f.face,c=Math.cos(r),z=Math.sin(r),k=f.sk;for(let i=0;i<14;i+=2){const x=k[i],y=k[i+1]-.45;k[i]=x*c+y*z;k[i+1]=Math.max(.02,-x*z+y*c+.16)}}q.r=q.r0=0}if(f.st=='win'){q.hv=15;q.wn=3}}
  const step=G.t!=q.gt;q.gt=G.t;
  if(step){
   // in the air the body turns, and always comes down on its back
