@@ -88,11 +88,13 @@ hHitPj=(old=>(p,a,d)=>{old(p,a,d);if(p.kind=='iwa'){shards(p.x,GY-p.y,10,[.44,.3
 hDraw=(old=>p=>{if(p.kind!='iwa')return old(p);const y=GY-p.y,s=sgn(p.vx)||1;cellQ(GLOW,p.x,GY+4,150,26,0,0,0,0,.6*cl(1-p.y/900,.2,1),0);cellQ(24+(p.n||0)%8,p.x,y,150,150,s*(p.t+AL)*.24,1.3,1.2,1.12,1,0)})(hDraw);
 // ---- what each is good at: a harder skull when it lands, and whoever stands behind you
 hMulJ=(a,d)=>{let m=1;if(a.ch=='J'&&a.st=='atk'&&/^J(71|72|22|63|64)$/.test(a.pose))m*=1+.25*AB.has(a,'J1');if(a.ch=='Q'&&d.st!='launch'&&sgn(a.x-d.x)==-d.face&&Math.abs(a.x-d.x)>12&&!a.cg){m*=1.25+.2*AB.has(a,'Q1');if(G.tick-(a.bhT??-99)>50)UI.say('うしろや!','just',42,a.side);a.bhT=G.tick}return m};
-hStep=(old=>f=>{if(f.sc0&&!(f.st=='atk'&&f.mv=='su2')){f.sc=f.sc0;f.sc0=0}old(f)})(hStep);
+hStep=(old=>f=>{if(f.cg&&(f.st!='atk'||f.t<2))f.cg=0;if(f.sc0&&!(f.st=='atk'&&f.mv=='su2')){f.sc=f.sc0;f.sc0=0}old(f)})(hStep);
 // ---- the last blow of the match
+// the picture of somebody flying is not the same number for everybody
+const flyK=d=>POS[d.ch]&&POS[d.ch].st.fly||'32';
 hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,s=a.face,mid=(a.x+d.x)/2;if(c!='J'&&c!='Q')return old(t,a,d,pal);F.cam=t<14?[mid,GY-300,1.35]:F.cam;
  const say=()=>{F.cam=[a.x,GY-(c=='Q'?300:400),1.2];a.fp='31';UI.talk(a,CH[c].line)},fall=(g=1.2)=>{d.vy-=g;d.y=Math.max(0,d.y+d.vy);if(d.y<=0){d.rot=0;d.st='down';sfx('land',1);dust(d.x,9);shake(10);return 1}};
- if(t==1){d.st='hurt';d.y=0;d.rot=0;a.fp='00';F.dn=0}if(!d.gone)d.pose=d.ch+(F.dn?'33':F.up?'45':'32');
+ if(t==1){d.st='hurt';d.y=0;d.rot=0;a.fp='00';F.dn=0}if(!d.gone)d.pose=d.ch+(F.dn?'33':F.up?flyK(d):'32');
  if(c=='J'){if(t==14){UI.name('ヘディング三連発',a);a.fp='71';sfx('grav',.8,1.4)}if(t>14&&t<170)G.dark=mix(G.dark,.42,.07);
   // three times up, and the last one is a shot at goal
   const hit=(p,vy,z)=>{const y=F.up?d.y+60:470;a.fp=p;gon(d.x,GY-y,z);sfx('hitH',1);impact(d.x,GY-y,3,pal[0],.12);shake(18*z);d.st='launch';F.up=1;d.vy=vy;d.y=Math.max(d.y,420)};

@@ -7,7 +7,7 @@ class Clash{
   const h=f=>f.st=='atk'&&f.m&&!f.touch&&f.gr&&!f.m.sp&&!f.m.thr&&f.m.h&&!f.gone&&f.hp>0&&!(f.tst>0)&&f.m.h[0],p=h(a),q=h(b);if(!p||!q||a.face==b.face)return false;
   const da=p.a-a.t,db=q.a-b.t;if(Math.min(da,db)>2||Math.min(da,db)<0||Math.abs(da-db)>this.WIN)return false;const id=a.mvId+'/'+b.mvId;if(G.tzk===id)return false;
   if(!over(hitbox(a,EXT(a,p)),hitbox(b,EXT(b,q))))return false;G.tzk=id;if(grnd(0,1)>=this.P)return false;this.begin(p,q);return true}
- begin(p,q){const[a,b]=G.f,r=(f,h)=>{f.t=h.a;f.vx=f.vy=0;f.y=0;poseOf(f);const l=limb(f,h);return cl(l?Math.abs(l[0]):200,120,320)},g=cl(Math.max(r(a,p)+r(b,q)-36,(a.c.w+b.c.w)*1.15+130),300,820),x=cl((a.x+b.x)/2,-STG+g/2+90,STG-g/2-90);
+ begin(p,q){const[a,b]=G.f,r=(f,h)=>{f.t=h.a;f.vx=f.vy=0;f.y=0;poseOf(f);const l=limb(f,h);return cl(l&&l[0]?Math.abs(l[0]):200,120,320)},g=cl(Math.max(r(a,p)+r(b,q)-36,(a.c.w+b.c.w)*1.15+130),300,820),x=cl((a.x+b.x)/2,-STG+g/2+90,STG-g/2-90);
   G.tz={t:0,n:[0,0],v:.5,s:.5,k:[0,0],w:[0,0],x,g,cp:[this.pace(a),this.pace(b)],y:400};G.stop=0;G.slow=0;G.pj=[];this.place();for(const f of G.f)f.buf={a:0,k:0,g:0,s:0,q:0,u:0};
   const y=GY-G.tz.y;sfx('parry',1,.8);sfx('hitH',1,1.2);sfx('cut',.8);rgbF([1,.97,.9],.8);G.shk=Math.max(G.shk,26);impact(x,y,4,[1,.95,.8],.14);sparks(x,y,0,120,1.4,PAL.hit);for(let i=0;i<5;i++)bolt(x,y,x+rnd(-420,420),y+rnd(-320,320),PAL.grd,.9);this.open()}
  // ---- the machine's thumb: its own speed, never quite even, a spurt now and then, tired at the end
@@ -28,7 +28,7 @@ class Clash{
   rgbF([1,1,1],1);impact(x,y,6,[1,1,1],.2);sparks(x,y,dir,190,1.8,PAL.hit);ring(x,y,620,PAL.gold,26,2);for(let i=0;i<6;i++)bolt(x,y,x+rnd(-520,520),y+rnd(-420,300),PAL.gold,1);smoke(x,y,10,120);sfx('ko',.9,1.1);sfx('hitH',1,.8);sfx('explode',.8);this.clang(1.3,.6,0);
   if(d.hp<=0&&!AB.revive(d)){d.hp=0;G.stop=26;ko(a,d,dir);d.vx=dir*34}else{d.hp=Math.max(1,d.hp);d.face=-dir;d.y=2;d.vy=17;d.vx=dir*cl((STG-dir*d.x)*.058,46,92);d.set('launch');d.bounce=1;d.inv=70}
   G.shk=Math.max(G.shk,48);G.gst=G.tick;G.stop=Math.max(G.stop,9)}
- cam(){const z=G.tz,u=cl(z.t/16);const b=cl(1.5*620/Math.max(620,z.g*1.15,...G.f.map(f=>(f.c.H||560)*(f.sc||1))),.95,1.5);return[z.cx,GY-(b>1.35?385:540/b-175),b+.12*cl(z.t/(this.IN+this.LEN)),u<1?.24:.14]}
+ cam(){const z=G.tz,u=cl(z.t/16);const b=cl(1.5*620/Math.max(620,z.g*1.15,...G.f.map(f=>(f.c.H||f.c.sh&&f.c.sh.H||560)*(f.sc||1))),.95,1.5);return[z.cx,GY-(b>1.35?385:540/b-175),b+.12*cl(z.t/(this.IN+this.LEN)),u<1?.24:.14]}
  me(){return NET.on?NET.me:G.f[1].ctl=='p'||typeof twoP!='undefined'&&twoP?-1:0}
  // ---- steel: a few uneven partials that ring out, over a scrape of noise
  clang(v,p,pan){const c=SND.ctx;if(!c||c.state!='running'||G&&G.mode=='sim')return;const t=c.currentTime,o=c.createGain();let e=o;if(c.createStereoPanner){e=c.createStereoPanner();e.pan.value=pan;o.connect(e)}e.connect(SND.gs);o.gain.value=.16*v;

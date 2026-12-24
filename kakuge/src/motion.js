@@ -22,7 +22,7 @@ function brake(f,p=1){const d=sgn(f.vx)||f.face,n=Math.max(1,Math.round(3*p*Q.pa
 function moHit(a,d,h){moSet(d,'hit',h.k=='h'&&h.up?MO.hitUp:MO.hit[h.k]||MO.hit.m,1,1);if(h.k=='h'&&a.st=='atk'&&!a.im?.hold)moSet(a,'reach',MO.reach,1,1);else if(a.im&&a.im.n=='reach')a.im.t=0}
 // the limb that strikes: its true position comes from the joints, for people and for shadows
 const LIMB={};
-function limb(f,h){const q=(f.m.p.filter(p=>p[0]<=h.a).pop()||f.m.p[0])[1];if(f.c.sh){const k=f.sk;if(!k)return null;const o=[6,8,10,12].filter(i=>i<10||k[i+1]>.12).sort((a,b)=>k[b]-k[a])[0];const H=f.c.H*(f.sc||1);return[k[o]*H,k[o+1]*H,o<10?.72*H:.45*H]}
+function limb(f,h){const q=(f.m.p.filter(p=>p[0]<=h.a).pop()||f.m.p[0])[1];if(f.c.sh){const k=f.sk;if(!k)return null;const o=[6,8,10,12].filter(i=>i<10||k[i+1]>.12).sort((a,b)=>k[b]-k[a])[0];const H=(f.c.H||f.c.sh.H||560)*(f.sc||1);return[k[o]*H,k[o+1]*H,o<10?.72*H:.45*H]}
  const id=f.ch+q,J0=RIG.j[id];if(!J0)return null;let j=LIMB[id];if(j==null){if(/^J(22|63|64|71|72)$/.test(id))j=LIMB[id]=0;else{const kick=KICKP.test(id);j=LIMB[id]=(kick?[10,13]:[4,7]).sort((a,b)=>q=='22'||id=='k54'||id=='e55'?J0[b*2+1]-J0[a*2+1]:J0[b*2]-J0[a*2])[0]}}
  const J=f.rs&&f.rs.k==f.pose&&f.rs.s||RIG.j[f.pose];return J&&[J[j*2],J[j*2+1],j>7?f.c.h*.5:f.c.h*.74]}
 // once per step, also while the hit freezes
