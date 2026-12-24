@@ -1,5 +1,7 @@
 // ---------- a friend's shadow. how somebody plays (not how well) is counted while they play: near, middle and far, what they do how often.
 // it travels as 37 letters with their score on the board, and whoever presses the name fights a fighter with those habits. nothing else about the person is in it
+// practice only: the guard came a moment after the blow. in time or not is told in words, or nobody ever learns the timing
+const LATE={g:0,see(){if(!G||!G.opt.free||G.phase!='fight')return;const f=G.f[0],g=f.inp&&f.inp.g?1:0;if(g&&!this.g&&f.st=='hurt'&&f.t<=12)UI.say('遅い! もうちょい早く','ctr',50,0);this.g=g}};
 const GH={w:null,m:-1,st:'',id:-1,
  get c(){const d=store.d;return d.gh&&d.gh.length==38?d.gh:d.gh=Array(38).fill(0)},
  band:d=>d<300?0:d<680?1:2,

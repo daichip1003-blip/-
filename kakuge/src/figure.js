@@ -23,7 +23,7 @@ const HEFT=(()=>{let nz;const last={};
   bnc:(c,t,v,p,r)=>{hard(c,t,[610*r,1015*r,1690*r,2540*r],.22,.17*v,p);crack(c,t,2100*r,1.4,.05,.5*v,p);low(c,t,130*r,45,.22,.75*v,p)},
   parry:(c,t,v,p,r)=>{hard(c,t,[1480*r,2230*r,3345*r,4470*r],.62,.15*v,p,'sine');hard(c,t+.045,[2960*r,4450*r],.42,.08*v,p,'sine');crack(c,t,5200,1.2,.045,.55*v,p);low(c,t,120*r,48,.20,.55*v,p)},
   ko:(c,t,v,p,r)=>{low(c,t,130*r,34,.55,.9*v,p);crack(c,t,700,.6,.16,.6*v,p)}};
- return(n,v,p,pan)=>{const c=SND.ctx,f=K[n];if(!f||!c||c.state!='running'||!SND.gs)return;const t=c.currentTime;if(t-(last[n]||-1)<.045)return;last[n]=t;f(c,t,Math.min(1,v),pan,cl(p,.6,1.6)*rnd(.95,1.05))}})();
+ return(n,v,p,pan)=>{const c=SND.ctx,f=K[n];if(!f||!c||c.state!='running'||!SND.gs)return;const t=c.currentTime;if(t>=(last[n]||-1)&&t-(last[n]||-1)<.045)return;last[n]=t;f(c,t,Math.min(1,v),pan,cl(p,.6,1.6)*rnd(.95,1.05))}})();
 const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);return old.call(this,n,v,/^(hit|sw|land|guard|ko|cut|throw|dash|quake|explode)/.test(n)?p*rnd(.95,1.05):p,pan)})(SND.play);};
 // ---------- the fisher with a fish: legs, then the upper half riding on them, then the fish, then the fingers around it
 sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shPose(f,d);const F=f&&!d.shd&&!d.refl&&!d.gho&&k==f.pose&&fshOut(f),R=m&&m.ph?f&&k==f.pose?ride(f):[m.ox,m.up]:0,up=()=>{old(k,d);if(m&&m.ph)old('WU',{...d,ox:R[0],oy:R[1]})};

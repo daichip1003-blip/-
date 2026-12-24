@@ -1,7 +1,7 @@
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=25;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=26;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='';
@@ -75,8 +75,8 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
   const over=async r=>{say(`「${r.n}」が見つかった! 入ってる…`);u.o.textContent='VS';const w=await this.walk(r.c,tok,12e3);if(w===1||w===0)return 1;bad.set(r.c,performance.now());return 0};
   u.o.textContent=num||'・・・・';say(q?'相手をさがしてる…':'つないでる…');LOBBY.up();const up=WEB.up(num);
   if(q){const t0=performance.now();await up;if(!L())return;for(;;){const r=free(WEB.code);if(r){if(await over(r))return;break}if(free())break;const n=performance.now();if(LOBBY.ok&&n-Math.max(LOBBY.ok,t0-600)>1300||n-t0>3500||!LOBBY.can())break;await wait(80);if(!L())return}}
-  let P=await up,miss=0;for(;;){if(!L())return;if(!P){P=await WEB.up(num);if(!L())return}if(P=='busy'){say('友達が見つかった! 入ってる…');const w=await this.walk(num,tok,5000);if(w===1||w===0)return;if(/版|満員/.test(w)){SND.play('back',.9);say(w);return}P=null;if(++miss>6){say(w);return}await wait(300);continue}if(!P){say(this.cant);return}miss=0;
-   const code=WEB.code;this.open(mixRooms([WEB.mk(1)]),0);this.wt=1;u.o.textContent=num||'待機中';say(q?'相手を待ってる。友達も「すぐ対戦」を押したら始まる':'友達も同じ数字を打ったら始まる');SND.play('ok',.9);u.k.innerHTML='';this.invite(u,code);LOBBY.say(code,q);let dead=0;
+  let P=await up,miss=0;for(;;){if(!L())return;if(!P){P=await WEB.up(num);if(!L())return}if(P=='busy'){say('友達が見つかった! 入ってる…');const w=await this.walk(num,tok,5000);if(w===1||w===0)return;if(/版|満員/.test(w)){this.wpEnd(1);SND.play('back',.9);say(w);return}P=null;if(++miss>6){this.wpEnd(1);say(w);return}await wait(300);continue}if(!P){this.wpEnd(1);say(this.cant);return}miss=0;
+   const code=WEB.code;this.open(mixRooms([WEB.mk(1)]),0);this.wt=1;u.o.textContent=num||'待機中';say(q?'相手を待ってる。友達も「すぐ対戦」を押したら始まる':'友達も同じ数字を打ったら始まる');SND.play('ok',.9);u.k.innerHTML='';this.invite(u,code);this.wpBtn(u);LOBBY.say(code,q);let dead=0;
    for(;;){await wait(120);if(!L())return LOBBY.hush();if(this.op)return LOBBY.off();const r=q&&free(code);if(r){LOBBY.hush();this.close();if(await over(r))return;break}
     if(WEB.live()||document.hidden)dead=0;else if((dead=dead||performance.now())&&performance.now()-dead>3000){LOBBY.hush();this.close();WEB.P&&WEB.P.destroy();P=null;say('つなぎ直してる…');break}}}},
  // into a room whose number is known. 1 = in, 0 = called off, else the reason in words
@@ -89,7 +89,7 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
   for(let n=0;n<8;n++){const code=String(1000+Math.random()*9000|0),r=await this.join(code,tok);if(r===0)return;if(!r){u.n.textContent=this.cant;return}
    // someone may already be using this number
    this.open(r,0);await wait(1300);if(this.tok!=tok)return;const mine=this.mine();if(r.peers().some(p=>p.peer!=mine&&p.presence.k=='h'&&(p.peer<mine||p.presence.w))){this.close();continue}
-   u.o.textContent=code;u.n.textContent='このコードを友達に送って。入ってきたら、すぐ始まる'+(this.half?'（今は、同じリンクの友達だけ入れる）':'');SND.play('ok',.9);this.wt=1;this.read();return}u.n.textContent='へやを作れなかった。もう1回ためして'},
+   u.o.textContent=code;u.n.textContent='このコードを友達に送って。入ってきたら、すぐ始まる'+(this.half?'（今は、同じリンクの友達だけ入れる）':'');SND.play('ok',.9);this.wt=1;this.wpBtn(u);this.read();return}u.n.textContent='へやを作れなかった。もう1回ためして'},
  // a link that opens the game and walks straight into this room
  invite(u,code){const l=location.href.split('#')[0]+'#'+code,b=document.createElement('button');b.className='ok inv';b.textContent='友達にリンクを送る';b.onclick=async()=>{try{if(navigator.share&&touch){await navigator.share({title:'俺格',text:'俺格で対戦しよ。押すだけで入れる',url:l});return}}catch(e){if(e&&e.name=='AbortError')return}try{await navigator.clipboard.writeText(l);b.textContent='リンクをコピーした!'}catch(e){u.n.textContent=l}};u.k.append(b)},
  enter(pre){let v='',busy=0;const go=async()=>{if(busy||v.length<4)return;busy=1;const tok=this.tok={};if(OUT)return this.stay(v);u.n.textContent='さがしてる…';const r=await this.join(v,tok);if(r===0)return;if(!r){busy=0;u.n.textContent=this.cant;return}this.open(r,1);const t0=performance.now();let why='';while(performance.now()-t0<9000){await wait(150);if(this.tok!=tok||this.op)return;const h=r.peers().find(p=>p.peer!=this.mine()&&p.presence.k=='h');if(h&&h.presence.v!==NVER){why='ゲームの版がちがう。ふたりとも開き直して';break}if(h&&h.presence.w&&h.presence.w!=this.mine()){why='そのへやは、もう満員';break}}
@@ -122,8 +122,13 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
    if(I(s.g,-99,99)&&n-this.gT>1600){this.gT=n;if(s.g<1&&this.D<18)this.D++;else if(s.g>4&&this.D>3)this.D=Math.max(3,this.D-(s.g>8?3:1))}
    if(scr=='res'){if(s.ag===c.i&&this.ag===c.i&&!this.me)this.start(1);this.say()}
    if(s.sl===c.i&&this.sl!==c.i&&this.end){toast('相手がキャラ選択にもどった');this.resel()}}},
+ // ---- nobody likes to wait with empty hands: practise until somebody comes. the room stays open behind it
+ wpBtn(u){if(this.wp)return this.note('相手を待ってる…');const b=document.createElement('button');b.className='ok inv wp';b.textContent='待ってる間に練習';b.onclick=()=>this.wpGo(b);u.k.append(b)},
+ async wpGo(b){const tok=this.tok,c=store.d.lc&&(store.d.lc!='n'||unlocked)?store.d.lc:'k';SND.play('ok',.9);b.textContent='じゅんび中…';try{await loadCh([c,'z']);await Promise.race([prepStage(null),wait(4000)])}catch(e){b.textContent='待ってる間に練習';return}if(this.tok!==tok||this.op||scr!='cod')return;b.textContent='待ってる間に練習';this.wp=1;twoP=false;GH.w=null;SL={mode:'free',who:0,p:[c,'z'],cur:c,cmd:0};const o=LASTO={p:[c,'z'],ctl:['p','dummy'],need:9,free:true,alt:c=='k'?+store.d.col||0:0,lv:AI[store.d.lv],mode:'free'};foe(o);launch(o,true);this.note('相手を待ってる…')},
+ // back: 1 = to the waiting screen, else the caller shows the next one
+ wpEnd(back){if(!this.wp)return;this.wp=0;this.note('');for(const k in TP)TP[k]=0;tap[0]={};G=null;uiT=[];SAY.off();$('#lst').classList.remove('on');document.body.classList.remove('les');document.querySelectorAll('.cmb').forEach(e=>e.classList.remove('on'));if(back){show('cod');SND.music('menu',.3)}},
  // ---- choosing
- met(){this.wt=0;SND.play('just',.9);toast('相手が入ってきた!',1);this.pick()},
+ met(){this.wt=0;this.wpEnd();SND.play('just',.9);toast('相手が入ってきた!',1);this.pick()},
  pick(){this.pk=this.opk=null;this.raw=null;this.end=0;this.play=0;this.sl=0;this.key=null;this.send({pk:null});twoP=false;select('net');this.say()},
  lock(c){if(c=='n'&&this.opk=='n'){SND.play('back',.8);document.querySelector('#inf p').textContent='なすびボーイは、この世にひとりだけ。';return}this.pk=c;SL.lock=1;SND.play('ok',.9);SAY.pic(c,$('#art'),-1,'pk',1300);if(c!='n'){store.d.lc=c;store.save()}this.send({pk:c});this.say();loadCh([c]).catch(()=>{});this.raw=null;this.read()},
  unpick(t){if(!this.pk||scr!='sel')return;this.pk=null;SL.lock=0;this.send({pk:null});if(t)document.querySelector('#inf p').textContent=t;this.say()},
@@ -155,9 +160,9 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
  done(){this.play=0;this.end=1;this.note('');this.raw=null},
  again(h){this.ag=this.cur.i;this.send({ag:this.cur.i,hc:h?1:0});this.say();this.raw=null;this.read()},
  resel(){this.sl=this.cur.i;this.send({sl:this.cur.i});const s=this.sl;this.pick();this.sl=0;this.send({sl:s})},
- pmenu(){for(const k in TP)TP[k]=0;show('mnu');HD('#mnu','たたかいは続いてる!','ONLINE');const b=()=>show(null);SKIN.el(G.f[this.me].ch);menu('#mnu',[{t:'つづける',f:b},{t:'操作を見る',f:()=>how(()=>this.play?this.pmenu():0)},{t:'対戦をやめる',f:title}],{back:b});$('#side').innerHTML=`<div class="sec">通信<em>NETWORK</em></div><ul><li>ボタンのおくれ<b>約 ${Math.round(this.D*16.67)} ミリ秒</b></li><li>片道の通信<b>約 ${Math.round(this.lag())} ミリ秒</b></li></ul>`},
+ pmenu(){for(const k in TP)TP[k]=0;if(this.wp){this.note('');show('mnu');HD('#mnu','相手を待ってる','WAITING');SKIN.el(G.f[0].ch);const b=()=>{show(null);this.note('相手を待ってる…');$('#lst').classList.add('on')};menu('#mnu',[{t:'練習をつづける',f:b},{t:'相手の動き',s:()=>['立ってるだけ','ガードする','ジャンプする','たたかう'][store.d.dmy|0],f:()=>{store.d.dmy=((store.d.dmy|0)+1)%4;store.save();SND.play('ok',.6);this.pmenu()}},{t:'待つ画面にもどる',f:()=>this.wpEnd(1)},{t:'待つのをやめる',f:title}],{back:b});$('#side').innerHTML='';return}show('mnu');HD('#mnu','たたかいは続いてる!','ONLINE');const b=()=>show(null);SKIN.el(G.f[this.me].ch);menu('#mnu',[{t:'つづける',f:b},{t:'操作を見る',f:()=>how(()=>this.play?this.pmenu():0)},{t:'対戦をやめる',f:title}],{back:b});$('#side').innerHTML=`<div class="sec">通信<em>NETWORK</em></div><ul><li>ボタンのおくれ<b>約 ${Math.round(this.D*16.67)} ミリ秒</b></li><li>片道の通信<b>約 ${Math.round(this.lag())} ミリ秒</b></li></ul>`},
  close(){clearInterval(this.tm);this.un&&this.un();this.un=null;const r=this.room;this.room=null;this.on=this.play=this.end=0;this.op=null;this.raw=null;GSEED=0;this.note('');if(r)try{Promise.resolve(r.leave()).catch(()=>{})}catch(e){}},
- quit(){this.num='';this.tok=null;this.key=null;LOBBY.hush();if(!this.on)return;if(this.op)this.send({by:1});const r=this.room;if(this.op){const s={...this.st};for(const w of[90,190,290])setTimeout(()=>{s.p+=w;try{r.presence({...s})}catch(e){}},w)}this.room=null;this.close();if(r)setTimeout(()=>{try{Promise.resolve(r.leave()).catch(()=>{})}catch(e){}},400)},
+ quit(){if(this.wp){this.wp=0;this.note('');$('#lst').classList.remove('on');document.body.classList.remove('les')}this.num='';this.tok=null;this.key=null;LOBBY.hush();if(!this.on)return;if(this.op)this.send({by:1});const r=this.room;if(this.op){const s={...this.st};for(const w of[90,190,290])setTimeout(()=>{s.p+=w;try{r.presence({...s})}catch(e){}},w)}this.room=null;this.close();if(r)setTimeout(()=>{try{Promise.resolve(r.leave()).catch(()=>{})}catch(e){}},400)},
  lost(t){if(!this.on)return;const n=!this.cur&&this.op&&this.num;this.tok=null;this.close();
   // still choosing, and we met by a number: wait there again, the friend is most likely coming back through another door
   if(n){toast(t+'。もう1回待ってる');this.stay(n);return}title();toast(t)}};

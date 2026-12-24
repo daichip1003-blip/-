@@ -277,3 +277,9 @@ body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi:last-child{min
 .sp #inf p{font-size:30px}.sp #inf .st.ty{font-size:28px}.sp #inf .st.ty span{font-size:27px}.sp #inf .st{font-size:29px}.sp #inf li b{font-size:28px}.sp #clr{font-size:29px}
 .sp #crd button.mi small{font-size:29px}.sp .card:not(.sm):not(.s4) p{font-size:30px}
 .sp #inf .st.ty span{margin-right:16px;width:auto}.sp #inf .st{font-size:28px}.sp #crd button.mi:has(small){padding-left:58px}
+#cod .keys .wp{color:#fff;background:linear-gradient(#4b5060,#2a2d38);box-shadow:0 8px 0 #111318;height:104px}#cod.wt .keys:has(.wp) .inv:not(.wp){height:118px}#cod.wt .keys:has(.wp){top:750px}
+.rnu{position:absolute;inset:0 -600px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#0000,#000d 34%,#000d 66%,#0000);z-index:30;animation:rnu 2.3s both}.rnu b{font:900 190px NJ;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 0 #000,8px 10px 0 #b3121d}.rnu p{margin:0;font:900 44px NJ;color:#ffd21e}@keyframes rnu{0%{opacity:0;transform:scale(1.25)}9%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0}}
+
+#cod .scl{position:absolute;left:640px;right:60px;top:44px;text-align:right;font-size:28px;line-height:1.35;color:#fffa}#cod .scl b{color:var(--y);font-size:34px}
+#cod:is(.num,.wt,.nk) .scl{display:none}
+body.fgt #toast{top:236px}body.fgt #toast.on{animation:tsg 2.6s}@keyframes tsg{0%{opacity:0;transform:translate(-50%,-30px)}8%,88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-30px)}}
