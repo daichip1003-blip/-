@@ -1,0 +1,1 @@
+{"name": "俺格", "short_name": "俺格", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#0e0e0c", "theme_color": "#0e0e0c", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

@@ -33,6 +33,4 @@ function secret(){show('cod');document.querySelector('#cod').classList.remove('n
 let bzT=0;const buzz=n=>{const t=performance.now();if(t-bzT<(n<30?160:0))return;bzT=t;if(MB&&pcfg().vb&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};let bz=[0,0];
 function feel(){if(!MB||!G)return;const m=NET.on?NET.me:0,a=G.f[m],b=G.f[1-m];if(bz[0]>a.hp+5)buzz(28);else if(bz[1]>b.hp+18)buzz(b.hp<=0?70:12);bz=[a.hp,b.hp]}
 if(MB){document.body.classList.add('sp');for(const t of['contextmenu','gesturestart','dblclick','selectstart'])addEventListener(t,e=>e.preventDefault(),{passive:false});
- // Android: whole screen and sideways on the first tap; iPhone simply ignores it
- let fs=0;addEventListener('click',()=>{const n=performance.now();if(document.fullscreenElement||fs&&(scr=='game'||n-fs<15000))return;fs=n;const r=document.documentElement;try{r.requestFullscreen&&r.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}});
  let wl;const wake=()=>{try{navigator.wakeLock&&!document.hidden&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{})}catch(e){}};addEventListener('click',wake,{once:true});document.addEventListener('visibilitychange',()=>wl&&wake())}

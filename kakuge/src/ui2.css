@@ -115,7 +115,7 @@
 .sp .sty{top:258px;font-size:62px}.sp .p0 .sty{left:262px}.sp .p1 .sty{left:222px}
 .sp .say{top:196px;font-size:46px}.sp .p0 .say{right:auto;left:80px}.sp .p1 .say{left:auto;right:30px}
 .sp .p1 .mvn{top:256px;right:30px;font-size:36px}
-.sp .cmb{top:316px}.sp .sty{top:300px}.sp .p0 .sty{left:272px}.sp .p1 .sty{left:232px}.sp .say{top:190px}.sp .nm{font-size:27px}
+.sp .cmb{top:328px}.sp .sty{top:300px}.sp .p0 .sty{left:272px}.sp .p1 .sty{left:232px}.sp .say{top:190px}.sp .nm{font-size:27px}
 .sp #fs{top:184px;height:70px;width:700px;margin-left:-350px}.sp #fs b{font-size:42px;line-height:64px}.sp #fs p{font-size:32px;line-height:64px;right:46px}.sp #fs:before{width:96px;font-size:66px;line-height:66px}.sp #fs b{left:114px}
 .sp .gg{width:min(560px,calc(470px + var(--x)*.6))}.sp #fs{width:660px;margin-left:-330px}
 /* the way back is easy to hit: the finger's area is larger than the word */
@@ -124,7 +124,7 @@
 #root{--rg:url(/*u_ring*/)}
 /* cast letters, digits and parts, made from the pictures in assets/ui. the words stay as text underneath, for readers */
 .wd{display:inline-block!important;color:#0000!important;text-shadow:none!important;background:center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;overflow:hidden;white-space:nowrap;line-height:0!important;font-size:0!important;filter:none!important;letter-spacing:0!important}.wd *{color:#0000!important}
-.wd.lgo{width:330px;height:156px;transform:none!important;background-image:url(/*w_logo*/)!important}.logo{top:14px!important}
+.wd.lgo{width:490px;height:187px;transform:none!important;background-image:url(/*w_logo*/)!important}.logo{top:14px!important}
 #big .wd.ko{width:1000px;height:332px;padding:0;transform:rotate(-4deg);background-image:url(/*w_ko*/)!important}#big .wd.fight{width:900px;height:237px;padding:0;transform:rotate(-4deg);background-image:url(/*w_fight*/)!important}
 #res .w .wd.win{width:430px;height:200px;padding:0;transform:none;background-image:url(/*w_win*/)!important}#res .w .wd.los{width:446px;height:200px;padding:0;transform:none;background-image:url(/*w_lose*/)!important}
 .cmb .wd.hit{width:158px;height:56px;margin-left:6px;transform:skewX(6deg);background-image:url(/*w_hit*/)!important}
