@@ -600,7 +600,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=bd1edc21':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=029b5736':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -2267,7 +2267,7 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
  rodTip=f=>f.pose=='W30'?onPic(f,'W30',.01,.01):f.pose=='W34'?onPic(f,'W34',.995,.305):f.pose=='W35'?onPic(f,'W35',.99,.01):f.pose=='W52'?onPic(f,'W52',.98,.02):null,
  line=(f,x,y,a=1)=>{const p=rodTip(f);if(!p)return;const n=8,sg=30;let q=p;for(let i=1;i<=n;i++){const u=i/n,r=[mix(p[0],x,u),mix(p[1],y,u)+sg*4*u*(1-u)];ray(...q,...r,3,[.92,.97,1],.85*a);q=r}};
  S('W',{
- s1:{name:'釣り',sp:1,p:[[0,'30'],[10,'34'],[26,'35'],[40,'52'],[60,'71']],T:66,fx(f,o,t,X,Y,F){if(t==1){f.hzx=null;f.fnx=null}if(t==9)sfx('swH',.9,1.3);if(t==11)f.hzx=cl(X+F*560,-STG-60,STG+60);if(t==19)splash(f.hzx,8,.7);if(t==33)sfx('move',1,1.6);
+ s1:{name:'釣り',sp:1,p:[[0,'30'],[10,'34'],[26,'35'],[40,'52'],[57,'71']],T:66,fx(f,o,t,X,Y,F){if(t==1){f.hzx=null;f.fnx=null}if(t==9)sfx('swH',.9,1.3);if(t==11)f.hzx=cl(X+F*560,-STG-60,STG+60);if(t==19)splash(f.hzx,8,.7);if(t==33)sfx('move',1,1.6);
    if(t==40){f.fnx=fshPick();const q=FSH[f.fnx];splash(f.hzx,14,f.fnx>3?1.5:1);sfx('swH',.8,1.1);if(f.fnx==5){sfx('quake',1,.9);sfx('explode',.7,.6);shake(34);rgbF([.7,.95,1],.35)}if(f.fnx==4)shake(12);UI.say(q[0]+(f.fnx==5?'!!!':f.fnx?'!':'…'),f.fnx>3?'ctr':'just',f.fnx==5?80:50,f.side)}
    if(t==57){f.fish={i:f.fnx,n:3+AB.has(f,'W1')};f.fnx=null;f.fa=2.6;sfx('throw',.8,1)}},
   dr(f,o,t,X,y,F){const x=f.hzx;if(x==null)return;if(t>18&&t<56)pond(x,250*cl((t-18)/6)*cl((56-t)/9),1,t);if(t>10&&t<41){const u=cl((t-10)/9),p=rodTip(f);if(p)line(f,mix(p[0],x,u),mix(p[1],GY,u)-170*4*u*(1-u)*.6)}
@@ -2275,10 +2275,10 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
  s2:{name:'竿しばき',sp:1,p:[[0,'30'],[11,'34'],[30,'35']],T:47,h:[HB(12,17,60,560,130,470,66,'h',{up:11,kb:20})],nw:1,fx(f,o,t,X,Y,F){if(t==10){f.vx=F*15;sfx('swH',1,1.5)}if(t==12&&!f.touch)G.later.push({t:1,f:()=>f.touch&&sfx('cut',.6,1.5)})}},
  s3:{name:'大あたり竿あげ',sp:1,p:[[0,'34'],[6,'52'],[30,'71']],T:47,h:[HB(7,16,-60,300,120,960,76,'h',{up:28,kb:3})],nw:1,fx(f,o,t,X,Y,F){if(t==5){f.vx=F*9;sfx('swH',1,1.1);puff(X,4);splash(X+F*150,10)}}},
  s5:{name:'前まわり',sp:1,p:[[0,'20'],[4,'63'],[22,'20'],[26,'13']],r:[[4,0],[21,1],[22,0]],T:44,nw:1,h:[HB(27,32,0,320,140,480,56,'h',{up:13,kb:18})],fx(f,o,t,X,Y,F){if(t==3){f.zx=F;f.inv=Math.max(f.inv,17);sfx('dash',.8,.9)}if(t>3&&t<22){f.thru=4;f.vx=f.zx*27;if(t%4==0)puff(X,1,.9)}if(t==22){f.vx=0;f.faceOp()}if(t==26)sfx('swH',.9,1)}},
- s4:{name:'もりづき落とし',sp:1,p:[[0,'64'],[9,'23']],T:99,h:[HB(10,60,-20,260,-70,330,70,'h',{up:12,kb:13})],fx(f,o,t,X){if(t<9){f.vx*=.8;f.vy=2.4}else{f.vx=f.face*19;f.vy=-28}if(t==9)sfx('swH',1,.9);if(t>9&&f.gr)land(f,20,()=>{puff(X,7,1.2);shake(12);sfx('quake',.4,1.3)})}},
+ s4:{name:'飛びこみキック',sp:1,p:[[0,'64'],[9,'23']],T:99,h:[HB(10,60,-20,260,-70,330,70,'h',{up:12,kb:13})],fx(f,o,t,X){if(t<9){f.vx*=.8;f.vy=2.4}else{f.vx=f.face*19;f.vy=-28}if(t==9)sfx('swH',1,.9);if(t>9&&f.gr)land(f,20,()=>{puff(X,7,1.2);shake(12);sfx('quake',.4,1.3)})}},
  su:{sp:1,T:128,p:[[0,'30'],[14,'34'],[34,'35'],[58,'52'],[104,'31']],nw:1,fx(f,o,t,X,Y,F,q){f.vx=0;if(t==1){f.inv=62;f.hzx=null;sfx('grav',.8,1.2)}if(t<60)G.dark=Math.max(G.dark,.45);if(t==13)sfx('swH',1,1);if(t==16)f.hzx=o.x;if(t>16&&t<46)f.hzx=mix(f.hzx,cl(o.x,-STG,STG),.3);if(t==22)splash(f.hzx,8,.8);if(t>30&&t<58&&t%6==0){shake(5+t*.12);sfx('quake',.35,1.2+t*.004,f.hzx);puff(f.hzx,3,1);splash(f.hzx,4,.8)}
-   if(t==59){const x=f.hzx;sfx('explode',1,.6,x);sfx('quake',1,.8,x);shake(50);rgbF(q[0],.4);splash(x,26,2.2);puff(x,16,2);G.crack={x,t:0};impact(x,GY-300,6,q[0],.16);if(s2ok(o)&&Math.abs(o.x-x)<270&&o.y<800){const g=s2gd(o);f.touch=2;hurt(f,o,{d:Math.round((g?95:255)*MK.W),k:'h',hs:32,bs:32,kb:5,up:31},o.x,GY-o.y-280,{sp:1,px:X,stop:18})}}if(t==101)splash(f.hzx,16,1.6)},
-   dr(f,o,t,X,y,F){const x=f.hzx;if(x==null)return;if(t<59&&t>20)pond(x,mix(240,620,ss(24,56,t)),1,t);if(t<59){const u=cl((t-16)/7),p=rodTip(f);if(p)line(f,mix(p[0],x,u),mix(p[1],GY,u));return}if(t>108)return;pond(x,620*cl((108-t)/8),1,t);whaleD(x,t<70?1.06*Math.sin(cl((t-58+AL)/11)*1.57):t<86?1.06-.03*Math.sin((t-70)*.2):1.06*(1-cl((t-86+AL)/16)**2),F)}},
+   if(t==59){const x=f.hzx;fxl(46,(e,u)=>{const v=e.t;whaleD(x,v<11?1.06*Math.sin(cl((v+1)/11)*1.57):v<27?1.06-.03*Math.sin((v-11)*.2):1.06*(1-cl((v-27)/17)**2),F)},{back:true});sfx('explode',1,.6,x);sfx('quake',1,.8,x);shake(50);rgbF(q[0],.4);splash(x,26,2.2);puff(x,16,2);G.crack={x,t:0};impact(x,GY-300,6,q[0],.16);if(s2ok(o)&&Math.abs(o.x-x)<270&&o.y<800){const g=s2gd(o);f.touch=2;hurt(f,o,{d:Math.round((g?95:255)*MK.W),k:'h',hs:32,bs:32,kb:5,up:31},o.x,GY-o.y-280,{sp:1,px:X,stop:18})}}if(t==101)splash(f.hzx,16,1.6)},
+   dr(f,o,t,X,y,F){const x=f.hzx;if(x==null)return;if(t<59&&t>20)pond(x,mix(240,620,ss(24,56,t)),1,t);if(t<59){const u=cl((t-16)/7),p=rodTip(f);if(p)line(f,mix(p[0],x,u),mix(p[1],GY,u));return}if(t>108)return;pond(x,620*cl((108-t)/8),1,t)}},
  bk:{name:'逃げ足キック',p:[[0,'62'],[8,'20'],[13,'13']],T:37,iv:[1,8],v:[[1,-20],[8,0],[11,16],[17,1]],h:[HB(13,18,0,320,180,520,58,'h',{up:12,kb:17})],sw:'swH',fx(f,o,t,X){if(t==1)puff(X,3)}},
  da:{name:'長靴タックル',p:[[0,'61'],[6,'23'],[22,'25']],T:33,v:[[1,28],[15,9],[20,0]],run:1,h:[HB(6,15,0,320,80,460,60,'h',{up:14,kb:18})],sw:'swH',fx(f,o,t,X){if(t<15&&t%3==0)puff(X,1,.9)}},
  ef:{name:'港のけんか',p:[[0,'11'],[5,'10'],[11,'41'],[16,'12'],[23,'72'],[28,'56']],T:43,v:[[3,11],[8,2],[14,11],[18,1],[25,12],[30,1]],h:[HB(6,9,0,320,220,540,20,'m',{hs:32,kb:0}),HB(16,19,0,320,200,540,22,'m',{hs:34,kb:0}),HB(29,34,0,330,80,560,52,'h',{up:14,kb:20})],fx(f,o,t){if(at(t,5,15,28))sfx('swL',.9,1.1)}},
@@ -2318,8 +2318,8 @@ hDraw=(old=>p=>{const y=GY-p.y,s=sgn(p.vx)||1,u=p.t+AL,g=cl(u/5),sh=(w,a=.45)=>c
  case'fsr':{const q=FSH[p.n],[W,H]=FXD[q[1]],w=q[2]*(p.big?1.7:1);cellQ(GLOW,p.x,GY+4,w*.9,w*.15,0,0,0,0,.6*cl(1-p.y/1700,.15,1),0);return fxp(q[1],p.x,y,w,w*H/W,1.45+.12*Math.sin(u*.6),1)}}
  old(p)})(hDraw);
 // ---- the fish in his hands. how it is held in each picture: how far up it points (deg), and between which hands
-const FHD={71:[112,0],72:[138,0],56:[-34,0],73:[4,0],22:[52,0],64:[104,0],'00':[104,7],'03':[96,7],10:[150,7],12:[20,7],20:[118,7],21:[118,7],24:[140,7],61:[158,7],62:[60,7],31:[62,4],23:[150,7],13:[130,7],25:[140,7]},FSW={a1:'w1',a2:'w2',a3:'w3',fk:'w3',up:'wu',aj:'wj',aj2:'wj',hv:'w3'},
- fshHand=f=>{const J=RIG.j[picK(f)||f.pose];if(!J)return[...palm(f),110];const w=/^Ww/.test(f.pose),h=w?[104,7]:FHD[f.pose.slice(1)]||[112,7],s=f.sc||1,x=h[1]?J[h[1]*2]:(J[8]+J[14])/2,y=h[1]?J[h[1]*2+1]:(J[9]+J[15])/2;return[f.x+f.face*x*s,GY-f.y-y*s,h[0]]},
+const FHD={71:[112,0],72:[138,0],56:[-34,0],73:[4,0],22:[52,0],64:[104,0],'00':[143,7],'03':[140,7],65:[146,7],44:[150,7],32:[143,7],10:[150,7],12:[20,7],20:[146,7],21:[118,7],24:[140,7],61:[158,7],62:[60,7],31:[62,4],23:[150,7],13:[130,7],25:[140,7]},FSW={a1:'w1',a2:'w2',a3:'w3',fk:'w3',up:'wu',aj:'wj',aj2:'wj',hv:'w3'},
+ fshHand=f=>{const J=RIG.j[picK(f)||f.pose];if(!J)return[...palm(f),110];const w=/^Ww/.test(f.pose),h=w?[142,7]:FHD[f.pose.slice(1)]||[112,7],s=f.sc||1,x=h[1]?J[h[1]*2]:(J[8]+J[14])/2,y=h[1]?J[h[1]*2+1]:(J[9]+J[15])/2;return[f.x+f.face*x*s,GY-f.y-y*s,h[0]]},
  fshDraw=f=>{const w=f.fish;if(!w||f.gone||['down','fin'].includes(f.st)||/^su/.test(f.mv||'')||f.mv=='s1'&&f.t<57||f.mv=='s2'||f.mv=='s3'||f.mv=='jg')return;const[x,y]=fshHand(f),q=FSH[w.i],[W,H]=FXD[q[1]],L=q[2]*(f.sc||1),put=(a,al)=>{const c=Math.cos(a)*f.face,s=-Math.sin(a);fxp(q[1],x+c*L*.40,y+s*L*.40,L*f.face,L*H/W,s==0?0:Math.atan2(s*f.face,Math.cos(a)),al)},a=f.fa??1.9,v=a-(f.fb??a);
   if(f.st=='atk'&&Math.abs(v)>.12)for(const k of[2,1])put(a-v*k*.75,k==1?.38:.2);put(a,f.alpha??1)};
 F.prototype.start=(old=>function(m,x){old.call(this,m,x);if(this.ch=='W'&&this.fish&&FSW[m]){this.m=MV.W[FSW[m]+this.fish.i];this.wt0=0;this.fsh_=0}})(F.prototype.start);
@@ -2348,7 +2348,7 @@ hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,s=a.face,mid=(a.x+d.x)/2;if(!'LVXW
   if(t==112){a.fp='52';d.rot=0;big(d.x,GY-380,9);sfx('cut',1,.7);shards(d.x,GY-300,30,[.98,.78,.12],1.5);F.up=1;d.st='launch';d.y=100;d.vy=22;F.vx=s*9}if(t>112&&F.up&&!F.dn)blown();if(t==205)say()}
  if(c=='W'){if(t==14){UI.name('今日いちばんの大物',a);a.fp='30';F.cam=[mid,GY-320,1.05]}if(t==26){a.fp='34';sfx('swH',1,1);F.x=d.x;const x=d.x;fxl(66,(e,u)=>{const w=300+360*cl(e.t/60);cellQ(GLOW,x,GY+6,w*1.3,w*.25,0,.02,.12,.16,.85*cl(e.t/10),0);for(let i=0;i<2;i++){const q=(e.t*.03+i*.5)%1;cellQ(RING,x,GY+6,w*(.35+.8*q),w*(.35+.8*q)*.18,0,.8,.97,1,.6*(1-q),0)}},{back:true})}
   if(t==46){a.fp='35';sfx('move',1,1.6)}if(t>46&&t<90&&t%7==0){shake(5+(t-46)*.35);sfx('quake',.4,1.3);dust(d.x,4,1.2);d.rot=(t%2?.05:-.05)}
-  if(t==92){a.fp='52';d.rot=0;big(d.x,GY-300,9);G.crack={x:d.x,t:0};dust(d.x,20,2);F.up=1;d.st='launch';d.y=300;d.vy=39;for(let i=0;i<34;i++)P({x:d.x+rnd(-150,150),y:GY-10,vx:rnd(-14,14),vy:-rnd(14,38),g:.95,l:44,s0:rnd(18,40),s1:6,k:GLOW,pal:PAL.sea,a:.8});const x=d.x;fxl(56,(e,u)=>{const v=e.t<13?1.08*Math.sin(cl((e.t+1)/13)*1.57):e.t<34?1.08:1.08*(1-cl((e.t-34)/20)**2);whaleD(x,v,s)})}
+  if(t==92){a.fp='52';d.rot=0;big(d.x,GY-300,9);G.crack={x:d.x,t:0};dust(d.x,20,2);F.up=1;d.st='launch';d.y=300;d.vy=39;for(let i=0;i<34;i++)P({x:d.x+rnd(-150,150),y:GY-10,vx:rnd(-14,14),vy:-rnd(14,38),g:.95,l:44,s0:rnd(18,40),s1:6,k:GLOW,pal:PAL.sea,a:.8});const x=d.x;fxl(56,(e,u)=>{const v=e.t<13?1.08*Math.sin(cl((e.t+1)/13)*1.57):e.t<34?1.08:1.08*(1-cl((e.t-34)/20)**2);whaleD(x,v,s)},{back:true})}
   if(t>92&&F.up&&!F.dn){d.rot+=.13;d.x=mix(d.x,cl(F.x+s*170,-STG,STG),.03);F.cam=[mix(a.x,F.x,.6),GY-Math.max(360,Math.min(760,d.y*.55)),.82];if(fall(1.15))F.dn=1}if(t==205)say()}
  if(t==330)finishGame()})(hFin);
 const at3=(t,...l)=>l.includes(t),whaleD=(x,g,F)=>{const S=SHT.wwh;if(!S||g<=.02)return;const q=Math.min(1,g);quad(S.t,x,GY+10-900*q/2-(g>1?(g-1)*900:0),388*F,900*q,0,0,0,1,q,1,1,1,1,0)},
@@ -2986,7 +2986,7 @@ function icon1(k,N=512){const c=CH[k].sh,f={c:CH[k],ch:k,pose:k+'00',sk:null,vx:
 function makeIcons(){for(const k in CH)if(CH[k].sh){let v;Object.defineProperty(ICON,k,{get:()=>DATA.im['e_'+k]||(v=v||icon1(k)),configurable:true})}}
 
 // ---------- things that happen between the fights of one run. nothing here survives the run
-const HERO=['m','k','a','i','e','o','r','p','y','H','B','U','D','J','Q','L','V','X'];
+const HERO=['m','k','a','i','e','o','r','p','y','H','B','U','D','J','Q','L','V','X','W'];
 CARDS.push(['ally','助太刀','友',1,3,'ときどき仲間がとびこんで殴る'],
 ['k1','火の玉小僧','熱',1,2,'火力3以上のとき、威力＋25%','k'],['m1','空の王','空',1,2,'空中からの攻撃が40%強い','m'],['m2','かまいたち','鎌',1,1,'風刃が敵をつらぬいて3回当たる','m'],['H1','帽子の予備','帽',1,2,'置きキャップとブーメランの威力＋30%','H'],['B1','性格の悪さ','罠',1,2,'罠にかかった敵へのダメージ＋20%','B'],['U1','キッチンの角','角',1,2,'壁ぎわの敵へのダメージ＋30%','U'],['D1','かみなり親父','怒',1,2,'怒りで上がる威力がさらに＋15%','D'],['J1','もっと石頭','頭',1,2,'頭突きの威力＋25%','J'],['Q1','うしろの正面','裏',1,2,'うしろから当てたときの威力がさらに＋20%','Q'],['L1','精密計算','算',1,2,'計算がたまったときの威力がさらに上がる','L'],['V1','大合唱','音',1,2,'4発目の和音の威力＋25%','V'],['X1','補助線','線',1,2,'はなれた敵へのダメージ＋25%','X'],['W1','いけす','魚',1,2,'釣った魚で殴れる回数＋1','W'],['a1','両面地鳴り','地',1,1,'地鳴りが後ろにも走る','a'],['a2','怒りの鋼','鋼',1,1,'鋼体のあいだ、威力＋35%','a'],['i1','深い眠り','眠',1,2,'凍らせる時間＋60%','i'],['i2','氷砕き','砕',1,2,'凍った敵へのダメージ＋55%','i'],['e1','爆弾毛糸','玉',1,1,'罠が爆発する。置ける数も3つ増える','e'],['e2','操りの糸','糸',1,2,'しばった敵へのダメージ＋45%','e'],['o1','無の境地','無',1,2,'研ぎ澄ました一撃がさらに＋35%','o'],['o2','二の太刀','刃',1,1,'飛燕が2回当たる','o'],['r1','早回し','時',1,2,'先読みと巻き戻しが早くたまる','r'],['r2','長い一秒','停',1,1,'世界停止が長くなる','r'],['p1','高電圧','電',1,2,'放電のダメージ＋60%','p'],['p2','大避雷針','針',1,1,'避雷針が長く残る','p'],['y1','濃い影','影',1,2,'影分身が長く、強くなる','y'],['y2','影の王','王',1,2,'分身中の威力＋12%','y']);
 CARDS.forEach(c=>CB[c[0]]=c);
@@ -3250,7 +3250,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=17;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=18;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='https://claude.ai/artifact/EdxUaQC5u2qYSMBpNuvhfJ';
@@ -3609,7 +3609,7 @@ const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);ret
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='bd1edc21',BD='12/24 23:00';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='029b5736',BD='12/24 23:10';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -3679,7 +3679,7 @@ function title(){ONI=0;DAY.fn=()=>{const e=scr=='ttl'&&$('#ttl .dyt small');if(e
  menu('#ttl',[{cls:'tl',t:T('影ノ十番勝負','SHADOW GAUNTLET',d.hs?'倒れるまで、影をたおし続けろ':'まずはここから。操作も教える',`<i><img src="${DATA.im.u_l3}" alt=""></i>${d.hs?`<u><s>ハイスコア</s>${d.hs.toLocaleString()}</u>`:''}`),f:()=>RUN.menu()},{cls:'tl dyt',t:T('今日の影','DAILY SHADOW',DAY.lb(),ob(0)),f:()=>DAY.menu()},{cls:'tl k1',t:T('1戦だけ','VERSUS CPU','サクッと1本',ob(1)),f:levels},...(MB?[]:[{cls:'tl',t:T('ふたりで','2 PLAYERS','1台で対戦',ic(PIC.twin)),f:()=>{twoP=true;select()}}]),{cls:'tl k2',t:T('友達と対戦','ONLINE','ふたりで押すだけ',ob(2)),f:()=>NET.menu()},{cls:'tl k3',t:T('練習','TRAINING','全部の技をためす',ob(3)),f:()=>{twoP=false;select('free')}},...(MB?[{cls:'tl k4',t:T('秘密のコード','SECRET CODE','？？？',ob(4)),f:secret}]:[]),{cls:'tl k5',t:T('操作・設定','SETTINGS','ボタン・音・画質',ob(5)),f:settings}],{cols:2});M.wide=1}
 // the fourth one is a secret: hold a finger down and sweep it from one side of the screen to the other a few times, and one more card slams in on the right. from then on a drag scrolls. no hint anywhere on the screen
 // how much the oni has to lose against each hero, measured so that a good player wins about one match in ten
-let ONI=0;const ONIH={p:2.2,o:1.92,B:1.9,y:1.62,k:1.2,a:1.32,e:1.4,r:1.05,D:1.25,U:2.2,H:1.5,i:1.25,m:1.4,J:1.6,Q:1.47,L:1.5,V:1.55,X:1.52,W:1.6,n:5.4},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
+let ONI=0;const ONIH={p:2.2,o:1.92,B:1.9,y:1.62,k:1.2,a:1.32,e:1.4,r:1.05,D:1.25,U:2.2,H:1.5,i:1.25,m:1.4,J:1.6,Q:1.47,L:1.5,V:1.55,X:1.52,W:1,n:5.4},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
 const lvCard=(i,go)=>({cls:'lvp'+(i>2?' oni':''),t:`<i>${DIF[i][0]}</i><s class="bg"><img data-u="u_b${i}" alt=""></s><s class="wh w${i}"><img data-u="u_l${i>2?'3o':i}" alt=""><u></u></s><b>${i>2?'鬼':AI[i].n}</b><em>${DIF[i][1]}</em>`,f:()=>go(i)}),
 lvArt=()=>document.querySelectorAll('#mnu [data-u]').forEach(e=>late(e,e.dataset.u));
 function levels(){let gone=0;twoP=false;ONI=0;show('mnu');document.body.classList.add('lvs');SKIN.el('k');HD('#mnu','つよさをえらぶ','DIFFICULTY');
@@ -3727,7 +3727,7 @@ Q:{d:'小さくて速い。高い攻撃は頭の上を通りすぎる。うし�
 L:{d:'左手で当てるほど計算がたまる。たまったら、右の機械の拳で重い一発。',m:[['空気砲','技','s1'],['ロケットナックル','前＋技','s2'],['ジェットアッパー','下＋技','s3'],['計算中','後ろ＋技','s5'],['メテオナックル','空中で技','s4'],['最大出力','超必殺','su'],['すべて計算ずみ','前＋超必殺','su2']]},
 V:{d:'続けて当てると音が重なる。4発目は和音になって、大きくひびく。',m:[['音符','技','s1'],['音の波','前＋技','s2'],['フォルテ','下＋技','s3'],['スピンターン','後ろ＋技','s5'],['急降下トリル','空中で技','s4'],['超絶技巧','超必殺','su'],['ジャジャジャジャーン','前＋超必殺','su2']]},
 X:{d:'コンパスと三角定規の使い手。手も長いし、曲がる弾と円のしかけで近づかせない。',m:[['サインカーブ','技','s1'],['コンパス突き','前＋技','s2'],['かち上げ三角','下＋技','s3'],['円の内がわ','後ろ＋技','s5'],['急所刺し','空中で技','s4'],['大円陣','超必殺','su'],['証明終了','前＋超必殺','su2']]},
-W:{d:'戦いの最中に釣りをする。釣れた魚で3回殴れて、大物ほど威力が高い。まれにサメ。',m:[['釣り','技','s1'],['竿しばき','前＋技','s2'],['大あたり竿あげ','下＋技','s3'],['前まわり','後ろ＋技','s5'],['もりづき落とし','空中で技','s4'],['一本釣り','超必殺','su'],['大漁祭り','前＋超必殺','su2']]}});
+W:{d:'釣れた魚で3回なぐれる。大物ほど威力が高くて、サメが最強。釣ってる間はスキだらけ。',m:[['釣り','技','s1'],['竿しばき','前＋技','s2'],['大あたり竿あげ','下＋技','s3'],['前まわり','後ろ＋技','s5'],['飛びこみキック','空中で技','s4'],['一本釣り','超必殺','su'],['大漁祭り','前＋超必殺','su2']]}});
 // pictures go to the graphics card only for the fighters in use
 const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.[wABC]?\d\d$/.test(k);
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
