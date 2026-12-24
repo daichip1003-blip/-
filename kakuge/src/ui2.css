@@ -270,3 +270,10 @@ body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi:last-child{min
 #mnu:not(:has(.menu>:nth-child(6))) #side{top:200px}#mnu:not(:has(.menu>:nth-child(6))) #side li{height:68px}
 /* the thumb gets more to aim at than the word itself */
 #cod .foot{z-index:9}#cod .foot:after{content:"";position:absolute;inset:-34px -70px -40px -80px}
+/* reading size. one unit here is about 0.38 of a phone's own pixel, and under 11 of those nobody reads: 30 is the floor wherever there is room */
+.sp #ttl .tl small{font-size:29px;top:19px}.sp #ttl .dyt small{font-size:29px}
+.sp .rk li em{font-size:29px}.sp .rk li u.gh{font-size:29px;line-height:46px}.sp .rk p{font-size:30px}.sp .sec{font-size:30px}.sp #side li b{font-size:30px}
+.sp.hub #mnu .mi small{font-size:30px}.sp #mnu .menu:has(>:nth-child(6)) .mi small{font-size:29px}.sp #mnu .menu.mny .mi small{font-size:31px}.sp #mnu .mi .vl{font-size:33px}.sp #mnu .menu.mny .mi .vl{font-size:36px}
+.sp #inf p{font-size:30px}.sp #inf .st.ty{font-size:28px}.sp #inf .st.ty span{font-size:27px}.sp #inf .st{font-size:29px}.sp #inf li b{font-size:28px}.sp #clr{font-size:29px}
+.sp #crd button.mi small{font-size:29px}.sp .card:not(.sm):not(.s4) p{font-size:30px}
+.sp #inf .st.ty span{margin-right:16px;width:auto}.sp #inf .st{font-size:28px}.sp #crd button.mi:has(small){padding-left:58px}
