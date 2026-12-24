@@ -6,7 +6,7 @@ L:{name:'りょうすけ',hero:1,hp:1050,walk:14.6,back:11,jump:27,dash:40,w:62,
 V:{name:'たなしゅん',hero:1,hp:980,walk:15.4,back:11.6,jump:28,dash:41,w:60,h:575,pal:'note',line:'そういうことですねー',sup:'超絶技巧',sup2:'ジャジャジャジャーン'},
 X:{name:'あきまさ',hero:1,hp:1040,walk:14.4,back:10.8,jump:27,dash:40,w:62,h:562,pal:'calc',line:'机の隙間は心の隙間',sup:'大円陣',sup2:'証明終了'},
 W:{name:'たかし',hero:1,hp:1090,walk:14,back:10.4,jump:26,dash:39,w:66,h:562,pal:'sea',line:'Would you go up?',sup:'一本釣り',sup2:'大漁祭り'}});
-Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1,V:1,X:1,W:1});
+Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1.1,V:1.2,X:1.28,W:1.15});
 // what たかし may pull out: picture, length in the game, weight of the blow, out of a hundred
 const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wta',285,1.5,27],['カツオ','wka',340,2,17],['マグロ','wmg',420,3,8],['サメ','wsh',520,5,5]],
  fshPick=()=>{let r=grnd(0,100);for(let i=0;i<6;i++)if((r-=FSH[i][4])<0)return i;return 1},
@@ -17,7 +17,7 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
  // a circle on the ground, drawn as far as g (0..1), as a compass draws it
  floorRing=(x,R,g,a,c=PAL.calc,w=7)=>{const n=44,m=Math.floor(n*g),k=.17;for(let i=0;i<m;i++){const p=i/n*TAU-Math.PI/2,q=(i+1)/n*TAU-Math.PI/2;const x0=x+Math.cos(p)*R,y0=GY+4+Math.sin(p)*R*k,x1=x+Math.cos(q)*R,y1=GY+4+Math.sin(q)*R*k;ray(x0,y0,x1,y1,w*(1+.35*Math.sin(p)),[.10,.09,.05],.45*a);ray(x0,y0-2,x1,y1-2,w*.55*(1+.35*Math.sin(p)),c[0],a)}},
  // flat rings of sound running out over the ground
- hum=(x,w=700,l=26,a=.9)=>fxl(l,(e,u)=>{const g=1-(1-u)**2.2,W=w*(.35+.65*g);fxp('vrg',x,GY+4,W,W*.24,0,a*cl(e.t/3)*cl((1-u)*1.6))},{back:true}),
+ hum=(x,w=700,l=26,a=.9)=>fxl(l,(e,u)=>{const g=1-(1-u)**2.2,W=w*(.35+.65*g);fxp('vrg',x,GY+4,W,W*.24,0,.55*a*cl(e.t/3)*cl((1-u)*1.6))},{back:true}),
  // the push of the glove: a hard ring of air seen from the side
  puffRing=(x,y,F,w,l=16)=>fxl(l,(e,u)=>{const g=1-(1-u)**2,z=w*(.5+.7*g);cellQ(RING,x+F*g*90,y,z*.42,z,0,...PAL.glove[1],.55*(1-u),1);cellQ(RING,x+F*g*90,y,z*.36,z*.9,0,1,1,1,.7*(1-u),0)});
 {const S=(c,o)=>{for(const k in o){const m=o[k];m.nu=1;if(m.h)for(const h of m.h){if(m.h.length>2&&h.d<=20)h.k='l';h.d=Math.round(h.d*MK[c])}if(m.air)m.T=m.T||60;MV[c][k]=m}},at=(t,...l)=>l.includes(t),puff=(x,n=5,p=1)=>dust(x,n,p),
@@ -56,8 +56,8 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
  S('V',{
  s1:{name:'音符',sp:1,p:[[0,'41'],[10,'30'],[27,'00']],T:41,fx(f,o,t,X,Y,F){if(t==12){for(let i=0;i<=AB.has(f,'multi');i++)shoot(f,'note',{x:X+F*(200-i*40),y:410+i*70,vx:F*(22-i*3),n:f.mvId+i,life:95});ton(f.mvId%8,.9,X);sfx('swL',.7,1.4,X)}}},
  s2:{name:'音の波',sp:1,p:[[0,'71'],[11,'72'],[30,'46']],T:48,h:[HB(12,16,0,310,140,560,34,'m',{hs:30,kb:6})],fx(f,o,t,X,Y,F){if(t==9){f.vx=F*16;ton(2,.6,X)}if(t==13){shoot(f,'onpa',{x:X+F*210,y:350,vx:F*24,s:F,life:24,hits:2});ton(0,1,X);ton(4,.8,X);sfx('swH',.8,1.2,X);shake(8)}}},
- s3:{name:'フォルテ',sp:1,p:[[0,'20'],[6,'22'],[30,'00']],T:47,nw:1,h:[HB(7,11,-120,280,100,860,34,'m',{up:22,kb:3,nj:1}),HB(15,20,-130,290,160,960,46,'h',{up:23,kb:5})],fx(f,o,t,X,Y,F){if(t==6){ton(0,.9,X);ton(7,.7,X);sfx('swH',.8,1.2);hum(X+F*80,560);const x=X+F*105;fxl(28,(e,u)=>{const g=e.t<7?.4+.68*Math.sin(e.t/7*1.57):1.08-.08*cl((e.t-7)/5),h=620*g;fxp('vgc',x,GY+20-h/2-e.t*4,h*.556,h,.05*Math.sin(e.t*.5),cl((1-u)*3))})}if(t==14)ton(9,.8,X)}},
- s5:{name:'スピンターン',sp:1,p:[[0,'20'],[5,'63'],[31,'00']],T:46,tw:[[4,0],[29,2]],nw:1,h:[HB(7,10,-260,280,80,560,24,'m',{hs:30,kb:0}),HB(15,18,-260,280,80,560,24,'m',{hs:30,kb:0}),HB(24,29,-270,300,60,600,42,'h',{up:16,kb:14})],fx(f,o,t,X,Y,F){if(t==5){f.inv=Math.max(f.inv,9);sfx('swH',.9,1.3)}if(at(t,6,14,23)){ton([0,2,4][(t-6)/8|0],.8,X);f.vx=F*12;pop4('vst',X,GY-300,470,15,{f:t==14?-1:1,r:t==14?.18:-.12,s0:.6})}}},
+ s3:{name:'フォルテ',sp:1,p:[[0,'20'],[6,'22'],[30,'00']],T:47,nw:1,h:[HB(7,11,-120,280,100,860,34,'m',{up:22,kb:3,nj:1}),HB(15,20,-130,290,160,960,46,'h',{up:23,kb:5})],fx(f,o,t,X,Y,F){if(t==6){ton(0,.9,X);ton(7,.7,X);sfx('swH',.8,1.2);hum(X+F*80,560);const x=X+F*105;fxl(28,(e,u)=>{const g=e.t<7?.4+.68*Math.sin(e.t/7*1.57):1.08-.08*cl((e.t-7)/5),h=620*g;fxp('vgc',x,GY+20-h/2-e.t*4,h*.556,h,.05*Math.sin(e.t*.5),.85*cl((1-u)*3))},{back:true})}if(t==14)ton(9,.8,X)}},
+ s5:{name:'スピンターン',sp:1,p:[[0,'20'],[5,'63'],[31,'00']],T:46,tw:[[4,0],[29,2]],nw:1,h:[HB(7,10,-260,280,80,560,24,'m',{hs:30,kb:0}),HB(15,18,-260,280,80,560,24,'m',{hs:30,kb:0}),HB(24,29,-270,300,60,600,42,'h',{up:16,kb:14})],fx(f,o,t,X,Y,F){if(t==5){f.inv=Math.max(f.inv,9);sfx('swH',.9,1.3)}if(at(t,6,14,23)){ton([0,2,4][(t-6)/8|0],.8,X);f.vx=F*12;pop4('vst',X,GY-300,470,15,{f:t==14?-1:1,r:t==14?.18:-.12,s0:.6,back:1})}}},
  s4:{name:'急降下トリル',sp:1,p:[[0,'71'],[8,'64'],[28,'24']],T:99,fx(f,o,t,X,Y,F){if(t<24){f.vx*=.85;f.vy=Math.max(f.vy,1.6)}if(at(t,9,14,19)){const i=(t-9)/5;shoot(f,'note',{x:X+F*130,y:f.y+270,vx:F*(13+i*6),vy:-19,st:1,d:30,n:i,life:60});ton(4+i,.9,X)}if(f.gr&&t>10)land(f,10)}},
  su:{sp:1,T:138,p:[[0,'73'],[20,'52'],[100,'71'],[110,'72']],nw:1,fx(f,o,t,X,Y,F,q){f.vx=0;if(t==1){f.inv=50;f.lz=0;sfx('grav',.7,1.7)}if(t>8&&t<112)G.dark=Math.max(G.dark,.5);
    if(t>=24&&t<96&&(t-24)%3==0){const i=(t-24)/3;sfx('just',.45,.62*tone[(i*3)%8]*(1+(i%5>2?1:0)),X)}
@@ -75,9 +75,9 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
  x:{name:'もう一曲',sp:1,p:[[0,'61'],[8,'12'],[14,'71'],[23,'72']],T:44,iv:[1,8],h:[HB(9,12,-100,420,0,900,22,'m',{hs:36,kb:0}),HB(24,30,-100,440,0,900,58,'h',{up:20,kb:20})],nw:1,fx(f,o,t,X){if(t<8||t>13&&t<22)rushTo(f,o,215,.3);if(at(t,9,24)){ton(t==9?4:0,1,X);if(t==24)hum(o.x,900)}}}});
  // three short ones and a long one. everybody knows it
  S2T('V',{T:126,p:[[0,'71'],[17,'72'],[23,'71'],[28,'72'],[34,'71'],[39,'72'],[46,'73'],[58,'71'],[74,'72']],nw:1,fx(f,o,t,X,Y,F,q){f.vx=0;if(t==1){f.inv=48;sfx('grav',.7,1.7)}if(t<76)G.dark=Math.max(G.dark,.6);
-   if(at(t,14,25,36)){f.hzx=cl(o.x+o.vx*3,-STG,STG);const x=f.hzx;fxl(24,(e,u)=>{const k=cl(e.t/5),y=GY-180-(1-k*k)*900;fxp('vn2',x,y,330,304,0,cl((1-u)*3));cellQ(GLOW,x,GY+4,420*k,70*k,0,0,0,0,.5*cl((1-u)*3),0)})}
+   if(at(t,14,25,36)){f.hzx=cl(o.x+o.vx*3,-STG,STG);const x=f.hzx;fxl(24,(e,u)=>{const k=cl(e.t/5),y=GY-180-(1-k*k)*900;cellQ(GLOW,x,GY+4,420*k,70*k,0,0,0,0,.5*cl((1-u)*3),0);fxp('vn2',x,y,330,304,0,cl((1-u)*3))},{back:true})}
    if(at(t,19,30,41)){const x=f.hzx;ton(4,1,x);sfx('just',.9,.46,x);sfx('quake',.6,1.3,x);shake(16);puff(x,5,1.2);hum(x,640);if(s2ok(o)&&Math.abs(o.x-x)<235&&o.y<420){const g=s2gd(o);f.touch=2;hurt(f,o,{d:Math.round((g?18:38)*MK.V),k:'m',hs:46,bs:26,kb:1,up:o.gr?0:9,nj:1},o.x,GY-o.y-330,{sp:1,px:X,stop:7})}}
-   if(t==62){f.hzx=cl(o.x+o.vx*4,-STG,STG);const x=f.hzx;fxl(54,(e,u)=>{const k=cl(e.t/13),y=GY-410-(1-k*k)*1300,b=e.t>13?1-.05*Math.exp(-(e.t-13)/3):1;fxp('vgc',x,y,480,864*b,0,cl((1-u)*4));cellQ(GLOW,x,GY+4,700*k,115*k,0,0,0,0,.6*cl((1-u)*3),0)})}
+   if(t==62){f.hzx=cl(o.x+o.vx*4,-STG,STG);const x=f.hzx;fxl(54,(e,u)=>{const k=cl(e.t/13),y=GY-410-(1-k*k)*1300,b=e.t>13?1-.05*Math.exp(-(e.t-13)/3):1;cellQ(GLOW,x,GY+4,700*k,115*k,0,0,0,0,.6*cl((1-u)*3),0);fxp('vgc',x,y,480,864*b,0,cl((1-u)*4))},{back:true})}
    if(t==75){const x=f.hzx;ton(2,1,x);sfx('just',1,.38,x);sfx('explode',1,.7,x);slam(x,1.4,PAL.note);rgbF(q[0],.45);impact(x,GY-160,6,q[0],.16);hum(x,1700,34,1);if(s2ok(o)&&Math.abs(o.x-x)<370&&o.y<620){const g=s2gd(o);f.touch=2;hurt(f,o,{d:Math.round((g?75:165)*MK.V),k:'h',hs:30,bs:30,kb:18,up:25},o.x,GY-o.y-280,{sp:1,px:X,stop:18})}}}});
  // ==== あきまさ: everything he draws is a figure, and every figure is a trap
  MV.X=mvs(1,{a1:{p:[[0,'11'],[3,'10']]},a2:{p:[[0,'41'],[6,'12']]},a3:{p:[[0,'71'],[9,'52']],h:[HB(9,14,0,390,220,560,66,'h',{hs:26,bs:17,kb:17,up:12})]},fk:{p:[[0,'20'],[8,'56']],h:[HB(9,14,0,360,-10,240,58,'h',{hs:26,bs:16,kb:9,up:13})]},up:{p:[[0,'20'],[5,'22']]},aj:{p:[[0,'21'],[4,'23']]},aj2:{p:[[0,'21'],[4,'64']]},hv:{p:[[0,'71'],[5,'52']]},ch:{p:[[0,'71']]}});
@@ -149,7 +149,7 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
 
 }
 for(const c of'LVXW')MV[c].su2=S2[c];
-Object.assign(LNP,{L:{71:'31',61:'11',42:'20',56:'54',23:'23',73:'20',52:'12',46:'46'},V:{71:'31',72:'12',73:'31'},X:{71:'31',75:'30',52:'12'},W:{30:'11',52:'31'}});
+for(const c of'LVXW')LNP[c]={24:'23',25:'20',34:'11',35:'31',41:'11',52:'12',71:'31',72:'20',73:'31',74:'10',75:'12'};
 Object.assign(CPY,{lsh:{y:430,vx:27,life:62},note:{y:410,vx:22,life:95},grf:{y:420,vx:25,life:85},rul:{y:430,vx:25,life:80}});Object.assign(CPN,{lsh:'空気砲',note:'音符',grf:'サインカーブ',rul:'三角定規'});for(const k of['lsh','note','grf','rul'])SHOT.add(k),RFL.add(k);
 // ---- what flies
 hPj=(old=>(p,a,d,pal,Y)=>{const k=MK[a.ch]||1,H=(d_,kd,o)=>({d:Math.round(d_*k),k:kd,hs:26,bs:15,kb:11,...o});switch(p.kind){
@@ -166,7 +166,7 @@ hDraw=(old=>p=>{const y=GY-p.y,s=sgn(p.vx)||1,u=p.t+AL,g=cl(u/5),sh=(w,a=.45)=>c
  case'lsh':{sh(170);for(let i=0;i<3;i++){const z=(150-i*30)*g*(1+.06*Math.sin(u*.9+i)),x=p.x-s*i*46;cellQ(RING,x,y,z*.44,z,0,...PAL.glove[1],.5-.12*i,1);cellQ(RING,x,y,z*.38,z*.92,0,1,1,1,.85-.24*i,0)}return cellQ(GLOW,p.x,y,120*g,120*g,0,...PAL.glove[0],.5,1)}
  case'lbg':{const z=g*(1+.03*Math.sin(u*2)),a=cl((p.life-p.t)/10);sh(420,.6);for(let i=0;i<4;i++){const H=(640-i*90)*z,x=p.x-s*i*95;cellQ(RING,x,GY-H*.48,H*.42,H,0,...PAL.glove[1],(.55-.1*i)*a,1);cellQ(RING,x,GY-H*.48,H*.37,H*.94,0,1,1,1,(.8-.18*i)*a,0)}return cellQ(GLOW,p.x,GY-300,420*z,560*z,0,...PAL.glove[1],.5*a,1)}
  case'note':{const b=(p.n||0)%2,w=(b?128:104)*g;sh(150);return fxp(b?'vn2':'vn1',p.x,y,w,w*(b?.921:1.18),.2*Math.sin(u*.22)+(p.st?.35*s:0),1)}
- case'onpa':{const z=(250+u*7)*g;sh(300);return fxp('vsw',p.x-s*30,y,z*s,z*.97,0,.92*cl((p.life-p.t)/8))}
+ case'onpa':{const z=(250+u*7)*g;sh(300);return fxp('vsw',p.x-s*30,y,z*s,z*.97,0,.72*cl((p.life-p.t)/8))}
  case'grf':{const x0=p.x0??p.x,D=Math.abs(p.x-x0),f=v=>GY-420-130*Math.sin(v/118)*(p.sg||1);sh(150);let q=null;for(let v=Math.max(0,D-430);v<=D+.1;v+=Math.max(6,Math.min(430,D)/16)){const r=[x0+s*v,f(v)];if(q){const a=cl((v-D+430)/430);ray(...q,...r,16*a+2,PAL.calc[2],.5*a);ray(...q,...r,8*a+1,PAL.calc[0],.95*a)}q=r}const r=Math.atan2(-Math.cos(D/118)*(p.sg||1)*1.1,1);cellQ(GLOW,p.x,y,150,150,0,...PAL.calc[1],.6,1);for(const k of[2.5,-2.5])ray(p.x+s*26*Math.cos(r),y+26*Math.sin(r),p.x+s*(26*Math.cos(r)+58*Math.cos(r+k)),y+26*Math.sin(r)+58*Math.sin(r+k),11,PAL.calc[0],1);return}
  case'rul':sh(170);return fxp('xtr',p.x,y,150*g,141*g,s*u*.36,1);
  case'fsr':{const q=FSH[p.n],[W,H]=FXD[q[1]],w=q[2]*(p.big?1.7:1);cellQ(GLOW,p.x,GY+4,w*.9,w*.15,0,0,0,0,.6*cl(1-p.y/1700,.15,1),0);return fxp(q[1],p.x,y,w,w*H/W,1.45+.12*Math.sin(u*.6),1)}}
@@ -176,7 +176,6 @@ const FHD={71:[112,0],72:[138,0],56:[-34,0],73:[4,0],22:[52,0],64:[104,0],'00':[
  fshHand=f=>{const J=RIG.j[picK(f)||f.pose];if(!J)return[...palm(f),110];const w=/^Ww/.test(f.pose),h=w?[104,7]:FHD[f.pose.slice(1)]||[112,7],s=f.sc||1,x=h[1]?J[h[1]*2]:(J[8]+J[14])/2,y=h[1]?J[h[1]*2+1]:(J[9]+J[15])/2;return[f.x+f.face*x*s,GY-f.y-y*s,h[0]]},
  fshDraw=f=>{const w=f.fish;if(!w||f.gone||['down','fin'].includes(f.st)||/^su/.test(f.mv||'')||f.mv=='s1'&&f.t<57||f.mv=='s2'||f.mv=='s3'||f.mv=='jg')return;const[x,y]=fshHand(f),q=FSH[w.i],[W,H]=FXD[q[1]],L=q[2]*(f.sc||1),put=(a,al)=>{const c=Math.cos(a)*f.face,s=-Math.sin(a);fxp(q[1],x+c*L*.40,y+s*L*.40,L*f.face,L*H/W,s==0?0:Math.atan2(s*f.face,Math.cos(a)),al)},a=f.fa??1.9,v=a-(f.fb??a);
   if(f.st=='atk'&&Math.abs(v)>.12)for(const k of[2,1])put(a-v*k*.75,k==1?.38:.2);put(a,f.alpha??1)};
-ghosts=(old=>(f,D,al)=>{if(f.ch=='W')fshDraw(f);return old(f,D,al)})(ghosts);
 F.prototype.start=(old=>function(m,x){old.call(this,m,x);if(this.ch=='W'&&this.fish&&FSW[m]){this.m=MV.W[FSW[m]+this.fish.i];this.wt0=0;this.fsh_=0}})(F.prototype.start);
 F.prototype.reset=(old=>function(){old.call(this);Object.assign(this,{fish:null,fa:1.9,fb:1.9,fnx:null,hzx:null,cal:0,nt:0,ntT:0,tri:0,fsh_:0})})(F.prototype.reset);
 hStep=(old=>f=>{old(f);if(f.nt&&--f.ntT<=0)f.nt=0;const w=f.fish;if(!w||f.ch!='W')return;const g=fshHand(f)[2]*Math.PI/180;f.fb=f.fa;f.fa=mix(f.fa,g,f.st=='atk'?.42:.2);

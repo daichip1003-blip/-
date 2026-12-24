@@ -8,7 +8,7 @@ moStep=(old=>f=>{old(f);const k=picK(f),A=f.af||(f.af=[]);for(const q of A)q.a-=
  const st=f.st=='throw'||f.st=='rush'?'atk':f.st,w=AFT[st],v=Math.hypot(f.x-f.ox,f.y-f.oy),L=f.lk_;
  if(k&&w&&L&&!G.stop&&!G.fin&&!f.gone&&(L.k!=k&&st=='atk'||v>(st=='launch'?22:13)&&G.tick%3==0)){f.af.push({k:L.k,x:L.x,y:L.y,f:L.f,r:L.r,s:L.s,a:w[1]});if(f.af.length>w[0])f.af.shift()}
  f.lk_=k?{k,x:f.x+(f.lx||0)*f.face*(f.sc||1),y:f.y,f:f.face,r:f.st=='launch'||f.held==2?(f.q_?f.q_.r:f.rot)||0:0,s:f.sc||1}:null})(moStep);
-ghosts=(old=>(f,D,al)=>{if(ivOn(f)||!picK(f))return old(f,D,al);if(f.gone||!f.af||!f.af.length||G.fin)return;const c=pal0(f)[1],d0=D(f,0);for(const q of f.af)sprite(q.k,{...d0,f:null,x:q.x,y:q.y,face:q.f,rot:q.r,lean:0,sc:q.s,gho:1,alpha:q.a*(f.alpha??1),flash:[...c,.3]})})(ghosts);
+ghosts=(old=>(f,D,al)=>{if(f.ch=='W')fshDraw(f);if(ivOn(f)||!picK(f))return old(f,D,al);if(f.gone||!f.af||!f.af.length||G.fin)return;const c=pal0(f)[1],d0=D(f,0);for(const q of f.af)sprite(q.k,{...d0,f:null,x:q.x,y:q.y,face:q.f,rot:q.r,lean:0,sc:q.s,gho:1,alpha:q.a*(f.alpha??1),flash:[...c,.3]})})(ghosts);
 // ---------- weight in the sound. every blow = the recorded one, a little higher or lower each time, + a low push + a hard knock, made on the spot
 const HEFT=(()=>{let nz;const last={};
  const out=(c,v,pan,t,d)=>{const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);if(c.createStereoPanner&&pan){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(SND.gs)}else g.connect(SND.gs);return g};
