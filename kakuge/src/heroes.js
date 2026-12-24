@@ -2,7 +2,7 @@
 Object.assign(PAL,{wind:[[.88,1,.9],[.35,.95,.6],[.05,.4,.3]],iron:[[1,.95,.85],[.85,.78,.62],[.35,.3,.3]],ice:[[.95,1,1],[.45,.82,1],[.1,.35,.85]],yarn:[[1,.9,.96],[1,.42,.72],[.55,.08,.4]]});for(const k of['ice','wind','iron','yarn'])PAL[k].cold=1;
 Object.assign(CH,{
 m:{name:'めぐる',hero:1,hp:960,walk:17.2,back:13,jump:29,dash:44,w:64,h:510,pal:'wind',line:'このお煎餅うまっ!',sup:'大旋風',sup2:'天空八艘'},
-a:{name:'たいせい',hero:1,hp:1150,walk:12,back:9,jump:25,dash:36,w:90,h:560,pal:'iron',line:'しねっ!',sup:'鉄山崩し',sup2:'鉄人大車輪',heavy:1},
+a:{name:'たいせい',hero:1,hp:1080,walk:12,back:9,jump:25,dash:36,w:90,h:560,pal:'iron',line:'しねっ!',sup:'鉄山崩し',sup2:'鉄人大車輪',heavy:1},
 i:{name:'せいじ',hero:1,hp:950,walk:13.6,back:10.4,jump:27,dash:39,w:66,h:560,pal:'ice',line:'お前ら頭悪っ',sup:'絶対零度',sup2:'氷河砲'},
 e:{name:'けいと',hero:1,hp:1040,walk:14.2,back:10.8,jump:27,dash:39,w:68,h:530,pal:'yarn',line:'もっとアグレッシブに行けよ!',sup:'操り人形',sup2:'大玉ころがし'}});
 const mvs=(d,o)=>{const r=JSON.parse(JSON.stringify(MV.k));for(const k in o)r[k]={...r[k],...o[k]};for(const k in r)if(r[k].h)for(const h of r[k].h)h.d=Math.round(h.d*d);return r};
@@ -60,7 +60,7 @@ function hAtk(f,o){const t=f.t,m=f.mv,F_=f.face,c=f.ch,pal=pal0(f),X=f.x,Y=GY-f.
   if(m=='s4'){if(t<7){f.vx*=.8;f.vy=2}else{f.vx=F_*24;f.vy=-20}if(t==7)sfx('swH',.8,1.5);if(t>8&&f.gr){f.vx=F_*6;f.set('land');f.stun=12;f.mv=f.m=null}}
   if(m=='s5'&&t==10){const mine=G.pj.filter(p=>p.kind=='trap'&&p.own==f.side),mx=3+3*AB.has(f,'e1');if(mine.length>=mx)mine[0].dead=1;shoot(f,'trap',{x:cl(X+F_*140,-STG,STG),y:0,life:720});sfx('move',1,.8,X);sfx('swL',.6,1.6)}
   if(m=='su'){if(t==1)f.cg=0;if(t==12){sfx('throw',1,1.2);sfx('cut',.7,1.3);if(hurtable(o)&&!(o.st=='guard'||o.st=='gstun')){f.cg=1;thaw(o);o.mv=o.m=null;o.set('thrown');o.held=1;o.vx=o.vy=0;o.rot=0;f.inv=110}else if(hurtable(o))hurt(f,o,{d:90,k:'h',hs:26,bs:26,kb:12},o.x,GY-300,{sp:1,px:X})}
-   if(f.cg&&t>12){const hit=(d,big)=>{const v=Math.round(d*(f.dm||1)*AB.mul(f,o,{d,k:'h'},{sp:1}));o.hp=Math.max(1,o.hp-v);f.st_.dealt+=v;f.combo++;f.comboT=90;f.cd=(f.cd||0)+v;o.sinceHit=0;f.st_.max=Math.max(f.st_.max,f.combo);UI.combo(f);sfx('quake',.7,1.3);sfx('hitH');shake(24);dust(o.x,10,1.4);ring(o.x,GY-30,420,pal,18,1);o.fl=4;G.stop=8};
+   if(f.cg&&t>12){const hit=(d,big)=>{heldHit(f,o,d,'h');sfx('quake',.7,1.3);sfx('hitH');shake(24);dust(o.x,10,1.4);ring(o.x,GY-30,420,pal,18,1);o.fl=4;G.stop=8};
     const q=[[12,34,460],[34,42,0],[42,58,520],[58,66,0],[66,82,620]].find(z=>t>=z[0]&&t<z[1]);if(q)o.y=mix(o.y,q[2],q[2]?.16:.5);if(t<82)o.x=mix(o.x,cl(X+F_*(q&&q[2]?330:430),-STG,STG),.12);o.rot=.18*Math.sin(t*.4);o.face=-F_;if(t==42)hit(62);if(t==66)hit(72);if(t==86){o.held=0;o.st='hurt';o.rot=0;o.inv=0;o.jug=0;o.y=300;hurt(f,o,{d:150,k:'h',hs:30,bs:20,kb:16,up:16,dn:1},o.x,GY-o.y-250,{sp:1,stop:18});impact(o.x,GY-300,5,pal[0],.15);f.cg=0}}}
  }}
 // projectiles of the four. returns the hit description like the older ones

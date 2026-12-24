@@ -24,7 +24,7 @@ class Clash{
  // ---- the end: held for a blink, white, and the weaker one flies to the edge
  end(){const z=G.tz,w=z.n[0]==z.n[1]?-1:z.n[0]>z.n[1]?0:1;G.tz=null;G.tzc=G.t+900;G.cl=G.t+240;const x=z.cx,y=GY-z.y;for(const f of G.f){f.buf={a:0,k:0,g:0,s:0,q:0,u:0};f.vx=f.vy=0}this.close(w);
   if(w<0){for(const f of G.f){f.mv=f.m=null;f.set('land');f.stun=14;f.vx=-f.face*24}G.stop=9;shake(26);sfx('parry',1,.9);sparks(x,y,0,120,1.4,PAL.hit);return}
-  const a=G.f[w],d=a.op,dir=a.face,v=Math.round(d.max*this.DMG),L=a.m.h[a.m.h.length-1];a.t=Math.max(a.t,L.b+1);a.touch=2;gain(a,20);d.mv=d.m=null;d.hp-=v;d.sinceHit=0;a.st_.dealt+=v;d.fl=5;d.flc=[1,.95,.85];
+  const a=G.f[w],d=a.op,dir=a.face,v=Math.round(d.max*this.DMG),L=a.m.h[a.m.h.length-1];a.t=Math.max(a.t,L.b+1);a.touch=2;gain(a,20);d.mv=d.m=null;d.hp-=v;d.sinceHit=0;a.st_.dealt+=Math.min(v,Math.max(0,d.hp+v));d.fl=5;d.flc=[1,.95,.85];
   rgbF([1,1,1],1);impact(x,y,6,[1,1,1],.2);sparks(x,y,dir,190,1.8,PAL.hit);ring(x,y,620,PAL.gold,26,2);for(let i=0;i<6;i++)bolt(x,y,x+rnd(-520,520),y+rnd(-420,300),PAL.gold,1);smoke(x,y,10,120);sfx('ko',.9,1.1);sfx('hitH',1,.8);sfx('explode',.8);this.clang(1.3,.6,0);
   if(d.hp<=0&&!AB.revive(d)){d.hp=0;G.stop=26;ko(a,d,dir);d.vx=dir*34}else{d.hp=Math.max(1,d.hp);d.face=-dir;d.y=2;d.vy=17;d.vx=dir*cl((STG-dir*d.x)*.058,46,92);d.set('launch');d.bounce=1;d.inv=70}
   G.shk=Math.max(G.shk,48);G.gst=G.tick;G.stop=Math.max(G.stop,9)}

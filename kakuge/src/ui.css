@@ -302,7 +302,7 @@ i.pc.R{--k:#e8301a}i.pc.G{--k:#159a48}i.pc.B{--k:#1672e8}i.pc.Y{--k:#e08a00}i.pc
 #tm,.cmb b,.cmb span,.cmb u,.say,.mvn,#cur,.sty,.gt,.heat,#hud .nm{text-shadow:var(--ol)!important}
 #tm i,.cmb b i{font-style:normal;display:inline-block;width:.47em;text-align:center}
 .say{top:172px;font-size:50px}.p0 .say{left:auto;right:150px}.p1 .say{right:auto;left:150px}.les .p0 .say{left:auto}
-.bar.low .fill{animation:lowb .36s steps(2,jump-none) infinite}@keyframes lowb{from{filter:none}to{filter:brightness(1.7) saturate(.4)}}.bar.low:after{display:none}
+.bar.low .fill{background:linear-gradient(#fff6c0,#ffc41f 30%,#ff8a00 70%,#a84a00);animation:lowb .36s steps(2,jump-none) infinite}@keyframes lowb{from{filter:none}to{filter:brightness(1.7) saturate(.4)}}.bar.low:after{display:none}
 .full .gg{box-shadow:0 0 22px #ffc21a;animation:ggl .5s infinite alternate}@keyframes ggl{to{filter:brightness(1.35)}}
 .sp .gg{top:auto;bottom:12px;height:24px;width:360px}.sp .p0 .gg{left:auto;right:14px}.sp .p1 .gg{right:auto;left:14px}.sp .gg:after{background:repeating-linear-gradient(90deg,#0000 0 87px,#0b0c11 87px 90px)}.sp .gt{top:auto;bottom:42px;font-size:26px}.sp .p0 .gt{left:auto;right:24px}.sp .p1 .gt{right:auto;left:24px}
 #res.ov .pan{background:linear-gradient(#0000 45%,#06070bd0)}#res.ov #rim,#res.ov table{display:none}#res.ov .w{left:0;right:0;top:auto;bottom:330px;text-align:center}#res.ov .w span{font-size:120px;text-shadow:var(--ol)}#res.ov .tip{left:0;right:0;top:auto;bottom:236px;width:auto;text-align:center;border:0;padding:0;text-shadow:var(--ol);color:#fff}#res.ov .menu{left:0;right:0;justify-content:center;bottom:64px}

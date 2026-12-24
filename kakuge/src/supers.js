@@ -4,7 +4,7 @@ const S2={};
 const s2ok=o=>hurtable(o)&&G.phase=='fight',s2gd=o=>o.st=='guard'||o.st=='gstun';
 function s2take(f,o){thaw(o);f.cg=1;f.tg=f.t;o.mv=o.m=null;o.set('thrown');o.held=2;o.vx=o.vy=0;o.rot=0;f.inv=Math.max(f.inv,130);sfx('throw',1,1.1,o.x)}
 // a blow while they are held: it can never finish them, the last one does
-function s2nib(f,o,d,big){const pal=pal0(f),v=Math.max(1,Math.round(d*(f.dm||1)*(o.gold>0?.5:1)*AB.mul(f,o,{d,k:'m'},{sp:1})*hMul(f,o)));o.hp=Math.max(1,o.hp-v);f.st_.dealt+=v;f.combo++;f.comboT=90;f.cd=(f.cd||0)+v;o.sinceHit=0;f.st_.max=Math.max(f.st_.max,f.combo);UI.combo(f);const y=GY-o.y-rnd(200,420);sfx(big?'hitH':'hitM',.8,rnd(.9,1.2),o.x);hitFx(o.x,y,f.face,big?'h':'m',pal);sparks(o.x,y,f.face,14,.8,pal);shake(big?22:7);o.fl=3;G.stop=Math.max(G.stop,big?8:2)}
+function s2nib(f,o,d,big){const pal=pal0(f);heldHit(f,o,d);const y=GY-o.y-rnd(200,420);sfx(big?'hitH':'hitM',.8,rnd(.9,1.2),o.x);hitFx(o.x,y,f.face,big?'h':'m',pal);sparks(o.x,y,f.face,14,.8,pal);shake(big?22:7);o.fl=3;G.stop=Math.max(G.stop,big?8:2)}
 function s2end(f,o,h,x=o.x){f.cg=0;o.held=0;o.st='hurt';o.rot=0;o.inv=0;o.jug=0;hurt(f,o,{k:'h',hs:30,bs:20,...h},x,GY-o.y-280,{sp:1,stop:20,px:h.px});impact(o.x,GY-o.y-280,5,pal0(f)[0],.15);shake(36)}
 const s2stop=(f,n)=>{f.y=0;f.vy=0;f.alpha=1;f.cg=0;f.set('land');f.stun=n;f.mv=f.m=null};
 const S2T=(c,m)=>{S2[c]=Object.assign({sp:1,nu:1},m)};

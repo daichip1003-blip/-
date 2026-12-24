@@ -17,6 +17,7 @@ fonts=''.join(f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b64(
 SZ={'m':1.055,'o':1.045,'a':1.06,'H':.965,'B':.945,'U':.98,'p':1.015}
 def RG(s):
     r=json.loads(s);g=json.loads(rd(A+'foerig.json'));r['j'].update(g['j']);r['e'].update(g['e']);f=lambda v,k:[f(q,k)for q in v]if isinstance(v,list)else v if v<=-900 or v>=900 else round(v*k)
+    r['e']={}   # the outlines come from mask.py now
     for t in('j','e'):
         for q in r[t]:
             if q[0]in SZ:r[t][q]=f(r[t][q],SZ[q[0]])
@@ -27,21 +28,27 @@ for c in IDS:
     for q in j.values():
         for z in('w','h','ax'):q[z]=round(q[z]*k,1)
     sp.update(j)
+MSK=None
 FID='zdtslwhqfMYSubcxjvgCTNG'
 fj=json.loads(rd(A+'foe.json'));sp['_']['stride'].update(fj.pop('_s'));sp.update(fj)   # the shadows with pictures
 FX4={n:c for c,l in re.findall(r"(\w):\[([^\]]*)\]",re.search(r'const FXC=\{(.*?)\};',open('src/sculpt.js').read()).group(1)) for n in re.findall(r"'(\w+)'",l)}   # their own effects travel with the fighter
 own=lambda k:'W' if re.match(r'^W(U|h\d\d)$',k) else FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+FID+r'][wABC]?\d\d(_n)?$',k) else None
-P={c:{} for c in IDS+FID};base={};late={};foe={};oni={}   # late = the big menu pictures, fetched after the title is up
+from mask import masks
+MSK,CEL=masks(A,sp)
+mk=lambda c:'MK_('+J({k:v for k,v in MSK.items() if k[0]==c})+','+J({k:v for k,v in CEL.items() if k[0]==c})+');'
+for q in sp.values():q.pop('c',0)   # nothing bends any more
+PO={c:{} for c in IDS if c!='k'};P={c:{} for c in IDS+FID};base={};late={};foe={};oni={}   # late = the big menu pictures, fetched after the title is up
 LFX=set(re.findall(r"'(\w+)'",re.search(r'LFX=\[([^\]]*)\]',open('src/sculpt.js').read()).group(1)))   # what ひでいち borrows goes along with him too
 for f in sorted(os.listdir(A)):
-    if f.endswith('.webp') and not re.match(r'stage\d',f) and own(f[:-5])!=HOLD and not re.match(r'(A_|T_|b|u_e)'+HOLD+r'\.|'+HOLD+r'w?\d',f):k=f[:-5];(P[own(k)] if own(k) else oni if k[:3]=='u_o' else late if re.match(r'u_(e|b|r|l[012]|l3o)',k) else foe if k[:2]=='e_' else base)[k]=b64(A+f)
+    if f.endswith('.webp') and not re.match(r'stage\d',f) and own(f[:-5])!=HOLD and not re.match(r'(A_|T_|b|u_e)'+HOLD+r'\.|'+HOLD+r'w?\d',f):k=f[:-5];(PO[k[2]] if re.match(r'[AT]_.$',k) and k[2] in PO else P[own(k)] if own(k) else oni if k[:3]=='u_o' else late if re.match(r'u_(e|b|r|l[012]|l3o)',k) else foe if k[:2]=='e_' else base)[k]=b64(A+f)
 for n in sorted(LFX):P['y']['v_'+n]=b64(A+'v_'+n+'.webp')
 J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
-os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+RG(rd(A+'rig.json'))+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
+os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{},ms:{},sd:{}};function MK_(o,c){Object.assign(DATA.ms,o);Object.assign(DATA.sd,c)}\nfunction PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+RG(rd(A+'rig.json'))+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
 packs['peer']=rd(A+'peerjs.min.js')   # MIT, only loaded on the plain web page
 packs['u']='PACK('+J(late)+');';packs['e']='PACK('+J(foe)+');';packs['o']='PACK('+J(oni)+');DATA.ao='+J({k:b64(A+k+'.mp3') for k in('oni','onib')})+';'   # e = the shadows
-for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
-for c in FID:packs['f_'+c+'_'*c.isupper()]='PACK('+J(P[c])+');'
+for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'+mk(c)
+for c in PO:packs['a_'+c]='PACK('+J(PO[c])+');'   # the portraits of one fighter
+for c in FID:packs['f_'+c+'_'*c.isupper()]='PACK('+J(P[c])+');'+mk(c)
 for f in sorted(os.listdir(A)):
     m=re.match(r'stage(\d)\.webp$',f)
     if m:packs['g_'+m[1]]='PACK('+J({'stage'+m[1]:b64(A+f)})+');'
