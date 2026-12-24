@@ -302,3 +302,14 @@ body.qdm #big{display:none}
 #res.on~.stb.yo{top:40px}#sel.on~.stb.yo{right:auto;left:50%;margin-left:-190px;top:560px}#sel.on~.stb.me{top:760px}
 #rnd{position:absolute;left:calc(280px - var(--x)*.6);bottom:26px;height:69px;padding:0 40px;border:0;font:900 30px NJ;color:#fff;background:#2c303c;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);white-space:nowrap;z-index:9;cursor:pointer}#rnd:active{background:var(--y);color:#111}
 #inf p{text-wrap:balance;word-break:auto-phrase}
+
+/* the time of year, in big letters across the left half */
+#evt,#evb{position:absolute;left:calc(0px - var(--x));top:0;width:calc(1240px + var(--x));height:1080px;pointer-events:none}#evt .fl,#evb .fl{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 0,calc(100% - 100px) 0,calc(100% + 30px) 100%,0 100%)}
+#evt .tx{position:absolute;right:calc(272px - var(--x)*.72);bottom:186px;text-align:right;transform:rotate(-5deg);transform-origin:100% 100%;color:#fff;font-family:AN,NJ;line-height:1;--k:#d3122a}
+#evt.ny .tx{--k:#c98a00}#evt.su .tx{--k:#1d5fd6}#evt.ha .tx{--k:#d85a00}
+#evt b,#evt strong{display:block;font-weight:400;letter-spacing:.02em;paint-order:stroke;-webkit-text-stroke:14px #0b0c11;text-shadow:0 10px 0 var(--k),0 16px 30px #000a;white-space:nowrap}
+#evt b{font-size:104px;margin-right:18px}#evt strong{font-size:196px;margin-top:2px}
+#evt p{display:inline-block;margin:26px 6px 0 0;padding:9px 20px 11px;background:var(--k);font:34px/1 NJ}#evt p s{text-decoration:none;margin-left:20px;opacity:.85}
+#ttl.on #evt .tx{animation:evt_ .5s .35s backwards cubic-bezier(.2,1.4,.4,1)}@keyframes evt_{0%{opacity:0;transform:rotate(-5deg) scale(1.5)}}
+#evt .fl i{position:absolute;top:-30px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:snw_ var(--d) var(--w) linear infinite}@keyframes snw_{to{transform:translate(var(--x_,60px),1140px)}}
+#evb img{position:absolute;width:660px;opacity:0;filter:hue-rotate(var(--h));animation:hnb_ 4s var(--w) ease-out infinite}@keyframes hnb_{0%{opacity:0;transform:scale(.15)}14%{opacity:1;transform:scale(1)}30%{opacity:.9}55%{opacity:0;transform:scale(1.12) translateY(20px)}100%{opacity:0}}
