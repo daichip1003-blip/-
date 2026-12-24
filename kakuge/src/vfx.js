@@ -42,7 +42,9 @@ function filmCells(x,at,IM){const cv=document.createElement('canvas');cv.width=c
  for(let i=0;i<4;i++){at(SMOKE+i,()=>x.drawImage(grab('boom',14+i,(F,S,D)=>[D>.02?cl(S/D*1.05):0,cl(D*1.35)]),-126,-126));at(FLAME+i,()=>x.drawImage(grab('fire',i*6,F=>[1,cl(F*1.3-.04)]),-126,-126))}
  for(const[n,c]of[['iceP',16],['rockP',24]]){const im=IM[SHT[n].src],w=im.width/4,h=im.height/2;for(let i=0;i<8;i++)at(c+i,()=>x.drawImage(im,(i%4)*w,(i>>2)*h,w,h,-126,-126,252,252))}}
 const FILM={boom:[5,4,0],fire:[8,3,1],nado:[8,3,1],wals:[8,3,1],dust:[6,4,0],hit:[6,4,0]};
-function buildFilm(IM){for(const n in FILM){const[c,r,loop]=FILM[n];SHT[n]={t:tex(IM['v_'+n],{raw:1}),c,r,n:c*r,loop,src:'v_'+n}}for(const n of['ice1','ice2','rock1','rock2','iceF','rockF','hole','slash','slam','wave','iceB','volt','hana','rockB','kf','kt1','kt2','kt3',...FXS])SHT[n]={t:tex(IM['v_'+n])};for(const n of['iceP','rockP'])SHT[n]={src:'v_'+n}}
+// a phone that once ran out of memory gets every effect at two thirds
+const shr=i=>{if(!LITE)return i;const c=document.createElement('canvas');c.width=Math.round(i.width*.66);c.height=Math.round(i.height*.66);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return c};
+function buildFilm(IM){for(const n in FILM){const[c,r,loop]=FILM[n];SHT[n]={t:tex(shr(IM['v_'+n]),{raw:1}),c,r,n:c*r,loop,src:'v_'+n}}for(const n of['ice1','ice2','rock1','rock2','iceF','rockF','hole','slash','slam','wave','iceB','volt','hana','rockB','kf','kt1','kt2','kt3',...FXS])SHT[n]={t:tex(shr(IM['v_'+n]))};for(const n of['iceP','rockP'])SHT[n]={src:'v_'+n}}
 // touch every picture and program once while loading, so the first hit of the first fight never waits
 // the pictures of one fighter's own effects, once through the card before they are needed
 function warmFx(l){for(const c of l)for(const n of FXC[c]||[])if(SHT[n]&&SHT[n].t&&!SHT[n].w){SHT[n].w=1;quad(SHT[n].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0)}for(const m of[3,4])sculpt('or',CAM.x,CAM.y,40,40,0,m,.02,{fa:RG.or,t:0})}
