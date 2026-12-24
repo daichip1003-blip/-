@@ -650,6 +650,13 @@ body.qdm #big{display:none}
 #ttl.on #evt .tx{animation:evt_ .5s .35s backwards cubic-bezier(.2,1.4,.4,1)}@keyframes evt_{0%{opacity:0;transform:rotate(-5deg) scale(1.5)}}
 #evt .fl i{position:absolute;top:-30px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:snw_ var(--d) var(--w) linear infinite}@keyframes snw_{to{transform:translate(var(--x_,60px),1140px)}}
 #evb img{position:absolute;width:660px;opacity:0;filter:hue-rotate(var(--h));animation:hnb_ 4s var(--w) ease-out infinite}@keyframes hnb_{0%{opacity:0;transform:scale(.15)}14%{opacity:1;transform:scale(1)}30%{opacity:.9}55%{opacity:0;transform:scale(1.12) translateY(20px)}100%{opacity:0}}
+
+/* the real last one: the win loses its colour, darkens with every step, and is cut in two */
+#shn{position:absolute;left:calc(0px - var(--x));top:0;width:calc(1920px + var(--x)*2);height:1080px;z-index:60;overflow:hidden}#shn canvas{position:absolute;inset:0;width:100%;height:100%}
+#res.dead #rbg,#res.dead #rim,#res.dead .w{filter:grayscale(1) brightness(var(--dk,.8));transition:filter .4s}#res.dead .menu,#res.dead .tip,#res.dead table{opacity:0;transition:opacity .3s}#res.gone{visibility:hidden}
+#shn .hlf{display:block;inset:auto;left:var(--x);top:0;width:1920px;height:1080px;overflow:visible;will-change:transform}#shn .hlf *{animation:none!important}
+#shn .h0{clip-path:polygon(-600px -40px,2520px -40px,2520px 250px,-600px 830px)}#shn .h1{clip-path:polygon(-600px 830px,2520px 250px,2520px 1120px,-600px 1120px)}
+#shn .sl{position:absolute;left:-10%;top:530px;width:120%;height:14px;background:linear-gradient(90deg,#fff0,#fff 20% 80%,#fff0);box-shadow:0 0 40px 10px #ff5030;rotate:-10.5deg;animation:shs .42s both cubic-bezier(.1,.9,.2,1)}@keyframes shs{0%{transform:scaleX(0)}25%{transform:scaleX(1)}100%{transform:scaleX(1) scaleY(0)}}
 </style></head><body><div id="root"><div id="fit"><canvas id="gl"></canvas><div id="ui">
 <div id="hud" class="off"><div id="lo"><i></i><i></i></div><div class="p0"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div class="p1"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div id="tm"></div><div id="cur"></div></div>
 <div id="lst"></div><div id="big" class="num"><span class="gold"></span></div><div id="cut"><div class="bd"></div><img alt=""><p class="min"></p></div><div id="gn" class="min"><span class="gold">ゴールデン茄子モード</span></div><div id="nbn" class="min"><b>なすびボーイ</b></div><div id="fnm" class="min"></div><div id="nm2"></div><div id="tut"></div><div id="fs"><b></b><p></p><i></i></div><div id="bos"></div><div id="tk" class="ser"></div>
@@ -663,7 +670,7 @@ body.qdm #big{display:none}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=3e67bdc5':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=ba9188c5':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -3747,7 +3754,7 @@ function padEdit(from){PE=true;show('mnu');document.body.classList.add('ped');$(
  menu('#mnu',[{t:'大きさ',s:()=>Math.round(c.sz*100)+'%',adj:1,f:cyc('sz',[1,1.12,1.25,.8,.9])},{t:'濃さ',s:()=>Math.round(c.op*100)+'%',adj:1,f:cyc('op',[.86,1,.4,.6])},{t:'もとにもどす',f:()=>{Object.assign(c,{...PD,vb:c.vb,pos:{}});store.save();placePad();paint()}},{t:'これでOK',f:out}],{back:out})}
 // the secret code
 function secret(){show('cod');document.querySelector('#cod').classList.remove('num','wt');SKIN.el('p');HD('#cod','秘密のコード','SECRET');let v='';const o=document.querySelector('#cod .out'),n=document.querySelector('#cod .msg'),e=document.querySelector('#cod .keys');M=null;const dr=()=>o.textContent=v||'　';n.textContent='';{let l=$('#cod .scl');if(!l){l=document.createElement('div');l.className='scl';$('#cod').append(l)}l.innerHTML=SEC.sum()}
- const go=()=>{if(!v)return;if(v=='NASU'){if(unlocked){SND.play('grav',.6);return nasuGo()}twoP=false;select('cpu');SL.sec=1;SL.cmd=3;cmdKey('KeyU');return}SND.play('back',.9);const q=SEC.code(v);if(q){n.innerHTML=q;$('#cod .scl').innerHTML=SEC.sum();v='';dr();return}n.textContent='……何も起きない。';o.classList.remove('no');void o.offsetWidth;o.classList.add('no');v='';setTimeout(dr,350)};
+ const go=()=>{if(!v)return;if(v=='NASU'){setTimeout(()=>SEC.found('na'),6000);if(unlocked){SND.play('grav',.6);return nasuGo()}twoP=false;select('cpu');SL.sec=1;SL.cmd=3;cmdKey('KeyU');return}SND.play('back',.9);const q=SEC.code(v);if(q){n.innerHTML=q;$('#cod .scl').innerHTML=SEC.sum();v='';dr();return}n.textContent='……何も起きない。';o.classList.remove('no');void o.offsetWidth;o.classList.add('no');v='';setTimeout(dr,350)};
  e.innerHTML='';for(const c of[...'QWERTYUIOPASDFGHJKLZXCVBNM','けす','決定']){const b=document.createElement('button');b.textContent=c;if(c.length>1)b.className=c=='決定'?'ok':'del';if(c=='A')b.className='r2';if(c=='Z')b.className='r3';b.onclick=()=>{if(c=='決定')return go();if(c=='けす')v=v.slice(0,-1);else if(v.length<8)v+=c;n.textContent='';SND.play('move',.8);dr()};e.append(b)}
  document.querySelector('#cod .foot').onclick=()=>{SND.play('back',.7);title()};dr()}
 let bzT=0;const buzz=n=>{const t=performance.now();if(t-bzT<(n<30?160:0))return;bzT=t;if(MB&&pcfg().vb&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};let bz=[0,0];
@@ -3911,7 +3918,7 @@ body=(old=>(f,d)=>{if(!picOn(f))return old(f,d);const k=picK(f),q=f.pose.slice(1
  if(o.flash&&!(f.fl>0))o.flash=[...o.flash.slice(0,3),o.flash[3]*.45];
  if(d.gho){sprite(k,o);return}
  // the demon's shadows and the second half of the last fight burn at the edge
- const g=f.ph2?[1,.7,.2]:G.opt&&G.opt.en&&G.opt.en.oni?[.72,.18,1]:0;if(g&&!(o.lit&&o.lit[3]>.2))o.lit=[...g,.24+.08*Math.sin(G.tick*.13)];
+ const g=G.opt&&G.opt.shin&&f.side==1?[1,.16,.06]:f.ph2?[1,.7,.2]:G.opt&&G.opt.en&&G.opt.en.oni?[.72,.18,1]:0;if(g&&!(o.lit&&o.lit[3]>.2))o.lit=[...g,(G.opt.shin&&f.side==1?.42:.24)+.08*Math.sin(G.tick*.13)];
  if(f.diss){o.alpha=(o.alpha??1)*(1-f.diss)**1.3;o.flash=[...f.c.sh.rim,.55*f.diss]}
  sprite(k,o);
  // while a blow is being loaded the eyes flare: that is what a player watches for
@@ -3952,7 +3959,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='3e67bdc5',BD='12/25 7:52';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='ba9188c5',BD='12/25 8:02';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -4055,7 +4062,7 @@ const SWP={NEED:3,STK:.05,WAIT:1500,WIDE:600,id:null,n:0,side:0,busy:0,mute:0,op
   this.n=0;this.tl=0;this.show()},
  glow(v){$('#mnu').style.setProperty('--on',v)},
  show(){const m=M,it=lvCard(3,this.go),b=document.createElement('button'),R=$('#mnu .menu');this.busy=1;this.open=1;SND.play('quake',.8,.8);buzz(90);b.className=it.cls;b.onclick=()=>{if(M!==m)return;m.i=3;pick(0)};
-  ONV.play(()=>{this.glow(0);m.items.push(it);m.e.append(b);m.e.classList.add('four');m.i=3;paint();lvArt();this.to(this.WIDE)},gone=>{R.classList.remove('swp');if(gone)return;this.busy=0;kick(b,[{transform:'scale(1.22)'},{transform:'scale(.98)',offset:.6},{transform:'none'}],380)})}};
+  ONV.play(()=>{this.glow(0);m.items.push(it);m.e.append(b);m.e.classList.add('four');m.i=3;paint();lvArt();this.to(this.WIDE)},gone=>{R.classList.remove('swp');if(gone)return;this.busy=0;SEC.found('oni');kick(b,[{transform:'scale(1.22)'},{transform:'scale(.98)',offset:.6},{transform:'none'}],380)})}};
 // phones have no Esc key: a small way back in the corner of every list
 function bk(f){let b=$('#bk');if(!b){b=document.createElement('button');b.id='bk';b.innerHTML='もどる';$('#mnu').append(b)}b.style.display='';b.hidden=!!M&&M.items.some(i=>i.t==='もどる');b.onclick=()=>{SND.play('back',.7);f()}}
 const pc=v=>Math.round(v*100)+'%';function settings(){const from=G&&!G.over?pauseMenu:title;show('mnu');HD('#mnu','操作・設定','SETTINGS');const v=(k,s)=>d=>{let x=Math.round((store.d[k]+(d<0?-.1:.1))*10)/10;if(x>1.001)x=0;if(x<0)x=1;store.d[k]=x;SND.vol[s]=x;SND.apply();store.save();SND.play('hitM',.8)};const it=[...(from==title?[{t:'アカウント',s:ACC.a?ACC.a.n+'　ログイン中':'設定と記録を引き継ぐ',f:()=>ACC.menu(settings)}]:[]),{t:'操作を見る',f:()=>how(settings)},...(MB?[{t:'ボタンの配置',f:()=>padEdit(settings)},...(navigator.vibrate?[{t:'振動',s:()=>pcfg().vb?'あり':'なし',adj:1,f:()=>{pcfg().vb^=1;store.save();buzz(30)}}]:[])]:[]),{t:'BGM',s:()=>pc(store.d.vb),lv:()=>store.d.vb,adj:1,f:v('vb','b')},{t:'効果音',s:()=>pc(store.d.vs),lv:()=>store.d.vs,adj:1,f:v('vs','s')},{t:'画質',s:()=>['自動','きれい','軽い'][store.d.ql],adj:1,f:d=>{store.d.ql=(store.d.ql+(d<0?2:1))%3;store.save();quality(store.d.ql)}},...(unlocked&&!MB?[{t:'ふたりでの、なすびの強さ',s:()=>store.d.eq?'対等':'本気',adj:1,f:()=>{store.d.eq=!store.d.eq;store.save()}}]:[]),{t:'必殺の警告',s:()=>store.d.wn?'あり':'なし',adj:1,f:()=>{store.d.wn=!store.d.wn;store.save()}},{t:'光の点滅',s:()=>store.d.calm?'ひかえめ':'ふつう',adj:1,f:()=>{store.d.calm=!store.d.calm;calm=store.d.calm;store.save()}},{t:'もどる',f:from}];menu('#mnu',it,{back:from});$('#side').innerHTML=`<div class="sec">きろく<em>RECORDS</em></div><ul><li>ハイスコア<b>${RUN.sd().hs.toLocaleString()} 点</b></li><li>最大コンボ<b>${store.d.max} ヒット</b></li><li>勝った数<b>${store.d.wins} 回</b></li></ul><div class="sec">コツ<em>TIPS</em></div><ul><li>攻撃＜ガード＜投げ＜攻撃<b>三すくみ</b></li><li>当たる寸前にガード<b>ジャスト</b></li><li>技が当たったら別の技<b>技つなぎ</b></li></ul>`}
@@ -4325,13 +4332,18 @@ UI.tick=(old=>function(){old.call(this);TZ.draw()})(UI.tick);
 
 // ---------- hidden things. nothing on the screen gives them away except a number; the shadows whisper about them when they win
 const SEC={v:{},sk:{},
- L:{MOON:['月面','……月で戦いたい。英語で4文字'],SNOW:['雪','……雪、降らないかな。英語で'],ICE:['氷の床','……こおりの床。英語で3文字'],MONO:['白黒映画','……色のない昔。MO＿O'],HANABI:['花火','……夏の夜、ドーン。英語で6文字'],RETRO:['昔のゲーム','……カクカクの昔。RE＿RO'],sh:['影の姿','……おまえも影になれる。長押しで'],gd:['金の姿','……鬼をたおすと、金になる'],ran:['乱入者','……無傷で勝て。誰か来るぞ'],ng:['真夜中の客','……夜中に来い'],id:['待つ影','……はじまっても、動くな'],lg:['ロゴの太鼓','……ロゴを10回たたけ'],tp:['つつかれた勝者','……勝ったら、つついてみろ']},
+ // the real ones: hard to reach, and they arrive with a bang. these are counted
+ L:{oni:['鬼モード',''],na:['なすびボーイ',''],gd:['鬼をたおした',''],ng:['真夜中の客','……夜中に来い'],shin:['真の影','……つよい相手に、かすり傷ひとつなく勝て'],shw:['真の影をたおした','']},
+ // small change: words and pokes that only make you smile. not counted, not called a secret
+ T:{MOON:['月面','……月で戦いたい。英語で4文字'],SNOW:['雪','……雪、降らないかな。英語で'],ICE:['氷の床','……こおりの床。英語で3文字'],MONO:['白黒映画','……色のない昔。MO＿O'],HANABI:['花火','……夏の夜、ドーン。英語で6文字'],RETRO:['昔のゲーム','……カクカクの昔。RE＿RO'],sh:['影の姿','……おまえも影になれる。長押しで'],id:['待つ影','……はじまっても、動くな'],lg:['ロゴの太鼓','……ロゴを10回たたけ'],tp:['つつかれた勝者','……勝ったら、つついてみろ']},
  d(){return store.d.sec||(store.d.sec={})},n(){const d=this.d();return Object.keys(this.L).filter(k=>d[k]).length},
- found(k){const d=this.d();if(d[k])return 0;d[k]=1;store.save();SND.play('gold',.5,1.5);const n=this.n(),t=Object.keys(this.L).length;toast(`<b>隠し要素「${this.L[k][0]}」</b>　${n} / ${t}`,1);return 1},
+ found(k){const d=this.d(),q=this.L[k];if(d[k])return 0;d[k]=1;store.save();SND.play('gold',q?.7:.4,q?1.2:1.7);const n=this.n(),t=Object.keys(this.L).length;toast(q?`<b>隠し要素「${q[0]}」</b>　${n} / ${t}`:`小ネタ「${this.T[k][0]}」`,1);return 1},
+ // whoever beats the demon, or the real last one, may stand there in gold
+ gold(c){const d=this.d();if(c=='n'||(d.g||'').includes(c))return;d.g=(d.g||'')+c;store.save();toast(`${CH[c].name}の金の姿が使える。キャラ選択で絵を長押し`,1)},
  // one line for the page of codes
  sum(){const d=this.d(),l=Object.keys(this.L).filter(k=>d[k]);return`見つけた隠し要素 <b>${l.length}</b> / ${Object.keys(this.L).length}`+(l.length?'<br>'+l.map(k=>this.L[k][0]).join('・'):'')},
  // a code: true when it was one. the same word again turns it off
- code(c){if(!/^(MOON|SNOW|ICE|MONO|RETRO|HANABI)$/.test(c))return 0;const v=this.v;v[c]=!v[c];if(v[c]&&c=='MOON')v.ICE=0;if(v[c]&&c=='ICE')v.MOON=0;this.look();SND.play(v[c]?'ok':'back',1,v[c]?1.2:.8);this.found(c)||toast(`${this.L[c][0]} ${v[c]?'ON':'OFF'}`);return v[c]?`${this.L[c][0]} ON。${/MOON|ICE/.test(c)?'1戦だけと練習で使える':'もう1回入れると消える'}`:`${this.L[c][0]} OFF`},
+ code(c){if(!/^(MOON|SNOW|ICE|MONO|RETRO|HANABI)$/.test(c))return 0;const v=this.v;v[c]=!v[c];if(v[c]&&c=='MOON')v.ICE=0;if(v[c]&&c=='ICE')v.MOON=0;this.look();SND.play(v[c]?'ok':'back',1,v[c]?1.2:.8);this.found(c)||toast(`${this.T[c][0]} ${v[c]?'ON':'OFF'}`);return v[c]?`${this.T[c][0]} ON。${/MOON|ICE/.test(c)?'1戦だけと練習で使える':'もう1回入れると消える'}`:`${this.T[c][0]} OFF`},
  look(){const c=$('#gl');c.style.filter=this.v.MONO?'grayscale(1) contrast(1.12)':'';c.style.imageRendering=this.v.RETRO?'pixelated':'';aq()},
  snow(){const d=new Date;return this.v.SNOW||stI!=3&&stI!=6&&d.getMonth()==11&&(d.getDate()==24||d.getDate()==25)},
  // the turn of the year, or the word: every knock-out sends fireworks up far behind. inside a building only their light and a dull thud arrive
@@ -4340,18 +4352,15 @@ const SEC={v:{},sk:{},
   P({x,y,l:18,s0:380*z,s1:620*z,k:GLOW,pal,a:.7,back:1});vfx('hana',x,y,700*z/CAM.z,512*z/CAM.z,64,pal,{img:'hana',pop:1,back:true});for(let k=0;k<16*Math.max(.5,Q.parts);k++){const a=rnd(TAU),q=rnd(5,11)*z;P({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,g:.14,dr:.04,l:rnd(50,85),s0:rnd(9,13),s1:3,k:STREAK,st:1,back:1,pal})}},
  night(){return new Date().getHours()<4},
  // a whisper about something not found yet. every other win of a shadow at most
- hint(){const d=this.d(),l=Object.keys(this.L).filter(k=>!d[k]);return l.length&&Math.random()<.45?this.L[l[Math.random()*l.length|0]][1]:''},
+ hint(){const d=this.d(),A={...this.L,...this.T},l=Object.keys(A).filter(k=>!d[k]&&A[k][1]);return l.length&&Math.random()<.45?A[l[Math.random()*l.length|0]][1]:''},
  // the other way to stand there: a black shadow, and gold for whoever has beaten the oni with this fighter
  skin(c){const g=(this.d().g||'').includes(c),s=this.sk[c];this.sk[c]=!s?'s':s=='s'&&g?'g':'';if(this.sk[c]=='s')this.found('sh');SND.play(this.sk[c]?'don':'back',.8,1.2);buzz(40);this.art(c)},
  art(c){$('#art').style.filter=twoP||SL.mode=='net'?'':this.sk[c]=='s'?'brightness(.07) drop-shadow(0 0 3px '+el(c)[2]+') drop-shadow(0 0 10px '+el(c)[2]+')':this.sk[c]=='g'?'grayscale(1) sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08)':''},
  // nothing was pressed since the bell: the shadow waits as well
- wait(f){if(!this.idl||!G||G.mode!='cpu'||G.opt.run||f.side!=1||GH.w)return 0;const I=f.op.inp;if(I&&(I.l||I.r||I.u||I.d||I.a||I.k||I.g||I.s||I.q)){this.idl=0;return 0}if(f.op.st!='idle')return 0;if(++this.idl==420){UI.say('……ねてる？','l',90,1);this.found('id')}return this.idl>150},
- // two rounds without a scratch: somebody else has been watching
- ran(){if(!G||G.opt.hc||NET.on||twoP||ONI||GH.w||G.mode!='cpu'||G.opt.free||G.opt.ran||G.kow!=0||store.d.lv<1||G.f[1].st_.dealt||G.f[0].wins<2||LASTO.p[0]=='n')return 0;const o={...LASTO,p:[LASTO.p[0],'f'],ran:1,hc:null};this.rn=1;const e=document.createElement('div');e.className='rnu';e.innerHTML='<b>乱入!</b><p>何者かが、戦いを見ていた</p>';$('#ui').append(e);SND.music(null);SND.play('grav',1,.8);buzz(120);
-  Promise.all([loadCh(o.p).catch(()=>{}),wait(2300)]).then(()=>{e.remove();this.rn=0;if(scr!='game')return;foe(o);LASTO=o;SL.p=[...o.p];launch(o,false);this.found('ran')});return 1}};
+ wait(f){if(!this.idl||!G||G.mode!='cpu'||G.opt.run||f.side!=1||GH.w)return 0;const I=f.op.inp;if(I&&(I.l||I.r||I.u||I.d||I.a||I.k||I.g||I.s||I.q)){this.idl=0;return 0}if(f.op.st!='idle')return 0;if(++this.idl==420){UI.say('……ねてる？','l',90,1);this.found('id')}return this.idl>150}};
 // where they hook in
 launch=(old=>(o,q)=>{old(o,q);if(!G)return;if(!o.net&&!o.run){if(SEC.v.MOON)G.mod='low';else if(SEC.v.ICE)G.mod='ice'}const c=G.f[0].ch;if(!o.net&&!twoP)G.f[0].skn=SEC.sk[c]||'';SEC.idl=1;if(o.ngt)SEC.found('ng')})(launch);
-showResult=(old=>()=>{if(SEC.rn||SEC.ran())return;if(ONI&&!NET.on&&!GH.w&&G.kow==0){const d=SEC.d(),c=G.f[0].ch;if(c!='n'&&!(d.g||'').includes(c)){d.g=(d.g||'')+c;store.save();SEC.found('gd');toast(`${CH[c].name}の金の姿が使える。キャラ選択で絵を長押し`,1)}}SEC.tp=0;old()})(showResult);
+showResult=(old=>()=>{if(ONI&&!NET.on&&!GH.w&&G.kow==0){SEC.found('gd');SEC.gold(G.f[0].ch)}SEC.tp=0;old()})(showResult);
 aiS=(old=>(f,o,L)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o,L)})(aiS);aiE=(old=>(f,o)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o)})(aiE);
 aq=(old=>m=>{old(m);if(SEC.v.RETRO){Q.w=300;setQ()}})(aq);
 tick=(old=>()=>{old();SEC.sky()})(tick);
@@ -4382,9 +4391,90 @@ const EVT={
   if((e.k=='ny'||e.k=='su')&&DATA.im.v_hana)for(let i=0;i<3;i++)f+=`<img src="${DATA.im.v_hana}" alt="" style="left:${[50,2,40][i]}%;top:${[-4,2,26][i]}%;--w:${i*1.3}s;--h:${[0,150,300][i]}deg">`;
   b.innerHTML=`<div class="fl">${f}</div><div class="tx"><b>${T[0]}</b><strong>${T[1]}</strong><p>${e.s}<s>${e.e}まで</s></p></div>`;$('#tim').after(b);if(e.k!='xm'){const q=document.createElement('div');q.id='evb';q.append(b.querySelector('.fl'));$('#tim').before(q)}}};
 title=(old=>()=>{old();EVT.show()})(title);
-SEC.snow=function(){return this.v.SNOW||stI!=3&&stI!=6&&EVT.is('xm')};
+// (the evenings of these days change the fights as well)
+SEC.snow=function(){return!(G&&G.opt&&G.opt.shin)&&(this.v.SNOW||stI!=3&&stI!=6&&EVT.is('xm'))};
 SEC.hana=function(){return this.v.HANABI||EVT.is('ny')||EVT.is('su')};
 SEC.night=(old=>function(){return old.call(this)||EVT.is('ha')})(SEC.night);
+
+// ---------- the real last one. nobody is told about it: two rounds of "strong" without a single scratch, or a demon beaten, and the win is cut in two.
+// then the longest fight there is: when it falls, it is not over
+const SHN={on:0,D:7.9,RP:[[1,.12,.04],[1,.10,.03],[.7,.04,.02]],
+ // is it time? (called with the result on its way)
+ due(){return G&&!G.opt.shin&&!G.opt.hc&&!NET.on&&!twoP&&!GH.w&&G.mode=='cpu'&&!G.opt.free&&!G.opt.run&&G.kow==0&&LASTO.p[0]!='n'&&(ONI||store.d.lv>1&&!G.f[1].st_.dealt&&G.f[0].wins>1)},
+ opt(){const c=LASTO.p[0],o={...LASTO,p:[c,'f'],ctl:['p','cpu'],need:1,mode:'cpu',lv:AI[2],shin:1,hc:null,ran:1,ngt:0,hpN:2200};o.en={oni:1,hp:Math.round(1100*(ONIH[c]||1)*.46),dm:1,ag:1.6,sm:1.6,iq:1.25,br:3,nh:1,er:.2};return o},
+ // everything is fetched while the winner still talks
+ go(){const o=this.opt(),M0=M;this.im=null;this.rd=Promise.all([loadCh(o.p).catch(()=>{}),pack('e').then(()=>{const i=new Image;i.src=DATA.im.e_f;return i.decode().then(()=>this.im=i)}).catch(()=>{}),pack('o').then(()=>SND.dec&&(SND.bufs.onib||SND.dec('onib'))).catch(()=>{}),prepStage(FARM)]);
+  setTimeout(()=>{if(scr!='res'||M!==M0||this.on)return;Promise.race([this.rd,wait(5000)]).then(()=>{if(scr=='res'&&M===M0)this.play(()=>{ONI=0;LASTO=o;SL.p=[...o.p];launch(o,true);SEC.found('shin')})})},2300)},
+ stamps(){const S=this.S={},mk=(n,w,h,f)=>{const e=document.createElement('canvas');e.width=w;e.height=h;f(e.getContext('2d'));S[n]=e},gl_=(n,a)=>mk(n,128,128,q=>{const g=q.createRadialGradient(64,64,0,64,64,64);a.forEach(([o,k])=>g.addColorStop(o,k));q.fillStyle=g;q.fillRect(0,0,128,128)});
+  gl_('red',[[0,'#ff5a30'],[.3,'#d0140c90'],[1,'#50000000']]);gl_('eye',[[0,'#fff6d8'],[.18,'#ffb040'],[.45,'#ff3a1060'],[1,'#ff200000']]);gl_('smk',[[0,'#050102dd'],[.6,'#05010270'],[1,'#05010200']]);
+  // the figure, and the same as a black shape with a burning edge
+  if(this.im){mk('fig',640,640,q=>q.drawImage(this.im,0,0,640,640));mk('sil',640,640,q=>{q.drawImage(this.im,0,0,640,640);q.globalCompositeOperation='source-atop';q.fillStyle='#050103';q.globalAlpha=.94;q.fillRect(0,0,640,640)});mk('hot',640,640,q=>{q.drawImage(this.im,0,0,640,640);q.globalCompositeOperation='source-atop';q.globalAlpha=.5;q.fillStyle='#ff2408';q.fillRect(0,0,640,640)})}
+  mk('kj',900,900,q=>{q.font='740px RG,NJ';q.textAlign='center';q.textBaseline='middle';q.lineJoin='round';q.translate(450,465);for(const[w,k]of[[66,'#100000'],[34,'#c4160c'],[14,'#1a0000']]){q.lineWidth=w;q.strokeStyle=k;q.strokeText('真',0,0)}const g=q.createLinearGradient(0,-360,0,360);g.addColorStop(0,'#fff');g.addColorStop(.55,'#ffe2b8');g.addColorStop(1,'#ff7a28');q.fillStyle=g;q.fillText('真',0,0)});
+  // the moon in the dark
+  mk('moon',760,760,q=>{const g=q.createRadialGradient(300,280,20,380,380,340);g.addColorStop(0,'#ff8a4a');g.addColorStop(.55,'#cf2a14');g.addColorStop(1,'#6a0806');q.fillStyle=g;q.beginPath();q.arc(380,380,330,0,7);q.fill();q.globalCompositeOperation='source-atop';for(let i=0;i<22;i++){const x=rnd(80,680),y=rnd(80,680),r=rnd(18,90),h=q.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,'#3a040460');h.addColorStop(1,'#3a040400');q.fillStyle=h;q.fillRect(x-r,y-r,r*2,r*2)}})},
+ play(end){this.on=1;this.stamps();const W=VW,w=this.w=document.createElement('div');w.id='shn';const c=document.createElement('canvas'),s=this.s=Math.min(1.1,cl((rot?innerHeight:innerWidth)*(devicePixelRatio||1),1100,2100)/W)*(Q.parts<.4?.75:1);c.width=Math.round(W*s);c.height=Math.round(1080*s);w.append(c);$('#ui').append(w);const x=c.getContext('2d');x.imageSmoothingQuality='high';this.P=[];this.fl=0;this.sk=0;
+  const R=$('#res');SND.music(null,.25);R.classList.add('dead');c.style.visibility='hidden';let t=0,ls=performance.now(),H=null,done=0;const p=(...a)=>SND.play(...a);
+  const over=()=>{if(done)return;done=1;R.classList.remove('dead');end();setTimeout(()=>{w.style.transition='opacity .35s';w.style.opacity=0;setTimeout(()=>{w.remove();this.on=0;this.S=null},380)},60)};
+  w.onpointerdown=e=>{e.stopPropagation();if(SEC.d().shin&&t>.8&&t<this.D-.5)t=this.D-.02};
+  const split=()=>{H=[0,1].map(i=>{const h=R.cloneNode(true);h.classList.add('hlf','h'+i);w.append(h);return h});R.classList.add('gone');c.style.visibility=''};
+  const cue=(a,b)=>{const at=(T,f)=>{if(a<T&&b>=T)f()};
+   // three steps. it gets darker with each
+   [.9,1.55,2.2].forEach((T,i)=>at(T,()=>{p('quake',.5+i*.2,.75);p('don',.5+i*.2,.5);buzz(30+i*30);kick(R,[{transform:'translateY(9px)'},{transform:'none'}],160);R.style.setProperty('--dk',.62-i*.22)}));
+   at(2.95,()=>{p('cut',1,.7);p('swH',1,.6);buzz(90);const l=document.createElement('i');l.className='sl';w.append(l);setTimeout(()=>l.remove(),420)});at(3.05,()=>{split();this.fl=.8});at(3.3,()=>{p('explode',.6,.7)});
+   at(4.15,()=>{p('grav',.9,.6);p('hitH',.4,.5)});at(5.2,()=>{p('ko',.6,.6);p('explode',.9,.55);buzz(200);this.fl=1;this.sk=44});
+   at(6,()=>{p('don',1,.42);p('explode',.6,.9);buzz(140);this.fl=.6;this.sk=30});at(6.8,()=>p('swL',.5,.5));at(this.D-.3,()=>{p('launch',.7,.6);this.fl=1})};
+  const run=n=>{if(done)return;if(scr!='res'){R.classList.remove('dead','gone');w.remove();this.on=0;return}const d=Math.min(.1,(n-ls)/1000);ls=n;const a=t;t+=d;cue(a,t);
+   if(H){const u=cl((t-3.12)/.75),k=u*u;H[0].style.transform=`translate(${-k*330}px,${-k*620}px) rotate(${-k*7}deg)`;H[1].style.transform=`translate(${k*330}px,${k*760}px) rotate(${k*6}deg)`;if(u>=1){H.forEach(h=>h.remove());H=null}}
+   if(t>3)this.draw(x,t,d,W,s);if(t>=this.D){R.classList.remove('gone');return over()}requestAnimationFrame(run)};requestAnimationFrame(run)},
+ draw(c,t,d,W,s){const S=this.S,q=(k,x,y,w,h,a)=>{c.globalAlpha=a;c.drawImage(S[k],x-w/2,y-h/2,w,h)},out=u=>1-(1-u)**3,sm=u=>u*u*(3-2*u);c.setTransform(s,0,0,s,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.fillStyle='#050002';c.fillRect(0,0,W,1080);this.sk*=Math.exp(-d*7);if(this.sk>.6)c.translate(rnd(-1,1)*this.sk,rnd(-1,1)*this.sk*.7);
+  const F=(k,x,y,h,px,py,a)=>{if(!S[k])return;const z=h/512;c.globalAlpha=a;c.drawImage(S[k],x-px*z,y-py*z,640*z,640*z)};
+  if(t<5.2){ // black. the brim of a hat, and two eyes that open
+   const u=cl((t-3.6)/1.6),z=2100+u*260,X=W*.5,Y=520,o=out(cl((t-4.15)/.16));F('sil',X,Y,z,386,155,1);c.globalCompositeOperation='lighter';q('red',X,Y+560,2300,1000,.18+u*.16);if(o>0){const k=z/512;for(const[ex,ey]of[[378,152],[399,162]]){const x=X+(ex-386)*k,y=Y+(ey-155)*k,f=1+.07*Math.sin(t*38);q('eye',x,y,300*o*f,170*o,.85);q('eye',x,y,820*o*f,20*o,.85)}}
+  }else{ // the red moon, the field, the one who stands in it
+   const u=t-5.2,z=1.06-u*.012,mx=W*.36,my=430-u*9;c.globalCompositeOperation='lighter';q('red',mx,my,2500,1900,.55);c.globalCompositeOperation='source-over';q('moon',mx,my,880*z,880*z,1);
+   c.fillStyle='#070102';c.globalAlpha=1;c.beginPath();c.moveTo(0,1080);c.lineTo(0,905);for(let i=0;i<=40;i++)c.lineTo(W*i/40,900+14*Math.sin(i*1.7)+9*Math.sin(i*4.1));c.lineTo(W,1080);c.fill();for(let i=0;i<90;i++){const x=(i*173)%W,h=30+i*37%70,l=Math.sin(t*1.7+i)*9;c.beginPath();c.moveTo(x-5,915);c.quadraticCurveTo(x+l*.3,915-h*.6,x+l+8,915-h);c.lineTo(x+6,915);c.fill()}
+   const h=880*(u<.12?1.5-.5*out(u/.12):1+u*.012),X=W*.36,Y=1010;F('hot',X-6,Y+2,h*1.012,325,590,.75);F('fig',X,Y,h,325,590,1);{const k=h/512;c.globalCompositeOperation='lighter';for(const[ex,ey]of[[378,152],[399,162]]){const f=1+.1*Math.sin(t*31);q('eye',X+(ex-325)*k,Y+(ey-590)*k,120*f,80,.8);q('eye',X+(ex-325)*k,Y+(ey-590)*k,460*f,12,.6)}}
+   this.em=(this.em||0)+d*70;while(this.em>1){this.em--;this.P.push({x:rnd(0,W),y:1090,vx:rnd(40,220),vy:-rnd(200,760),l:0,L:rnd(.9,1.8),s:rnd(8,24)})}
+   if(t>=6){const v=t-6,m=v<.1?2.3-1.3*out(v/.1):1+v*.02;c.globalCompositeOperation='lighter';q('red',W*.74,430,1100,1000,.5);c.globalCompositeOperation='source-over';q('kj',W*.74,430,760*m,760*m,cl(v/.05));const e=sm(cl((v-.3)/.3));if(e>0){c.globalAlpha=e;c.textAlign='center';c.lineJoin='round';c.font='88px RG,NJ';c.lineWidth=18;c.strokeStyle='#100000';c.strokeText('麦わらの影',W*.74,880);c.fillStyle='#fff';c.fillText('麦わらの影',W*.74,880)}const g=sm(cl((v-.85)/.3));if(g>0){c.globalAlpha=g;c.font='46px NS,NJ';c.lineWidth=12;c.strokeText('「ずっと、見とったで」',W*.74,975);c.fillStyle='#ffd9a8';c.fillText('「ずっと、見とったで」',W*.74,975)}}}
+  c.globalCompositeOperation='lighter';this.P=this.P.filter(p=>{p.l+=d;if(p.l>p.L)return 0;p.x+=p.vx*d;p.y+=p.vy*d;q('eye',p.x,p.y,p.s,p.s,1-p.l/p.L);return 1});
+  c.setTransform(s,0,0,s,0,0);if(this.fl>.02){c.globalAlpha=Math.min(1,this.fl);c.fillStyle=this.fl>.7?'#ffe9dc':'#ff5030';c.fillRect(0,0,W,1080);this.fl*=Math.exp(-d*9)}c.globalCompositeOperation='source-over'},
+ // ---- in the fight. the first time it falls everybody believes it
+ fake(a,d,dir){G.sh2=1;d.hp=0;d.set('launch');d.vy=16;d.vx=dir*13;d.y=2;d.face=-dir;d.bounce=1;G.phase='fake';G.t=0;G.slow=50;G.pj.length=0;rgbF([1,1,1],.75);shake(34);sfx('ko',1);ring(d.x,GY-330,620,PAL.hit,30,2);sparks(d.x,GY-330,dir,160,1.6);impact(d.x,GY-330,7,[1,1,1],.2);SND.music(null,.4);UI.hud();UI.cin(5200);later(()=>G&&G.phase=='fake'&&UI.big('K.O.','ko',100),780)},
+ step(){if(!G||!G.opt.shin)return;const[a,f]=G.f;if(G.phase=='intro'&&G.t<3&&!G.stop)SND.music(null);SEC.idl=0;
+  // the sky over the field burns, and embers drift up
+  if(!G.stop&&G.mode!='sim'){const k=f.ph2?1:.62;P({x:CAM.x,y:GY-760,l:2,s0:3000,s1:3000,k:GLOW,pal:this.RP,a:.34*k,back:1});if(G.tick%(f.ph2?4:8)==0&&Q.parts>.3)P({x:CAM.x+rnd(-1300,1300),y:GY+20,vx:rnd(1,4),vy:-rnd(3,8),l:rnd(70,130),s0:rnd(12,24),s1:5,k:GLOW,pal:PAL.fire,back:Math.random()<.7?1:0})}
+  if(G.phase!='fake'){G.dark=Math.max(G.dark,G.phase=='fight'?f.ph2?.34:.22:0);return}
+  const t=G.t;if(t==this.lt)return;this.lt=t;if(t>70)G.dark=mix(G.dark,.85,.06);if(t==75&&a.gr)a.set('win');
+  if(f.st!='down'&&t>60&&t<150&&f.gr)f.set('down');if(t>60&&t<150&&f.st=='down')f.t=Math.min(f.t,6);
+  if(t==110||t==128)sfx('don',t==110?.6:.9,.5,f.x);
+  if(t==150){f.set('land');f.stun=130;f.ph2=1;f.inv=170;f.vx=0;f.y=0;f.faceOp();a.set('idle');a.faceOp();sfx('roar',1,.8);buzz(300);shake(40);rgbF([1,.25,.08],.6);ring(f.x,GY-330,900,PAL.fire,36,2.4);impact(f.x,GY-400,6,PAL.fire[0],.14);UI.talk(f,'……まだや')}
+  if(t>150&&t<230){f.hp=Math.min(f.max*.8,f.hp+f.max*.8/70);f.lag=f.hp;UI.hud();if(t%3==0){flames(f.x+rnd(-130,130),GY-rnd(30,520),3,110,PAL.fire,4,9,34);G.shk=Math.max(G.shk||0,9)}if(t%9==0)sfx('fire',.4,.7,f.x)}
+  if(t==205&&Math.abs(a.x-f.x)<700){a.vx=(sgn(a.x-f.x)||-1)*24;dust(a.x,8,1)}
+  if(t==244){a.set('idle');f.set('idle');f.hp=Math.round(f.max*.8);f.gauge=100;f.ai=null;G.phase='fight';G.t=0;G.time=3600;UI.big('FIGHT!','ft',46);sfx('fight');SND.music('onib',.05);UI.hud()}}};
+ko=(old=>(a,d,dir)=>G.opt.shin&&d.side==1&&!G.sh2&&G.mode!='sim'?SHN.fake(a,d,dir):old(a,d,dir))(ko);
+tick=(old=>()=>{old();SHN.step()})(tick);
+SEC.ran=()=>0;
+showResult=(old=>()=>{const w=SHN.due(),b=G.opt.shin&&G.kow==0;old();if(w)SHN.go();if(b){$('#res .tip').textContent='真の影をたおした!';SEC.found('shw');SEC.gold(G.f[0].ch)}})(showResult);
+// ---------- the guest after midnight: rain, one wooden clog, and with every flash of lightning it stands closer
+const NGT={D:6.1,play(end){const W=VW,w=document.createElement('div');w.id='shn';const c=document.createElement('canvas'),s=Math.min(1.1,cl((rot?innerHeight:innerWidth)*(devicePixelRatio||1),1100,2100)/W)*(Q.parts<.4?.75:1);c.width=Math.round(W*s);c.height=Math.round(1080*s);w.append(c);$('#ui').append(w);const x=c.getContext('2d');x.imageSmoothingQuality='high';let im=null,dk=null,t=0,ls=performance.now(),done=0,fl=0,B=null;const p=(...a)=>SND.play(...a),out=u=>1-(1-u)**3;
+  pack('e').then(()=>{const i=new Image;i.src=DATA.im.e_C;return i.decode().then(()=>{im=i;dk=document.createElement('canvas');dk.width=dk.height=640;const q=dk.getContext('2d');q.drawImage(i,0,0,640,640);q.globalCompositeOperation='source-atop';q.fillStyle='#0a0612';q.globalAlpha=.9;q.fillRect(0,0,640,640)})}).catch(()=>{});SND.music(null,.2);
+  const R=[...Array(70)].map((_,i)=>[rnd(-200,W),rnd(1080),rnd(.6,1.4)]),bolt=()=>{let X=rnd(.12,.88)*W,y=-10;B=[[X,y]];while(y<620){y+=rnd(40,100);X+=rnd(-80,80);B.push([X,y])}};
+  const over=()=>{if(done)return;done=1;end();w.style.transition='opacity .3s';w.style.opacity=0;setTimeout(()=>w.remove(),330)};w.onpointerdown=e=>{e.stopPropagation();if(SEC.d().ng&&t>.8)t=Math.max(t,this.D-.02)};
+  const F=(k,X,Y,h,a)=>{if(!k)return;const z=h/489;x.globalAlpha=a;x.drawImage(k,X-280*z,Y-606*z,640*z,640*z)};
+  const run=n=>{if(done)return;if(scr!='vs'){w.remove();return}const d=Math.min(.1,(n-ls)/1000),a=t;ls=n;t+=d;const at=(T,f)=>{if(a<T&&t>=T)f()};
+   for(const T of[.45,1.5,2.4,3.1])at(T,()=>{p('don',.35+T*.12,2.3);p('land',.4+T*.1,1.7)});[1.0,2.0,2.8].forEach((T,i)=>at(T,()=>{fl=1;bolt();p('explode',.25+i*.15,.5+i*.08);buzz(20+i*25)}));at(3.7,()=>p('grav',.6,1.5));at(4.4,()=>{fl=1.2;bolt();p('ko',.7,.7);p('explode',.8,.6);buzz(200)});at(5,()=>p('roar',.5,1.7));
+   x.setTransform(s,0,0,s,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,1080),v=Math.min(1,fl);g.addColorStop(0,`rgb(${6+v*70},${5+v*60},${14+v*110})`);g.addColorStop(.8,`rgb(${10+v*90},${8+v*70},${20+v*120})`);g.addColorStop(1,'#050308');x.fillStyle=g;x.fillRect(0,0,W,1080);
+   x.fillStyle='#040207';x.fillRect(0,930,W,150);
+   if(B&&v>.12){x.lineJoin='bevel';for(const[lw,k,o]of[[26,'#8a7cff',.35],[8,'#e6e0ff',1]]){x.globalAlpha=v*o;x.lineWidth=lw;x.strokeStyle=k;x.beginPath();B.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.stroke()}}
+   if(t<3.6){const i=t<1.5?0:t<2.4?1:2,[X,Y,h]=[[.68,935,150],[.36,965,380],[.55,1060,820]][i];if(t>1)F(dk,W*X,Y,h,Math.min(1,v*1.6))}
+   else if(t<4.4){const u=(t-3.75)/.65,o=out(cl(u*3));x.fillStyle='#06040c';x.fillRect(0,0,W,1080);if(u>0&&im){const X=W/2,Y=520,z=7.2+u*.7;x.save();x.beginPath();x.ellipse(X,Y,620,330*o,0,0,7);x.clip();x.drawImage(im,X-381*z,Y-281*z,640*z,640*z);x.restore();const q=x.createRadialGradient(X,Y,150,X,Y,640);q.addColorStop(0,'#06040c00');q.addColorStop(.55,'#06040cb0');q.addColorStop(1,'#06040c');x.fillStyle=q;x.fillRect(X-660,Y-360,1320,720)}}
+   else{const u=t-4.4,h=930*(u<.12?1.4-.4*out(u/.12):1+u*.015);F(im,W*.33,1040+Math.abs(Math.sin(u*5))*-18,h,1);const e=out(cl((u-.35)/.25));if(e>0){x.globalAlpha=e;x.textAlign='center';x.lineJoin='round';x.font='132px RG,NJ';x.lineWidth=26;x.strokeStyle='#12000e';x.strokeText('真夜中の客',W*.70+(1-e)*120,520);x.fillStyle='#fff';x.fillText('真夜中の客',W*.70+(1-e)*120,520);x.font='58px NS,NJ';x.lineWidth=14;x.strokeText('「……あそぼ」',W*.70,650);x.fillStyle='#ff9ad8';x.fillText('「……あそぼ」',W*.70,650)}}
+   x.strokeStyle='#b9c4ff';x.lineWidth=2.5;x.globalAlpha=.22+v*.3;x.beginPath();for(const r of R){r[1]+=d*2300*r[2];r[0]-=d*420*r[2];if(r[1]>1100){r[1]=-90;r[0]=rnd(0,W+300)}x.moveTo(r[0],r[1]);x.lineTo(r[0]+15*r[2],r[1]-82*r[2])}x.stroke();
+   if(v>.75){x.globalAlpha=(v-.75)*2.4;x.fillStyle='#e8e4ff';x.fillRect(0,0,W,1080)}fl*=Math.exp(-d*(t>4.4?6:3.4));if(t>=this.D)return over();requestAnimationFrame(run)};requestAnimationFrame(run)}};
+versus=(old=>()=>{old();if(SL.ng&&scr=='vs'){vsT=1e9;NGT.play(()=>{if(scr=='vs')vsT=0})}})(versus);
+// it is no pushover, whatever has been chosen, and it brings the dark along
+foe=(old=>o=>{if(!SL.ng||o.p[1]!='C')return old(o);const l=store.d.lv;store.d.lv=2;try{old(o)}finally{store.d.lv=l}o.lv=AI[2]})(foe);
+launch=(old=>(o,q)=>{old(o,q);if(G&&o.ngt)G.mod='dark'})(launch);
 
 // ---------- little things between people: a word thrown across to the friend, a friend's record passed in the middle of a fight, faces that feel the blows
 // words are chosen, never typed: quick, and nobody has to read anything nasty from a stranger

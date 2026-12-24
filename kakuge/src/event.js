@@ -13,6 +13,7 @@ const EVT={
   if((e.k=='ny'||e.k=='su')&&DATA.im.v_hana)for(let i=0;i<3;i++)f+=`<img src="${DATA.im.v_hana}" alt="" style="left:${[50,2,40][i]}%;top:${[-4,2,26][i]}%;--w:${i*1.3}s;--h:${[0,150,300][i]}deg">`;
   b.innerHTML=`<div class="fl">${f}</div><div class="tx"><b>${T[0]}</b><strong>${T[1]}</strong><p>${e.s}<s>${e.e}まで</s></p></div>`;$('#tim').after(b);if(e.k!='xm'){const q=document.createElement('div');q.id='evb';q.append(b.querySelector('.fl'));$('#tim').before(q)}}};
 title=(old=>()=>{old();EVT.show()})(title);
-SEC.snow=function(){return this.v.SNOW||stI!=3&&stI!=6&&EVT.is('xm')};
+// (the evenings of these days change the fights as well)
+SEC.snow=function(){return!(G&&G.opt&&G.opt.shin)&&(this.v.SNOW||stI!=3&&stI!=6&&EVT.is('xm'))};
 SEC.hana=function(){return this.v.HANABI||EVT.is('ny')||EVT.is('su')};
 SEC.night=(old=>function(){return old.call(this)||EVT.is('ha')})(SEC.night);

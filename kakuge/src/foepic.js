@@ -33,7 +33,7 @@ body=(old=>(f,d)=>{if(!picOn(f))return old(f,d);const k=picK(f),q=f.pose.slice(1
  if(o.flash&&!(f.fl>0))o.flash=[...o.flash.slice(0,3),o.flash[3]*.45];
  if(d.gho){sprite(k,o);return}
  // the demon's shadows and the second half of the last fight burn at the edge
- const g=f.ph2?[1,.7,.2]:G.opt&&G.opt.en&&G.opt.en.oni?[.72,.18,1]:0;if(g&&!(o.lit&&o.lit[3]>.2))o.lit=[...g,.24+.08*Math.sin(G.tick*.13)];
+ const g=G.opt&&G.opt.shin&&f.side==1?[1,.16,.06]:f.ph2?[1,.7,.2]:G.opt&&G.opt.en&&G.opt.en.oni?[.72,.18,1]:0;if(g&&!(o.lit&&o.lit[3]>.2))o.lit=[...g,(G.opt.shin&&f.side==1?.42:.24)+.08*Math.sin(G.tick*.13)];
  if(f.diss){o.alpha=(o.alpha??1)*(1-f.diss)**1.3;o.flash=[...f.c.sh.rim,.55*f.diss]}
  sprite(k,o);
  // while a blow is being loaded the eyes flare: that is what a player watches for
