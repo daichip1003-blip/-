@@ -44,7 +44,7 @@ const bonk=(x,y,w=430)=>{sfx('hitH',1,.8,x);sfx('ko',.35,1.3,x);pop4('ds4',x,y,w
  MV.B=mvs(1.02,{a1:{p:[[0,'11'],[3,'10']]},a2:{p:[[0,'41'],[6,'12']]},a3:{p:[[0,'42'],[8,'13']]},fk:{p:[[0,'42'],[8,'53']]},up:{p:[[0,'51'],[5,'22']]},aj:{p:[[0,'21'],[4,'23']]},aj2:{p:[[0,'21'],[4,'64']]},hv:{p:[[0,'41'],[5,'52']]},ch:{p:[[0,'41']]}});
  // smoke and blasts are living air: soft clouds that well up, roll and thin out by themselves
  const SMC=[.46,.42,.52],puf=(x,y,w,n,a=.5)=>smoke(x,y,n,w*.42,SMC,a,w*.022),
- smk=(x,y,w=430,l=34)=>{sfx('poof',.8,.8,x);puf(x,y,w,9,.62);for(let k=1;k<=l/7;k++)G.later.push({t:k*6,f:()=>puf(x+rnd(-w,w)*.24,y-(k%5)*9+rnd(-w,w)*.16,w*.9,w>700?7:4,.5*(1-k*6/(l+12)))})};
+ smk=(x,y,w=430,l=34)=>{sfx('poof',.8,.8,x);puf(x,y,w,9,.62);const D=w>700?12:6;for(let k=1;k<=l/(D+1);k++)G.later.push({t:k*D,f:()=>puf(x+rnd(-w,w)*.24,y-(k%5)*9+rnd(-w,w)*.16,w*(w>700?.72:.9),4,(w>700?.62:.5)*(1-k*D/(l+12)))})};
  const boom4=(x,w=480)=>{sfx('explode',.8,1,x);bang4(x,GY-w*.36,w);shake(16);puff(x,6,1.2);shards(x,GY-60,8,[.36,.32,.36],1);scorch(x,150,PAL.trap,120)};
  S('B',{
  s1:{name:'トラバサミ',sp:1,p:[[0,'51'],[8,'56'],[24,'31']],T:36,fx(f,o,t,X,Y,F){if(t==10){const mine=G.pj.filter(p=>p.kind=='btrap'&&p.own==f.side);if(mine.length>=2)mine[0].dead=1;for(let i=0;i<=AB.has(f,'multi');i++)shoot(f,'btrap',{x:wrapS(X+F*(230+i*230)),y:0,life:720});sfx('move',1,.7,X);sfx('guard',.4,1.6,X)}}},

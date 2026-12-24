@@ -145,3 +145,7 @@
 #vs .wl{position:absolute;top:14px;padding:4px 40px 7px;background:#0b0c11e6;transform:skewX(-14deg);font:900 44px/1 NJ;color:#fff;white-space:nowrap;display:flex;align-items:baseline;gap:6px}#vs .wl:empty{display:none}#vs .wl>*{display:inline-block}#vs .wl b{font:400 92px/1 AN,NJ;color:var(--y);margin-left:20px}#vs .wl small{font-size:32px;opacity:.8}#vs .wl.a{left:calc(60px - var(--x)*.6);border-left:12px solid var(--y)}#vs .wl.b{right:calc(60px - var(--x)*.6);border-right:12px solid var(--y)}
 #load.gt0{gap:44px;cursor:pointer}#load.gt0 .lgo{width:430px;height:220px;display:block}#load.gt0 p{margin:0;font:900 34px NJ;letter-spacing:4px;color:#fff;animation:g0 1.3s ease-in-out infinite alternate}@keyframes g0{to{opacity:.35}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* what cannot be seen must not run: the speed lines behind the cut-in used to move all the time and had the whole screen laid out again for every picture */
+#cut:not(.on),#cut:not(.on) *,#cut:not(.on) .bd:before{animation:none!important}#cut:not(.on){display:none}
+.off *,.off *:before,.off *:after{animation-play-state:paused!important}
+.cmb,.sty,.say,.mvn,#cur,.fill{will-change:auto!important}

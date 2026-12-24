@@ -4,8 +4,9 @@ const pFL=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D t;uniform
 void main(){vec2 p=v;float T=fr.x,h=1.-p.y,m=fr.y;vec4 c=vec4(0.);
  vec2 wob=vec2(sin(h*17.+p.x*9.-T*10.),.8*sin(p.x*21.+h*8.-T*8.))*.010;
  if(m<.5){p.x-=sin(h*4.6-T*5.5)*.030*h;float C=fa.x+fa.y*h,W=max(.02,fa.z+fa.w*h),s=(p.x-C)/W,body=smoothstep(1.12,.80,abs(s))*smoothstep(.17,.30,h),th=asin(clamp(s,-1.,1.));
-  for(int i=0;i<2;i++){float f=fract(T*1.7+float(i)*.5),d=f-.5;vec2 q=vec2(C+W*sin(th-d*1.5),p.y+d*.07);q=mix(p+wob*(.5+h)*1.5,q,body);c+=texture2D(t,q)*(1.-abs(d+d));}
-  c*=mix(1.,smoothstep(.05,.7,texture2D(t,p+wob*1.5).a),body);}
+  if(body<.002)c=texture2D(t,p+wob*(.5+h)*1.5);else{
+  for(int i=0;i<2;i++){float f=fract(T*1.7+float(i)*.5),d=f-.5;vec2 q=vec2(C+W*sin(th-d*1.5),p.y+d*.07);q=mix(p+wob*(.5+h)*1.5,q,body);c+=texture2D(t,q)*(1.-abs(d+d));}}
+  if(body>=.002)c*=mix(1.,smoothstep(.05,.7,texture2D(t,p+wob*1.5).a),body);}
  else if(m<1.5){float e=smoothstep(.95,.05,p.x);p.y+=sin(p.x*8.+T*15.)*.050*e*e;float W=mix(.13,.45,smoothstep(0.,.8,p.x)),s=(p.y-.52)/W,th=asin(clamp(s,-1.,1.)),body=smoothstep(1.1,.7,abs(s));
   for(int i=0;i<2;i++){float f=fract(T*2.6+float(i)*.5),d=f-.5;vec2 q=vec2(p.x+d*(.05+.13*e),mix(p.y,.52+W*sin(th-d*.9),body*.8));c+=texture2D(t,q+wob*1.6*e)*(1.-abs(d+d));}}
  else c=texture2D(t,p+wob*2.4);
