@@ -18,7 +18,7 @@ const SEC={v:{},sk:{},
  // nothing was pressed since the bell: the shadow waits as well
  wait(f){if(!this.idl||!G||G.mode!='cpu'||G.opt.run||f.side!=1||GH.w)return 0;const I=f.op.inp;if(I&&(I.l||I.r||I.u||I.d||I.a||I.k||I.g||I.s||I.q)){this.idl=0;return 0}if(f.op.st!='idle')return 0;if(++this.idl==420){UI.say('……ねてる？','l',90,1);this.found('id')}return this.idl>150},
  // two rounds without a scratch: somebody else has been watching
- ran(){if(!G||NET.on||twoP||ONI||GH.w||G.mode!='cpu'||G.opt.free||G.opt.ran||G.kow!=0||store.d.lv<1||G.f[1].st_.dealt||G.f[0].wins<2||LASTO.p[0]=='n')return 0;const o={...LASTO,p:[LASTO.p[0],'f'],ran:1,hc:null};this.rn=1;const e=document.createElement('div');e.className='rnu';e.innerHTML='<b>乱入!</b><p>何者かが、戦いを見ていた</p>';$('#ui').append(e);SND.music(null);SND.play('grav',1,.8);buzz(120);
+ ran(){if(!G||G.opt.hc||NET.on||twoP||ONI||GH.w||G.mode!='cpu'||G.opt.free||G.opt.ran||G.kow!=0||store.d.lv<1||G.f[1].st_.dealt||G.f[0].wins<2||LASTO.p[0]=='n')return 0;const o={...LASTO,p:[LASTO.p[0],'f'],ran:1,hc:null};this.rn=1;const e=document.createElement('div');e.className='rnu';e.innerHTML='<b>乱入!</b><p>何者かが、戦いを見ていた</p>';$('#ui').append(e);SND.music(null);SND.play('grav',1,.8);buzz(120);
   Promise.all([loadCh(o.p).catch(()=>{}),wait(2300)]).then(()=>{e.remove();this.rn=0;if(scr!='game')return;foe(o);LASTO=o;SL.p=[...o.p];launch(o,false);this.found('ran')});return 1}};
 // where they hook in
 launch=(old=>(o,q)=>{old(o,q);if(!G)return;if(!o.net&&!o.run){if(SEC.v.MOON)G.mod='low';else if(SEC.v.ICE)G.mod='ice'}const c=G.f[0].ch;if(!o.net&&!twoP)G.f[0].skn=SEC.sk[c]||'';SEC.idl=1;if(o.ngt)SEC.found('ng')})(launch);
