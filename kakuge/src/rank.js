@@ -23,12 +23,14 @@ function TYPE({h,e,v,max,tip,ok,back,then,pw}){show('cod');M=null;const q=docume
   const keys=()=>{k.innerHTML='';for(const c of(pw?PWK:[KANA,KATA,ABC][pg]).join('')){const b=document.createElement('button');b.textContent={'　':'空白','゛':'濁点','゜':'半濁点'}[c]||c;if(b.textContent.length>1)b.className='sm';if(pw&&c=='A')b.className='r2';if(!pw&&pg==2&&!/[A-Z0-9]/.test(c))b.className+=' sy';b.onclick=()=>put(c);k.append(b)}const T=(t,f,c)=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;k.append(b)};
    if(pw){T('見る',()=>{see^=1;SND.play('move',.7);keys();dr()},'pg one'+(see?' on':''));k.insertBefore(k.lastChild,k.children[29])}else['かな','カナ','ABC'].forEach((t,i)=>T(t,()=>{pg=i;SND.play('move',.7);keys()},'pg'+(pg==i?' on':'')));T('けす',()=>put('けす'),'del'+(pw?' one':''));T('決定',()=>put('決定'),'ok'+(pw?' one':''))};
   NET.key=c=>{const m=/^(?:Key|Digit|Numpad)([A-Z0-9])$/.exec(c);if(m)put(m[1]);else if(c=='Backspace')put('けす');else if(c=='Enter'||c=='NumpadEnter')fin();else if(c=='Escape')out()};q.querySelector('.foot').onclick=out;keys();dr()}
+// one note that a test left on the real board by mistake (its key is gone, so it cannot be taken back)
+const NOTE_='dedb9473b19a92b4349cc80fea7593790086c291fcd1e1920ff8f2ab20b0045f';
 const RANK={ck:'kakuge_rk',tag:()=>RTAG,l:null,st:'',at:0,bz:0,
  me(){let k=null;try{k=localStorage.getItem('kakuge_key');if(!/^[0-9a-f]{64}$/.test(k||''))localStorage.setItem('kakuge_key',k=SIG.key())}catch(e){k=this.kk=this.kk||SIG.key()}return this.k==k?this.p:(this.k=k,this.p=SIG.pub(k))},
  // my best that counts. the hidden fighter plays outside the race
  rk(){const d=RUN.sd();if(!d.rk)for(const c of HERO)if(d.hsc[c]>(d.rk?d.rk.p:0))d.rk={p:d.hsc[c],c,i:d.hsk==c?d.hsi||1:1};return d.rk},
  cache(){if(!this.l)try{this.l=this.clean(JSON.parse(localStorage.getItem(this.ck)||'[]'))}catch(e){this.l=[]}return this.l},
- clean:l=>(Array.isArray(l)?l:[]).filter(r=>r&&/^[0-9a-f]{64}$/.test(r.k)&&nickOk(r.n)&&HERO.includes(r.c)&&Number.isInteger(r.p)&&r.p>0&&r.p<1e7&&Number.isInteger(r.i)&&r.i>0&&r.i<1000).map(r=>({k:r.k,n:nickOk(r.n),c:r.c,p:r.p,i:r.i})),
+ clean:l=>(Array.isArray(l)?l:[]).filter(r=>r&&/^[0-9a-f]{64}$/.test(r.k)&&r.k!=NOTE_&&nickOk(r.n)&&HERO.includes(r.c)&&Number.isInteger(r.p)&&r.p>0&&r.p<1e7&&Number.isInteger(r.i)&&r.i>0&&r.i<1000).map(r=>({k:r.k,n:nickOk(r.n),c:r.c,p:r.p,i:r.i})),
  // everybody, best first, with my own newest record in it even before it has been sent
  board(){const d=store.d,r=this.rk(),k=this.me(),l=this.cache().filter(x=>x.k!=k);if(d.nick&&r)l.push({k,n:d.nick,c:r.c,p:r.p,i:r.i,me:1});return l.sort((a,b)=>b.p-a.p)},
  mine(r){RUN.sd().rk={p:r.p,c:r.c,i:r.i};store.save()},

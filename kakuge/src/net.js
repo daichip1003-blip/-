@@ -1,7 +1,7 @@
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=23;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=24;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='';
@@ -114,7 +114,7 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
   if(I(s.p,0,1e13)){if(Array.isArray(s.e)&&I(s.e[0],0,1e13)&&I(s.e[1],0,1e7)){const r=n-s.e[0]-s.e[1];if(r>=0&&r<4000){this.rt.push(r);if(this.rt.length>40)this.rt.shift()}}this.pr={p:s.p};this.prT=n}this.ohT=s.hd?this.ohT||n:0;if(this.me&&s.w&&s.w!==me){this.lost('べつの画面で入り直した');return}
   if(!this.onm&&typeof s.nm=='string'&&s.nm.length<9)this.onm=nickOk(s.nm);if(Array.isArray(s.wl)&&I(s.wl[0],0,999999)&&I(s.wl[1],0,999999))this.owl=[s.wl[0],s.wl[1]];if(s.by){this.lost('相手がぬけた');return}
   const pk=(!this.cur||s.sl===this.cur.i)&&typeof s.pk=='string'&&s.pk.length==1&&(HERO.includes(s.pk)||s.pk=='n')?s.pk:null;if((!this.cur||scr=='sel')&&pk!=this.opk){this.opk=pk;if(pk)loadCh([this.pk,pk].filter(Boolean)).catch(()=>{});if(pk&&this.pk==pk&&pk=='n'&&this.me)this.unpick('なすびボーイは、この世にひとりだけ。');this.say();if(pk&&scr=='sel')SND.play('ok',.6)}
-  if(this.me){const m=s.s;if(m&&typeof m=='object'&&I(m.i,1,1e6)&&(!this.cur||m.i>this.cur.i)&&[m.a,m.b].every(c=>typeof c=='string'&&c.length==1&&(HERO.includes(c)||c=='n'))&&I(m.g,0,PLACES.length-1)&&I(m.d,1,2147483647)&&I(m.r,1,3)&&[m.w,m.u].every(a=>Array.isArray(a)&&a.length==2&&a.every(v=>I(v,0,100)))&&m.w.every(v=>v<2))this.begin({i:m.i,a:m.a,b:m.b,g:m.g,d:m.d,r:m.r,w:m.w,u:m.u,q:m.q?1:0})}
+  if(this.me){const m=s.s;if(m&&typeof m=='object'&&I(m.i,1,1e6)&&(!this.cur||m.i>this.cur.i)&&[m.a,m.b].every(c=>typeof c=='string'&&c.length==1&&(HERO.includes(c)||c=='n'))&&I(m.g,0,PLACES.length-1)&&I(m.d,1,2147483647)&&I(m.r,1,3)&&[m.w,m.u].every(a=>Array.isArray(a)&&a.length==2&&a.every(v=>I(v,0,100)))&&m.w.every(v=>v<2))this.begin({i:m.i,a:m.a,b:m.b,g:m.g,d:m.d,r:m.r,w:m.w,u:m.u,q:m.q?1:0,h:Array.isArray(m.h)&&m.h.length==2&&m.h.some(v=>v===1)?m.h.map(v=>v===1?1:0):null})}
   else if(this.pk&&this.opk&&scr=='sel'&&!this.sl)this.start(0);
   const c=this.cur;if(c&&s.n===c.i){if(I(s.f,0,1e7)&&typeof s.i=='string'&&s.i.length<=NWIN*2&&/^[0-9a-v]*$/.test(s.i)&&s.i.length%2==0){const k=s.i.length/2;for(let j=0;j<k;j++){const f=s.f-k+1+j;if(f>=this.F&&f<this.F+200&&this.R[f]===undefined)this.R[f]=B32.indexOf(s.i[j*2])*32+B32.indexOf(s.i[j*2+1])}if(s.f>this.rl)this.rl=Math.min(s.f,this.F+200);while(this.rl>=this.F&&this.R[this.rl]===undefined)this.rl--}
    if(I(s.o,0,1e7)){this.of=s.o;this.ofT=n}
@@ -127,11 +127,11 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
  pick(){this.pk=this.opk=null;this.raw=null;this.end=0;this.play=0;this.sl=0;this.key=null;this.send({pk:null});twoP=false;select('net');this.say()},
  lock(c){if(c=='n'&&this.opk=='n'){SND.play('back',.8);document.querySelector('#inf p').textContent='なすびボーイは、この世にひとりだけ。';return}this.pk=c;SL.lock=1;SND.play('ok',.9);SAY.pic(c,$('#art'),-1,'pk',1300);if(c!='n'){store.d.lc=c;store.save()}this.send({pk:c});this.say();loadCh([c]).catch(()=>{});this.raw=null;this.read()},
  unpick(t){if(!this.pk||scr!='sel')return;this.pk=null;SL.lock=0;this.send({pk:null});if(t)document.querySelector('#inf p').textContent=t;this.say()},
- say(){if(scr=='sel'){const l=this.dl?Math.max(0,Math.ceil((this.dl-performance.now())/1000)):20;this.note(this.ohT&&performance.now()-this.ohT>1500?'相手がゲームの画面を開いてない。もどるのを待ってる…':this.pk?this.opk?'':`けってい!　相手がえらんでる… あと${l}秒で始まる`:this.opk?`相手は決定! あと${l}秒で自動で決まる`:'えらんだら、もう1回押して「決定」')}else if(scr=='res'){const c=this.cur,a=this.raw&&c&&this.raw.ag===c.i;this.note(this.ag===c.i?'相手の返事を待ってる…':a?'相手が「もう1回」と言ってる!':'')}},
+ say(){if(scr=='sel'){const l=this.dl?Math.max(0,Math.ceil((this.dl-performance.now())/1000)):20;this.note(this.ohT&&performance.now()-this.ohT>1500?'相手がゲームの画面を開いてない。もどるのを待ってる…':this.pk?this.opk?'':`けってい!　相手がえらんでる… あと${l}秒で始まる`:this.opk?`相手は決定! あと${l}秒で自動で決まる`:'えらんだら、もう1回押して「決定」')}else if(scr=='res'){const c=this.cur,a=this.raw&&c&&this.raw.ag===c.i;this.note(this.ag===c.i?'相手の返事を待ってる…':a?this.raw.hc===1?'相手が「手加減してもう1回」と言ってる!':'相手が「もう1回」と言ってる!':'')}},
  // ---- a match. the host decides everything that is decided by chance
- start(q,x){const p=q?this.cur:{a:this.pk,b:this.opk};let g;do g=Math.random()*PLACES.length|0;while(g==stI);const s={i:(this.cur?this.cur.i:0)+1,a:p.a,b:p.b,g:x?stI:g,d:1+(Math.random()*2147483000|0),r:1,w:[0,0],u:[0,0],q,...x};this.send({s});this.begin(s)},
+ start(q,x){const hh=[+!!this.st.hc,+!!(this.raw&&this.raw.hc===1)],p=q?this.cur:{a:this.pk,b:this.opk};let g;do g=Math.random()*PLACES.length|0;while(g==stI);const s={i:(this.cur?this.cur.i:0)+1,a:p.a,b:p.b,g:x?stI:g,d:1+(Math.random()*2147483000|0),r:1,w:[0,0],u:[0,0],q,...(q?{h:x?this.cur.h:hh.some(v=>v)?hh:null}:{}),...x};this.send({s});this.begin(s)},
  lag(){const a=[...this.rt].sort((x,y)=>x-y);return a.length?a[Math.min(a.length-1,a.length*.5|0)]/2:60},
- begin(s){Object.assign(this,{cur:s,F:0,R:{},rl:-1,L:[],bit:0,H:{},of:0,ofT:0,ac:[{},{}],now:[0,0],stT:0,end:0,play:0,ag:0,mn:99,gm:[],sl:s.i-1,gT:performance.now()+1500,D:cl(Math.ceil((this.lag()+25)/16.67)+1,3,18)});this.send({n:0,f:0,i:'',c:null,ag:0,sl:0,o:0,g:9});this.note('');twoP=false;const p=[s.a,s.b];SL={mode:'net',who:0,p,cur:p[this.me],cmd:0};const o={p,ctl:['p','p'],need:2,alt:0,lv:AI[1],eq:true,mode:'net',net:s};
+ begin(s){Object.assign(this,{cur:s,F:0,R:{},rl:-1,L:[],bit:0,H:{},of:0,ofT:0,ac:[{},{}],now:[0,0],stT:0,end:0,play:0,ag:0,mn:99,gm:[],sl:s.i-1,gT:performance.now()+1500,D:cl(Math.ceil((this.lag()+25)/16.67)+1,3,18)});this.send({n:0,f:0,i:'',c:null,ag:0,hc:0,sl:0,o:0,g:9});this.note('');twoP=false;const p=[s.a,s.b];SL={mode:'net',who:0,p,cur:p[this.me],cmd:0};const o={p,ctl:['p','p'],need:2,alt:0,lv:AI[1],eq:true,mode:'net',net:s,hc:s.h};
   if(!s.q){this.key=null;versus();LASTO=o;return}LASTO=o;const id=s.i,go=()=>this.on&&this.cur.i==id&&launch(o,true);Promise.all([loadCh(p),Promise.race([prepStage(s.g),wait(4000)])]).then(go,()=>this.lost('読みこめなかった'))},
  // called at the end of launch(): the bell is ready on this side
  armed(){const s=this.cur;GSEED=s.d;G.round=s.r;G.f.forEach((f,i)=>{f.wins=s.w[i];f.gauge=s.u[i]});UI.hud();for(let i=0;i<this.D;i++)this.L.push(0);this.play=1;this.end=0;this.stT=0;this.push()},
@@ -153,7 +153,7 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
  resync(){if(!this.play||this.end||!G||G.fin||G.over)return;if(++this.bad>4)return this.lost('通信がずれて、続けられなかった');toast('通信がずれたので、このラウンドをやり直し');this.start(1,{r:Math.min(3,G.round),w:G.f.map(f=>Math.min(1,f.wins)),u:G.f.map(f=>Math.round(cl(f.gauge,0,100)))})},
  // ---- afterwards
  done(){this.play=0;this.end=1;this.note('');this.raw=null},
- again(){this.ag=this.cur.i;this.send({ag:this.cur.i});this.say();this.raw=null;this.read()},
+ again(h){this.ag=this.cur.i;this.send({ag:this.cur.i,hc:h?1:0});this.say();this.raw=null;this.read()},
  resel(){this.sl=this.cur.i;this.send({sl:this.cur.i});const s=this.sl;this.pick();this.sl=0;this.send({sl:s})},
  pmenu(){for(const k in TP)TP[k]=0;show('mnu');HD('#mnu','たたかいは続いてる!','ONLINE');const b=()=>show(null);SKIN.el(G.f[this.me].ch);menu('#mnu',[{t:'つづける',f:b},{t:'操作を見る',f:()=>how(()=>this.play?this.pmenu():0)},{t:'対戦をやめる',f:title}],{back:b});$('#side').innerHTML=`<div class="sec">通信<em>NETWORK</em></div><ul><li>ボタンのおくれ<b>約 ${Math.round(this.D*16.67)} ミリ秒</b></li><li>片道の通信<b>約 ${Math.round(this.lag())} ミリ秒</b></li></ul>`},
  close(){clearInterval(this.tm);this.un&&this.un();this.un=null;const r=this.room;this.room=null;this.on=this.play=this.end=0;this.op=null;this.raw=null;GSEED=0;this.note('');if(r)try{Promise.resolve(r.leave()).catch(()=>{})}catch(e){}},
