@@ -70,7 +70,7 @@ function title(){ONI=0;DAY.fn=()=>{const e=scr=='ttl'&&$('#ttl .dyt small');if(e
  menu('#ttl',[{cls:'tl',t:T('影ノ十番勝負','SHADOW GAUNTLET',d.hs?'倒れるまで、影をたおし続けろ':'まずはここから。操作も教える',`<i><img src="${DATA.im.u_l3}" alt=""></i>${d.hs?`<u><s>ハイスコア</s>${d.hs.toLocaleString()}</u>`:''}`),f:()=>RUN.menu()},{cls:'tl dyt',t:T('今日の影','DAILY SHADOW',DAY.lb(),ob(0)),f:()=>DAY.menu()},{cls:'tl k1',t:T('1戦だけ','VERSUS CPU','サクッと1本',ob(1)),f:levels},...(MB?[]:[{cls:'tl',t:T('ふたりで','2 PLAYERS','1台で対戦',ic(PIC.twin)),f:()=>{twoP=true;select()}}]),{cls:'tl k2',t:T('友達と対戦','ONLINE','ふたりで押すだけ',ob(2)),f:()=>NET.menu()},{cls:'tl k3',t:T('練習','TRAINING','全部の技をためす',ob(3)),f:()=>{twoP=false;select('free')}},...(MB?[{cls:'tl k4',t:T('秘密のコード','SECRET CODE','？？？',ob(4)),f:secret}]:[]),{cls:'tl k5',t:T('操作・設定','SETTINGS','ボタン・音・画質',ob(5)),f:settings}],{cols:2});M.wide=1}
 // the fourth one is a secret: hold a finger down and sweep it from one side of the screen to the other a few times, and one more card slams in on the right. from then on a drag scrolls. no hint anywhere on the screen
 // how much the oni has to lose against each hero, measured so that a good player wins about one match in ten
-let ONI=0;const ONIH={p:2.2,o:1.92,B:1.9,y:1.62,k:1.2,a:1.32,e:1.4,r:1.05,D:1.25,U:2.2,H:1.5,i:1.25,m:1.4,J:1.6,Q:1.47,L:1.5,V:1.8,X:1.52,W:1.15,n:5.4},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
+let ONI=0;const ONIH={p:2.2,o:1.92,B:1.9,y:1.62,k:1.2,a:1.32,e:1.4,r:1.05,D:1.25,U:2.2,H:1.5,i:1.25,m:1.4,J:1.6,Q:1.47,L:1.5,V:1.8,X:1.52,W:1.15,Z:1.7,n:5.4},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
 const lvCard=(i,go)=>({cls:'lvp'+(i>2?' oni':''),t:`<i>${DIF[i][0]}</i><s class="bg"><img data-u="u_b${i}" alt=""></s><s class="wh w${i}"><img data-u="u_l${i>2?'3o':i}" alt=""><u></u></s><b>${i>2?'鬼':AI[i].n}</b><em>${DIF[i][1]}</em>`,f:()=>go(i)}),
 lvArt=()=>document.querySelectorAll('#mnu [data-u]').forEach(e=>late(e,e.dataset.u));
 function levels(){let gone=0;twoP=false;ONI=0;show('mnu');document.body.classList.add('lvs');SKIN.el('k');HD('#mnu','つよさをえらぶ','DIFFICULTY');
@@ -118,7 +118,8 @@ Q:{d:'小さくて速い。高い攻撃は頭の上を通りすぎる。うし�
 L:{d:'左手で当てるほど計算がたまる。たまったら、右の機械の拳で重い一発。',m:[['空気砲','技','s1'],['ロケットナックル','前＋技','s2'],['ジェットアッパー','下＋技','s3'],['計算中','後ろ＋技','s5'],['メテオナックル','空中で技','s4'],['巨大アーム起動','超必殺','su'],['全方位レーザー','前＋超必殺','su2']]},
 V:{d:'続けて当てると音が重なる。4発目は和音になって、大きくひびく。',m:[['音符','技','s1'],['音の波','前＋技','s2'],['フォルテ','下＋技','s3'],['スピンターン','後ろ＋技','s5'],['急降下トリル','空中で技','s4'],['超絶技巧','超必殺','su'],['ジャジャジャジャーン','前＋超必殺','su2']]},
 X:{d:'コンパスと三角定規の使い手。手も長いし、曲がる弾と円のしかけで近づかせない。',m:[['サインカーブ','技','s1'],['コンパス突き','前＋技','s2'],['かち上げ三角','下＋技','s3'],['円の内がわ','後ろ＋技','s5'],['急所刺し','空中で技','s4'],['大円陣','超必殺','su'],['証明終了','前＋超必殺','su2']]},
-W:{d:'釣れた魚で3回なぐれる。大物ほど強くて、サメが最強。ふっとばされると魚も飛んでいく。',m:[['釣り','技','s1'],['竿しばき','前＋技','s2'],['大あたり竿あげ','下＋技','s3'],['前まわり','後ろ＋技','s5'],['飛びこみキック','空中で技','s4'],['一本釣り','超必殺','su'],['大漁祭り','前＋超必殺','su2']]}});
+W:{d:'釣れた魚で3回なぐれる。大物ほど強くて、サメが最強。ふっとばされると魚も飛んでいく。',m:[['釣り','技','s1'],['竿しばき','前＋技','s2'],['大あたり竿あげ','下＋技','s3'],['前まわり','後ろ＋技','s5'],['飛びこみキック','空中で技','s4'],['一本釣り','超必殺','su'],['大漁祭り','前＋超必殺','su2']]},
+Z:{d:'ハンマーで当てるほど材料が集まる。技で食べると回復。3つためたらステーキで攻撃もアップ。',m:[['おむすびころりん／食べる','技','s1'],['おなかタックル','前＋技','s2'],['かち上げハンマー','下＋技','s3'],['ぶん回し','後ろ＋技','s5'],['肉たたき落とし','空中で技','s4'],['特製ハンバーグ','超必殺','su'],['フルコース','前＋超必殺','su2']]}});
 // pictures go to the graphics card only for the fighters in use
 const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^(.[wABC]?\d\d|WU|Wh\d\d)$/.test(k);
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
@@ -196,9 +197,9 @@ function navSel(c){if(SL.lock){if(SL.skip&&(OK(c)||BK(c))&&document.querySelecto
 // a fighter's own words, out of their own mouth: a speech bubble whose tail ends at the face
 const BRK={e:['もっとアグレッシブに','行けよ!']};
 // where the mouth is in the standing picture, as a share of it
-const MTH={m:[.51,.197],k:[.59,.203],a:[.475,.112],i:[.557,.127],e:[.435,.132],o:[.65,.173],r:[.545,.135],p:[.368,.154],y:[.45,.143],H:[.613,.145],B:[.562,.148],U:[.781,.137],D:[.505,.146],J:[.716,.269],Q:[.546,.398],L:[.64,.146],V:[.505,.19],X:[.384,.145],W:[.52,.127],n:[.55,.195]},
+const MTH={m:[.51,.197],k:[.59,.203],a:[.475,.112],i:[.557,.127],e:[.435,.132],o:[.65,.173],r:[.545,.135],p:[.368,.154],y:[.45,.143],H:[.613,.145],B:[.562,.148],U:[.781,.137],D:[.505,.146],J:[.716,.269],Q:[.546,.398],L:[.64,.146],V:[.505,.19],X:[.384,.145],W:[.52,.127],Z:[.531,.159],n:[.55,.195]},
 // width of that picture for a height of 1
-ASP={m:.329,k:.568,a:.473,i:.379,e:.417,o:.628,r:.725,p:.626,y:.62,H:.447,B:.348,U:.34,D:.474,J:.425,Q:.369,L:.434,V:.524,X:.765,W:.77,n:.453};
+ASP={m:.329,k:.568,a:.473,i:.379,e:.417,o:.628,r:.725,p:.626,y:.62,H:.447,B:.348,U:.34,D:.474,J:.425,Q:.369,L:.434,V:.524,X:.765,W:.77,Z:.672,n:.453};
 const SAY={l:new Set(),off(){for(const e of this.l)e.remove();this.l.clear()},
  // (x,y) = the mouth. d: 1 = the bubble opens to the right of the face, -1 = to the left
  put(c,x,y,d,at,ms,par){const t=CH[c].sh?at=='wn'?CH[c].line||TNT[c]:'':CH[c].line;if(!t)return;const e=document.createElement('div');let n=0;e.className='bub '+at;e.style.setProperty('--sc',el(c)[2]);
