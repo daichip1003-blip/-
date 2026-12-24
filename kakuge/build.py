@@ -27,7 +27,7 @@ for c in IDS:
     for q in j.values():
         for z in('w','h','ax'):q[z]=round(q[z]*k,1)
     sp.update(j)
-FID='zdtslw'
+FID='zdtslwhqfMYSubcxjvgCTNG'
 fj=json.loads(rd(A+'foe.json'));sp['_']['stride'].update(fj.pop('_s'));sp.update(fj)   # the shadows with pictures
 FX4={n:c for c,l in re.findall(r"(\w):\[([^\]]*)\]",re.search(r'const FXC=\{(.*?)\};',open('src/sculpt.js').read()).group(1)) for n in re.findall(r"'(\w+)'",l)}   # their own effects travel with the fighter
 own=lambda k:FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+FID+r']w?\d\d(_n)?$',k) else None
@@ -41,7 +41,7 @@ os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};funct
 packs['peer']=rd(A+'peerjs.min.js')   # MIT, only loaded on the plain web page
 packs['u']='PACK('+J(late)+');';packs['e']='PACK('+J(foe)+');';packs['o']='PACK('+J(oni)+');DATA.ao='+J({k:b64(A+k+'.mp3') for k in('oni','onib')})+';'   # e = the shadows
 for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
-for c in FID:packs['f_'+c]='PACK('+J(P[c])+');'
+for c in FID:packs['f_'+c+'_'*c.isupper()]='PACK('+J(P[c])+');'
 for f in sorted(os.listdir(A)):
     m=re.match(r'stage(\d)\.webp$',f)
     if m:packs['g_'+m[1]]='PACK('+J({'stage'+m[1]:b64(A+f)})+');'

@@ -578,7 +578,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=75fede88':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=edb01171':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -2796,7 +2796,9 @@ document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="
 const med=(k,c='')=>{if(!EL[k])k='z';return`<svg class="md ${c}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#07080c"/><circle cx="50" cy="50" r="46.5" fill="url(#mR)"/><circle cx="50" cy="50" r="40" fill="#07080c"/><circle cx="50" cy="50" r="38" fill="url(#mG${k})"/><g transform="translate(23 24.5) scale(.84)"><path d="${GL_[k]}" fill="#000" opacity=".45" transform="translate(0 3)" fill-rule="evenodd"/><path d="${GL_[k]}" fill="#fff" fill-rule="evenodd"/></g><path d="M50 13C70 13 83 25 86 42C74 34 62 31 50 31S26 34 14 42C17 25 30 13 50 13Z" fill="url(#mS)" opacity=".5"/></svg>`};
 const bars=c=>{const h=CH[c],atk={m:.52,k:.7,a:.95,i:.68,e:.72,o:.98,r:.66,p:.56,y:.74,H:.72,B:.74,U:.78,D:.97,J:.86,Q:.6,n:1}[c],R=(n,v)=>`<div class="st"><span>${n}</span><i><b style="transform:scaleX(${v.toFixed(2)})"></b></i></div>`;return R('体力',Math.min(1,h.hp/1300))+R('攻撃',atk)+R('速さ',cl((h.walk-9)/9.6,.1,1))};
 // just the head and shoulders, cut from the big standing picture: the joints know where the head is
-const faceImg=(c,alt,w,h,z)=>{if(CH[c].sh)return`<img src="${ICON[c]}" alt="" style="height:${h*1.7}px;left:50%;top:-4px;transform:translateX(-50%)">`;const H=META[c+'00'].h*z*(c=='n'?.86:c=='m'?1.08:c=='J'?.72:c=='Q'?1.72:1),[x,y]=MTH[c];return`<img src="${pic('A_'+c,alt)}" alt="" style="height:${H}px;left:${w/2-x*ASP[c]*H}px;top:${h*.5-(y-.035)*H}px">`};
+// where the eyes are in the picture (640 x 640) of a shadow, so its face fills the frame and not a wing
+const FEY={h:[340,258],q:[314,258],f:[388,158],M:[366,238],Y:[474,332],S:[368,324],u:[336,214],b:[355,440],c:[496,384],x:[360,372],j:[354,340],v:[538,390],g:[368,290],C:[382,280],T:[393,268],N:[456,120],G:[370,378]},
+ faceImg=(c,alt,w,h,z)=>{const e=FEY[c];if(e){const H=h*2.5;return`<img src="${ICON[c]}" alt="" style="height:${H}px;left:${w/2-e[0]/640*H}px;top:${h*.5-e[1]/640*H}px">`}if(CH[c].sh)return`<img src="${ICON[c]}" alt="" style="height:${h*1.7}px;left:50%;top:-4px;transform:translateX(-50%)">`;const H=META[c+'00'].h*z*(c=='n'?.86:c=='m'?1.08:c=='J'?.72:c=='Q'?1.72:1),[x,y]=MTH[c];return`<img src="${pic('A_'+c,alt)}" alt="" style="height:${H}px;left:${w/2-x*ASP[c]*H}px;top:${h*.5-(y-.035)*H}px">`};
 const SKIN={c:'k',t:0,k:0,lit:[1,.4,.1],tgt:[1,.4,.1],mode:'',
  init(IM){this.art=ART.stage;for(const k of['bk','A_k','T_k']){const i=new Image();i.src=DATA.im[k];IMG[k]=i;i.decode&&i.decode().catch(()=>{})}},
  // colour the whole interface after a fighter
@@ -3297,14 +3299,17 @@ const ONV={on:0,rdy:null,END:8.2,CUT:1.2,   // CUT = how far into the music it s
  fall(u){const c=this.x,s=this.s;c.globalCompositeOperation='source-over';for(const p of this.G.P){const v=Math.max(0,u-p.d);if(v>1.25)continue;const X=p.x+p.vx*v,Y=p.y+p.vy*v+1500*v*v,z=1+v*p.z*.55,f=Math.cos(v*p.f),a=p.r*v,C=Math.cos(a)*s*z,D=Math.sin(a)*s*z;if(Y-300*z>1080)continue;c.setTransform(C,D,-D*f,C*f,X*s,Y*s);c.translate(-p.x,-p.y);c.beginPath();p.p.forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]));c.closePath();c.globalAlpha=1;c.fillStyle='#0c0d15';c.fill();c.fillStyle=this.pt;c.fill();c.globalAlpha=.04+.34*Math.max(0,Math.sin(v*p.f*2.4+p.r))**4;c.fillStyle='#d9c2ff';c.fill();c.globalAlpha=.8;c.lineWidth=2.5;c.strokeStyle='#e6d2ff';c.stroke()}c.globalAlpha=1}};
 
 // ---------- shadows with pictures. the skeleton of shadow.js still decides what they do; the pictures only show it
-const FPI=new Set([...'zdtslw']),
+const FPI=new Set([...'zdtslwhqfMYSubcxjvgCTNG']),
  // skeleton pose -> picture
- FP={'00':'00','03':'03','20':'20','21':'21','32':'32','33':'33','31':'31','11':'11',ru:'11',bl:'20',wP:'10',wS:'10',wW:'10',wL:'10',xP:'12',xQ:'14',xS:'14',xW:'14',xL:'34',wK:'23',xK:'13',wO:'30',xO:'34',ho:'30',hw:'30',hx:'14',hu:'31'},
+ FP={'00':'00','03':'03','20':'20','21':'21','32':'32','33':'33','31':'31','11':'11',ru:'11',bl:'20',wP:'10',wS:'10',wW:'10',wL:'10',xP:'12',xQ:'14',xS:'14',xW:'14',xL:'34',wK:'23',xK:'13',wO:'30',xO:'34',ho:'30',hw:'30',hx:'14',hu:'31',
+  wa:'10',xa:'12',wb:'30',xb:'34',wc:'23',xc:'13',wj:'20',jj:'14',op:'14',fy:'15',wf:'23',fl:'15',rn:'14',hg:'15',hl:'15',up:'15',yB:'10',xB:'12',yL:'23',yU:'30',xY:'34'},
+ // the one with the hoe swings it upward as well
+ FPQ={f:{hu:'15'}},
  // when each picture of the walk stands for itself, 0..1 through two steps
- FWK={5:[0,.13,.29,.5,.78],4:[0,.2,.45,.73],3:[0,.36,.68]},FWN={};
-const fpWalk=f=>{const c=f.ch,n=FWN[c]||(FWN[c]=RIG.j[c+'44']?5:RIG.j[c+'43']?4:3),T=FWK[n],p=((f.wp||0)%1+1)%1;let i=n-1;while(p<T[i])i--;const a=T[i],b=i==n-1?1:T[i+1],u=(p-a)/(b-a),j=(i+1)%n;return u<.5?[c+'4'+i,c+'4'+j,u]:[c+'4'+j,c+'4'+i,1-u]};
+ FWK={6:[0,1/6,2/6,3/6,4/6,5/6],5:[0,.13,.29,.5,.78],4:[0,.2,.45,.73],3:[0,.36,.68]},FWN={};
+const fpWalk=f=>{const c=f.ch,n=FWN[c]||(FWN[c]=RIG.j[c+'45']?6:RIG.j[c+'44']?5:RIG.j[c+'43']?4:3),T=FWK[n],p=((f.wp||0)%1+1)%1;let i=n-1;while(p<T[i])i--;const a=T[i],b=i==n-1?1:T[i+1],u=(p-a)/(b-a),j=(i+1)%n;return u<.5?[c+'4'+i,c+'4'+j,u]:[c+'4'+j,c+'4'+i,1-u]};
 const picOn=f=>f.pic??(f.pic=!!(FPI.has(f.ch)&&SP[f.ch+'00']&&RIG.j[f.ch+'00']));
-const fpOf=(f,q)=>f.ch+(q=='32'&&f.st=='launch'?'35':FP[q]||'00');
+const fpOf=(f,q)=>f.ch+(q=='32'&&f.st=='launch'?'35':FPQ[f.ch]&&FPQ[f.ch][q]||FP[q]||'00');
 const isWk=q=>q[0]=='w'&&q[1]>='0'&&q[1]<='9';
 // the picture of this moment, for people and for shadows
 const picK=f=>{if(!f.c.sh)return f.pose;if(!picOn(f))return null;const q=f.pose.slice(1);return isWk(q)?fpWalk(f)[0]:fpOf(f,q)};
@@ -3312,7 +3317,9 @@ const picK=f=>{if(!f.c.sh)return f.pose;if(!picOn(f))return null;const q=f.pose.
 const FLX={z:{xP:72,xQ:56,xO:80},d:{xO:105,ru:50},t:{xP:45},s:{xP:130,xS:220,ru:25},l:{xW:60,xL:70,xO:100},w:{xP:45,ru:65}},
  // arms that grow: how far the fist gets, how high, which arm (first joint)
  FAX={l:{xW:[745,0,2],xL:[640,95,5]}};
-const fpLean=f=>{const q=f.pose.slice(1),L=f.st=='atk'&&FLX[f.ch]&&FLX[f.ch][q]||0;f.lx=mix(f.lx||0,L,L?.55:.16);if(Math.abs(f.lx)<.5)f.lx=0;const A=f.st=='atk'&&FAX[f.ch]&&FAX[f.ch][q];if(A)f.axd=A;f.axu=mix(f.axu||0,A?1:0,A?.5:.3);if(f.axu<.03)f.axu=0},
+// those whose pictures were put together from one drawing: the lean follows from how far the blow has to go
+const fpNeed=c=>{const o={},M=MV[c];for(const k in M)for(const h of M[k].h||[]){const q=(M[k].p.filter(p=>p[0]<=h.a).pop()||[0,'00'])[1],m=META[c+(FPQ[c]&&FPQ[c][q]||FP[q]||'00')];if(m&&h.x[1]>250)o[q]=Math.max(o[q]||0,cl(h.x[1]-60-(m.w-m.ax),0,c=='Y'?340:170))}return o};
+const fpLean=f=>{const q=f.pose.slice(1),F=FLX[f.ch]||(FLX[f.ch]=fpNeed(f.ch)),L=f.st=='atk'&&FLX[f.ch][q]||0;f.lx=mix(f.lx||0,L,L?.55:.16);if(Math.abs(f.lx)<.5)f.lx=0;const A=f.st=='atk'&&FAX[f.ch]&&FAX[f.ch][q];if(A)f.axd=A;f.axu=mix(f.axu||0,A?1:0,A?.5:.3);if(f.axu<.03)f.axu=0},
  fpArm=(f,S,k)=>{if(!f.axu||!f.axd||!'xL'.includes(f.pose[1]))return S;const[X,Y,j]=f.axd,N=new Float32Array(S),x0=S[j*2],y0=S[j*2+1],w=j*2+4,x=mix(S[w],X-(f.lx||0)-60,f.axu),y=Y?mix(S[w+1],Y,f.axu):S[w+1];if(x<S[w])return S;N[w]=x;N[w+1]=y;N[w-2]=mix(x0,x,.48);N[w-1]=mix(y0,y,.48)+14*(1-f.axu);f.axp=[x+60,y];return N};
 // eyes: they sit on the head bone
 function fpEye(f){const k=picK(f),e=k&&META[k]&&META[k].e;if(!e)return null;const J=RIG.j[k],S=f.rs&&f.rs.k==k&&f.rs.s||J,s=f.sc||1,a=Math.atan2(S[1]-S[3],S[0]-S[2])-Math.atan2(J[1]-J[3],J[0]-J[2]),c=Math.cos(a),n=Math.sin(a),x=e[0]-J[2],y=e[1]-J[3];return[(S[2]+x*c-y*n+(f.lx||0))*s,(S[3]+x*n+y*c)*s]}
@@ -3362,7 +3369,7 @@ const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);ret
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='75fede88',BD='12/24 18:17';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='edb01171',BD='12/24 18:30';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -3482,7 +3489,7 @@ const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.w?\d\d$/.test
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
 let SHC=null;const RICH=(navigator.deviceMemory||4)>=6;const small=(a,k)=>{const s=LITE?.45:!MB?1:k[1]=='w'?RICH?.72:.55:RICH?.88:.7;if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
 // a phone keeps a picture once: what it was made from goes as soon as it is on the graphics card, and is fetched from the browser's own store when it is needed again
-const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},pkN=c=>(FPI.has(c)?'f_':'c_')+c,tossCh=c=>toss(pkN(c),k=>isPose(k.replace('_n',''),c)||fxOf(c).includes(k.slice(2)));
+const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},pkN=c=>FPI.has(c)?'f_'+c+(c<'a'?'_':''):'c_'+c,tossCh=c=>toss(pkN(c),k=>isPose(k.replace('_n',''),c)||fxOf(c).includes(k.slice(2)));
 // the big pictures of the menus come after the title. e shows picture k as soon as it is here, unless something else was asked for in the meantime
 const late=(e,k,f)=>{e._w=k;const go=()=>{if(e._w!==k)return;const u=DATA.im[k];if(!u)return;if(e._k!==k){e._k=k;e.src=u}e.style.visibility='';f&&f()};if(DATA.im[k])return go();e.style.visibility='hidden';pack('u').then(go,()=>{})};
 // the pose of victory is kept as a picture, for the result screen
@@ -3499,7 +3506,9 @@ function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!S
 const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of fxOf(c))if(SHT[n]&&!Object.keys(LC).some(q=>fxOf(q).includes(n))){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
  // only the fighters in use stay on the graphics card. phones close a page that keeps more
  trimCh=(l,n=KEEP)=>{for(const c of[...LRU])if(LRU.length>n&&!l.includes(c)&&!(G&&!G.over&&(G.f.some(f=>f.ch==c)||G.tw&&G.tw.ch==c)))dropCh(c)};
-function loadCh(l){const w=l.filter((c,i)=>(INFO[c]||FPI.has(c))&&l.indexOf(c)==i),nw=w.filter(c=>!LC[c]).length;if(nw)trimCh(w,Math.max(0,KEEP-nw));return Promise.all(w.map(c=>{LRU=LRU.filter(q=>q!=c).concat(c);return LC[c]||(LC[c]=bringCh(c).catch(e=>{delete LC[c];if(!FPI.has(c))throw e}))})).then(()=>trimCh(w))}
+// a load that ends late must not clear away what was asked for after it
+let WANT=[];
+function loadCh(l){const w=WANT=l.filter((c,i)=>(INFO[c]||FPI.has(c))&&l.indexOf(c)==i),nw=w.filter(c=>!LC[c]).length;if(nw)trimCh(w,Math.max(0,KEEP-nw));return Promise.all(w.map(c=>{LRU=LRU.filter(q=>q!=c).concat(c);return LC[c]||(LC[c]=bringCh(c).catch(e=>{delete LC[c];if(!FPI.has(c))throw e}))})).then(()=>trimCh(WANT))}
 const FOE=[[...'ztluj'],[...'ztsdlwcbxvC'],[...'sdlwhqGNCTMgvSY'],[...'hqSf']],LISTC=()=>[...HERO,...(unlocked?['n']:[])];
 let SL={mode:'cpu',who:0,p:[],cur:'k',cmd:0};
 function select(m){SL={mode:m||(twoP?'pvp':'cpu'),who:0,p:[],cur:store.d.lc&&store.d.lc!='n'?store.d.lc:'k',cmd:0};G=null;show('sel');SND.music('menu');const s=$('#slots');SLS.go(0,1);if(!s.children.length){s.innerHTML=HERO.map(c=>`<button class="slot" data-c="${c}" style="--sc:${el(c)[2]};--sd:${el(c)[3]}"><img src="${DATA.im['b'+c]}" alt="">${med(c)}<b>${CH[c].name}</b></button>`).join('')+`<button class="slot" id="nslot" data-c="n" style="--sc:#9a3cf0;--sd:#210542"><img src="${DATA.im.bn}" alt="">${med('n')}<b>なすびボーイ</b></button>`;s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(SL.lock)return;if(SL.cur==b.dataset.c)choose();else{SL.cur=b.dataset.c;SND.play('move',.6);pSel()}});$('#go').onclick=()=>choose();$('#clr').onclick=nextCol}$('#nslot').classList.toggle('show',unlocked);$('#sel').classList.toggle('nb',unlocked);$('#blk').style.opacity=0;$('#blk').className='';$('#ki').value='';pSel();SLS.put();SLS.see()}
