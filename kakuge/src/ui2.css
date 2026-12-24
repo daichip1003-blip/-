@@ -320,3 +320,12 @@ body.qdm #big{display:none}
 #shn .hlf{display:block;inset:auto;left:var(--x);top:0;width:1920px;height:1080px;overflow:visible;will-change:transform}#shn .hlf *{animation:none!important}
 #shn .h0{clip-path:polygon(-600px -40px,2520px -40px,2520px 250px,-600px 830px)}#shn .h1{clip-path:polygon(-600px 830px,2520px 250px,2520px 1120px,-600px 1120px)}
 #shn .sl{position:absolute;left:-10%;top:530px;width:120%;height:14px;background:linear-gradient(90deg,#fff0,#fff 20% 80%,#fff0);box-shadow:0 0 40px 10px #ff5030;rotate:-10.5deg;animation:shs .42s both cubic-bezier(.1,.9,.2,1)}@keyframes shs{0%{transform:scaleX(0)}25%{transform:scaleX(1)}100%{transform:scaleX(1) scaleY(0)}}
+/* RETRO: the lines of an old television over the fight */
+body.retro #ui:has(#hud:not(.off))::before{content:'';position:absolute;inset:0;left:calc(var(--x)*-1);right:calc(var(--x)*-1);pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,#0000 0 4px,#0005 4px 6.667px),radial-gradient(ellipse at center,#0000 58%,#0008 100%)}
+body.retro #hud .face img{image-rendering:pixelated}
+/* MONO: an old film. dark corners, the lamp a little unsteady, two scratches wandering */
+body.mono #ui:has(#hud:not(.off))::before{content:'';position:absolute;inset:0;left:calc(var(--x)*-1);right:calc(var(--x)*-1);pointer-events:none;background:radial-gradient(ellipse at center,#0000 42%,#000b 100%);animation:monoL .9s steps(1) infinite}
+body.mono #ui:has(#hud:not(.off))::after{content:'';position:absolute;top:0;bottom:0;left:0;width:760px;pointer-events:none;background:linear-gradient(90deg,#fff5 0 2px,#0000 2px 758px,#0008 758px);animation:monoS 2.6s steps(1) infinite}
+body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
+@keyframes monoL{0%{opacity:.92}20%{opacity:1}35%{opacity:.86}60%{opacity:.97}80%{opacity:.9}}
+@keyframes monoS{0%{transform:translateX(180px)}12%{transform:translateX(186px)}22%{opacity:0}48%{opacity:1;transform:translateX(920px)}56%{transform:translateX(914px)}66%{opacity:0}100%{opacity:0}}

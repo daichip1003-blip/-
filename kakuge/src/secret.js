@@ -11,8 +11,8 @@ const SEC={v:{},sk:{},
  // one line for the page of codes
  sum(){const d=this.d(),l=Object.keys(this.L).filter(k=>d[k]);return`見つけた隠し要素 <b>${l.length}</b> / ${Object.keys(this.L).length}`+(l.length?'<br>'+l.map(k=>this.L[k][0]).join('・'):'')},
  // a code: true when it was one. the same word again turns it off
- code(c){if(!/^(MOON|SNOW|ICE|MONO|RETRO|HANABI)$/.test(c))return 0;const v=this.v;v[c]=!v[c];if(v[c]&&c=='MOON')v.ICE=0;if(v[c]&&c=='ICE')v.MOON=0;this.look();SND.play(v[c]?'ok':'back',1,v[c]?1.2:.8);this.found(c)||toast(`${this.T[c][0]} ${v[c]?'ON':'OFF'}`);return v[c]?`${this.T[c][0]} ON。${/MOON|ICE/.test(c)?'1戦だけと練習で使える':'もう1回入れると消える'}`:`${this.T[c][0]} OFF`},
- look(){const c=$('#gl');c.style.filter=this.v.MONO?'grayscale(1) contrast(1.12)':'';c.style.imageRendering=this.v.RETRO?'pixelated':'';aq()},
+ code(c){if(!/^(MOON|SNOW|ICE|MONO|RETRO|HANABI)$/.test(c))return 0;const v=this.v;v[c]=!v[c];if(v[c]&&c=='MOON')v.ICE=0;if(v[c]&&c=='ICE')v.MOON=0;if(v[c]&&c=='MONO')v.RETRO=0;if(v[c]&&c=='RETRO')v.MONO=0;this.look();SND.play(v[c]?'ok':'back',1,v[c]?1.2:.8);this.found(c)||toast(`${this.T[c][0]} ${v[c]?'ON':'OFF'}`);return v[c]?`${this.T[c][0]} ON。${/MOON|ICE/.test(c)?'1戦だけと練習で使える':'もう1回入れると消える'}`:`${this.T[c][0]} OFF`},
+ look(){const c=$('#gl');c.style.filter=this.v.MONO?'grayscale(1) contrast(1.22) brightness(1.06)':'';document.body.classList.toggle('mono',!!this.v.MONO);DOT.set(this.v.RETRO?1:0)},
  snow(){const d=new Date;return this.v.SNOW||stI!=3&&stI!=6&&d.getMonth()==11&&(d.getDate()==24||d.getDate()==25)},
  // the turn of the year, or the word: every knock-out sends fireworks up far behind. inside a building only their light and a dull thud arrive
  hana(){const d=new Date,m=d.getMonth(),n=d.getDate();return this.v.HANABI||m==11&&n==31||m==0&&n<4},
@@ -30,7 +30,6 @@ const SEC={v:{},sk:{},
 launch=(old=>(o,q)=>{old(o,q);if(!G)return;if(!o.net&&!o.run){if(SEC.v.MOON)G.mod='low';else if(SEC.v.ICE)G.mod='ice'}const c=G.f[0].ch;if(!o.net&&!twoP)G.f[0].skn=SEC.sk[c]||'';SEC.idl=1;if(o.ngt)SEC.found('ng')})(launch);
 showResult=(old=>()=>{if(ONI&&!NET.on&&!GH.w&&G.kow==0){SEC.found('gd');SEC.gold(G.f[0].ch)}SEC.tp=0;old()})(showResult);
 aiS=(old=>(f,o,L)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o,L)})(aiS);aiE=(old=>(f,o)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o)})(aiE);
-aq=(old=>m=>{old(m);if(SEC.v.RETRO){Q.w=300;setQ()}})(aq);
 tick=(old=>()=>{old();SEC.sky()})(tick);
 amb=(old=>()=>{old();if(SEC.snow()&&ART.at.amb!='snow'&&G)for(let i=0;i<3;i++)P({x:CAM.x+rnd(-1500,1500),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),...flake(),k:GLOW,add:0,sn:1,a:.95,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})})(amb);
 FOEM.say=(old=>function(k){const t=old.call(this,k);return t||(NET.on||twoP?'':SEC.hint())})(FOEM.say);
@@ -43,3 +42,6 @@ addEventListener('pointerdown',e=>{if(scr=='sel'&&!twoP&&SL.mode!='net'&&!SL.loc
  if(scr=='ttl'&&e.target.closest&&e.target.closest('.logo')){const w=performance.now();n=w-nt<900?n+1:1;nt=w;SND.play('don',.35+.05*n,1+.06*n);kick($('#ttl .lgo'),[{transform:'scale(.95)'},{transform:'scale(1.03)',offset:.5},{transform:'none'}],150);buzz(12);if(n==10){n=0;SND.play('cut',1);SEC.found('lg');if(SND.bufs.onib)SND.music('onib',.4);else if(SND.dec)SND.dec('onib').then(()=>scr=='ttl'&&SND.music('onib',0))}}
  if(scr=='res'&&G&&!twoP&&!NET.on&&!(e.target.closest&&e.target.closest('button'))&&hit(e,$('#rim').getBoundingClientRect())){const i=$('#rim');SND.play('hitM',.5,.9+.05*(SEC.tp||0));kick(i,[{translate:'0'},{translate:'14px 0'},{translate:'-8px 0'},{translate:'0'}],200);if(++SEC.tp==5){SEC.found('tp');SND.play('gold',.4,1.8)}}},true);
 for(const t of['pointerup','pointercancel','scroll'])addEventListener(t,()=>clearTimeout(t0),true)}
+
+// RETRO: the faces on the gauges in dots too
+launch=(old=>(o,q)=>{old(o,q);if(SEC.v.RETRO)for(const m of document.querySelectorAll('#hud .face img')){const s=m.src;if(!s||m._r==s)continue;const i=new Image;i.src=s;i.decode().then(()=>{if(m.src!=s||!SEC.v.RETRO)return;const c=document.createElement('canvas'),k=Math.max(.02,60/i.naturalWidth);c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);m._r=m.src=c.toDataURL()}).catch(()=>{})}})(launch);
