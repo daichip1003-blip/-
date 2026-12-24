@@ -1,7 +1,7 @@
 // ---------- hidden things. nothing on the screen gives them away except a number; the shadows whisper about them when they win
 const SEC={v:{},sk:{},
  // the real ones: hard to reach, and they arrive with a bang. these are counted
- L:{oni:['鬼モード',''],na:['なすびボーイ',''],gd:['鬼をたおした',''],ng:['真夜中の客','……夜中に来い'],shin:['真の影','……つよい相手に、かすり傷ひとつなく勝て'],shw:['真の影をたおした','']},
+ L:{oni:['鬼モード',''],na:['なすびボーイ',''],gd:['鬼をたおした',''],ng:['真夜中の客','……夜中に来い'],shin:['真の影','……つよい相手に、かすり傷ひとつなく勝て'],shw:['真の影をたおした',''],me:['自分の影','……つよい影を、同じ姿で5つ続けてたおせ']},
  // small change: words and pokes that only make you smile. not counted, not called a secret
  T:{MOON:['月面','……月で戦いたい。英語で4文字'],SNOW:['雪','……雪、降らないかな。英語で'],ICE:['氷の床','……こおりの床。英語で3文字'],MONO:['白黒映画','……色のない昔。MO＿O'],HANABI:['花火','……夏の夜、ドーン。英語で6文字'],RETRO:['昔のゲーム','……カクカクの昔。RE＿RO'],sh:['影の姿','……おまえも影になれる。長押しで'],id:['待つ影','……はじまっても、動くな'],lg:['ロゴの太鼓','……ロゴを10回たたけ'],tp:['つつかれた勝者','……勝ったら、つついてみろ']},
  d(){return store.d.sec||(store.d.sec={})},n(){const d=this.d();return Object.keys(this.L).filter(k=>d[k]).length},

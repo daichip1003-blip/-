@@ -670,7 +670,7 @@ body.qdm #big{display:none}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=ba9188c5':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=57335edc':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1013,7 +1013,7 @@ function quick(ch){const S=MV[ch];if(SLW[ch])for(const k in SLW[ch])if(S[k])S[k]
 let G=null;
 const blank=()=>({l:0,r:0,u:0,d:0,a:0,k:0,g:0,s:0,q:0});
 class F{constructor(ch,side,alt,ctl){Object.assign(this,{ch,side,alt,ctl,c:CH[ch],inp:blank(),old:blank(),buf:{},wins:0,gauge:0,goldUsed:false,st_:{combo:0,guard:0,just:0,thrown:0,hitAtk:0,hitOpen:0,hitJump:0,proj:0,dealt:0,max:0}});this.reset()}
- reset(){const s=this.side;Object.assign(this,{im:null,hx_:null,ga:0,wl:null,wm:-1,slp:0,wr:0,lp:0,fv:0,kd:MO.kbN,gd:100,brk:0,ab:this.ab||null,sk:null,diss:0,sc:this.c.sh?this.c.sh.sc||1:1,wt:9,pf:null,x:s?345:-345,y:0,vx:0,vy:0,face:s?-1:1,st:'intro',t:0,mv:null,stun:0,inv:0,combo:0,comboT:0,heat:0,heatT:0,jug:0,rst:0,rsh:0,rsx:0,wa:0,gold:0,wth:0,weak:0,gT:0,lean:0,lv:0,sq:0,sv:0,c1:0,c2:0,v1:0,v2:0,hitIx:-1,touch:0,wp:0,rot:0,fl:0,flc:[1,1,1],pose:this.ch+'00',gp:0,dim:1,alpha:1,air:0,ads:0,trail:[],ice:0,bnd:0,frz:0,frt:0,frc:0,pul:0,hld:0,hst:0,ste:0,cg:0,sty:0,sth:0,ki:0,fs:240,vol:0,cln:0,tst:0,rwc:0,clk:0,thru:0,hsy:null,shd_:null,his:[],sid:-1,blk:0,sinceHit:999,gone:0,mvId:0,br:1,rp:0,lm:null,hlk:0,gbu:0,xg:0,tied:0,gbn:0,tp4:0,tau:0,kn:0,st4:0,s4x:0});const o=G&&G.opt.eq;this.max=this.c.sh?G.opt.en.hp:this.ch=='n'?o?1000:this.nhp:this.c.hp;if(G&&G.opt.hc&&G.opt.hc[this.side])this.max=Math.round(this.max*.75);this.hp=this.lag=this.max;if(this.ch=='n')this.goldUsed=this.goldUsed&&G.round>1}
+ reset(){const s=this.side;Object.assign(this,{im:null,hx_:null,ga:0,wl:null,wm:-1,slp:0,wr:0,lp:0,fv:0,kd:MO.kbN,gd:100,brk:0,ab:this.ab||null,sk:null,diss:0,sc:this.c.sh?this.c.sh.sc||1:1,wt:9,pf:null,x:s?345:-345,y:0,vx:0,vy:0,face:s?-1:1,st:'intro',t:0,mv:null,stun:0,inv:0,combo:0,comboT:0,heat:0,heatT:0,jug:0,rst:0,rsh:0,rsx:0,wa:0,gold:0,wth:0,weak:0,gT:0,lean:0,lv:0,sq:0,sv:0,c1:0,c2:0,v1:0,v2:0,hitIx:-1,touch:0,wp:0,rot:0,fl:0,flc:[1,1,1],pose:this.ch+'00',gp:0,dim:1,alpha:1,air:0,ads:0,trail:[],ice:0,bnd:0,frz:0,frt:0,frc:0,pul:0,hld:0,hst:0,ste:0,cg:0,sty:0,sth:0,ki:0,fs:240,vol:0,cln:0,tst:0,rwc:0,clk:0,thru:0,hsy:null,shd_:null,his:[],sid:-1,blk:0,sinceHit:999,gone:0,mvId:0,br:1,rp:0,lm:null,hlk:0,gbu:0,xg:0,tied:0,gbn:0,tp4:0,tau:0,kn:0,st4:0,s4x:0});const o=G&&G.opt.eq;this.max=this.c.sh?G.opt.en.hp:this.ch=='n'?o?1000:this.nhp:this.c.hp;if(G&&G.opt.hc&&G.opt.hc[this.side])this.max=Math.round(this.max*.75);if(G&&G.opt.hm&&this.side)this.max=Math.round(this.max*G.opt.hm);this.hp=this.lag=this.max;if(this.ch=='n')this.goldUsed=this.goldUsed&&G.round>1}
  get nhp(){return G&&G.hpN||2200} get gr(){return this.y<=0} get op(){return G.f[1-this.side]}
  set(s){const w=this.st;this.st=s;this.t=0;moOn(this,s,w)}
  // rp: the same move again and again. it is read (ai), it hits softer (hMul2) and from the third on it leaves the fighter open longer (T0). a pause of three seconds clears it
@@ -3959,7 +3959,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='ba9188c5',BD='12/25 8:02';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='57335edc',BD='12/25 8:21';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -4333,7 +4333,7 @@ UI.tick=(old=>function(){old.call(this);TZ.draw()})(UI.tick);
 // ---------- hidden things. nothing on the screen gives them away except a number; the shadows whisper about them when they win
 const SEC={v:{},sk:{},
  // the real ones: hard to reach, and they arrive with a bang. these are counted
- L:{oni:['鬼モード',''],na:['なすびボーイ',''],gd:['鬼をたおした',''],ng:['真夜中の客','……夜中に来い'],shin:['真の影','……つよい相手に、かすり傷ひとつなく勝て'],shw:['真の影をたおした','']},
+ L:{oni:['鬼モード',''],na:['なすびボーイ',''],gd:['鬼をたおした',''],ng:['真夜中の客','……夜中に来い'],shin:['真の影','……つよい相手に、かすり傷ひとつなく勝て'],shw:['真の影をたおした',''],me:['自分の影','……つよい影を、同じ姿で5つ続けてたおせ']},
  // small change: words and pokes that only make you smile. not counted, not called a secret
  T:{MOON:['月面','……月で戦いたい。英語で4文字'],SNOW:['雪','……雪、降らないかな。英語で'],ICE:['氷の床','……こおりの床。英語で3文字'],MONO:['白黒映画','……色のない昔。MO＿O'],HANABI:['花火','……夏の夜、ドーン。英語で6文字'],RETRO:['昔のゲーム','……カクカクの昔。RE＿RO'],sh:['影の姿','……おまえも影になれる。長押しで'],id:['待つ影','……はじまっても、動くな'],lg:['ロゴの太鼓','……ロゴを10回たたけ'],tp:['つつかれた勝者','……勝ったら、つついてみろ']},
  d(){return store.d.sec||(store.d.sec={})},n(){const d=this.d();return Object.keys(this.L).filter(k=>d[k]).length},
@@ -4401,7 +4401,7 @@ SEC.night=(old=>function(){return old.call(this)||EVT.is('ha')})(SEC.night);
 const SHN={on:0,D:7.9,RP:[[1,.12,.04],[1,.10,.03],[.7,.04,.02]],
  // is it time? (called with the result on its way)
  due(){return G&&!G.opt.shin&&!G.opt.hc&&!NET.on&&!twoP&&!GH.w&&G.mode=='cpu'&&!G.opt.free&&!G.opt.run&&G.kow==0&&LASTO.p[0]!='n'&&(ONI||store.d.lv>1&&!G.f[1].st_.dealt&&G.f[0].wins>1)},
- opt(){const c=LASTO.p[0],o={...LASTO,p:[c,'f'],ctl:['p','cpu'],need:1,mode:'cpu',lv:AI[2],shin:1,hc:null,ran:1,ngt:0,hpN:2200};o.en={oni:1,hp:Math.round(1100*(ONIH[c]||1)*.46),dm:1,ag:1.6,sm:1.6,iq:1.25,br:3,nh:1,er:.2};return o},
+ opt(){const c=LASTO.p[0],o={...LASTO,p:[c,'f'],ctl:['p','cpu'],need:1,mode:'cpu',lv:AI[2],shin:1,hc:null,ran:1,ngt:0,hpN:2200};o.en={oni:1,hp:Math.round(1100*(ONIH[c]||1)*.46*({m:1.18,p:1.25,D:1.1,B:1.1}[c]||1)),dm:1,ag:1.6,sm:1.6,iq:1.25,br:3,nh:1,er:.2};return o},
  // everything is fetched while the winner still talks
  go(){const o=this.opt(),M0=M;this.im=null;this.rd=Promise.all([loadCh(o.p).catch(()=>{}),pack('e').then(()=>{const i=new Image;i.src=DATA.im.e_f;return i.decode().then(()=>this.im=i)}).catch(()=>{}),pack('o').then(()=>SND.dec&&(SND.bufs.onib||SND.dec('onib'))).catch(()=>{}),prepStage(FARM)]);
   setTimeout(()=>{if(scr!='res'||M!==M0||this.on)return;Promise.race([this.rd,wait(5000)]).then(()=>{if(scr=='res'&&M===M0)this.play(()=>{ONI=0;LASTO=o;SL.p=[...o.p];launch(o,true);SEC.found('shin')})})},2300)},
@@ -4475,6 +4475,44 @@ versus=(old=>()=>{old();if(SL.ng&&scr=='vs'){vsT=1e9;NGT.play(()=>{if(scr=='vs')
 // it is no pushover, whatever has been chosen, and it brings the dark along
 foe=(old=>o=>{if(!SL.ng||o.p[1]!='C')return old(o);const l=store.d.lv;store.d.lv=2;try{old(o)}finally{store.d.lv=l}o.lv=AI[2]})(foe);
 launch=(old=>(o,q)=>{old(o,q);if(G&&o.ngt)G.mod='dark'})(launch);
+// ---------- yourself. five strong shadows beaten in a row with the same fighter, and the sixth is waiting in the mirror. it stands like you, and whatever
+// special you show it, it shows you right back
+const MEF={k:1.18,m:1.34,o:1.5,a:1.05,e:.87,i:1.2,r:1.1,Q:1.38,L:1.45,V:1.38,X:1.33,W:1.72,Z:1.9,p:1.5,y:1.18,H:1.7,B:1.55,U:1.64,D:1.08,J:1.28},MEE={NEED:5,D:7.2,
+ // the row is counted on the result, and the mirror is due the next time this fighter goes for a strong one
+ see(){if(!G||NET.on||twoP||GH.w||G.mode!='cpu'||G.opt.free||G.opt.run||G.opt.ngt||G.opt.shin||G.opt.me||ONI)return;const d=store.d,c=G.f[0].ch,r=d.me5||{c:'',n:0};d.me5=G.kow==0&&d.lv>1&&!G.opt.hc&&c!='n'?{c,n:r.c==c?r.n+1:1}:{c:'',n:0};store.save()},
+ due(){const r=store.d.me5;return SL.mode=='cpu'&&!twoP&&!GH.w&&!ONI&&!NET.on&&store.d.lv>1&&r&&r.n>=this.NEED&&r.c==SL.p[0]},
+ opt(c){return{p:[c,c],ctl:['p','cpu'],need:2,mode:'cpu',alt:0,lv:{...AI[2],re:7,gd:.86,ag:.95,th:.55},eq:false,me:1,hm:MEF[c]||1.4,hpN:2200,en:{hp:2200,dm:1.16,ag:1,sm:1}}},
+ play(c,end){const W=VW,w=document.createElement('div');w.id='shn';const cv_=document.createElement('canvas'),s=Math.min(1.1,cl((rot?innerHeight:innerWidth)*(devicePixelRatio||1),1100,2100)/W)*(Q.parts<.4?.75:1);cv_.width=Math.round(W*s);cv_.height=Math.round(1080*s);w.append(cv_);$('#ui').append(w);const x=cv_.getContext('2d');x.imageSmoothingQuality='high';const col=el(c)[2],p=(...a)=>SND.play(...a),out=u=>1-(1-u)**3,sm=u=>u*u*(3-2*u);let im=null,dk=null,t=0,ls=performance.now(),done=0,fl=0,sk=0,SH=null,CR=[];SND.music(null,.2);
+  const i=new Image;i.src=pic('A_'+c);i.decode().then(()=>{const z=940/i.naturalHeight,iw=Math.round(i.naturalWidth*z);const mk=f=>{const e=document.createElement('canvas');e.width=iw+80;e.height=1020;const q=e.getContext('2d');f(q,iw);return e};im=mk((q,n)=>q.drawImage(i,40,40,n,940));
+   // the same outline, black, with a thin burning edge
+   dk=mk((q,n)=>{q.shadowColor=col;q.shadowBlur=26;q.drawImage(i,40,40,n,940);q.shadowBlur=8;q.drawImage(i,40,40,n,940);q.shadowBlur=0;const e=document.createElement('canvas');e.width=n;e.height=940;const g=e.getContext('2d');g.drawImage(i,0,0,n,940);g.globalCompositeOperation='source-atop';g.fillStyle='#07060b';g.globalAlpha=.93;g.fillRect(0,0,n,940);q.drawImage(e,40,40)})}).catch(()=>{});
+  const MX=W/2,MW=620,MY=60,MH=930,over=()=>{if(done)return;done=1;end();w.style.transition='opacity .3s';w.style.opacity=0;setTimeout(()=>w.remove(),330)};w.onpointerdown=e=>{e.stopPropagation();if(SEC.d().me&&t>.8)t=Math.max(t,this.D-.02)};
+  // cracks from one point, then the pieces between them
+  const cx=MX+30,cy=430,N=15,A=[...Array(N)].map((_,k)=>k/N*TAU+rnd(-.14,.14)),Rr=[0,140,330,640],pt_=(k,j)=>[cx+Math.cos(A[k%N])*Rr[j]*(1+.16*Math.sin(k*5+j*3)),cy+Math.sin(A[k%N])*Rr[j]*(1+.16*Math.sin(k*5+j*3))];
+  const fig=(k,X,h,a,f)=>{if(!k)return;const z=h/1020;x.save();x.translate(X,1030);x.scale(f?-z:z,z);x.globalAlpha=a;x.drawImage(k,-k.width/2,-1020);x.restore()};
+  const glass=(e,a)=>{ // what the mirror shows
+   x.fillStyle='#11131b';x.globalAlpha=1;x.fillRect(MX-MW/2,MY,MW,MH);const g=x.createLinearGradient(MX-MW/2,MY,MX+MW/2,MY+MH);g.addColorStop(0,'#5a6480');g.addColorStop(.5,'#232838');g.addColorStop(1,'#10121a');x.globalAlpha=.75;x.fillStyle=g;x.fillRect(MX-MW/2,MY,MW,MH);fig(im,MX,900,1-a,1);fig(dk,MX,900,a,1);x.globalAlpha=.07;x.fillStyle='#fff';x.beginPath();x.moveTo(MX-200,MY);x.lineTo(MX-40,MY);x.lineTo(MX-230,MY+MH);x.lineTo(MX-MW/2,MY+MH);x.lineTo(MX-MW/2,MY+420);x.fill()};
+  const run=n=>{if(done)return;if(scr!='vs'){w.remove();return}const d=Math.min(.1,(n-ls)/1000),a=t;ls=n;t+=d;const at=(T,f)=>{if(a<T&&t>=T)f()};
+   for(const T of[.3,.9,1.5])at(T,()=>p('move',.7,.45));at(1.9,()=>p('swL',.4,.5));at(2.9,()=>p('grav',.8,.7));[3.7,4.1,4.4].forEach((T,j)=>at(T,()=>{CR.push(j);p('crk',.6+j*.2,1.1-j*.1);sk=8+j*7;buzz(20+j*20)}));
+   at(4.75,()=>{p('glass',1,.85);p('explode',.8,.7);p('ko',.6,.7);buzz(200);fl=.75;sk=40;SH=[];for(let k=0;k<N;k++)for(let j=0;j<3;j++){const q=j?[pt_(k,j),pt_(k,j+1),pt_(k+1,j+1),pt_(k+1,j)]:[pt_(k,0),pt_(k,1),pt_(k+1,1)],X=q.reduce((u,v)=>u+v[0],0)/q.length,Y=q.reduce((u,v)=>u+v[1],0)/q.length,r=Math.atan2(Y-cy,X-cx),v=rnd(260,900);SH.push({q,X,Y,vx:Math.cos(r)*v,vy:Math.sin(r)*v*.7-rnd(80,340),r:rnd(-2,2),f:rnd(2,5),z:rnd(.3,1.6)})}});
+   at(5.45,()=>{p('don',1,.45);fl=.4;buzz(90)});
+   x.setTransform(s,0,0,s,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#050509';x.fillRect(0,0,W,1080);sk*=Math.exp(-d*7);if(sk>.6)x.translate(rnd(-1,1)*sk,rnd(-1,1)*sk*.7);
+   if(t<4.75){const dark=sm(cl((t-2.6)/.9));x.fillStyle='#2b2620';x.fillRect(MX-MW/2-26,MY-26,MW+52,MH+52);x.fillStyle='#4a4236';x.fillRect(MX-MW/2-26,MY-26,MW+52,8);x.fillRect(MX-MW/2-26,MY-26,8,MH+52);x.save();x.beginPath();x.rect(MX-MW/2,MY,MW,MH);x.clip();glass(1,dark);x.restore();
+    // you walk away. it does not
+    const u=cl((t-1.5)/1.1);if(u<1){x.globalAlpha=1;fig(im,MX-430-sm(u)*W*.55,990,.97,0)}
+    if(CR.length){x.save();x.beginPath();x.rect(MX-MW/2,MY,MW,MH);x.clip();x.lineJoin='miter';for(const[lw,k,o]of[[9,'#000',.6],[3.2,'#eef3ff',.95]]){x.globalAlpha=o;x.lineWidth=lw;x.strokeStyle=k;x.beginPath();for(let k=0;k<N;k++)if(k%3<CR.length){x.moveTo(...pt_(k,0));for(let j=1;j<=Math.min(3,CR.length+(k%2));j++)x.lineTo(...pt_(k,j));if(CR.length>1&&k%2){x.moveTo(...pt_(k,1));x.lineTo(...pt_(k+1,1))}if(CR.length>2){x.moveTo(...pt_(k,2));x.lineTo(...pt_(k+1,2))}}x.stroke()}x.restore()}
+   }else{const u=t-4.75,X=mix(MX,W*.32,sm(cl((u-.35)/.4))),h=960*(u<.12?1.25-.25*out(u/.12):1+u*.02);const g=x.createRadialGradient(X,560,40,X,560,760);g.addColorStop(0,col);g.addColorStop(1,'#0000');x.globalAlpha=.34;x.fillStyle=g;x.fillRect(X-800,0,1600,1080);fig(dk,X,h,1,1);
+    if(SH)for(const q of SH){const X=q.X+q.vx*u,Y=q.Y+q.vy*u+1300*u*u;if(Y>1500)continue;const al=cl(1.5-u*1.5);if(al<=0)continue;const C=Math.cos(q.r*u),D=Math.sin(q.r*u),f=Math.cos(u*q.f),z=1+u*q.z*.5;x.save();x.translate(X,Y);x.transform(C*z,D*z,-D*f*z,C*f*z,0,0);x.beginPath();q.q.forEach((v,i)=>x[i?'lineTo':'moveTo'](v[0]-q.X,v[1]-q.Y));x.closePath();x.globalAlpha=.8*al;x.fillStyle='#232a3b';x.fill();x.globalAlpha=al*(.05+.6*Math.max(0,Math.sin(u*q.f*2+q.r))**4);x.fillStyle='#e8eeff';x.fill();x.globalAlpha=.9*al;x.lineWidth=2.5;x.strokeStyle='#f2f6ff';x.stroke();x.restore()}
+    const e=out(cl((u-.7)/.2)),e2=out(cl((u-1.1)/.25));if(e>0){x.globalAlpha=e;x.textAlign='center';x.lineJoin='round';x.font='150px RG,NJ';x.lineWidth=30;x.strokeStyle='#000';x.strokeText('自分の影',W*.71+(1-e)*140,520);x.fillStyle='#fff';x.fillText('自分の影',W*.71+(1-e)*140,520)}if(e2>0){x.globalAlpha=e2;x.font='58px NS,NJ';x.lineWidth=14;x.strokeText('「俺は、おまえや」',W*.71,655);x.fillStyle=col;x.fillText('「俺は、おまえや」',W*.71,655)}}
+   x.setTransform(s,0,0,s,0,0);if(fl>.02){x.globalAlpha=Math.min(1,fl);x.fillStyle='#fff';x.fillRect(0,0,W,1080);fl*=Math.exp(-d*13)}if(t>=this.D)return over();requestAnimationFrame(run)};requestAnimationFrame(run)},
+ // the same special, a moment later
+ ai(f,o){const A=f.cp||(f.cp={id:-1,q:null,t:0}),K={s1:'k',s2:'Fk',s3:'dk',s5:'Bk',su:'s',su2:'Fs'}[o.mv];if(G.phase!='fight'){A.q=null;return 0}
+  if(o.st=='atk'&&K&&o.mvId!=A.id){A.id=o.mvId;A.q=K;A.t=26}if(!A.q)return 0;if(A.t>0){A.t--;return 0}if(--A.t<-70||A.q.endsWith('s')&&f.gauge<100){A.q=null;return 0}if(!free(f)||f.st=='guard'&&o.st=='atk')return 0;
+  const I=blank(),fw=o.x>f.x?'r':'l',bw=o.x>f.x?'l':'r';for(const c of A.q)I[c=='F'?fw:c=='B'?bw:c]=1;f.old={};f.inp=I;A.q=null;if(!f.cpS){f.cpS=1;UI.say('まねされた!','l',60,1)}return 1}};
+aiS=(old=>(f,o,L)=>{if(G.opt.me&&f.side&&MEE.ai(f,o))return;old(f,o,L)})(aiS);
+versus=(old=>()=>{const me=MEE.due(),ng=SL.ng;if(me)SL.p[1]=SL.p[0];old();if(!me||scr!='vs')return;SL.ng=0;LASTO=MEE.opt(SL.p[0]);store.d.me5={c:'',n:0};store.save();vsT=1e9;MEE.play(SL.p[0],()=>{if(scr=='vs')vsT=0})})(versus);
+launch=(old=>(o,q)=>{old(o,q);if(G&&o.me){G.f[1].skn='s';SEC.idl=0;SEC.found('me')}})(launch);
+showResult=(old=>()=>{MEE.see();const w=G.opt.me&&G.kow==0;old();if(w){$('#res .tip').textContent='自分をこえた!';SEC.gold(G.f[0].ch)}})(showResult);
 
 // ---------- little things between people: a word thrown across to the friend, a friend's record passed in the middle of a fight, faces that feel the blows
 // words are chosen, never typed: quick, and nobody has to read anything nasty from a stranger
