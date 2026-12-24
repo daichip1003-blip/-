@@ -40,12 +40,12 @@ const turnRing=(n,x,y,w,h,hf,a,o)=>sculpt(n,x,y,w,h,0,1,a,{fa:RG[n],hf,...o});
 const fxl=(l,fn,o)=>{if(VF.length>18){const i=VF.findIndex(e=>!e.kp);if(i>=0)VF.splice(i,1)}VF.push({m:0,x:0,y:0,w:1,h:1,l,pal:PAL.white,t:0,rot:0,sd:0,a:1,back:false,dl:0,fn,...o})},fx2=(l,fn)=>{fxl(l,(e,u)=>fn(e,u,-1),{back:true});fxl(l,(e,u)=>fn(e,u,1))};
 woolBall=(R0=>(x,y,R,a,pal)=>{if(R<4)return;if(!SHT.ey)return R0(x,y,R,a,pal);cellQ(GLOW,x,GY+4,R*2.3,R*.42,0,0,0,0,.6*cl(1.6-(GY-y)/(R*3)),0);fxp('ey',x,y,R*2.36,R*2.42,a)})(woolBall);
 hDraw=(old=>p=>{const y=GY-p.y,a=G.f[p.own],s=sgn(p.vx||p.vv)||1,u=p.t+AL-(p.dl||0);if(a.c.sh&&p.kind!='kball')return old(p);switch(p.kind){
- case'blade':{const g=.6+.4*cl(p.t/5);return flame('mb',p.x-s*60,y,s*470*g,388*g,0,1,PAL.fire,1,p.t/60+.2)}
+ case'blade':{const g=.6+.4*cl(p.t/5);return flame('mb',p.x-s*52,y,s*340*g,281*g,0,1,PAL.fire,1,p.t/60+.2)}
  case'ice':{const r=Math.atan2(-p.vy,Math.abs(p.vx))*s,g=.6+.4*cl(p.t/4);return sculpt('is',p.x-s*80*Math.cos(r),y-s*80*Math.sin(r),s*440*g,112*g,r,0)}
  case'yarn':strand(...palm(a),p.x,y,7);return woolBall(p.x,y,46,p.t*.3);
  case'roll':return woolBall(p.x,y,112*cl(p.t/5),p.t*.2*sgn(p.vx));
  case'rock':if(u>=0)burstUp('as',u,44,p.big?760:560,p.x,p.x%3>1.5);return;
- case'moon':{const g=.55+.45*cl(p.t/5);return sculpt('oc',p.x-s*60,y,-s*410*g,476*g,-s*.16,0,cl(((p.life||90)-p.t)/6))}
+ case'moon':{const g=.55+.45*cl(p.t/5);return sculpt('oc',p.x-s*44,y,-s*330*g,383*g,-s*.16,0,cl(((p.life||90)-p.t)/6))}
  case'needle':{const w=u<0?cl(p.t/6):1,r=u<0?(1-cl(p.t/8))*6:0;const z=w*(u<0?.5:.5+.5*cl(u/5));return sculpt('rn',p.x-s*50*z,y,s*350*z,136*z,r,0)}
  case'tick':{const D=340;if(u<0){const g=cl(p.t/6)*(1+.03*Math.sin(p.t*.6));return fxp('rc1',p.x,y,D*g,D*.97*g,0,.95)}const K=D/700;if(u<4)return fxp('rc2',p.x,y,753*K*1.08,692*K*1.08);const z=1.1+(u-4)*.07;return fxp('rc3',p.x,y,934*K*z,730*K*z,0,cl((15-u)/8))}
  case'ball':{const z=1+.05*Math.sin(p.t*1.3),q=(p.t>>2)*2.1;cellQ(GLOW,p.x,GY+4,420,70,0,...PAL.volt[1],.4,1);return fxp('pb',p.x,y,350*z,345*z,q+p.t*.03)}

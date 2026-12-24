@@ -28,4 +28,4 @@ function twistEnd(x,t,l,pal){const u=t/l,e=1-(1-u)**2,H=TW*.93*(1+.30*e);flame('
 function windTw(x,t,left,al=1){const u=cl(t/9),g=1-(1-u)**3,full=ss(7,14,t),br=1+.025*Math.sin(t*.45),out=cl(left/7),f=GY+40;if(full<1){const H=TW*.62*(.3+.7*g)*(1+.3*full);flame('mt1',x,f-H/2,H*1.05,H,0,0,PAL.fire,al*(1-ss(9,15,t)))}if(full>0){const H=TW*(.82+.18*full)*br;flame('mt2',x,f-H/2,H*.83*(2-br),H,0,0,PAL.fire,al*ss(6,11,t)*out)}}
 function windEnd(x,t,l){const u=t/l,e=1-(1-u)**2,H=TW*.9*(1+.22*e);flame('mt3',x,GY+40-H/2+e*16,H*.915*(1+.2*e),H,0,2,PAL.fire,cl(t/3)*cl((1-u)*1.8))}
 // the ball: nose first, it lives from the first step (a short swell) to the last
-function fireball(x,y,s,pal,t,rot=0,z=1){const g=(.55+.45*cl(t/5))*z*(1+.03*Math.sin(t*.9)),w=430*g;cellQ(GLOW,x+s*40,y,360*g,300*g,0,...pal[1],.42,1);flame('kf',x-s*78,y,w*s,Math.abs(w)*248/420,rot,1,pal,1,t/60+.3)}
+function fireball(x,y,s,pal,t,rot=0,z=1){const g=(.55+.45*cl(t/5))*z*(1+.03*Math.sin(t*.9)),w=372*g;cellQ(GLOW,x+s*30,y,320*g,270*g,0,...pal[1],.42,1);flame('kf',x-s*70,y,w*s,Math.abs(w)*248/420,rot,1,pal,1,t/60+.3)}
