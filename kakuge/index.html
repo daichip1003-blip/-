@@ -652,7 +652,7 @@ body.qdm #big{display:none}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=ed19505a':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=44e701bc':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1301,7 +1301,7 @@ function drawGame(al=0){const dk=1-G.dark*.93,slow=G.cine&&G.cine.type=='cut'?.3
  // golden backdrop
  const gf=G.f.find(f=>f.ch=='n'&&(f.gold>0||G.cine&&G.cine.type=='gold'&&G.cine.own==f.side&&G.cine.t>=112));if(gf&&!G.fin){const X=gf.x,Y=GY-330;cellQ(GLOW,X,Y,1900,1500,0,.75,.42,.08,.42,1);for(let i=0;i<14;i++){const an=i/14*TAU+G.tick*.002*(i%2?1:-.7);cellQ(RAY,X+Math.cos(an)*640,Y+Math.sin(an)*640,1280,220+90*Math.sin(i*3+G.tick*.02),an,1,.7,.25,.10,1)}}
  if(G.crack){const c=G.crack,a=cl((150-c.t)/40);let s=c.x*7.13;const R=()=>{s=Math.sin(s*91.7+3.1)*4375.5;return s-Math.floor(s)};for(let i=0;i<13;i++){let an=i/13*TAU+R()*.4,x=c.x,y=GY+6,L=5;while(L--){const l=34+R()*46;an+=(R()-.5)*.8;const nx=x+Math.cos(an)*l*1.3,ny=y+Math.sin(an)*l*.26;const w=2+L*1.3,q=Math.atan2(ny-y,nx-x),D=Math.hypot(nx-x,ny-y)+3;cellQ(WHITE,(x+nx)/2,(y+ny)/2,D,w,q,.02,.01,.03,a*.85,0);if(c.t<70)cellQ(WHITE,(x+nx)/2,(y+ny)/2,D,w*.5,q,c.g?1:.7,c.g?.7:.3,c.g?.2:1,(1-c.t/70)*.8,1);x=nx;y=ny}}}
- drawDec();drawHole();
+ drawDec();drawHole();clockBack();
  for(const f of G.f)if(!f.gone){const s=cl(1-f.y/620,.25,1),w=(f.st=='down'?520:360)*(1+.18*f.lp);cellQ(GLOW,f.x,GY+4,w*s,w*.2*s,0,0,0,0,(.85+.15*f.lp)*s**1.4,0);cellQ(GLOW,f.x,GY+4,w*.7*s,w*.13*s,0,0,0,0,(.6+.3*f.lp)*s**1.4,0);cellQ(GLOW,f.x,GY+5,w*.86*s,w*.10*s,0,0,0,0,.95*s**2,0)}
  const ord=G.fin?[1-G.fin.own,G.fin.own]:G.f[0].st=='atk'||G.f[0].st=='throw'?[1,0]:[0,1];const D=(f,refl)=>{const L=LIT.a,fi=G.field,wk=f.weak>0||false,lit=[LIT.c[0],LIT.c[1],LIT.c[2],L*.34*cl(1.3-Math.abs(LIT.x-f.x)/900)];const T=(G.cine||G.fin)&&b<1&&!(G.cine&&G.cine.own==f.side)?Math.max(.06,b):1,m2=f.alt&&f.c.hero?[.72,.82,1.2]:[1,1,1];const heat=f.heat>2?(f.heat-2)*.045:0;if(heat&&!lit[3]){const c=pal0(f)[1];lit[0]=c[0];lit[1]=c[1];lit[2]=c[2];lit[3]=heat*(1+.4*Math.sin(G.tick*.3))}
   const mp=mvPose(f,al);return{f,x:f.x,y:f.y+mp[1],face:f.face,lean:f.lean,sx:moScale(f,al)[0]*mp[2],sy:moScale(f,al)[1],c1:f.c1*f.face,c2:f.c2*f.face,br:f.br,rot:(f.rot||0)*(f.st=='launch'||f.held==2||G.fin?1:0)+mp[0],t:(G.tick+al)/60+(f.side*1.7),tint:[T*(1+fi*.08)*m2[0],T*(1-fi*.03)*m2[1],T*(1-fi*.12)*m2[2],1],flash:f.fl>0?[...f.flc,.26]:stGlow(f),lit,alt:f.ch=='k'?f.alt:0,gp:f.gp,au:f.skn=='g'&&!refl,wth:cl(f.wth/20),alpha:f.alpha,dim:f.skn=='s'?.16:f.dim,sc:(f.sc||1)*(f.wth>0?.96:1),refl}};
@@ -3060,6 +3060,10 @@ hPj=(old=>(p,a,d,pal,Y)=>{const w=p.dead,h=old(p,a,d,pal,Y);if(p.kind=='kball'&&
 const pic4=(n,x,y,w,r=0,a=1,f=1)=>{const[W,H]=FXD[n];fxp(n,x,y,w*f,w*H/W,r,a)};
 trainDraw=(old=>(p,pal)=>{if(!SHT.tr1)return old(p,pal);const s=p.s,K=.92,L1=823*K,L2=701*K,g=cl(p.t/8);for(let i=3;i>=0;i--){const L=i?L2:L1,x=p.q-s*(i?L1+(i-.5)*(L2-8)-10:L1/2);if(Math.abs(x-CAM.x)>2300)continue;const y=GY+8-(i?344:414)*K/2+(i?2:0)+2.5*Math.sin(p.t*.9+i*2);cellQ(GLOW,x,GY+6,L*1.1,90,0,0,0,0,.7,0);if(i)pic4('tr2',x,y,L,0,g,s);else{pic4('tr1',x,y,L,0,g,s);cellQ(GLOW,x+s*L*.47,GY-120,340,300,0,1,.92,.55,.45,1)}}})(trainDraw);
 clockF=(old=>(x,y,R,a,tm,c=PAL.time,sy=1)=>{if(!SHT.rd||R<90||sy!=1)return old(x,y,R,a,tm,c,sy);if(a<.01)return;const A=Math.min(1,a*1.15);a>.02&&pic4('rd',x,y,R*2.55,0,A);for(const[q,l,w]of[[tm,.62,.030],[tm/12,.42,.046]]){const b=q-TAU/4,X=x+Math.cos(b)*R*l*.42,Y=y+Math.sin(b)*R*l*.42;cellQ(WHITE,X+3,Y+5,R*l,R*w*1.5,b,.07,.02,.12,A*.8,0);cellQ(WHITE,X,Y,R*l,R*w,b,1,.86,.48,A,0)}})(clockF);
+// the large clocks stand behind the two, never over their faces. what was asked for in one picture is drawn at the back of the next; two in the same place become one
+let CLQ=[],CLB=0;
+clockF=(old=>(x,y,R,a,tm,c,sy=1)=>{if(CLB||R<150||sy!=1)return old(x,y,R,a,tm,c,sy);if(a>.01)CLQ.push([x,y,R,a,tm,c])})(clockF);
+function clockBack(){const q=CLQ.sort((m,n)=>n[2]-m[2]);CLQ=[];if(!q.length)return;const d=[];CLB=1;for(const k of q){if(d.some(o=>Math.hypot(o[0]-k[0],o[1]-k[1])<300))continue;d.push(k);const a=Math.max(...q.filter(o=>Math.hypot(o[0]-k[0],o[1]-k[1])<300).map(o=>o[3]));clockF(k[0],k[1],k[2],Math.min(.8,a*1.15),k[4],k[5])}CLB=0}
 hDraw=(old=>p=>{if(p.kind=='trap'&&SHT.ew&&!G.f[p.own].c.sh){const g=p.t<8?.4+.68*p.t/8:1+.02*Math.sin(p.t*.12);return fxg('ew',p.x,GY-8,165*g,165*g*.58,0,p.t/12,0,[0,0],p.life-p.t<60&&p.t%8<4?.5:1)}old(p)})(hDraw);
 // quick pops need no memory of their own: they ride on the list of short-lived things
 hStep=(old=>f=>{old(f);if((f.ch=='k'||f.ln=='k')&&f.st=='rush'&&SHT.kk&&f.t%8==0&&f.t<78){const o=f.op;pop4('kk',o.x-f.face*(70+f.t%3*22),GY-o.y-[250,430,330,500,380][(f.t>>3)%5],310,13,{f:f.face,vx:f.face*12,s0:.6,fd:3,r:f.face*[.12,-.14,0,.2,-.06][(f.t>>3)%5]})}
@@ -3936,7 +3940,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='ed19505a',BD='12/25 6:37';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='44e701bc',BD='12/25 6:50';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
