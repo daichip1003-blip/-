@@ -16,7 +16,9 @@ const DOOR={el:null,h:null,port:null,st:'',name:null,l:[],fn:null,want:null,d:nu
 // outside Claude (the plain web page): the two devices talk straight to each other. PeerJS only introduces them by number
 const OUT=parent===window&&!(window.claude&&claude.use),WPRE='orekaku-';
 // one line to the introducer, opened together with the menu and used for making a room as well as for entering one
-const WEB={lib:0,P:null,code:'',pr:null,rm:null,miss:null,load(){return this.lib||(this.lib=pack('peer').catch(e=>{this.lib=0;throw e}))},
+// ways for the two devices to find each other. more than one, on different ports: a school or a phone company may close one of them
+const ICE={config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'}};
+const WEB={opt:ICE,lib:0,P:null,code:'',pr:null,rm:null,miss:null,load(){return this.lib||(this.lib=pack('peer').catch(e=>{this.lib=0;throw e}))},
  // want: a number of my own choosing. 'busy' = somebody (the friend, most likely) already sits there
  live(){const P=this.P;return!!P&&!P.destroyed&&P.open&&!P.disconnected},
  up(want){clearTimeout(this.ot);if(this.pr&&(!this.P||!this.P.destroyed)&&(want?this.want===want:!this.want))return this.pr;{const o=this.P;if(o)try{o.destroy()}catch(e){}}this.P=null;this.want=want||'';const me=this.pr=(async()=>{try{await this.load()}catch(e){return null}if(!window.Peer||!window.RTCPeerConnection)return null;
@@ -80,9 +82,9 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
    for(;;){await wait(120);if(!L())return LOBBY.hush();if(this.op)return LOBBY.off();const r=q&&free(code);if(r){LOBBY.hush();this.close();if(await over(r))return;break}
     if(WEB.live()||document.hidden)dead=0;else if((dead=dead||performance.now())&&performance.now()-dead>3000){LOBBY.hush();this.close();WEB.P&&WEB.P.destroy();P=null;say('つなぎ直してる…');break}}}},
  // into a room whose number is known. 1 = in, 0 = called off, else the reason in words
- async walk(code,tok,ms){const L=()=>this.tok===tok,T=performance.now();let why='';do{const r=await WEB.call(code,L,Math.max(1500,ms-(performance.now()-T)));if(!L()){r&&r.leave&&r.leave();return 0}if(!r)return this.cant;if(!r.leave)return why||(r=='slow'?'つながりにくい。電波か、学校などのWi-Fiをたしかめて':'へやが見つからない。友達がゲームを開いたままか、たしかめて');
+ async walk(code,tok,ms){const L=()=>this.tok===tok,T=performance.now();let why='';do{const r=await WEB.call(code,L,Math.max(1500,ms-(performance.now()-T)));if(!L()){r&&r.leave&&r.leave();return 0}if(!r)return this.cant;if(!r.leave)return why||(r=='slow'?'電波のせいで、つながらない。どっちかのテザリングか、同じWi-Fiにすると、つながりやすい':'へやが見つからない。友達がゲームを開いたままか、たしかめて');
   this.open(mixRooms([r]),1);const t0=performance.now();let full=0,end=0;while(performance.now()-t0<9000){await wait(60);if(this.op)return 1;if(!L())return 0;if(!r.n()){why='つながったけど、すぐ切れた。もう1回ためして';break}const h=r.list().find(p=>p.k=='h');if(!h)continue;if(h.v!==NVER){if(h.v>NVER&&this.renew('#'+code))return 0;why=h.v>NVER?'このゲームが古い版。開き直して':'友達のゲームが古い版。友達に開き直してもらって';end=1;break}if(h.w&&h.w!=this.mine()){full=full||performance.now();if(performance.now()-full>4500){why='そのへやは、もう満員';end=1;break}}else full=0}
-  this.close();if(end)return why;await wait(250)}while(performance.now()-T<ms);return why||'つながりにくい。もう1回ためして'},
+  this.close();if(end)return why;await wait(250)}while(performance.now()-T<ms);return why||'つながりにくい。同じWi-Fiか、テザリングにすると、つながりやすい'},
  // from a link or from the list of those waiting: no typing at all
  async visit(code,name,ms){const u=this.screen('へやに入る','JOIN'),tok=this.tok={};u.o.textContent=name&&name.length<5?name:code;u.n.textContent=name?`「${name}」のへやに入ってる…`:'友達のへやに入ってる…';const tm=setTimeout(()=>{if(this.tok===tok&&!this.op)u.n.textContent='友達がこのゲームの画面にもどるのを待ってる…'},6000),w=await this.walk(code,tok,ms);clearTimeout(tm);if(w===1||w===0)return;SND.play('back',.9);u.n.textContent=w;const b=document.createElement('button');b.className='ok inv';b.textContent='もう1回';b.onclick=()=>this.visit(code,name,ms);u.k.append(b)},
  async host(){const u=this.screen('へやを作る','HOST'),tok=this.tok={};u.o.textContent='・・・・';u.n.textContent='つないでる…';
