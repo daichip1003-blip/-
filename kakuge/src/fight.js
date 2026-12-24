@@ -53,7 +53,7 @@ class F{constructor(ch,side,alt,ctl){Object.assign(this,{ch,side,alt,ctl,c:CH[ch
 const free=f=>f.st=='idle'||f.st=='walk'||f.st=='crouch'||f.st=='guard';
 // the longer the string of hits, the higher the little note on top of it: E minor pentatonic, the key of the battle song
 const CNOTE=[0,3,5,7,10,12,15,17,19,22,24];
-function sfx(n,v=1,p=1,x=0){if(G&&G.mode=='sim')return;if(n=='hitH')SND.duck(.45,.14);else if(n=='ko'||n=='explode'||n=='cut')SND.duck(.25,.4);SND.play(n,v,p,cl(x/1100,-1,1)*.6)}
+function sfx(n,v=1,p=1,x=0){if(G&&G.mode=='sim')return;if(n=='hitH'){v*=1.3;SND.duck(.45,.14)}else if(n=='ko'||n=='explode'||n=='cut')SND.duck(.25,.4);SND.play(n,v,p,cl(x/1100,-1,1)*.6)}
 // a big shock (the ground breaking, a super landing) also holds the picture for a blink, whether it hits somebody or not
 const shake=(p)=>{G.shk=Math.max(G.shk,p);if(p>=22&&G.phase=='fight'&&!G.fin&&!G.cine&&G.tick-(G.gst??-99)>28){G.gst=G.tick;G.stop=Math.max(G.stop,p>=40?7:p>=30?5:4)}};
 function newGame(o){VF=[];G={opt:o,f:[],pj:[],round:1,time:60*60,phase:'intro',t:0,stop:0,shk:0,slow:0,cine:null,fin:null,mode:o.mode,hpN:o.hpN||2200,tick:0,acc:0,dark:0,field:0,fz:0,over:false,later:[],slowE:0};G.f=[new F(o.p[0],0,o.alt||0,o.ctl[0]),new F(o.p[1],1,o.p[0]==o.p[1]?(o.alt==1?2:1):0,o.ctl[1])];G.f.forEach(f=>f.reset());PA=[];POST.rings=[]}

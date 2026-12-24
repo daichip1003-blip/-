@@ -650,7 +650,7 @@ body.qdm #big{display:none}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=72ed9292':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=86cb4f87':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1004,7 +1004,7 @@ class F{constructor(ch,side,alt,ctl){Object.assign(this,{ch,side,alt,ctl,c:CH[ch
 const free=f=>f.st=='idle'||f.st=='walk'||f.st=='crouch'||f.st=='guard';
 // the longer the string of hits, the higher the little note on top of it: E minor pentatonic, the key of the battle song
 const CNOTE=[0,3,5,7,10,12,15,17,19,22,24];
-function sfx(n,v=1,p=1,x=0){if(G&&G.mode=='sim')return;if(n=='hitH')SND.duck(.45,.14);else if(n=='ko'||n=='explode'||n=='cut')SND.duck(.25,.4);SND.play(n,v,p,cl(x/1100,-1,1)*.6)}
+function sfx(n,v=1,p=1,x=0){if(G&&G.mode=='sim')return;if(n=='hitH'){v*=1.3;SND.duck(.45,.14)}else if(n=='ko'||n=='explode'||n=='cut')SND.duck(.25,.4);SND.play(n,v,p,cl(x/1100,-1,1)*.6)}
 // a big shock (the ground breaking, a super landing) also holds the picture for a blink, whether it hits somebody or not
 const shake=(p)=>{G.shk=Math.max(G.shk,p);if(p>=22&&G.phase=='fight'&&!G.fin&&!G.cine&&G.tick-(G.gst??-99)>28){G.gst=G.tick;G.stop=Math.max(G.stop,p>=40?7:p>=30?5:4)}};
 function newGame(o){VF=[];G={opt:o,f:[],pj:[],round:1,time:60*60,phase:'intro',t:0,stop:0,shk:0,slow:0,cine:null,fin:null,mode:o.mode,hpN:o.hpN||2200,tick:0,acc:0,dark:0,field:0,fz:0,over:false,later:[],slowE:0};G.f=[new F(o.p[0],0,o.alt||0,o.ctl[0]),new F(o.p[1],1,o.p[0]==o.p[1]?(o.alt==1?2:1):0,o.ctl[1])];G.f.forEach(f=>f.reset());PA=[];POST.rings=[]}
@@ -3929,13 +3929,13 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='72ed9292',BD='12/25 5:13';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='86cb4f87',BD='12/25 5:18';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
 const SND={ctx:null,vol:{b:.55,s:.9},bufs:{},cur:null,nm:null,
  // an iphone can leave the sound stuck after a call or a locked screen. when tapping does not wake it, it is built anew
- init(){if(this.ctx){const o=this.ctx,n=performance.now();if(o.state=='running'){this.stk=0;return}if(!this.stk)this.stk=n;const p=o.resume();p&&p.catch&&p.catch(()=>{});if(n-this.stk<2500)return p;try{o.close().catch(()=>{})}catch(e){}this.ctx=this.cur=null;this.stk=0;const m=this.nm;this.nm=null;this.init();this.music(m,.1);return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=this.ctx=new C();const lim=c.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;lim.connect(c.destination);this.gb=c.createGain();this.gs=c.createGain();const lf=this.lf=c.createBiquadFilter(),dk=this.dk=c.createGain();lf.type='lowpass';lf.frequency.value=20000;this.gb.connect(lf);lf.connect(dk);dk.connect(lim);this.gs.connect(lim);this.apply();const dec=(k)=>new Promise((r,j)=>{const b=atob(DATA.au[k]||DATA.ao[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);this.bufs[k]?r(this.bufs[k]):c.decodeAudioData(u.buffer,r,j)}).then(b=>{const old=this.bufs[k];this.bufs[k]=b;if(old)return;if(this.nm==k){this.nm=null;this.music(k,0)}}).catch(()=>{});(MB?['sfx','menu','battle']:['sfx','menu','battle','gold']).reduce((p,k)=>p.then(()=>dec(k)),pack('snd'));this.dec=dec;c.resume()},
+ init(){if(this.ctx){const o=this.ctx,n=performance.now();if(o.state=='running'){this.stk=0;return}if(!this.stk)this.stk=n;const p=o.resume();p&&p.catch&&p.catch(()=>{});if(n-this.stk<2500)return p;try{o.close().catch(()=>{})}catch(e){}this.ctx=this.cur=null;this.stk=0;const m=this.nm;this.nm=null;this.init();this.music(m,.1);return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=this.ctx=new C();const lim=c.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;lim.connect(c.destination);this.gb=c.createGain();this.gs=c.createGain();const lf=this.lf=c.createBiquadFilter(),dk=this.dk=c.createGain();lf.type='lowpass';lf.frequency.value=20000;this.gb.connect(lf);lf.connect(dk);dk.connect(lim);this.gs.connect(lim);this.apply();const dec=(k)=>new Promise((r,j)=>{const b=atob(DATA.au[k]||DATA.ao[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);this.bufs[k]?r(this.bufs[k]):c.decodeAudioData(u.buffer,r,j)}).then(b=>{const old=this.bufs[k];if(!old&&k=='sfx'&&MB)try{overtones(b)}catch(e){}this.bufs[k]=b;if(old)return;if(this.nm==k){this.nm=null;this.music(k,0)}}).catch(()=>{});(MB?['sfx','menu','battle']:['sfx','menu','battle','gold']).reduce((p,k)=>p.then(()=>dec(k)),pack('snd'));this.dec=dec;c.resume()},
  apply(){if(this.ctx){this.gb.gain.value=this.vol.b;this.gs.gain.value=this.vol.s}},
  // the music steps back for a moment, so a big blow is heard and not only seen
  duck(a=.4,s=.16){const c=this.ctx;if(!c||!this.dk)return;const g=this.dk.gain,t=c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(a,t,.008);g.setTargetAtTime(1,t+s,.14)},
@@ -4400,5 +4400,13 @@ function mirStep(t){const F=G.f;if(t==1)G.mir=F.map(f=>[f.x,f.ip]);const M=G.mir
  if(t==31)for(const f of F){sfx('move',.7,1.1,f.x);dust(f.x,4,.8)}
  if(t==46){const y=GY-YH;sfx('parry',1,.85);sfx('hitH',.9,1.15);G.shk=Math.max(G.shk,22);G.stop=7;impact(mid,y,4,[1,.96,.86],.12);sparks(mid,y,0,70,1.2,PAL.hit);ring(mid,y,420,pal0(F[0]),22,1.4);buzz(35)}
  if(t==78)for(const f of F){sfx('land',.7,1,f.x);dust(f.x,5,.9)}}
+
+// ---------- the small speaker of a phone gives back almost nothing below 300 Hz: a drum or a tremor made only of that is silence there.
+// the ear hears a low note from its overtones alone, so the deep sounds get some. on headphones the deep part is still in it
+const DEEPS={grav:3,don:1.1,quake:.8,fight:.7,explode:.5,land:.4};
+function overtones(b){for(let ch=0;ch<b.numberOfChannels;ch++){const D=b.getChannelData(ch),R=b.sampleRate,a=Math.exp(-2*Math.PI*260/R),lp=1-Math.exp(-2*Math.PI*2600/R);
+ for(const k in DEEPS){const s=DATA.aj.sfx[k];if(!s)continue;const i0=s[0]*R|0,i1=Math.min(D.length,i0+(s[1]*R|0)),m=DEEPS[k];let x1=0,h1=0,x2=0,h2=0,l=0,pk=0;const T=new Float32Array(i1-i0);
+  for(let i=i0;i<i1;i++){const x=D[i],t=Math.tanh(x*5)+.45*Math.abs(Math.tanh(x*4));h1=a*(h1+t-x1);x1=t;h2=a*(h2+h1-x2);x2=h1;l+=lp*(h2-l);const y=x*.8+l*m;T[i-i0]=y;const q=Math.abs(y);if(q>pk)pk=q}
+  const g=pk>.95?.95/pk:1;for(let i=0;i<T.length;i++)D[i0+i]=T[i]*g}}}
 
 </script></body></html>
