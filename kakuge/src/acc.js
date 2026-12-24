@@ -58,4 +58,6 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
  merge(a,b){const r={...(a||{})};for(const k in b||{})if(!r[k]||b[k].w+b[k].l>=r[k].w+r[k].l)r[k]=b[k];return r},
  add(name,win){const d=store.d,o=d.on=d.on||{},k=this.dev(),q=o[k]=o[k]||{w:0,l:0,v:{}};win?q.w++:q.l++;const n=nickOk(name)||'？',x=q.v[n]=q.v[n]||[0,0,0];x[win?0:1]++;x[2]=Date.now();const ks=Object.keys(q.v);if(ks.length>50)delete q.v[ks.sort((a,b)=>q.v[a][2]-q.v[b][2])[0]];store.save()},
  sum(){const r={w:0,l:0,v:{}};for(const q of Object.values(store.d.on||{})){r.w+=q.w;r.l+=q.l;for(const n in q.v){const x=r.v[n]=r.v[n]||[0,0,0];x[0]+=q.v[n][0];x[1]+=q.v[n][1];x[2]=Math.max(x[2],q.v[n][2])}}return r},
+ // on the VS screen: my wins and the friend's, each on its own side
+ vs(e){e.innerHTML='';if(!NET.on)return;const x=this.sum().v[NET.onm||'？'],q=x&&[x[NET.me],x[1-NET.me]];e.innerHTML=q?`<small>対戦成績</small><b>${q[0]}<i>勝</i></b><b>${q[1]}<i>勝</i></b>`:'<small>初対戦</small>'},
  html(n=4){const s=this.sum(),t=s.w+s.l;return`<div class="sec">オンライン成績<em>ONLINE</em></div><ul><li>通算<b>${t?`${s.w}勝 ${s.l}敗　勝率${Math.round(s.w/t*100)}%`:'まだ対戦なし'}</b></li>${Object.entries(s.v).sort((a,b)=>b[1][2]-a[1][2]).slice(0,n).map(([k,x])=>`<li>対 ${k}<b>${x[0]}勝 ${x[1]}敗</b></li>`).join('')}</ul>`}};
