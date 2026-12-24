@@ -14,7 +14,7 @@ const FEY={h:[340,258],q:[314,258],f:[388,158],M:[366,238],Y:[474,332],S:[368,32
 const SKIN={c:'k',t:0,k:0,lit:[1,.4,.1],tgt:[1,.4,.1],mode:'',
  init(IM){this.art=ART.stage;for(const k of['bk','A_k','T_k']){const i=new Image();i.src=DATA.im[k];IMG[k]=i;i.decode&&i.decode().catch(()=>{})}},
  // colour the whole interface after a fighter
- el(c){const e=el(c),s=$('#ui').style;s.setProperty('--c',e[2]);s.setProperty('--d',e[3]);s.setProperty('--l',e[4]);this.c=c;const h=parseInt(e[2].slice(1),16);this.tgt=[(h>>16)/255,(h>>8&255)/255,(h&255)/255]},
+ el(c){const e=el(c),s=$('#ui').style;s.setProperty('--c',e[2]);s.setProperty('--d',e[3]);s.setProperty('--l',e[4]);this.c=c;const h=parseInt(e[2].slice(1),16);this.tgt=[(h>>16)/255,(h>>8&255)/255,(h&255)/255];/* white words vanish on a light colour */const li=(h>>16)*.3+(h>>8&255)*.59+(h&255)*.11>150;s.setProperty('--ct',li?'#10131c':'#fff');s.setProperty('--cs',li?'none':'0 2px 0 #0007')},
  frame(dt){if(G&&scr!='crd'&&scr!='vs')return;if(document.hidden)return;this.k+=dt;if(this.k<30)return;const st=Math.min(3,this.k/16.7);this.k=0;this.t+=st;if(scr=='vs')return;const t=this.t,L=this.lit;for(let i=0;i<3;i++)L[i]+=(this.tgt[i]-L[i])*.08*st;
   const s0=[CAM.x,CAM.y,CAM.z,CAM.sx,CAM.sy],v0=POST.vig;CAM.sx=CAM.sy=0;CAM.z=1;CAM.x=Math.sin(t*.0035)*46;CAM.y=GY-424+Math.sin(t*.005)*8;POST.vig=.9;POST.flash[3]=0;begin();
   const b=.34,m=(q,i)=>q*(.45+.55*L[i]);quad(ART.stage,CAM.x*.35,GY-.885*BGH+BGH/2-40,BGW*1.02,BGH*1.02,0,0,0,1,1,m(b,0)+.05,m(b,1)+.05,m(b,2)+.07,1,0);

@@ -340,7 +340,7 @@ i.pc.R{--k:#e8301a}i.pc.G{--k:#159a48}i.pc.B{--k:#1672e8}i.pc.Y{--k:#e08a00}i.pc
 /* their own words */
 .bub{position:absolute;z-index:12;pointer-events:none;white-space:nowrap;color:var(--ink);font:400 78px/1.16 RG;padding:30px 58px 36px;text-align:center;animation:bubi .26s cubic-bezier(.2,1.5,.4,1) both}
 .bub svg{position:absolute;overflow:visible}.bub p{position:relative;margin:0}.bub.wn{font-size:70px}
-.bub i{font-style:normal;display:inline-block;animation:bubc .2s cubic-bezier(.2,1.4,.4,1) both}
+.bub i{font-style:normal;white-space:pre;display:inline-block;animation:bubc .2s cubic-bezier(.2,1.4,.4,1) both}
 .bub.out{animation:bubo .16s ease-in both}
 @keyframes bubi{from{transform:scale(.2) rotate(-7deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes bubo{to{transform:scale(.5);opacity:0}}
@@ -403,7 +403,7 @@ i.pc.R{--k:#e8301a}i.pc.G{--k:#159a48}i.pc.B{--k:#1672e8}i.pc.Y{--k:#e08a00}i.pc
 #inf{left:calc(1310px + var(--x)*.6);top:58px;width:560px}#inf .tp{height:104px;gap:18px}#inf .tp .md{width:88px;height:88px}#inf h2{font-size:78px;letter-spacing:-3px}#inf h2.lg{font-size:60px}
 #inf q{font-size:36px;margin:6px 0 10px}#inf p{font-size:29px;line-height:1.4;min-height:122px;margin-bottom:8px}#inf .st{height:38px;font-size:27px}#inf .st i{height:17px;background:#343947}#inf .st b{background:var(--c)}
 #inf .mvb{display:flex;align-items:center;justify-content:space-between;width:100%;height:54px;margin-top:16px;padding:0 18px 3px;border:0;background:var(--pap);color:#0b0c11;font:900 28px NJ;cursor:pointer}#inf .mvb i{font-style:normal;font-size:24px}#inf .mvb i:after{content:"ぜんぶ見る ＋"}#inf.all .mvb i:after{content:"とじる －"}
-#inf ul{margin-top:6px}#inf li,#inf li:nth-child(odd){height:60px;font-size:31px;padding:0 18px 3px;background:#262a35;margin-bottom:5px;white-space:nowrap}#inf li b{font-size:26px}#inf li.x{display:none}#inf li.su,#inf li.su:nth-child(odd){background:var(--c);text-shadow:0 2px 0 #0007}#inf li.su b{color:#fff}
+#inf ul{margin-top:6px}#inf li,#inf li:nth-child(odd){height:60px;font-size:31px;padding:0 18px 3px;background:#262a35;margin-bottom:5px;white-space:nowrap}#inf li b{font-size:26px}#inf li.x{display:none}#inf li.su,#inf li.su:nth-child(odd){background:var(--c);color:var(--ct,#fff);text-shadow:var(--cs,0 2px 0 #0007)}#inf li.su b{color:inherit}
 #inf.all p{display:none}#inf.all li{display:flex;height:42px;font-size:25px;margin-bottom:2px}#inf.all li b{font-size:22px}
 #go{left:calc(1300px + var(--x)*.6);width:570px;height:108px;font-size:56px;text-indent:18px;background:var(--y)}#clr{background:#0b0c11;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 #sel .foot{padding:12px 46px 16px;background:#2c303c;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
@@ -638,6 +638,7 @@ body.qdm #big{display:none}
 #res .tip s{text-decoration:none;display:inline-block;white-space:nowrap;margin:0 18px}
 #res.on~.stb.yo{top:40px}#sel.on~.stb.yo{right:auto;left:50%;margin-left:-190px;top:560px}#sel.on~.stb.me{top:760px}
 #rnd{position:absolute;left:calc(280px - var(--x)*.6);bottom:26px;height:69px;padding:0 40px;border:0;font:900 30px NJ;color:#fff;background:#2c303c;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);white-space:nowrap;z-index:9;cursor:pointer}#rnd:active{background:var(--y);color:#111}
+#inf p{text-wrap:balance;word-break:auto-phrase}
 </style></head><body><div id="root"><div id="fit"><canvas id="gl"></canvas><div id="ui">
 <div id="hud" class="off"><div id="lo"><i></i><i></i></div><div class="p0"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div class="p1"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div id="tm"></div><div id="cur"></div></div>
 <div id="lst"></div><div id="big" class="num"><span class="gold"></span></div><div id="cut"><div class="bd"></div><img alt=""><p class="min"></p></div><div id="gn" class="min"><span class="gold">ゴールデン茄子モード</span></div><div id="nbn" class="min"><b>なすびボーイ</b></div><div id="fnm" class="min"></div><div id="nm2"></div><div id="tut"></div><div id="fs"><b></b><p></p><i></i></div><div id="bos"></div><div id="tk" class="ser"></div>
@@ -651,7 +652,7 @@ body.qdm #big{display:none}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=f796fc47':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=ed19505a':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -3312,7 +3313,7 @@ const FEY={h:[340,258],q:[314,258],f:[388,158],M:[366,238],Y:[474,332],S:[368,32
 const SKIN={c:'k',t:0,k:0,lit:[1,.4,.1],tgt:[1,.4,.1],mode:'',
  init(IM){this.art=ART.stage;for(const k of['bk','A_k','T_k']){const i=new Image();i.src=DATA.im[k];IMG[k]=i;i.decode&&i.decode().catch(()=>{})}},
  // colour the whole interface after a fighter
- el(c){const e=el(c),s=$('#ui').style;s.setProperty('--c',e[2]);s.setProperty('--d',e[3]);s.setProperty('--l',e[4]);this.c=c;const h=parseInt(e[2].slice(1),16);this.tgt=[(h>>16)/255,(h>>8&255)/255,(h&255)/255]},
+ el(c){const e=el(c),s=$('#ui').style;s.setProperty('--c',e[2]);s.setProperty('--d',e[3]);s.setProperty('--l',e[4]);this.c=c;const h=parseInt(e[2].slice(1),16);this.tgt=[(h>>16)/255,(h>>8&255)/255,(h&255)/255];/* white words vanish on a light colour */const li=(h>>16)*.3+(h>>8&255)*.59+(h&255)*.11>150;s.setProperty('--ct',li?'#10131c':'#fff');s.setProperty('--cs',li?'none':'0 2px 0 #0007')},
  frame(dt){if(G&&scr!='crd'&&scr!='vs')return;if(document.hidden)return;this.k+=dt;if(this.k<30)return;const st=Math.min(3,this.k/16.7);this.k=0;this.t+=st;if(scr=='vs')return;const t=this.t,L=this.lit;for(let i=0;i<3;i++)L[i]+=(this.tgt[i]-L[i])*.08*st;
   const s0=[CAM.x,CAM.y,CAM.z,CAM.sx,CAM.sy],v0=POST.vig;CAM.sx=CAM.sy=0;CAM.z=1;CAM.x=Math.sin(t*.0035)*46;CAM.y=GY-424+Math.sin(t*.005)*8;POST.vig=.9;POST.flash[3]=0;begin();
   const b=.34,m=(q,i)=>q*(.45+.55*L[i]);quad(ART.stage,CAM.x*.35,GY-.885*BGH+BGH/2-40,BGW*1.02,BGH*1.02,0,0,0,1,1,m(b,0)+.05,m(b,1)+.05,m(b,2)+.07,1,0);
@@ -3935,7 +3936,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='f796fc47',BD='12/25 6:21';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='ed19505a',BD='12/25 6:37';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
