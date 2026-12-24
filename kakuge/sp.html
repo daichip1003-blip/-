@@ -597,6 +597,16 @@ body.les .sp .p0 .say,.les.sp .p0 .say,.les .p0 .say{left:640px;right:auto}
 #res .pt em.md{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-style:normal;font-size:40px;line-height:1;width:72px;height:72px;padding:0;text-align:center;border-radius:50%;margin-left:26px;color:#241600;vertical-align:14px;background:#d08a4a}#res .pt em.md.m1{background:#ffcf24}#res .pt em.md.m2{background:#d3d9e2}#res.ov .menu:has(:nth-child(4)){zoom:.84}
 .rk li[data-g]{cursor:pointer}.rk li u.gh{text-decoration:none;font:900 24px/40px NJ,sans-serif;color:#0b0c11;background:#f3f1ec;padding:0 14px;margin-right:18px;white-space:nowrap;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .rk li u.gh{margin-left:14px}#hub p,#hub small{word-break:auto-phrase}
+/* nothing may push the whole picture up (a focus, a screen reader): clip cannot be scrolled at all, hidden can */
+#fit{overflow:clip}
+/* few things to choose from: they may be big, there is room for the thumb */
+body:not(.hub):not(.ped) #mnu .menu:has(>.mi):not(:has(>:nth-child(6))){top:200px}
+body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi{min-height:136px;font-size:52px;flex-direction:column;align-items:flex-start;justify-content:center}
+body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi small{margin:2px 0 6px;font-size:28px;line-height:1.1}
+body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi:last-child{min-height:92px;font-size:42px}
+#mnu:not(:has(.menu>:nth-child(6))) #side{top:200px}#mnu:not(:has(.menu>:nth-child(6))) #side li{height:68px}
+/* the thumb gets more to aim at than the word itself */
+#cod .foot{z-index:9}#cod .foot:after{content:"";position:absolute;inset:-34px -70px -40px -80px}
 </style></head><body><div id="root"><div id="fit"><canvas id="gl"></canvas><div id="ui">
 <div id="hud" class="off"><div id="lo"><i></i><i></i></div><div class="p0"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div class="p1"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div id="tm"></div><div id="cur"></div></div>
 <div id="lst"></div><div id="big" class="num"><span class="gold"></span></div><div id="cut"><div class="bd"></div><img alt=""><p class="min"></p></div><div id="gn" class="min"><span class="gold">ゴールデン茄子モード</span></div><div id="nbn" class="min"><b>なすびボーイ</b></div><div id="fnm" class="min"></div><div id="nm2"></div><div id="tut"></div><div id="fs"><b></b><p></p><i></i></div><div id="bos"></div><div id="tk" class="ser"></div>
@@ -610,7 +620,7 @@ body.les .sp .p0 .say,.les.sp .p0 .say,.les .p0 .say{left:640px;right:auto}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=e3ac506e':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=c2ea8770':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -959,6 +969,8 @@ class F{constructor(ch,side,alt,ctl){Object.assign(this,{ch,side,alt,ctl,c:CH[ch
  pr(k){if(this.buf[k]>0){this.buf[k]=0;return true}return false}
 }
 const free=f=>f.st=='idle'||f.st=='walk'||f.st=='crouch'||f.st=='guard';
+// the longer the string of hits, the higher the little note on top of it: E minor pentatonic, the key of the battle song
+const CNOTE=[0,3,5,7,10,12,15,17,19,22,24];
 function sfx(n,v=1,p=1,x=0){if(G&&G.mode=='sim')return;if(n=='hitH')SND.duck(.45,.14);else if(n=='ko'||n=='explode'||n=='cut')SND.duck(.25,.4);SND.play(n,v,p,cl(x/1100,-1,1)*.6)}
 // a big shock (the ground breaking, a super landing) also holds the picture for a blink, whether it hits somebody or not
 const shake=(p)=>{G.shk=Math.max(G.shk,p);if(p>=22&&G.phase=='fight'&&!G.fin&&!G.cine&&G.tick-(G.gst??-99)>28){G.gst=G.tick;G.stop=Math.max(G.stop,p>=40?7:p>=30?5:4)}};
@@ -991,7 +1003,7 @@ function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
   const chip=norm?0:Math.min(d.hp-1,Math.max(1,Math.round(h.d*.12*(a.dm||1)*(BAL[a.ch]||1))));d.hp-=chip;d.set('gstun');d.stun=h.bs;d.vx=dir*(h.kb*.75+3);G.stop=Math.max(G.stop,6);if(!inSu(a))gain(a,h.d*.035*(a.c.sh?1:BAL[a.ch]||1));gain(d,h.d*.04);sfx('guard',.9,rnd(.92,1.08),d.x);sparks(hx,hy,-dir,16,.6,PAL.grd);flashAt(hx,hy,46,PAL.grd,7);d.sv+=.02;
   if(d.ch=='n'&&!G.opt.eq&&!d.weak&&d.blk>=3&&!o.px){d.blk=0;G.stop=12;ring(d.x,GY-300,420,PAL.purp,22,1.4);shake(16);sfx('grav',1);flames(d.x,GY-300,24,120,PAL.purp,16,2);hurt(d,a,{d:44,k:'h',hs:26,bs:12,kb:24,up:12},(a.x+d.x)/2,GY-300,{sp:1});UI.say('自動反撃','just',50,d.side)}return'guard'}
  // damage
- d.hb_=GY-hy-d.y<d.c.h*.7?1:0;const open=d.st=='hurt'||d.st=='launch';a.combo=open&&a.comboT>0?a.combo+1:1;if(a.combo==1)a.cd=0;a.comboT=90;let v=h.d*Math.max(.35,.93**(a.combo-1));if(a.ch=='k'){v*=1+.07*a.heat;if(a.heat==4){UI.say('火力MAX!','ctr',60,a.side);ring(a.x,GY-300,420,pal,22,1);flames(a.x,GY-250,9,110,pal,12,9,34);sfx('launch',.6,1.3)}a.heat=Math.min(5,a.heat+1);a.heatT=170}
+ d.hb_=GY-hy-d.y<d.c.h*.7?1:0;const open=d.st=='hurt'||d.st=='launch';a.combo=open&&a.comboT>0?a.combo+1:1;if(a.combo>2&&!a.c.sh)sfx('move',.34,.75*2**(CNOTE[Math.min(a.combo-3,10)]/12),d.x);if(a.combo==1)a.cd=0;a.comboT=90;let v=h.d*Math.max(.35,.93**(a.combo-1));if(a.ch=='k'){v*=1+.07*a.heat;if(a.heat==4){UI.say('火力MAX!','ctr',60,a.side);ring(a.x,GY-300,420,pal,22,1);flames(a.x,GY-250,9,110,pal,12,9,34);sfx('launch',.6,1.3)}a.heat=Math.min(5,a.heat+1);a.heatT=170}
  const ctr=d.st=='atk'&&d.t<(d.m.h?d.m.h[0].b:20)+2&&!open;if(ctr){v*=1.2;UI.say('カウンター','ctr',45,a.side);sfx('cut',.55,1.5,d.x)}
  // struck while still pulling back from a move of your own: the reward for waiting and answering
  const pun=!ctr&&!open&&!a.c.sh&&o.px==null&&d.st=='atk'&&d.m&&d.t>(d.m.h&&d.m.h.length?d.m.h[d.m.h.length-1].b+2:d.m.T*.6);if(pun){gain(a,6);UI.say('スキあり!','ctr',45,a.side);sfx('cut',.5,1.25,d.x);a.st_.pun=(a.st_.pun||0)+1}v=Math.round(v*powr(a,d,h,o));a.cd+=v;
@@ -3227,7 +3239,9 @@ Object.assign(RUN,{
  ally(){const s=this.s,[a,b]=G.f,n=s.ab.ally;if(!n||!s.al)return;const A=G.al;if(!A){if((G.ft||0)%Math.round(780/(1+.45*(n-1)))==240&&SP[s.al+'00']&&b.hp>0){const f=sgn(b.x-a.x)||1;G.al={ch:s.al,x:cl(b.x-f*900,-STG-200,STG+200),face:f,t:0,p:'11',a:0};UI.name2(CH[s.al].name,'助太刀!');sfx('dash',.9,1.1)}return}
   A.t++;if(A.t<20){A.x=mix(A.x,b.x-A.face*200,.2);A.a=Math.min(1,A.t/8);flames(A.x-A.face*70,GY-rnd(400),1,80,PAL[CH[A.ch].pal],2,2,16)}if(A.t==18)A.p='12';if(A.t==20){const d=70+40*n;hurt(a,b,{d,k:'h',hs:28,bs:12,kb:14,up:17},b.x,GY-b.y-320,{sp:1,px:A.x});impact(b.x,GY-b.y-320,3,PAL[CH[A.ch].pal][0],.1)}if(A.t==44)A.p='31';if(A.t>74)A.a=cl(1-(A.t-74)/14);if(A.t>90)G.al=null},
  allyDraw(){const A=G.al;if(A){cellQ(GLOW,A.x,GY+4,330,60,0,0,0,0,.7*A.a,0);sprite(A.ch+A.p,{x:A.x,y:0,face:A.face,lean:A.t<18?.12:0,sq:0,c1:-60*A.face*(A.t<20?1:.1),c2:-60*A.face*(A.t<20?1:.1),br:.6,t:G.tick/60,alpha:A.a})}},
- share(){const s=this.s,b=(s.log||[]).map(r=>['⬜','⬜','⬜','🟦','🟦','🟧','🟨','🟪'][+r||0]).join('');const t=`影ノ十番勝負\n${CH[s.ch].name}　${s.i+1}番まで\n${b||'⬛'}\n${s.pt.toLocaleString()}点・最大${s.mx}ヒット`;const ok=()=>toast('結果をコピーした!'),no=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let r=0;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok():document.querySelector('#res .tip').textContent=t.replace(/\n/g,'　')};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}});
+ share(){const s=this.s,b=(s.log||[]).map(r=>['⬜','⬜','⬜','🟦','🟦','🟧','🟨','🟪'][+r||0]).join('');const t=`影ノ十番勝負\n${CH[s.ch].name}　${s.i+1}番まで\n${b||'⬛'}\n${s.pt.toLocaleString()}点・最大${s.mx}ヒット`;SHARE(t)}});
+// a result to show a friend: the phone's own share sheet, or the clipboard where there is none
+function SHARE(t){if(/\.github\.io$/.test(location.hostname))t+='\n'+location.href.split('#')[0];const ok=()=>toast('結果をコピーした!'),no=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let r=0;try{r=document.execCommand('copy')}catch(e){}a.remove();toast(r?'結果をコピーした!':'コピーできなかった')},cp=()=>{try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}};if(touch&&navigator.share)navigator.share({text:t}).catch(e=>{if(e.name!='AbortError')cp()});else cp()}
 
 // ---------- what an ability looks like: a drawing, one big line, one small line
 const poly=(n,a,b)=>Array.from({length:n*2},(_,i)=>{const r=i%2?b:a,q=i*Math.PI/n-Math.PI/2;return(i?'L':'M')+(32+Math.cos(q)*r).toFixed(1)+' '+(32+Math.sin(q)*r).toFixed(1)}).join('')+'Z',circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
@@ -3390,7 +3404,8 @@ const DAY=Object.assign(Object.create(RANK),{l:null,st:'',at:0,bz:0,again:0,up:0
  html(){const l=this.board(),p=l.findIndex(r=>r.me)+1,s=this.st,d=this.of(),r=this.rule(d),cut=p>5?[...l.slice(0,3).map((r,i)=>[r,i+1]),0,...l.slice(p-2,p+1).map((r,i)=>[r,p-1+i])]:l.slice(0,6).map((r,i)=>[r,i+1]);
   return`<div class="rk dy"><div class="fo"><img src="${ICON[d.k]}" alt=""><div><small>TODAY　${this.left()}</small><h3>${CH[d.k].name}</h3><p>${d.mod?MODS[d.mod].join('：'):'しかけなし。真っ向勝負'}</p><p>もらえる力「${CB[d.gift][1]}」　${CB[d.gift][5]}</p><p class="pr">点のコツ：1回のコンボで大きくへらす・早く・無傷で</p></div></div><h4>今日の順位${p?`<u>${p}<s>位</s></u>`:''}</h4><ol>${cut.map(q=>q?this.row(...q):'<li class="gap">・・・</li>').join('')||`<li class="gap">${s=='go'?'よみこみ中…':'まだ誰もいない。1位になるなら今'}</li>`}</ol></div>`},
  menu(){GH.w=null;this.on=1;RUN.s=null;twoP=false;G=null;uiT=[];SEED=0;SND.music('menu');show('mnu');document.body.classList.add('hub');SKIN.el('f');HD('#mnu','今日の影','DAILY SHADOW');const q=this.rk(),dr=()=>{if(scr=='mnu'&&this.on&&document.body.classList.contains('hub'))$('#hub').innerHTML=this.html()},go=()=>select('run');this.fn=dr;this.sync();dr();
-  menu('#mnu',[{t:q?'もう1回':'挑戦する',s:q?`今日のベスト　${q.p.toLocaleString()}点　${dmed(q.p).n||'金メダル!'}`:'1戦だけ。みんな同じ影で、点を競う',f:()=>store.d.nick?go():RANK.ask(go,()=>this.menu())},{t:'もどる',f:title}],{back:title})},
+  menu('#mnu',[{t:q?'もう1回':'挑戦する',s:q?`今日のベスト　${q.p.toLocaleString()}点　${dmed(q.p).n||'金メダル!'}`:'1戦だけ。みんな同じ影で、点を競う',f:()=>store.d.nick?go():RANK.ask(go,()=>this.menu())},...(q?[{t:'友達に見せる',s:'今日の点を送る',f:()=>this.tell(q)}]:[]),{t:'もどる',f:title}],{back:title})},
+ tell(q){const d=new Date(Date.now()+324e5),m=dmed(q.p).m;SHARE(`俺格　今日の影 ${d.getUTCMonth()+1}/${d.getUTCDate()}\n${CH[this.of().k].name}と戦って ${q.p.toLocaleString()}点${m?{金:'🥇',銀:'🥈',銅:'🥉'}[m]:''}\n${CH[q.c].name}で出した。ぬける？`)},
  start(ch,alt){const d=this.of();SEED=0;RUN.s={day:d.n,ch,alt,i:5,ab:{[d.gift]:1},duo:[],hp:null,g:50,pt:0,t:0,mx:0,log:[],kl:0,coin:0,rr:0,bo:{},sn:[],nr:1,next:{k:d.k,type:'n',mod:d.mod}};RUN.go();if(G)this.dress()},
  dress(){if(G&&RUN.s&&RUN.s.day){G.bud=0;const c=G.f[1].c;UI.name2('今日の影',c.name+(G.mod?`　${MODS[G.mod][0]}`:''))}},
  // where the points came from is written out, so the next try has something to aim at
@@ -3862,7 +3877,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='e3ac506e',BD='12/25 4:08';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='c2ea8770',BD='12/25 4:16';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound

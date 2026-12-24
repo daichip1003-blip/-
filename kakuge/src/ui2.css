@@ -260,3 +260,13 @@ body.les .sp .p0 .say,.les.sp .p0 .say,.les .p0 .say{left:640px;right:auto}
 #res .pt em.md{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-style:normal;font-size:40px;line-height:1;width:72px;height:72px;padding:0;text-align:center;border-radius:50%;margin-left:26px;color:#241600;vertical-align:14px;background:#d08a4a}#res .pt em.md.m1{background:#ffcf24}#res .pt em.md.m2{background:#d3d9e2}#res.ov .menu:has(:nth-child(4)){zoom:.84}
 .rk li[data-g]{cursor:pointer}.rk li u.gh{text-decoration:none;font:900 24px/40px NJ,sans-serif;color:#0b0c11;background:#f3f1ec;padding:0 14px;margin-right:18px;white-space:nowrap;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .rk li u.gh{margin-left:14px}#hub p,#hub small{word-break:auto-phrase}
+/* nothing may push the whole picture up (a focus, a screen reader): clip cannot be scrolled at all, hidden can */
+#fit{overflow:clip}
+/* few things to choose from: they may be big, there is room for the thumb */
+body:not(.hub):not(.ped) #mnu .menu:has(>.mi):not(:has(>:nth-child(6))){top:200px}
+body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi{min-height:136px;font-size:52px;flex-direction:column;align-items:flex-start;justify-content:center}
+body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi small{margin:2px 0 6px;font-size:28px;line-height:1.1}
+body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi:last-child{min-height:92px;font-size:42px}
+#mnu:not(:has(.menu>:nth-child(6))) #side{top:200px}#mnu:not(:has(.menu>:nth-child(6))) #side li{height:68px}
+/* the thumb gets more to aim at than the word itself */
+#cod .foot{z-index:9}#cod .foot:after{content:"";position:absolute;inset:-34px -70px -40px -80px}

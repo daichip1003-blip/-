@@ -51,6 +51,8 @@ class F{constructor(ch,side,alt,ctl){Object.assign(this,{ch,side,alt,ctl,c:CH[ch
  pr(k){if(this.buf[k]>0){this.buf[k]=0;return true}return false}
 }
 const free=f=>f.st=='idle'||f.st=='walk'||f.st=='crouch'||f.st=='guard';
+// the longer the string of hits, the higher the little note on top of it: E minor pentatonic, the key of the battle song
+const CNOTE=[0,3,5,7,10,12,15,17,19,22,24];
 function sfx(n,v=1,p=1,x=0){if(G&&G.mode=='sim')return;if(n=='hitH')SND.duck(.45,.14);else if(n=='ko'||n=='explode'||n=='cut')SND.duck(.25,.4);SND.play(n,v,p,cl(x/1100,-1,1)*.6)}
 // a big shock (the ground breaking, a super landing) also holds the picture for a blink, whether it hits somebody or not
 const shake=(p)=>{G.shk=Math.max(G.shk,p);if(p>=22&&G.phase=='fight'&&!G.fin&&!G.cine&&G.tick-(G.gst??-99)>28){G.gst=G.tick;G.stop=Math.max(G.stop,p>=40?7:p>=30?5:4)}};
@@ -83,7 +85,7 @@ function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
   const chip=norm?0:Math.min(d.hp-1,Math.max(1,Math.round(h.d*.12*(a.dm||1)*(BAL[a.ch]||1))));d.hp-=chip;d.set('gstun');d.stun=h.bs;d.vx=dir*(h.kb*.75+3);G.stop=Math.max(G.stop,6);if(!inSu(a))gain(a,h.d*.035*(a.c.sh?1:BAL[a.ch]||1));gain(d,h.d*.04);sfx('guard',.9,rnd(.92,1.08),d.x);sparks(hx,hy,-dir,16,.6,PAL.grd);flashAt(hx,hy,46,PAL.grd,7);d.sv+=.02;
   if(d.ch=='n'&&!G.opt.eq&&!d.weak&&d.blk>=3&&!o.px){d.blk=0;G.stop=12;ring(d.x,GY-300,420,PAL.purp,22,1.4);shake(16);sfx('grav',1);flames(d.x,GY-300,24,120,PAL.purp,16,2);hurt(d,a,{d:44,k:'h',hs:26,bs:12,kb:24,up:12},(a.x+d.x)/2,GY-300,{sp:1});UI.say('自動反撃','just',50,d.side)}return'guard'}
  // damage
- d.hb_=GY-hy-d.y<d.c.h*.7?1:0;const open=d.st=='hurt'||d.st=='launch';a.combo=open&&a.comboT>0?a.combo+1:1;if(a.combo==1)a.cd=0;a.comboT=90;let v=h.d*Math.max(.35,.93**(a.combo-1));if(a.ch=='k'){v*=1+.07*a.heat;if(a.heat==4){UI.say('火力MAX!','ctr',60,a.side);ring(a.x,GY-300,420,pal,22,1);flames(a.x,GY-250,9,110,pal,12,9,34);sfx('launch',.6,1.3)}a.heat=Math.min(5,a.heat+1);a.heatT=170}
+ d.hb_=GY-hy-d.y<d.c.h*.7?1:0;const open=d.st=='hurt'||d.st=='launch';a.combo=open&&a.comboT>0?a.combo+1:1;if(a.combo>2&&!a.c.sh)sfx('move',.34,.75*2**(CNOTE[Math.min(a.combo-3,10)]/12),d.x);if(a.combo==1)a.cd=0;a.comboT=90;let v=h.d*Math.max(.35,.93**(a.combo-1));if(a.ch=='k'){v*=1+.07*a.heat;if(a.heat==4){UI.say('火力MAX!','ctr',60,a.side);ring(a.x,GY-300,420,pal,22,1);flames(a.x,GY-250,9,110,pal,12,9,34);sfx('launch',.6,1.3)}a.heat=Math.min(5,a.heat+1);a.heatT=170}
  const ctr=d.st=='atk'&&d.t<(d.m.h?d.m.h[0].b:20)+2&&!open;if(ctr){v*=1.2;UI.say('カウンター','ctr',45,a.side);sfx('cut',.55,1.5,d.x)}
  // struck while still pulling back from a move of your own: the reward for waiting and answering
  const pun=!ctr&&!open&&!a.c.sh&&o.px==null&&d.st=='atk'&&d.m&&d.t>(d.m.h&&d.m.h.length?d.m.h[d.m.h.length-1].b+2:d.m.T*.6);if(pun){gain(a,6);UI.say('スキあり!','ctr',45,a.side);sfx('cut',.5,1.25,d.x);a.st_.pun=(a.st_.pun||0)+1}v=Math.round(v*powr(a,d,h,o));a.cd+=v;
