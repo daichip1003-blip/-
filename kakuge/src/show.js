@@ -27,7 +27,7 @@ function shStep(f){const s=SHW(),q=shF(f),fin=!!G.fin,o=f.op,g=GR*.92;q.r0=q.r;q
  const step=G.t!=q.gt;q.gt=G.t;
  if(step){
   // in the air the body turns, and always comes down on its back
-  if(f.st=='launch'&&!fin&&!G.stop){const dir=-f.face,near=G.pj.some(p=>p.kind=='tornado'&&Math.abs(p.x-f.x)<270&&p.hits>1);if(near)q.r+=dir*.17;else{const tl=Math.max(1,(f.vy+Math.sqrt(Math.max(0,f.vy*f.vy+2*g*f.y)))/g);const T0=f.c.sh?1.12:flyT(f);if(q.sp==1){q.sp=2;q.T=0}if(q.sp!=2||!q.T){q.T=T0;while(q.T<q.r*dir-.35)q.T+=TAU}q.r+=(q.T*dir-q.r)*Math.min(1,(f.vy<0?1.25:q.sp?.8:.42)/tl)}
+  if(f.st=='launch'&&!fin&&!G.stop){const dir=-f.face,near=G.pj.some(p=>p.kind=='tornado'&&Math.abs(p.x-f.x)<270&&p.hits>1);if(near)q.r+=dir*.17;else{const tl=Math.max(1,(f.vy+Math.sqrt(Math.max(0,f.vy*f.vy+2*g*f.y)))/g);const T0=f.c.sh&&!picK(f)?1.12:flyT(f);if(q.sp==1){q.sp=2;q.T=0}if(q.sp!=2||!q.T){q.T=T0;while(q.T<q.r*dir-.35)q.T+=TAU}q.r+=(q.T*dir-q.r)*Math.min(1,(f.vy<0?1.25:q.sp?.8:.42)/tl)}
    if(q.tier>1||near){q.tr.push([f.x,f.y+f.c.h*.45]);if(q.tr.length>13)q.tr.shift();if(G.t%(Q.parts<.6?4:2)==0&&f.y>30){const c=ART.at.dust.map(v=>v*1.15);P({x:f.x-f.vx*1.5+rnd(-24,24),y:GY-f.y-f.c.h*.42+rnd(-40,40),vx:f.vx*.12,vy:rnd(-.8,.4),dr:.05,l:rnd(20,34),s0:rnd(44,70),s1:rnd(120,180),rot:rnd(TAU),vr:rnd(-.03,.03),k:SMOKE+(Math.random()*4|0),add:0,a:.42,back:1,pal:[c,c,c]})}}}
   else if(f.st!='launch'){if(q.tr.length)q.tr.splice(0,3);if(q.r){q.r=wrapA(q.r)*.6;if(Math.abs(q.r)<.03)q.r=0}}
   if(f.st=='down'&&Math.abs(f.vx)>4&&f.t%3==0)brake(f,.7)}
@@ -58,7 +58,7 @@ function shMood(f,q,s){const on=G.phase=='fight'&&f.combo>3&&f.comboT>0;q.cb=mix
 const step1=f=>f.q_.su!=f.mvId&&(f.q_.su=f.mvId,true);
 // ---- how the body is laid on the screen
 function shPose(f,d){if(!f||d.f===0)return;d.f=0;const q=f.q_;if(!q)return;const fl=!G.fin;
- if(fl){const r=mix(q.r0,q.r,AL);if(f.st=='launch'||r)d.rot=r;if(r){const H=(f.c.sh?f.c.sh.H*.45:266)*(d.sc||1),w=Math.sin(r)**2*cl(1-f.y/460)*(q.sp&&f.vy>0?0:1);d.y-=(H-(f.c.sh?150:122))*w}
+ if(fl){const r=mix(q.r0,q.r,AL);if(f.st=='launch'||r)d.rot=r;if(r){const H=(f.c.sh?picK(f)?(META[picK(f)].h||560)*.45:f.c.sh.H*.45:266)*(d.sc||1),w=Math.sin(r)**2*cl(1-f.y/460)*(q.sp&&f.vy>0?0:1);d.y-=(H-(f.c.sh&&!picK(f)?150:122))*w}
   // while the hit holds the picture, the body folds around the fist
   const z=q.sq*(f.st=='launch'?1:.6);if(z>.01){d.sx=(d.sx??1)*(1-.07*z);d.sy=(d.sy??1)*(1+.035*z);d.x-=f.face*9*z}
   if(q.w>.02){d.sx=(d.sx??1)*(1-.26*q.w);d.sy=(d.sy??1)*(1+.09*q.w)}}

@@ -5,7 +5,7 @@ import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
 IDS='kmaieorpynHBUD'
-html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','pals.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','oni.js','ui.js'))
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','pals.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','oni.js','foepic.js','ui.js'))
 if args:
     D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'+''.join(map(chr,[*range(0x3041,0x3097),*range(0x30a1,0x30fb)]))+'　☆★♪〜＆＋＝'
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
@@ -16,7 +16,7 @@ fonts=''.join(f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b64(
 # everybody stands about as tall as the others; only the two big ones are bigger
 SZ={'m':1.055,'o':1.045,'a':1.06,'H':.965,'B':.945,'U':.98,'p':1.015}
 def RG(s):
-    r=json.loads(s);f=lambda v,k:[f(q,k)for q in v]if isinstance(v,list)else v if v<=-900 or v>=900 else round(v*k)
+    r=json.loads(s);g=json.loads(rd(A+'foerig.json'));r['j'].update(g['j']);r['e'].update(g['e']);f=lambda v,k:[f(q,k)for q in v]if isinstance(v,list)else v if v<=-900 or v>=900 else round(v*k)
     for t in('j','e'):
         for q in r[t]:
             if q[0]in SZ:r[t][q]=f(r[t][q],SZ[q[0]])
@@ -27,9 +27,11 @@ for c in IDS:
     for q in j.values():
         for z in('w','h','ax'):q[z]=round(q[z]*k,1)
     sp.update(j)
+FID='zdtslw'
+fj=json.loads(rd(A+'foe.json'));sp['_']['stride'].update(fj.pop('_s'));sp.update(fj)   # the shadows with pictures
 FX4={n:c for c,l in re.findall(r"(\w):\[([^\]]*)\]",re.search(r'const FXC=\{(.*?)\};',open('src/sculpt.js').read()).group(1)) for n in re.findall(r"'(\w+)'",l)}   # their own effects travel with the fighter
-own=lambda k:FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+r']w?\d\d(_n)?$',k) else None
-P={c:{} for c in IDS};base={};late={};foe={};oni={}   # late = the big menu pictures, fetched after the title is up
+own=lambda k:FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+FID+r']w?\d\d(_n)?$',k) else None
+P={c:{} for c in IDS+FID};base={};late={};foe={};oni={}   # late = the big menu pictures, fetched after the title is up
 LFX=set(re.findall(r"'(\w+)'",re.search(r'LFX=\[([^\]]*)\]',open('src/sculpt.js').read()).group(1)))   # what ひでいち borrows goes along with him too
 for f in sorted(os.listdir(A)):
     if f.endswith('.webp') and not re.match(r'stage\d',f):k=f[:-5];(P[own(k)] if own(k) else oni if k[:3]=='u_o' else late if re.match(r'u_(e|b|r|l[012]|l3o)',k) else foe if k[:2]=='e_' else base)[k]=b64(A+f)
@@ -39,6 +41,7 @@ os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};funct
 packs['peer']=rd(A+'peerjs.min.js')   # MIT, only loaded on the plain web page
 packs['u']='PACK('+J(late)+');';packs['e']='PACK('+J(foe)+');';packs['o']='PACK('+J(oni)+');DATA.ao='+J({k:b64(A+k+'.mp3') for k in('oni','onib')})+';'   # e = the shadows
 for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
+for c in FID:packs['f_'+c]='PACK('+J(P[c])+');'
 for f in sorted(os.listdir(A)):
     m=re.match(r'stage(\d)\.webp$',f)
     if m:packs['g_'+m[1]]='PACK('+J({'stage'+m[1]:b64(A+f)})+');'

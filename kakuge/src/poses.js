@@ -44,4 +44,4 @@ for(const c in POS)for(const k in POS[c]){const m=MV[c]&&MV[c][k];if(k=='st')con
 // blows to the body bend them over, blows to the head throw the head back
 function stPose(f,p){const S=POS[f.ch]&&POS[f.ch].st;if(!S)return p;switch(f.st){case'dash':return(f.dd>0?S.run:S.back)||p;case'gstun':return S.gs||p;case'guard':return f.inp&&f.inp.d&&S.lg||p;case'js':return S.js||p;case'hurt':return(f.hb_?S.gut:S.head)||p;case'launch':return S.fly||p;case'getup':return S.up||p;case'win':return S.win||p;case'land':return f.stun>8&&S.thud||p;case'throw':return S.thr?S.thr[f.t<16?0:1]:p;case'fin':return f.fp=='31'?S.win||p:p;case'intro':return!f.ip&&S.intro&&f.t<(f.side?74:58)?S.intro:p}return p}
 // the flying picture already leans back: it only turns by what is missing until flat
-const flyT=f=>{const J=RIG.j[f.pose];if(!J)return 1.5;const h=hipm(J);return cl(1.5-Math.atan2(h[0]-J[2],J[3]-h[1]),.12,1.5)};
+const flyT=f=>{const J=RIG.j[picK(f)];if(!J)return 1.5;const h=hipm(J);return cl(1.5-Math.atan2(h[0]-J[2],J[3]-h[1]),.12,1.5)};
