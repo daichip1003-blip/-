@@ -1,10 +1,10 @@
 // ---------- the friends: wind, iron, ice and yarn
 Object.assign(PAL,{wind:[[.88,1,.9],[.35,.95,.6],[.05,.4,.3]],iron:[[1,.95,.85],[.85,.78,.62],[.35,.3,.3]],ice:[[.95,1,1],[.45,.82,1],[.1,.35,.85]],yarn:[[1,.9,.96],[1,.42,.72],[.55,.08,.4]]});for(const k of['ice','wind','iron','yarn'])PAL[k].cold=1;
 Object.assign(CH,{
-m:{name:'めぐる',hero:1,hp:900,walk:12.2,back:9.6,jump:29,dash:42,w:64,h:510,pal:'wind',line:'このお煎餅うまっ!',sup:'大旋風',sup2:'天空八艘'},
-a:{name:'たいせい',hero:1,hp:1150,walk:9.2,back:7,jump:25,dash:35,w:90,h:560,pal:'iron',line:'…効かん',sup:'鉄山崩し',sup2:'鉄人大車輪',heavy:1},
-i:{name:'せいじ',hero:1,hp:950,walk:10.2,back:8,jump:27,dash:38,w:66,h:560,pal:'ice',line:'お前ら頭悪っ',sup:'絶対零度',sup2:'氷河砲'},
-e:{name:'けいと',hero:1,hp:1040,walk:10.6,back:8.2,jump:27,dash:38,w:68,h:530,pal:'yarn',line:'もっとアグレッシブに行けよ!',sup:'操り人形',sup2:'大玉ころがし'}});
+m:{name:'めぐる',hero:1,hp:960,walk:17.2,back:13,jump:29,dash:44,w:64,h:510,pal:'wind',line:'このお煎餅うまっ!',sup:'大旋風',sup2:'天空八艘'},
+a:{name:'たいせい',hero:1,hp:1150,walk:12,back:9,jump:25,dash:36,w:90,h:560,pal:'iron',line:'…効かん',sup:'鉄山崩し',sup2:'鉄人大車輪',heavy:1},
+i:{name:'せいじ',hero:1,hp:950,walk:13.6,back:10.4,jump:27,dash:39,w:66,h:560,pal:'ice',line:'お前ら頭悪っ',sup:'絶対零度',sup2:'氷河砲'},
+e:{name:'けいと',hero:1,hp:1040,walk:14.2,back:10.8,jump:27,dash:39,w:68,h:530,pal:'yarn',line:'もっとアグレッシブに行けよ!',sup:'操り人形',sup2:'大玉ころがし'}});
 const mvs=(d,o)=>{const r=JSON.parse(JSON.stringify(MV.k));for(const k in o)r[k]={...r[k],...o[k]};for(const k in r)if(r[k].h)for(const h of r[k].h)h.d=Math.round(h.d*d);return r};
 const land={d:0,k:'m',hs:24,bs:15,kb:10};
 MV.m=mvs(.8,{s1:{p:[[0,'11'],[8,'12']],T:34,name:'風刃'},
@@ -23,6 +23,8 @@ MV.i=mvs(.98,{s1:{p:[[0,'11'],[11,'30']],T:42,name:'氷槍'},s2:{p:[[0,'20']],T:
 MV.e=mvs(1.32,{s1:{p:[[0,'11'],[9,'10'],[24,'30']],T:46,name:'糸引き'},s2:{p:[[0,'10'],[9,'21'],[20,'13']],T:46,name:'飛び糸',h:[hb(20,25,-20,320,200,540,66,'h',{up:13,kb:14})]},
  s3:{p:[[0,'20'],[6,'22']],T:46,name:'糸つり',h:[hb(7,16,-60,340,100,860,64,'h',{up:31,kb:2})]},s4:{p:[[0,'21'],[7,'23']],T:99,name:'糸すべり',h:[hb(9,60,-30,270,-40,280,54,'h',{up:12,kb:10})]},
  s5:{p:[[0,'20']],T:30,name:'毛糸の罠'},su:{p:[[0,'30'],[84,'20']],T:122,sp:1}});
+// where a hand really is right now (0: the one further forward, 1: the other)
+const palm=(f,i=0)=>{const J=f.rs&&f.rs.k==f.pose&&f.rs.s||RIG.j[f.pose];if(!J)return[f.x+f.face*120,GY-f.y-430];const a=J[8]>=J[14]?4:7,j=i?11-a:a,s=f.sc||1;return[f.x+f.face*J[j*2]*s,GY-f.y-J[j*2+1]*s]};
 const strand=(x0,y0,x1,y1,w=5,c=PAL.yarn[1],a=1)=>{const L=Math.hypot(x1-x0,y1-y0);cellQ(WHITE,(x0+x1)/2,(y0+y1)/2,L,w,Math.atan2(y1-y0,x1-x0),...c,a,1);cellQ(WHITE,(x0+x1)/2,(y0+y1)/2,L,w*.4,Math.atan2(y1-y0,x1-x0),1,1,1,a*.8,1)};
 const hurtable=o=>o.inv<=0&&o.hp>0&&!['down','getup','thrown'].includes(o.st);
 function bind(a,d,n){d.mv=d.m=null;d.set('hurt');d.stun=n;d.bnd=n;d.vx=0;sfx('throw',.8,1.3,d.x);UI.say('引っかかった!','just',50,a.side)}
@@ -35,7 +37,7 @@ function hAtk(f,o){const t=f.t,m=f.mv,F_=f.face,c=f.ch,pal=pal0(f),X=f.x,Y=GY-f.
   if(m=='s2'){if([6,14,20,28].includes(t)){f.hitIx=[6,14,20,28].indexOf(t)-1;sfx('swL',.8,1.2)}if(t==4)vfx('swirl',0,0,520,680,32,pal,{fol:f,dx:F_*50,dy:290});if(t>4&&t<34){f.vx=F_*(Math.abs(o.x-X)>150?18:7);gust(2,1)}}
   if(m=='s3'){if(t==1)f.inv=8;if(t==4){f.vy=31;f.y=3;f.vx=F_*5;sfx('swH',1,1.3);sfx('tornado',.35,1.7);vfx('swirl',X+F_*40,GY-420,560,900,30,pal);vfx('dust',X,GY-70,560,190,34,PAL.iron)}if(t>3&&t<26){gust(1,.8);if(t%2)ring(X,Y-60,200,pal,14,0,.3)}if(t>22&&!f.gr){f.mv=f.m=null;f.set('air');f.ads=0;return}if(t>8&&f.gr){f.set('land');f.stun=12;f.mv=f.m=null}}
   if(m=='s4'){if(t<7){f.vx*=.8;f.vy=2.2}else{f.vx=F_*21;f.vy=-21;gust(1,.8)}if(t==7){sfx('dash',.9,1.2);vfx('swirl',0,0,380,620,16,pal,{fol:f,dx:-F_*150,dy:480,rot:-F_*.8})}if(t>7&&f.touch){f.vy=20;f.y+=8;f.vx=-F_*4;f.ads=0;f.mv=f.m=null;f.set('air');ring(X,Y-80,220,pal,14,.4);return}if(t>7&&f.gr){f.vx=0;dust(X,5);f.set('land');f.stun=12;f.mv=f.m=null}}
-  if(m=='s5'){if(t==8){f.hst=360;sfx('tornado',.6,1.4);ring(X,GY-280,560,pal,24,1);gust(10,1.4);for(const q of[0,1])vfx('swirl',X+F_*(120+q*160),GY-300,620-q*120,900,28,pal,{rot:F_*Math.PI/2,vx:F_*(20+q*8),dl:q*4});shoot(f,'nova',{x:X+F_*160,y:260,r:300,life:9,h:{d:22,k:'h',hs:26,bs:12,kb:32,up:9}});UI.say('追い風!','just',50,f.side)}}
+  if(m=='s5'){if(t==8){f.hst=360;sfx('tornado',.6,1.4);ring(X,GY-280,560,pal,24,1);gust(10,1.4);for(const q of[0,1])vfx('swirl',X+F_*(230+q*190),GY-300,430-q*80,620-q*90,28,pal,{rot:F_*Math.PI/2,vx:F_*(20+q*8),dl:q*4});shoot(f,'nova',{x:X+F_*160,y:260,r:300,life:9,h:{d:22,k:'h',hs:26,bs:12,kb:32,up:9}});UI.say('追い風!','just',50,f.side)}}
   if(m=='su'&&t==6){shoot(f,'tornado',{x:X+F_*220,y:200,vx:F_*10,hits:11,life:140});vfx('shock',X,GY-260,1300,1300,30,pal);sfx('tornado',1,1.2);rgbF(pal[1],.35);shake(24)}
  }else if(c=='a'){const slam_=(x,R)=>{sfx('quake',.9);shake(26);dust(x,16,1.7);shards(x,GY-10,20,[.4,.36,.36],1);ring(x,GY-20,440*R,pal,20,1.3);G.crack={x,t:0};scorch(x,200,pal,150);spikes('rock',x,3,230*R,PAL.fire,46,{sp:190})};
   if(m=='s1'&&t==19){const x=X+F_*150;slam_(x,1);for(const s of AB.has(f,'a1')?[F_,-F_]:[F_])for(let i=0;i<=AB.has(f,'multi');i++)G.later.push({t:1+i*9,f:()=>shoot(f,'wave',{x:x+s*90,y:30,vx:s*16,life:64})})}
@@ -75,7 +77,7 @@ function hHitPj(p,a,d){if(p.kind=='yarn'&&d.hp>0&&d.st!='gstun'){d.vx=sgn(a.x-d.
 function hDraw(p){const y=GY-p.y,a=G.f[p.own],pal=pal0(a),s=sgn(p.vx)||1,u=p.t-(p.dl||0);
  if(p.kind=='blade'){for(let i=0;i<2;i++)drawV(VM.slash,p.x-s*(60+i*90),y,s*420,460-i*90,0,i*.35,pal,1.55,.3+i*.2);cellQ(GLOW,p.x,y,320,260,0,...pal[1],.25,1)}
  if(p.kind=='ice'){const r=Math.atan2(-p.vy,p.vx);cellQ(GLOW,p.x,y,420,220,r,...pal[1],.25,1);cellQ(17,p.x,y,170,430,r+Math.PI/2,1.1,1.1,1.1,1,0);cellQ(STAR,p.x+Math.cos(r)*150,y+Math.sin(r)*150,150,150,p.t*.2,...pal[0],.9,1)}
- if(p.kind=='yarn'){strand(a.x+a.face*150,GY-a.y-430,p.x,y,7);cellQ(GLOW,p.x,y,150,150,0,...pal[1],.8,1);cellQ(RING,p.x,y,80,80,0,...pal[0],1,1)}
+ if(p.kind=='yarn'){strand(...palm(a),p.x,y,7);cellQ(GLOW,p.x,y,150,150,0,...pal[1],.8,1);cellQ(RING,p.x,y,80,80,0,...pal[0],1,1)}
  if(p.kind=='pillar'&&u>=0)still(p.x%2>1?'ice1':'ice2',p.x,GY+26,400,600,0,rise(u,40),1,p.x%3>1.5);
  if(p.kind=='rock'&&u>=0){const H=p.big?700:510;still(p.x%2>1?'rock1':'rock2',p.x,GY+30,H*.68,H,0,rise(u,44),1,p.x%3>1.5)}
  if(p.kind=='trap'){const g=cl(p.t/10),z=.7+.3*Math.sin(p.t*.12);cellQ(GLOW,p.x,GY,260,60,0,...pal[1],.55*z*g,1);for(let i=0;i<3;i++)cellQ(RING,p.x,GY-4,(70+i*56)*g,(18+i*13)*g,0,...pal[i%2],.9*z,1);for(let i=0;i<6;i++){const an=i/6*Math.PI;strand(p.x-Math.cos(an)*92*g,GY-4-Math.sin(an)*20,p.x+Math.cos(an)*92*g,GY-4+Math.sin(an)*20,3,pal[1],.6*z)}}
@@ -84,7 +86,7 @@ function hDraw(p){const y=GY-p.y,a=G.f[p.own],pal=pal0(a),s=sgn(p.vx)||1,u=p.t-(
 function hOver(f){const y=GY-f.y,h=f.c.h;if(f.ice>0){const a=.8,w=f.c.w*2+130;cellQ(GLOW,f.x,y-h*.5,w*2,h*1.7,0,...PAL.ice[1],.4,1);still('ice2',f.x,y+22,h*.86,h*1.3,0,1,.80)}
  if(f.bnd>0)for(let i=0;i<6;i++){const q=y-h*(.2+i*.11),z=f.c.w+26+8*Math.sin(G.tick*.5+i);strand(f.x-z,q+14*Math.sin(i*2),f.x+z,q-14*Math.sin(i*2.4),6)}
  if(f.frz>0&&!f.ice)for(let i=0;i<f.frz;i++)cellQ(STAR,f.x+(i-.5)*54,y-h-50,70,70,G.tick*.04,...PAL.ice[0],1,1);
- const o=f.op;if(f.ch=='e'&&f.st=='atk'){const hx=f.x+f.face*120,hy=GY-f.y-430;if(f.mv=='s2'&&f.t>5&&f.t<21)strand(f.x+f.face*110,hy,o.x,GY-o.y-420,7);if(f.mv=='s3'&&f.t>5&&f.t<20)for(let i=0;i<3;i++)strand(hx,GY-f.y-300,f.x+f.face*(120+i*80),GY-f.y-900,5);if(f.mv=='s4'&&f.t>6)strand(f.x,GY-f.y-500,f.x-f.face*600,GY-f.y-1000,5);if(f.mv=='su'&&f.cg)for(let i=0;i<7;i++)strand(hx-(i%2)*f.face*130,GY-360+i*6,o.x+(i-3)*34,GY-o.y-120-i*62,5);if(f.mv=='su'&&!f.cg&&f.t>8&&f.t<22)for(let i=0;i<7;i++)strand(hx,GY-360,hx+f.face*(f.t-8)*70,GY-160-i*80,5)}}
+ const o=f.op;if(f.ch=='e'&&f.st=='atk'){const[hx,hy]=palm(f);if(f.mv=='s2'&&f.t>5&&f.t<21)strand(hx,hy,o.x,GY-o.y-420,7*cl((21-f.t)/5));if(f.mv=='s3'&&f.t>5&&f.t<20)for(let i=0;i<3;i++)strand(hx,hy,f.x+f.face*(120+i*80),GY-f.y-900,5);if(f.mv=='s4'&&f.t>6)strand(...palm(f,1),f.x-f.face*600,GY-f.y-1000,5);if(f.mv=='su'&&f.cg)for(let i=0;i<7;i++)strand(...palm(f,i%2),o.x+(i-3)*34,GY-o.y-120-i*62,5);if(f.mv=='su'&&!f.cg&&f.t>8&&f.t<22)for(let i=0;i<7;i++)strand(hx,hy,hx+f.face*(f.t-8)*70,GY-160-i*80,5)}}
 // per hit and per step
 function hAfter(a,d,h,o){const pal=pal0(a);STY.hit(a,o);if(d.st_&&d.side==0)d.sty=(d.sty||0)*.62;if(a.hp<=0||d.hp<=0)return;if(a.ch=='i'&&!d.ice&&!(d.frc>0)&&!(a.mv||'').startsWith('su')){d.frz=(d.frz||0)+1;d.frt=260;if(d.frz>=3)freeze(a,d,56)}}
 function hStep(f){if(f.hst>0){f.hst--;if(G.tick%4==0)P({x:f.x-f.face*rnd(20,120),y:GY-f.y-rnd(60,520),vx:-f.vx*.3,l:12,s0:150,s1:40,asp:.08,k:STREAK,pal:pal0(f),a:.35})}if(f.ste>0){f.ste--;if(G.tick%5==0)P({x:f.x+rnd(-90,90),y:GY-f.y-rnd(80,520),l:14,s0:rnd(20,60),s1:4,k:STAR,pal:PAL.iron})}
@@ -120,4 +122,4 @@ function hFin(t,a,d,pal){const F=G.fin,c=a.ch,mid=(a.x+d.x)/2;F.cam=t<14?[mid,GY
   if(t==205){a.fp='31';say()}}
  if(t==330)finishGame()}
 function hFinDraw(){const F=G.fin;if(!F)return;const a=G.f[F.own],d=a.op;if(F.ice>0){const H=(d.c.h+190)*F.ice,p=PAL.ice;cellQ(GLOW,d.x,GY-H*.45,760,H*1.8,0,...p[1],.3,1);still('iceF',d.x,GY+30,1300,650,0,F.ice);still('ice1',d.x,GY+30,(d.c.h+190)*.72,d.c.h+190,0,F.ice,.86)}
- const b=F.ball;if(b){const p=PAL.yarn;cellQ(GLOW,b.x,GY+4,b.r*2.4,60,0,0,0,0,.8,0);if(b.u>.25){for(let i=0;i<3;i++)cellQ(GLOW,b.x,b.y,b.r*3.1*Math.min(1,b.u*1.1),b.r*3.1*Math.min(1,b.u*1.1),0,.75-i*.02,.16,.42,cl(b.u*1.3),0)}for(let i=0;i<54;i++){const q=b.a+i*2.4,o=((i*7)%13-6)*.15,L=b.r*Math.sqrt(1-o*o)*.97,x=b.x-Math.sin(q)*o*b.r,y=b.y+Math.cos(q)*o*b.r;if(i<b.u*54)cellQ(WHITE,x,y,L*2,9,q,...[[.95,.35,.62],[.72,.14,.42],[1,.58,.78]][i%3],.9,0)}cellQ(GLOW,b.x-b.r*.3,b.y-b.r*.4,b.r*1.3,b.r*1.1,0,1,.8,.9,.35,1);if(b.u<1)for(let i=0;i<5;i++)strand(a.x+a.face*140,GY-400+i*14,b.x+(i-2)*30,b.y+(i-2)*50,5)}}
+ const b=F.ball;if(b){const p=PAL.yarn;cellQ(GLOW,b.x,GY+4,b.r*2.4,60,0,0,0,0,.8,0);if(b.u>.25){for(let i=0;i<3;i++)cellQ(GLOW,b.x,b.y,b.r*3.1*Math.min(1,b.u*1.1),b.r*3.1*Math.min(1,b.u*1.1),0,.75-i*.02,.16,.42,cl(b.u*1.3),0)}for(let i=0;i<54;i++){const q=b.a+i*2.4,o=((i*7)%13-6)*.15,L=b.r*Math.sqrt(1-o*o)*.97,x=b.x-Math.sin(q)*o*b.r,y=b.y+Math.cos(q)*o*b.r;if(i<b.u*54)cellQ(WHITE,x,y,L*2,9,q,...[[.95,.35,.62],[.72,.14,.42],[1,.58,.78]][i%3],.9,0)}cellQ(GLOW,b.x-b.r*.3,b.y-b.r*.4,b.r*1.3,b.r*1.1,0,1,.8,.9,.35,1);if(b.u<1)for(let i=0;i<5;i++)strand(...palm(a,i%2),b.x+(i-2)*30,b.y+(i-2)*50,5)}}

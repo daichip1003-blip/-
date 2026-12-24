@@ -4,7 +4,7 @@ const VM={swirl:0,blast:1,shock:2,jet:3,comet:4,hole:5,crystal:6,rock:7,slash:8,
 const pV=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D t;uniform vec4 fa;uniform vec2 fs;uniform vec2 fr;uniform vec3 p0,p1,p2,sm;
 void main(){vec2 q=clamp(v,.01,.99)*fs;vec3 c=mix(texture2D(t,fa.xy+q).rgb,texture2D(t,fa.zw+q).rgb,fr.x);float F=c.r*fr.y;
  vec3 f=mix(p2*F*1.6,p1,smoothstep(.12,.5,F));f=mix(f,p0,smoothstep(.42,.80,F));f=mix(f,vec3(1.,.97,.9),smoothstep(.82,1.,F)*.7);float g=smoothstep(.02,.22,F);
- gl_FragColor=vec4(f*g+sm*c.g,max(c.b,g*.55))*k.a;}`);
+ gl_FragColor=vec4(f*g+sm*c.g,max(c.b,g*.55))*k.a*smoothstep(0.,.15,min(min(v.x,1.-v.x),min(v.y,1.-v.y)));}`);
 const SHT={},vB=gl.createBuffer(),vD=new Float32Array(32),SMK=[.62,.57,.55];
 function vquad(x,y,w,h,rot,a){const c=Math.cos(rot)*.5,s=Math.sin(rot)*.5,ax=c*w,ay=s*w,bx=-s*h,by=c*h;for(let i=0,o=0;i<4;i++,o+=8){const p=i&1?1:-1,q=i&2?1:-1;vD[o]=x+p*ax+q*bx;vD[o+1]=y+p*ay+q*by;vD[o+2]=i&1;vD[o+3]=i>>1;vD[o+4]=vD[o+5]=vD[o+6]=1;vD[o+7]=a}}
 function sheet(n,x,y,w,h,rot,u,pal,a=1,sm=SMK){const S=SHT[n];if(!S||a<.01)return;flush();const U=pV.U,N=S.n,q=S.loop?(u%1+1)%1*N:Math.min(N-1.001,u*(N-1)),i=Math.floor(q),j=S.loop?(i+1)%N:Math.min(N-1,i+1);vquad(x,y,w,h,rot,a);
@@ -14,10 +14,10 @@ function sheet(n,x,y,w,h,rot,u,pal,a=1,sm=SMK){const S=SHT[n];if(!S||a<.01)retur
 function still(n,x,y,w,h,rot,g=1,a=1,flip=0,c=1){const t=SHT[n];if(!t||g<=.01)return;if(n[0]=='i')c*=.86;const H=h*g,s=Math.sin(rot),k=Math.cos(rot);quad(t.t,x+s*H/2,y-k*H/2,flip?-w:w,H,rot,0,0,1,g,c,c,c,a,0)}
 for(const k of['white','grd'])PAL[k].cold=1;const cold=p=>!!p.cold,puffC=p=>p.puff||puff0(p),puff0=p=>p==PAL.ice||p==PAL.white||p==PAL.grd?[.80,.95,1.1]:p==PAL.wind?[.76,.90,.82]:p==PAL.yarn?[.85,.62,.74]:SMK;
 function drawV(m,x,y,w,h,rot,u,pal,a=1,sd=0,tm=G.tick/60){switch(m){
- case 0:if(pal==PAL.wind&&h>w)return flame('mt2',x,y,h*.84,h,rot,0,PAL.fire,a,tm+sd);return cold(pal)?sheet('wals',x,y,w,h,rot,tm*1.3+sd,pal,a,puffC(pal)):sheet('nado',x,y,w,h,rot,tm*1.3+sd,pal,a);
- case 1:return cold(pal)?sheet('dust',x,y-h*.05,w*1.25,h*.72,rot,u,pal,a*cl((1-u)*3),puffC(pal)):sheet('boom',x,y-h*.06,w*1.12,h*1.12,rot,u,pal,a*cl((1-u)*2.6));
+ case 0:if(pal==PAL.wind&&h>w)return flame('mt2',x,y,h*.84,h,rot,0,PAL.fire,a*.72,tm+sd);return cold(pal)?sheet('wals',x,y,w,h,rot,tm*1.3+sd,pal,a,puffC(pal)):sheet('nado',x,y,w,h,rot,tm*1.3+sd,pal,a);
+ case 1:return cold(pal)?sheet('dust',x,y-h*.05,w*1.25,h*.72,rot,u,pal,a*.6*cl((1-u)*3),puffC(pal)):sheet('boom',x,y-h*.06,w*1.12,h*1.12,rot,u,pal,a*cl((1-u)*2.6));
  case 10:return sheet('hit',x+w*.14*Math.cos(rot),y+Math.abs(w)*.14*Math.sin(rot)*(w<0?-1:1),w,h,rot,u,pal,a,puffC(pal));
- case 9:return sheet('dust',x,y,w,h,rot,u,pal,a*cl((1-u)*3),puffC(pal));
+ case 9:return sheet('dust',x,y,w,h,rot,u,pal,a*.6*cl((1-u)*3),puffC(pal));
  case 3:case 4:{const f=w<0?-1:1,L=Math.abs(w);if(cold(pal))return;return sheet('fire',x,y,h*1.15,L*1.25,rot-f*Math.PI/2,tm*1.5+sd,pal,a*(m==3?cl((1-u)*3):1))}
  case 5:if(pal==PAL.purp&&Math.abs(w-h)<w*.25)return holeBall(x,y,w,a,tm);return quad(SHT.hole.t,x,y,w,h,-tm*2.4,0,0,1,1,pal==PAL.purp?1:1.1,1,1,a,0);
  case 8:if(pal==PAL.sword)return sculpt('oc',x,y,-w*.72,h*.92,rot,0,a*(1-u*u));return quad(SHT.slash.t,x,y,w,h,rot,0,0,1,1,pal[0][0],pal[0][1],pal[0][2],a*(1-u*u)*.62,0)}}

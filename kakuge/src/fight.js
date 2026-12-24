@@ -1,5 +1,5 @@
 // ---------- fighting rules. y = height above the ground, 60 steps per second
-const CH={k:{name:'こうせい',hp:1000,walk:10.8,back:8.2,jump:28,dash:38,w:74,h:530,pal:'fire',line:'まだまだ燃えるぞ!',sup:'紅蓮大竜巻',sup2:'爆炎百裂拳'},n:{name:'なすびボーイ',hp:2000,walk:11.4,back:9,jump:29,dash:44,w:88,h:590,pal:'purp',line:'なす。',sup:'終焉の大なすび'}};
+const CH={k:{name:'こうせい',hp:1000,walk:15,back:11,jump:28,dash:40,w:74,h:530,pal:'fire',line:'この女チョロ〜',sup:'紅蓮大竜巻',sup2:'爆炎百裂拳'},n:{name:'なすびボーイ',hp:2000,walk:17.6,back:13,jump:29,dash:46,w:88,h:590,pal:'purp',line:'なす。',sup:'終焉の大なすび'}};
 const STG=1180,GR=1.42;
 // how heavy everybody is: the same blow throws a light one further, and a heavy one is hard to push aside
 const MASS={a:1.45,n:1.25,k:1.06,y:1.04,o:1,i:1,e:1,r:.95,p:.86,m:.82},mass=f=>MASS[f.ch]||(f.sc||1)**2;
@@ -42,7 +42,7 @@ function quick(ch){const S=MV[ch];if(SLW[ch])for(const k in SLW[ch])if(S[k])S[k]
 let G=null;
 const blank=()=>({l:0,r:0,u:0,d:0,a:0,k:0,g:0,s:0,q:0});
 class F{constructor(ch,side,alt,ctl){Object.assign(this,{ch,side,alt,ctl,c:CH[ch],inp:blank(),old:blank(),buf:{},wins:0,gauge:0,goldUsed:false,st_:{combo:0,guard:0,just:0,thrown:0,hitAtk:0,hitOpen:0,hitJump:0,proj:0,dealt:0,max:0}});this.reset()}
- reset(){const s=this.side;Object.assign(this,{im:null,hx_:null,ga:0,wl:null,wm:-1,slp:0,wr:0,lp:0,fv:0,kd:MO.kbN,gd:100,brk:0,ab:this.ab||null,sk:null,diss:0,sc:this.c.sh?this.c.sh.sc||1:1,wt:9,pf:null,x:s?345:-345,y:0,vx:0,vy:0,face:s?-1:1,st:'intro',t:0,mv:null,stun:0,inv:0,combo:0,comboT:0,heat:0,heatT:0,jug:0,rst:0,rsh:0,rsx:0,wa:0,gold:0,wth:0,weak:0,gT:0,lean:0,lv:0,sq:0,sv:0,c1:0,c2:0,v1:0,v2:0,hitIx:-1,touch:0,wp:0,rot:0,fl:0,flc:[1,1,1],pose:this.ch+'00',gp:0,dim:1,alpha:1,air:0,ads:0,trail:[],ice:0,bnd:0,frz:0,frt:0,frc:0,pul:0,hld:0,hst:0,ste:0,cg:0,sty:0,sth:0,ki:0,fs:240,vol:0,cln:0,tst:0,rwc:0,clk:0,thru:0,hsy:null,shd_:null,his:[],sid:-1,blk:0,sinceHit:999,gone:0,mvId:0,br:1,rp:0,lm:null,hlk:0,gbu:0,xg:0,tied:0,gbn:0});const o=G&&G.opt.eq;this.max=this.c.sh?G.opt.en.hp:this.ch=='n'?o?1000:this.nhp:this.c.hp;this.hp=this.lag=this.max;if(this.ch=='n')this.goldUsed=this.goldUsed&&G.round>1}
+ reset(){const s=this.side;Object.assign(this,{im:null,hx_:null,ga:0,wl:null,wm:-1,slp:0,wr:0,lp:0,fv:0,kd:MO.kbN,gd:100,brk:0,ab:this.ab||null,sk:null,diss:0,sc:this.c.sh?this.c.sh.sc||1:1,wt:9,pf:null,x:s?345:-345,y:0,vx:0,vy:0,face:s?-1:1,st:'intro',t:0,mv:null,stun:0,inv:0,combo:0,comboT:0,heat:0,heatT:0,jug:0,rst:0,rsh:0,rsx:0,wa:0,gold:0,wth:0,weak:0,gT:0,lean:0,lv:0,sq:0,sv:0,c1:0,c2:0,v1:0,v2:0,hitIx:-1,touch:0,wp:0,rot:0,fl:0,flc:[1,1,1],pose:this.ch+'00',gp:0,dim:1,alpha:1,air:0,ads:0,trail:[],ice:0,bnd:0,frz:0,frt:0,frc:0,pul:0,hld:0,hst:0,ste:0,cg:0,sty:0,sth:0,ki:0,fs:240,vol:0,cln:0,tst:0,rwc:0,clk:0,thru:0,hsy:null,shd_:null,his:[],sid:-1,blk:0,sinceHit:999,gone:0,mvId:0,br:1,rp:0,lm:null,hlk:0,gbu:0,xg:0,tied:0,gbn:0,tp4:0,tau:0,kn:0,st4:0,s4x:0});const o=G&&G.opt.eq;this.max=this.c.sh?G.opt.en.hp:this.ch=='n'?o?1000:this.nhp:this.c.hp;this.hp=this.lag=this.max;if(this.ch=='n')this.goldUsed=this.goldUsed&&G.round>1}
  get nhp(){return G&&G.hpN||2200} get gr(){return this.y<=0} get op(){return G.f[1-this.side]}
  set(s){const w=this.st;this.st=s;this.t=0;moOn(this,s,w)}
  // rp: the same move again and again. it is read (ai) and it hits softer (hMul2)
@@ -290,6 +290,7 @@ function ai(f,o,L){const A=f.ai||(f.ai={cd:30,q:[],mv:0,gid:-1,g:0,w:0}),I=blank
  if(o.st=='down'||o.st=='getup'){A.mv=d>420?1:d<200?-1:0;A.cd=14;return}
  if(R()>L.ag){A.cd=10+R()*22;A.mv=R()<.55?1:R()<.5?-1:0;return}
  const r=R();
+ if('HB'.includes(f.ch)&&d>260&&R()<L.sp*.22&&!G.pj.some(p=>p.own==f.side&&/capst|btrap/.test(p.kind))){A.q=[[(f.ch=='H'?'k'+bw:R()<.5?'k':'k'+bw),2]];A.cd=22;return}
  if(d<235){if((o.st=='guard'||o.gh>.35)&&R()<L.th*1.1+(o.gh||0)*.75)A.q=[['g',2],['ga',2]];else if(o.st=='guard'&&R()<L.sp*.4)A.q=[['a',62]];else if(f.ch=='k'&&o.st=='atk'&&R()<L.sp*.3)A.q=[['k'+bw,2]];else if(o.st=='guard'&&R()<L.th*1.6||r<L.th*.35)A.q=[['g',2],['ga',2]];else if(r<.66)A.q=R()<L.cb?[['a',2],['',7],['a',2],['',9],['a',2]]:[['a',2]];else if(r<.78)A.q=[['q'+bw,2]];else if(r<.85)A.q=[[fw+'a',2]];else if(r<.93)A.q=[[bw+'a',2]];else A.q=[[fw+'k',2]];A.cd=8+R()*16*(1.5-L.ag)}
  else if(d<520){if(r<.34){A.mv=1;A.cd=12}else if(r<.52)A.q=[['q'+fw,2],['',8],['a',2]];else if(r<.52+.2*L.sp){A.q=[[fw+'k',2]];A.cd=20}else if(r<.8)A.q=[['u'+fw,4]];else if(r<.86)A.q=[[fw+'a',2]];else if(r<.93)A.q=[[bw+'a',2]];else{A.mv=-1;A.cd=16}}
  else{if(r<.35*L.sp+.12){A.q=[[f.ch=='n'&&R()<.5?'k'+bw:'k',2]];A.cd=26+R()*20}else if(r<.6){A.mv=1;A.cd=20+R()*14}else if(r<.82)A.q=[['q'+fw,2]];else A.q=[['u'+fw,4]]}}

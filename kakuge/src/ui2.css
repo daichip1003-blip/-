@@ -17,7 +17,7 @@
 #pad .tb{transition:background .15s}#pad.thin .tb{background:#0b0c1140}
 /* darkness: a still picture over the fight, under every gauge and button */
 #ui.dkn:before{content:"";position:absolute;top:0;bottom:0;left:calc(0px - var(--x));right:calc(0px - var(--x));pointer-events:none;background:radial-gradient(ellipse 46% 74% at 50% 62%,#0000 30%,#020106c0 72%,#020106ee)}
-#pad.cin{opacity:.25;transition:opacity .12s}
+#pad.cin{opacity:.25;transition:opacity .12s}#pad.fin{opacity:0;transition:opacity .3s;pointer-events:none}#pad.fin>*{pointer-events:none}
 /* between fights: the buttons live at the top right, the whole bottom belongs to what you own */
 #crd .menu:not(.nx)>button.mi,#crd .menu:not(.nx)>button.mi.m3{top:-214px;margin-left:484px;width:340px}#crd .menu:not(.nx)>button.mi.m2{top:-214px;margin-left:124px;width:340px}
 #crd .own{gap:8px 14px;bottom:18px}
@@ -69,7 +69,7 @@
 #inf ul{margin-top:6px}#inf li,#inf li:nth-child(odd){height:60px;font-size:31px;padding:0 18px 3px;background:#262a35;margin-bottom:5px;white-space:nowrap}#inf li b{font-size:26px}#inf li.x{display:none}#inf li.su,#inf li.su:nth-child(odd){background:var(--c);text-shadow:0 2px 0 #0007}#inf li.su b{color:#fff}
 #inf.all p{display:none}#inf.all li{display:flex;height:42px;font-size:25px;margin-bottom:2px}#inf.all li b{font-size:22px}
 #go{left:calc(1300px + var(--x)*.6);width:570px;height:108px;font-size:56px;text-indent:18px;background:var(--y)}#clr{background:#0b0c11;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-#sel .foot{padding:12px 46px 16px;background:#2c303c;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}#sel.nb .foot{left:calc(560px - var(--x)*.6);right:auto;top:36px;z-index:3}
+#sel .foot{padding:12px 46px 16px;background:#2c303c;box-shadow:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 
 /* when this copy was made: tells at a glance whether a phone still shows an old one */
 .logo small{display:block;position:absolute;right:calc(100% + 26px);top:18px;margin:0;font:900 24px NJ;letter-spacing:0;color:#fff9}

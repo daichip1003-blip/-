@@ -4,8 +4,8 @@ A fighter's pack is fetched only when that fighter is needed. --single also writ
 import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
-IDS='kmaieorpyn'
-html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','ui.js'))
+IDS='kmaieorpynHBUD'
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','pals.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','ui.js'))
 if args:
     D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'+''.join(map(chr,[*range(0x3041,0x3097),*range(0x30a1,0x30fb)]))+'　☆★♪〜＆＋＝'
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
@@ -13,15 +13,27 @@ if args:
     open(A+'AN.woff2','wb').write(open(D+'/fnt/anton/package/files/anton-latin-400-normal.woff2','rb').read())
 for f in os.listdir(A+'ui'):html=html.replace('/*'+f[:-5]+'*/','data:image/webp;base64,'+b64(A+'ui/'+f))   # frames of the bars, inside the CSS
 fonts=''.join(f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b64(A+f+'.woff2')}) format('woff2');font-weight:1 1000}}\n" for f in('NJ','NS','DG','RG','AN'))
+# everybody stands about as tall as the others; only the two big ones are bigger
+SZ={'m':1.055,'o':1.045,'a':1.06,'H':.965,'B':.945,'U':.98,'p':1.015}
+def RG(s):
+    r=json.loads(s);f=lambda v,k:[f(q,k)for q in v]if isinstance(v,list)else v if v<=-900 or v>=900 else round(v*k)
+    for t in('j','e'):
+        for q in r[t]:
+            if q[0]in SZ:r[t][q]=f(r[t][q],SZ[q[0]])
+    return json.dumps(r,separators=(',',':'))
 sp=json.loads(rd(A+'sprites.json'));sp['_']['stride']={}
 for c in IDS:
-    j=json.loads(rd(A+c+'.json'));sp['_']['stride'][c]=j.pop('_s');sp.update(j)
-own=lambda k:k[0] if re.match(r'^['+IDS+r']w?\d\d(_n)?$',k) else None
+    j=json.loads(rd(A+c+'.json'));k=SZ.get(c,1);sp['_']['stride'][c]=round(j.pop('_s')*k,1)
+    for q in j.values():
+        for z in('w','h','ax'):q[z]=round(q[z]*k,1)
+    sp.update(j)
+FX4={n:c for c,l in re.findall(r"(\w):\[([^\]]*)\]",re.search(r'const FXC=\{(.*?)\};',open('src/sculpt.js').read()).group(1)) for n in re.findall(r"'(\w+)'",l)}   # their own effects travel with the fighter
+own=lambda k:FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+r']w?\d\d(_n)?$',k) else None
 P={c:{} for c in IDS};base={}
 for f in sorted(os.listdir(A)):
     if f.endswith('.webp') and not re.match(r'stage\d',f):k=f[:-5];(P[own(k)] if own(k) else base)[k]=b64(A+f)
 J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
-os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+rd(A+'rig.json')+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
+os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+RG(rd(A+'rig.json'))+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
 packs['peer']=rd(A+'peerjs.min.js')   # MIT, only loaded on the plain web page
 for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
 for f in sorted(os.listdir(A)):

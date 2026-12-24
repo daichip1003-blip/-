@@ -9,7 +9,7 @@ void main(){vec2 p=v;float T=fr.x,h=1.-p.y,m=fr.y;vec4 c=vec4(0.);
  else if(m<1.5){float e=smoothstep(.95,.05,p.x);p.y+=sin(p.x*8.+T*15.)*.050*e*e;float W=mix(.13,.45,smoothstep(0.,.8,p.x)),s=(p.y-.52)/W,th=asin(clamp(s,-1.,1.)),body=smoothstep(1.1,.7,abs(s));
   for(int i=0;i<2;i++){float f=fract(T*2.6+float(i)*.5),d=f-.5;vec2 q=vec2(p.x+d*(.05+.13*e),mix(p.y,.52+W*sin(th-d*.9),body*.8));c+=texture2D(t,q+wob*1.6*e)*(1.-abs(d+d));}}
  else c=texture2D(t,p+wob*2.4);
- if(c.a<.004)discard;
+ c*=smoothstep(0.,.07,min(min(v.x,1.-v.x),v.y));if(c.a<.004)discard;
  vec3 r=c.rgb/c.a;float F=clamp(dot(r,vec3(.42,.52,.06))*1.25,0.,1.);
  if(fr.z>.5){vec3 g=mix(p2*F*2.2,p1,smoothstep(.15,.55,F));r=mix(g,p0,smoothstep(.55,.95,F));}
  r*=.88+.05*sin(T*9.+h*5.)*F;r+=vec3(.10,.09,.05)*smoothstep(.62,.95,F);
