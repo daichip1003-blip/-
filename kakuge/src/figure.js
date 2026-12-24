@@ -8,7 +8,7 @@ moStep=(old=>f=>{old(f);const k=picK(f),A=f.af||(f.af=[]);for(const q of A)q.a-=
  const st=f.st=='throw'||f.st=='rush'?'atk':f.st,w=AFT[st],v=Math.hypot(f.x-f.ox,f.y-f.oy),L=f.lk_;
  if(k&&w&&L&&!G.stop&&!G.fin&&!f.gone&&(L.k!=k&&st=='atk'||v>(st=='launch'?22:13)&&G.tick%3==0)){f.af.push({k:L.k,x:L.x,y:L.y,f:L.f,r:L.r,s:L.s,a:w[1]});if(f.af.length>w[0])f.af.shift()}
  f.lk_=k?{k,x:f.x+(f.lx||0)*f.face*(f.sc||1),y:f.y,f:f.face,r:f.st=='launch'||f.held==2?(f.q_?f.q_.r:f.rot)||0:0,s:f.sc||1}:null})(moStep);
-ghosts=(old=>(f,D,al)=>{if(f.ch=='W')fshDraw(f);if(ivOn(f)||!picK(f))return old(f,D,al);if(f.gone||!f.af||!f.af.length||G.fin)return;const c=pal0(f)[1],d0=D(f,0);for(const q of f.af)sprite(q.k,{...d0,f:null,x:q.x,y:q.y,face:q.f,rot:q.r,lean:0,sc:q.s,gho:1,alpha:q.a*(f.alpha??1),flash:[...c,.3]})})(ghosts);
+ghosts=(old=>(f,D,al)=>{if(ivOn(f)||!picK(f))return old(f,D,al);if(f.gone||!f.af||!f.af.length||G.fin)return;const c=pal0(f)[1],d0=D(f,0);for(const q of f.af)sprite(q.k,{...d0,f:null,x:q.x,y:q.y,face:q.f,rot:q.r,lean:0,sc:q.s,gho:1,alpha:q.a*(f.alpha??1),flash:[...c,.3]})})(ghosts);
 // ---------- weight in the sound. every blow = the recorded one, a little higher or lower each time, + a low push + a hard knock, made on the spot
 const HEFT=(()=>{let nz;const last={};
  const out=(c,v,pan,t,d)=>{const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);if(c.createStereoPanner&&pan){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(SND.gs)}else g.connect(SND.gs);return g};
@@ -25,3 +25,6 @@ const HEFT=(()=>{let nz;const last={};
   ko:(c,t,v,p,r)=>{low(c,t,130*r,34,.55,.9*v,p);crack(c,t,700,.6,.16,.6*v,p)}};
  return(n,v,p,pan)=>{const c=SND.ctx,f=K[n];if(!f||!c||c.state!='running'||!SND.gs)return;const t=c.currentTime;if(t-(last[n]||-1)<.045)return;last[n]=t;f(c,t,Math.min(1,v),pan,cl(p,.6,1.6)*rnd(.95,1.05))}})();
 const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);return old.call(this,n,v,/^(hit|sw|land|guard|ko|cut|throw|dash|quake|explode)/.test(n)?p*rnd(.95,1.05):p,pan)})(SND.play);};
+// ---------- the fisher with a fish: legs, then the upper half riding on them, then the fish, then the fingers around it
+sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shPose(f,d);const F=f&&!d.shd&&!d.refl&&!d.gho&&k==f.pose&&fshOut(f),R=m&&m.ph?f&&k==f.pose?ride(f):[m.ox,m.up]:0,up=()=>{old(k,d);if(m&&m.ph)old('WU',{...d,ox:R[0],oy:R[1]})};
+ if(!F)return up();const h=fshAt(f);if(!h[3]){fshOn(f,k,d);return up()}up();fshOn(f,k,d);old('Wh'+(m.ph?71:k.slice(1)),R?{...d,ox:R[0],oy:R[1]}:d)})(sprite);

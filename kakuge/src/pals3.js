@@ -6,7 +6,7 @@ L:{name:'りょうすけ',hero:1,hp:1050,walk:14.6,back:11,jump:27,dash:40,w:62,
 V:{name:'たなしゅん',hero:1,hp:980,walk:15.4,back:11.6,jump:28,dash:41,w:60,h:575,pal:'note',line:'そういうことですねー',sup:'超絶技巧',sup2:'ジャジャジャジャーン'},
 X:{name:'あきまさ',hero:1,hp:1040,walk:14.4,back:10.8,jump:27,dash:40,w:62,h:562,pal:'calc',line:'机の隙間は心の隙間',sup:'大円陣',sup2:'証明終了'},
 W:{name:'たかし',hero:1,hp:1090,walk:14,back:10.4,jump:26,dash:39,w:66,h:562,pal:'sea',line:'Would you go up?',sup:'一本釣り',sup2:'大漁祭り'}});
-Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1.1,V:1.2,X:1.28,W:1.15});
+Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1.18,V:1.49,X:1.34,W:1.31});
 // what たかし may pull out: picture, length in the game, weight of the blow, out of a hundred
 const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wta',285,1.5,27],['カツオ','wka',340,2,17],['マグロ','wmg',420,3,8],['サメ','wsh',520,5,5]],
  fshPick=()=>{let r=grnd(0,100);for(let i=0;i<6;i++)if((r-=FSH[i][4])<0)return i;return 1},
@@ -171,14 +171,30 @@ hDraw=(old=>p=>{const y=GY-p.y,s=sgn(p.vx)||1,u=p.t+AL,g=cl(u/5),sh=(w,a=.45)=>c
  case'rul':sh(170);return fxp('xtr',p.x,y,150*g,141*g,s*u*.36,1);
  case'fsr':{const q=FSH[p.n],[W,H]=FXD[q[1]],w=q[2]*(p.big?1.7:1);cellQ(GLOW,p.x,GY+4,w*.9,w*.15,0,0,0,0,.6*cl(1-p.y/1700,.15,1),0);return fxp(q[1],p.x,y,w,w*H/W,1.45+.12*Math.sin(u*.6),1)}}
  old(p)})(hDraw);
-// ---- the fish in his hands. how it is held in each picture: how far up it points (deg), and between which hands
-const FHD={71:[112,0],72:[138,0],56:[-34,0],73:[4,0],22:[52,0],64:[104,0],'00':[143,7],'03':[140,7],65:[146,7],44:[150,7],32:[143,7],10:[150,7],12:[20,7],20:[146,7],21:[118,7],24:[140,7],61:[158,7],62:[60,7],31:[62,4],23:[150,7],13:[130,7],25:[140,7]},FSW={a1:'w1',a2:'w2',a3:'w3',fk:'w3',up:'wu',aj:'wj',aj2:'wj',hv:'w3'},
- fshHand=f=>{const J=RIG.j[picK(f)||f.pose];if(!J)return[...palm(f),110];const w=/^Ww/.test(f.pose),h=w?[142,7]:FHD[f.pose.slice(1)]||[112,7],s=f.sc||1,x=h[1]?J[h[1]*2]:(J[8]+J[14])/2,y=h[1]?J[h[1]*2+1]:(J[9]+J[15])/2;return[f.x+f.face*x*s,GY-f.y-y*s,h[0]]},
- fshDraw=f=>{const w=f.fish;if(!w||f.gone||['down','fin'].includes(f.st)||/^su/.test(f.mv||'')||f.mv=='s1'&&f.t<57||f.mv=='s2'||f.mv=='s3'||f.mv=='jg')return;const[x,y]=fshHand(f),q=FSH[w.i],[W,H]=FXD[q[1]],L=q[2]*(f.sc||1),put=(a,al)=>{const c=Math.cos(a)*f.face,s=-Math.sin(a);fxp(q[1],x+c*L*.40,y+s*L*.40,L*f.face,L*H/W,s==0?0:Math.atan2(s*f.face,Math.cos(a)),al)},a=f.fa??1.9,v=a-(f.fb??a);
-  if(f.st=='atk'&&Math.abs(v)>.12)for(const k of[2,1])put(a-v*k*.75,k==1?.38:.2);put(a,f.alpha??1)};
+// ---- the fish in his hands. with a fish he stands, walks, guards and jumps in pictures of their own: both fists around the tail.
+// for each picture: how far up the fish points (deg), where the fists are, 1 = the fish lies in front of the body and the fingers go over it
+const FHD={71:[128,-46,477,1],72:[122,-103,507,1],73:[5,141,384,1],22:[64,111,462,1],56:[-28,140,249,1],64:[118,17,495,1],20:[152,65,122,1],44:[140,58,291,1],32:[204,-3,214,1],65:[150,-79,327,1],63:[172,56,57,1],10:[142,-20,345,1],13:[142,-68,408,1],11:[142,34,420],12:[20,246,405],21:[150,-146,298],23:[152,-198,254],24:[140,-185,475],25:[160,-140,216],31:[62,187,495],61:[166,-112,335],62:[118,-77,430],45:[172,-72,294],'00':[142,34,420],'03':[140,67,451]},
+ FSW={a1:'w1',a2:'w2',a3:'w3',fk:'w3',up:'wu',aj:'wj',aj2:'wj',hv:'w3'},FCP={'00':'71','03':'22',11:'61',21:'64',31:'71'},
+ // how far from the middle each one is held (part of its length), and how far off its middle line the tail sits
+ FGR=[[.40,-.03],[.285,.013],[.25,.005],[.312,.013],[.316,.01],[.33,.065]],
+ fshOut=f=>f.fish&&!f.gone&&!['down','fin'].includes(f.st)&&!/^su/.test(f.mv||'')&&!(f.mv=='s1'&&f.t<57)&&f.mv!='s2'&&f.mv!='s3'&&f.mv!='jg',
+ // the upper half rides on the legs, between two ticks as well
+ ride=f=>{const a=f.wo??f.wp,v=f.wp-a,p=((a+(v-Math.round(v))*AL)%1+1)%1*40,i=Math.floor(p),g=n=>META['WA'+String(n%40).padStart(2,'0')],A=g(i),B=g(i+1);return[mix(A.ox,B.ox,p-i),mix(A.up,B.up,p-i)]},
+ fshAt=f=>{const w=/^WA/.test(f.pose),h=FHD[w?71:f.pose.slice(1)]||FHD['00'],m=w?ride(f):[0,0];return[h[0],h[1]+m[0],h[2]+m[1],h[3]]},
+ fshHand=f=>{const h=fshAt(f),s=f.sc||1;return[f.x+f.face*h[1]*s,GY-f.y-h[2]*s,h[0]]},
+ // laid on with the very numbers the body was laid on with, so the two can never drift apart
+ fshOn=(f,k,d)=>{const h=fshAt(f),q=FSH[f.fish.i],[W,H]=FXD[q[1]],L=q[2],g=FGR[f.fish.i],A=spAt(META[k],{...d,ox:0,oy:0}),wag=0,
+   put=(a,al)=>{const c=Math.cos(a),s=Math.sin(a),B=(u,v)=>A(h[1]+(c*u-s*v)*L,h[2]+(s*u+c*v)*L),p=B(g[0],g[1]),t=B(g[0]+.1,g[1]),dx=(t[0]-p[0])*10,dy=(t[1]-p[1])*10,l=Math.hypot(dx,dy);fxp(q[1],p[0],p[1],l*d.face,l*H/W,d.face>0?Math.atan2(dy,dx):Math.atan2(-dy,-dx),al*(d.alpha??1))},v=(f.fa-f.fb),a=mix(f.fb,f.fa,AL)+wag;
+  if(f.st=='atk'&&Math.abs(v)>.12)for(const n of[2,1])put(a-v*n*.75,n==1?.34:.17);put(a,1)};
+poseOf=(old=>f=>{old(f);if(f.ch!='W')return;f.wo=f.wn;f.wn=f.wp;if(!fshOut(f)||f.pose=='W30')return;const p=f.pose.slice(1);f.pose=p[0]=='w'?'WA'+p.slice(1):f.st=='atk'?f.pose:'W'+(FCP[p]||p)})(poseOf);
 F.prototype.start=(old=>function(m,x){old.call(this,m,x);if(this.ch=='W'&&this.fish&&FSW[m]){this.m=MV.W[FSW[m]+this.fish.i];this.wt0=0;this.fsh_=0}})(F.prototype.start);
 F.prototype.reset=(old=>function(){old.call(this);Object.assign(this,{fish:null,fa:1.9,fb:1.9,fnx:null,hzx:null,cal:0,nt:0,ntT:0,tri:0,fsh_:0})})(F.prototype.reset);
-hStep=(old=>f=>{old(f);if(f.nt&&--f.ntT<=0)f.nt=0;const w=f.fish;if(!w||f.ch!='W')return;const g=fshHand(f)[2]*Math.PI/180;f.fb=f.fa;f.fa=mix(f.fa,g,f.st=='atk'?.42:.2);
+// knocked off his feet = the fish is gone too: it tumbles away, bounces once and lies there for a moment. he has to fish again
+const fshLose=f=>{const h=fshAt(f),q=FSH[f.fish.i],[W,H]=FXD[q[1]],F_=f.face,[x0,y0]=fshHand(f),a0=f.fa,L=q[2],rest=GY-L*H/W*.36,big=f.fish.i>3;f.fish=null;
+ let x=x0+Math.cos(a0)*L*.3*F_,y=Math.min(rest-1,y0-Math.sin(a0)*L*.3),vx=-F_*(big?13:15),vy=big?-11:-15,r=a0,vr=big?.10:.17,n=0,t0=-1;sfx('swH',.6,1.2,x);
+ fxl(96,(e,u)=>{const k=Math.floor(e.t)-Math.floor(t0);for(let i=0;i<k;i++){if(n<2){vy+=.85;x+=vx;y+=vy;r+=vr;if(y>=rest&&vy>0){y=rest;n++;vy*=-.34;vx*=.45;if(n==1){sfx('land',big?.9:.5,big?.8:1.5,x);dust(x,big?6:3)}}}else{r=mix(r,Math.PI*Math.round(r/Math.PI),.25);x+=vx;vx*=.8}}t0=e.t;
+  const c=Math.cos(r)*F_,s=-Math.sin(r);cellQ(GLOW,x,GY+4,L*.9,L*.13,0,0,0,0,.6*cl((1-u)*4),0);fxp(q[1],x,y,L*F_,L*H/W,Math.atan2(s*F_,Math.cos(r)),cl((1-u)*4))},{back:true})};
+hStep=(old=>f=>{old(f);if(f.nt&&--f.ntT<=0)f.nt=0;const w=f.fish;if(!w||f.ch!='W')return;if(f.st=='launch'||f.st=='thrown'||f.st=='down')return fshLose(f);const g=fshHand(f)[2]*Math.PI/180;f.fb=f.fa;f.fa=mix(f.fa,g,f.st=='atk'?.5:.24);
  if(f.st=='atk'&&f.m&&f.m.fw&&f.touch&&!f.fsh_){f.fsh_=1;w.n--;if(w.i==5&&f.touch){sfx('cut',1,.55);sfx('ko',.6,.8);shake(26)}else if(!w.i)sfx('guard',.5,.6)}
  if(w.n<=0&&!(f.st=='atk'&&f.m&&f.m.fw)){f.fish=null;const[x,y]=fshHand(f),q=FSH[w.i],[W,H]=FXD[q[1]],F_=f.face;sfx('poof',.6,1.3);fxl(28,(e,u)=>fxp(q[1],x-F_*e.t*9,y-e.t*15+e.t*e.t*.95,q[2]*F_,q[2]*H/W,-F_*e.t*.2,cl((1-u)*3)))}})(hStep);
 // ---- what each is good at: a blow worked out beforehand, and every fourth note a chord

@@ -600,7 +600,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=029b5736':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=8032fc68':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -690,9 +690,11 @@ let SX;function solid(im){const nx=META._.NX,ny=META._.NY,z=6,w=nx*z,h=ny*z;SX=S
  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let on=0;for(let y=Math.max(0,j*z-2);y<Math.min(h,j*z+z+2)&&!on;y++)for(let x=Math.max(0,i*z-2);x<Math.min(w,i*z+z+2);x++)if(D[(y*w+x)*4+3]){on=1;break}if(on){const a=j*(nx+1)+i,b=a+nx+1;I.push(a,a+1,b,b,a+1,b+1)}}
  const i=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return{i,c:I.length}}
 // one stiff piece: three corners are placed, everything between lies on straight lines, so no outline can ever warp
-function sprite(k,d){const m=META[k],s=SP[k];if(!s)return;flush();const nx=META._.NX,ny=META._.NY,sc=d.sc||1,H=m.h,cr=Math.cos(d.rot||0),sr=Math.sin(d.rot||0),la=(d.rot?.55:.32)*d.lean+(d.br||0)*Math.sin(d.t*1.65)*.007,lc=Math.cos(la),ls=Math.sin(la),yf=d.refl?-.5:d.shd?.20:1,sk=d.shd?-.62:0,oy=GY+(d.shd?6:0)-(d.refl?-d.y*.5-6:d.shd?0:d.y),fc=d.sx<0?-d.face:d.face,up=d.rot?0:Math.abs(ls)*Math.min(m.ax,m.w-m.ax)*.55;
- const at=(x,y)=>{let X=x*lc+y*ls,Y=y*lc-x*ls+up;X*=sc*fc;Y*=sc;if(d.rot){const cy=H*.45*sc,z=Y-cy,x2=X*cr+z*sr;Y=-X*sr+z*cr+cy;X=x2}return[d.x+X+(sk?Y*sk+d.y*sk:0),oy-Y*yf]};
- const O=at(-m.ax,H),A=at(m.w-m.ax,H),B=at(-m.ax,0),ax=(A[0]-O[0])/nx,ay=(A[1]-O[1])/nx,bx=(B[0]-O[0])/ny,by=(B[1]-O[1])/ny;let o=0;for(let j=0;j<=ny;j++)for(let q=0;q<=nx;q++){mV[o++]=O[0]+ax*q+bx*j;mV[o++]=O[1]+ay*q+by*j;mV[o++]=q/nx;mV[o++]=j/ny}
+// where a point of a picture (measured from between the feet, upwards) lands on the screen
+function spAt(m,d){const sc=d.sc||1,H=m.h,cr=Math.cos(d.rot||0),sr=Math.sin(d.rot||0),la=(d.rot?.55:.32)*d.lean+(d.br||0)*Math.sin(d.t*1.65)*.007,lc=Math.cos(la),ls=Math.sin(la),yf=d.refl?-.5:d.shd?.20:1,sk=d.shd?-.62:0,oy=GY+(d.shd?6:0)-(d.refl?-d.y*.5-6:d.shd?0:d.y),fc=d.sx<0?-d.face:d.face,up=d.rot?0:Math.abs(ls)*Math.min(m.ax,m.w-m.ax)*.55;
+ return(x,y)=>{x+=d.ox||0;y+=d.oy||0;let X=x*lc+y*ls,Y=y*lc-x*ls+up;X*=sc*fc;Y*=sc;if(d.rot){const cy=H*.45*sc,z=Y-cy,x2=X*cr+z*sr;Y=-X*sr+z*cr+cy;X=x2}return[d.x+X+(sk?Y*sk+d.y*sk:0),oy-Y*yf]};}
+function sprite(k,d){const m=META[k],s=SP[k];if(!s)return;flush();const nx=META._.NX,ny=META._.NY,at=spAt(m,d),y0=m.oy||0,H=y0+(m.ph||m.h);
+ const O=at(-m.ax,H),A=at(m.w-m.ax,H),B=at(-m.ax,y0),ax=(A[0]-O[0])/nx,ay=(A[1]-O[1])/nx,bx=(B[0]-O[0])/ny,by=(B[1]-O[1])/ny;let o=0;for(let j=0;j<=ny;j++)for(let q=0;q<=nx;q++){mV[o++]=O[0]+ax*q+bx*j;mV[o++]=O[1]+ay*q+by*j;mV[o++]=q/nx;mV[o++]=j/ny}
  if(d.gho){const U=pG.U;gl.useProgram(pG.p);gl.uniform4fv(U.cam,camU());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform1i(U.t,0);gl.uniform4fv(U.flash,d.flash);gl.uniform1f(U.alpha,d.alpha)}else if((d.shd||d.refl)&&!d.alt&&!(s.n&&d.gp)){const U=pK.U,q=d.tint||[1,1,1,1],z=d.shd?0:.86;gl.useProgram(pK.p);gl.uniform4fv(U.cam,camU());gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform1i(U.t,0);gl.uniform4f(U.tint,q[0]*z,q[1]*z,q[2]*z,1);gl.uniform1f(U.alpha,(d.alpha??1)*(d.refl?.17*ART.at.rf:.58))}else{const gd=s.n&&d.gp>0,pX=gd?pF:Q.parts>.45&&!LOW?pQ:pN,U=pX.U;gl.useProgram(pX.p);if(U.px)gl.uniform2f(U.px,.8/s.w,.8/s.h);if(gd){gl.uniform1i(U.nm,1);gl.uniform1f(U.sw,-1.6+((d.t*1.1)%3.4))}gl.uniform4fv(U.cam,camU());if(gd){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,s.n)}gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform1i(U.t,0);gl.uniform4fv(U.tint,d.tint||[1,1,1,1]);gl.uniform4fv(U.flash,d.flash||[0,0,0,0]);gl.uniform4fv(U.lit,d.lit||[0,0,0,0]);gl.uniform1f(U.alt,d.alt?1:0);gl.uniform3fv(U.ac,ALTC[+d.alt||0]);gl.uniform1f(U.gp,gd?d.gp:0);gl.uniform1f(U.face,d.face);gl.uniform1f(U.wth,d.wth||0);gl.uniform1f(U.alpha,(d.alpha??1)*(d.refl?.17*ART.at.rf:d.shd?.42:1));gl.uniform1f(U.dim,d.dim??1)}
  gl.bindBuffer(gl.ARRAY_BUFFER,mb);gl.bufferData(gl.ARRAY_BUFFER,mV,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.disableVertexAttribArray(2);gl.vertexAttribPointer(0,2,gl.FLOAT,false,16,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,16,8);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,s.i||mi);gl.drawElements(gl.TRIANGLES,s.i?s.c:mN,gl.UNSIGNED_SHORT,0);curT=null}
 // ---------- particles
@@ -2152,7 +2154,7 @@ L:{name:'りょうすけ',hero:1,hp:1050,walk:14.6,back:11,jump:27,dash:40,w:62,
 V:{name:'たなしゅん',hero:1,hp:980,walk:15.4,back:11.6,jump:28,dash:41,w:60,h:575,pal:'note',line:'そういうことですねー',sup:'超絶技巧',sup2:'ジャジャジャジャーン'},
 X:{name:'あきまさ',hero:1,hp:1040,walk:14.4,back:10.8,jump:27,dash:40,w:62,h:562,pal:'calc',line:'机の隙間は心の隙間',sup:'大円陣',sup2:'証明終了'},
 W:{name:'たかし',hero:1,hp:1090,walk:14,back:10.4,jump:26,dash:39,w:66,h:562,pal:'sea',line:'Would you go up?',sup:'一本釣り',sup2:'大漁祭り'}});
-Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1.1,V:1.2,X:1.28,W:1.15});
+Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1.18,V:1.49,X:1.34,W:1.31});
 // what たかし may pull out: picture, length in the game, weight of the blow, out of a hundred
 const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wta',285,1.5,27],['カツオ','wka',340,2,17],['マグロ','wmg',420,3,8],['サメ','wsh',520,5,5]],
  fshPick=()=>{let r=grnd(0,100);for(let i=0;i<6;i++)if((r-=FSH[i][4])<0)return i;return 1},
@@ -2317,14 +2319,30 @@ hDraw=(old=>p=>{const y=GY-p.y,s=sgn(p.vx)||1,u=p.t+AL,g=cl(u/5),sh=(w,a=.45)=>c
  case'rul':sh(170);return fxp('xtr',p.x,y,150*g,141*g,s*u*.36,1);
  case'fsr':{const q=FSH[p.n],[W,H]=FXD[q[1]],w=q[2]*(p.big?1.7:1);cellQ(GLOW,p.x,GY+4,w*.9,w*.15,0,0,0,0,.6*cl(1-p.y/1700,.15,1),0);return fxp(q[1],p.x,y,w,w*H/W,1.45+.12*Math.sin(u*.6),1)}}
  old(p)})(hDraw);
-// ---- the fish in his hands. how it is held in each picture: how far up it points (deg), and between which hands
-const FHD={71:[112,0],72:[138,0],56:[-34,0],73:[4,0],22:[52,0],64:[104,0],'00':[143,7],'03':[140,7],65:[146,7],44:[150,7],32:[143,7],10:[150,7],12:[20,7],20:[146,7],21:[118,7],24:[140,7],61:[158,7],62:[60,7],31:[62,4],23:[150,7],13:[130,7],25:[140,7]},FSW={a1:'w1',a2:'w2',a3:'w3',fk:'w3',up:'wu',aj:'wj',aj2:'wj',hv:'w3'},
- fshHand=f=>{const J=RIG.j[picK(f)||f.pose];if(!J)return[...palm(f),110];const w=/^Ww/.test(f.pose),h=w?[142,7]:FHD[f.pose.slice(1)]||[112,7],s=f.sc||1,x=h[1]?J[h[1]*2]:(J[8]+J[14])/2,y=h[1]?J[h[1]*2+1]:(J[9]+J[15])/2;return[f.x+f.face*x*s,GY-f.y-y*s,h[0]]},
- fshDraw=f=>{const w=f.fish;if(!w||f.gone||['down','fin'].includes(f.st)||/^su/.test(f.mv||'')||f.mv=='s1'&&f.t<57||f.mv=='s2'||f.mv=='s3'||f.mv=='jg')return;const[x,y]=fshHand(f),q=FSH[w.i],[W,H]=FXD[q[1]],L=q[2]*(f.sc||1),put=(a,al)=>{const c=Math.cos(a)*f.face,s=-Math.sin(a);fxp(q[1],x+c*L*.40,y+s*L*.40,L*f.face,L*H/W,s==0?0:Math.atan2(s*f.face,Math.cos(a)),al)},a=f.fa??1.9,v=a-(f.fb??a);
-  if(f.st=='atk'&&Math.abs(v)>.12)for(const k of[2,1])put(a-v*k*.75,k==1?.38:.2);put(a,f.alpha??1)};
+// ---- the fish in his hands. with a fish he stands, walks, guards and jumps in pictures of their own: both fists around the tail.
+// for each picture: how far up the fish points (deg), where the fists are, 1 = the fish lies in front of the body and the fingers go over it
+const FHD={71:[128,-46,477,1],72:[122,-103,507,1],73:[5,141,384,1],22:[64,111,462,1],56:[-28,140,249,1],64:[118,17,495,1],20:[152,65,122,1],44:[140,58,291,1],32:[204,-3,214,1],65:[150,-79,327,1],63:[172,56,57,1],10:[142,-20,345,1],13:[142,-68,408,1],11:[142,34,420],12:[20,246,405],21:[150,-146,298],23:[152,-198,254],24:[140,-185,475],25:[160,-140,216],31:[62,187,495],61:[166,-112,335],62:[118,-77,430],45:[172,-72,294],'00':[142,34,420],'03':[140,67,451]},
+ FSW={a1:'w1',a2:'w2',a3:'w3',fk:'w3',up:'wu',aj:'wj',aj2:'wj',hv:'w3'},FCP={'00':'71','03':'22',11:'61',21:'64',31:'71'},
+ // how far from the middle each one is held (part of its length), and how far off its middle line the tail sits
+ FGR=[[.40,-.03],[.285,.013],[.25,.005],[.312,.013],[.316,.01],[.33,.065]],
+ fshOut=f=>f.fish&&!f.gone&&!['down','fin'].includes(f.st)&&!/^su/.test(f.mv||'')&&!(f.mv=='s1'&&f.t<57)&&f.mv!='s2'&&f.mv!='s3'&&f.mv!='jg',
+ // the upper half rides on the legs, between two ticks as well
+ ride=f=>{const a=f.wo??f.wp,v=f.wp-a,p=((a+(v-Math.round(v))*AL)%1+1)%1*40,i=Math.floor(p),g=n=>META['WA'+String(n%40).padStart(2,'0')],A=g(i),B=g(i+1);return[mix(A.ox,B.ox,p-i),mix(A.up,B.up,p-i)]},
+ fshAt=f=>{const w=/^WA/.test(f.pose),h=FHD[w?71:f.pose.slice(1)]||FHD['00'],m=w?ride(f):[0,0];return[h[0],h[1]+m[0],h[2]+m[1],h[3]]},
+ fshHand=f=>{const h=fshAt(f),s=f.sc||1;return[f.x+f.face*h[1]*s,GY-f.y-h[2]*s,h[0]]},
+ // laid on with the very numbers the body was laid on with, so the two can never drift apart
+ fshOn=(f,k,d)=>{const h=fshAt(f),q=FSH[f.fish.i],[W,H]=FXD[q[1]],L=q[2],g=FGR[f.fish.i],A=spAt(META[k],{...d,ox:0,oy:0}),wag=0,
+   put=(a,al)=>{const c=Math.cos(a),s=Math.sin(a),B=(u,v)=>A(h[1]+(c*u-s*v)*L,h[2]+(s*u+c*v)*L),p=B(g[0],g[1]),t=B(g[0]+.1,g[1]),dx=(t[0]-p[0])*10,dy=(t[1]-p[1])*10,l=Math.hypot(dx,dy);fxp(q[1],p[0],p[1],l*d.face,l*H/W,d.face>0?Math.atan2(dy,dx):Math.atan2(-dy,-dx),al*(d.alpha??1))},v=(f.fa-f.fb),a=mix(f.fb,f.fa,AL)+wag;
+  if(f.st=='atk'&&Math.abs(v)>.12)for(const n of[2,1])put(a-v*n*.75,n==1?.34:.17);put(a,1)};
+poseOf=(old=>f=>{old(f);if(f.ch!='W')return;f.wo=f.wn;f.wn=f.wp;if(!fshOut(f)||f.pose=='W30')return;const p=f.pose.slice(1);f.pose=p[0]=='w'?'WA'+p.slice(1):f.st=='atk'?f.pose:'W'+(FCP[p]||p)})(poseOf);
 F.prototype.start=(old=>function(m,x){old.call(this,m,x);if(this.ch=='W'&&this.fish&&FSW[m]){this.m=MV.W[FSW[m]+this.fish.i];this.wt0=0;this.fsh_=0}})(F.prototype.start);
 F.prototype.reset=(old=>function(){old.call(this);Object.assign(this,{fish:null,fa:1.9,fb:1.9,fnx:null,hzx:null,cal:0,nt:0,ntT:0,tri:0,fsh_:0})})(F.prototype.reset);
-hStep=(old=>f=>{old(f);if(f.nt&&--f.ntT<=0)f.nt=0;const w=f.fish;if(!w||f.ch!='W')return;const g=fshHand(f)[2]*Math.PI/180;f.fb=f.fa;f.fa=mix(f.fa,g,f.st=='atk'?.42:.2);
+// knocked off his feet = the fish is gone too: it tumbles away, bounces once and lies there for a moment. he has to fish again
+const fshLose=f=>{const h=fshAt(f),q=FSH[f.fish.i],[W,H]=FXD[q[1]],F_=f.face,[x0,y0]=fshHand(f),a0=f.fa,L=q[2],rest=GY-L*H/W*.36,big=f.fish.i>3;f.fish=null;
+ let x=x0+Math.cos(a0)*L*.3*F_,y=Math.min(rest-1,y0-Math.sin(a0)*L*.3),vx=-F_*(big?13:15),vy=big?-11:-15,r=a0,vr=big?.10:.17,n=0,t0=-1;sfx('swH',.6,1.2,x);
+ fxl(96,(e,u)=>{const k=Math.floor(e.t)-Math.floor(t0);for(let i=0;i<k;i++){if(n<2){vy+=.85;x+=vx;y+=vy;r+=vr;if(y>=rest&&vy>0){y=rest;n++;vy*=-.34;vx*=.45;if(n==1){sfx('land',big?.9:.5,big?.8:1.5,x);dust(x,big?6:3)}}}else{r=mix(r,Math.PI*Math.round(r/Math.PI),.25);x+=vx;vx*=.8}}t0=e.t;
+  const c=Math.cos(r)*F_,s=-Math.sin(r);cellQ(GLOW,x,GY+4,L*.9,L*.13,0,0,0,0,.6*cl((1-u)*4),0);fxp(q[1],x,y,L*F_,L*H/W,Math.atan2(s*F_,Math.cos(r)),cl((1-u)*4))},{back:true})};
+hStep=(old=>f=>{old(f);if(f.nt&&--f.ntT<=0)f.nt=0;const w=f.fish;if(!w||f.ch!='W')return;if(f.st=='launch'||f.st=='thrown'||f.st=='down')return fshLose(f);const g=fshHand(f)[2]*Math.PI/180;f.fb=f.fa;f.fa=mix(f.fa,g,f.st=='atk'?.5:.24);
  if(f.st=='atk'&&f.m&&f.m.fw&&f.touch&&!f.fsh_){f.fsh_=1;w.n--;if(w.i==5&&f.touch){sfx('cut',1,.55);sfx('ko',.6,.8);shake(26)}else if(!w.i)sfx('guard',.5,.6)}
  if(w.n<=0&&!(f.st=='atk'&&f.m&&f.m.fw)){f.fish=null;const[x,y]=fshHand(f),q=FSH[w.i],[W,H]=FXD[q[1]],F_=f.face;sfx('poof',.6,1.3);fxl(28,(e,u)=>fxp(q[1],x-F_*e.t*9,y-e.t*15+e.t*e.t*.95,q[2]*F_,q[2]*H/W,-F_*e.t*.2,cl((1-u)*3)))}})(hStep);
 // ---- what each is good at: a blow worked out beforehand, and every fourth note a chord
@@ -3250,7 +3268,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=18;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=19;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='';
@@ -3589,7 +3607,7 @@ moStep=(old=>f=>{old(f);const k=picK(f),A=f.af||(f.af=[]);for(const q of A)q.a-=
  const st=f.st=='throw'||f.st=='rush'?'atk':f.st,w=AFT[st],v=Math.hypot(f.x-f.ox,f.y-f.oy),L=f.lk_;
  if(k&&w&&L&&!G.stop&&!G.fin&&!f.gone&&(L.k!=k&&st=='atk'||v>(st=='launch'?22:13)&&G.tick%3==0)){f.af.push({k:L.k,x:L.x,y:L.y,f:L.f,r:L.r,s:L.s,a:w[1]});if(f.af.length>w[0])f.af.shift()}
  f.lk_=k?{k,x:f.x+(f.lx||0)*f.face*(f.sc||1),y:f.y,f:f.face,r:f.st=='launch'||f.held==2?(f.q_?f.q_.r:f.rot)||0:0,s:f.sc||1}:null})(moStep);
-ghosts=(old=>(f,D,al)=>{if(f.ch=='W')fshDraw(f);if(ivOn(f)||!picK(f))return old(f,D,al);if(f.gone||!f.af||!f.af.length||G.fin)return;const c=pal0(f)[1],d0=D(f,0);for(const q of f.af)sprite(q.k,{...d0,f:null,x:q.x,y:q.y,face:q.f,rot:q.r,lean:0,sc:q.s,gho:1,alpha:q.a*(f.alpha??1),flash:[...c,.3]})})(ghosts);
+ghosts=(old=>(f,D,al)=>{if(ivOn(f)||!picK(f))return old(f,D,al);if(f.gone||!f.af||!f.af.length||G.fin)return;const c=pal0(f)[1],d0=D(f,0);for(const q of f.af)sprite(q.k,{...d0,f:null,x:q.x,y:q.y,face:q.f,rot:q.r,lean:0,sc:q.s,gho:1,alpha:q.a*(f.alpha??1),flash:[...c,.3]})})(ghosts);
 // ---------- weight in the sound. every blow = the recorded one, a little higher or lower each time, + a low push + a hard knock, made on the spot
 const HEFT=(()=>{let nz;const last={};
  const out=(c,v,pan,t,d)=>{const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);if(c.createStereoPanner&&pan){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(SND.gs)}else g.connect(SND.gs);return g};
@@ -3606,10 +3624,13 @@ const HEFT=(()=>{let nz;const last={};
   ko:(c,t,v,p,r)=>{low(c,t,130*r,34,.55,.9*v,p);crack(c,t,700,.6,.16,.6*v,p)}};
  return(n,v,p,pan)=>{const c=SND.ctx,f=K[n];if(!f||!c||c.state!='running'||!SND.gs)return;const t=c.currentTime;if(t-(last[n]||-1)<.045)return;last[n]=t;f(c,t,Math.min(1,v),pan,cl(p,.6,1.6)*rnd(.95,1.05))}})();
 const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);return old.call(this,n,v,/^(hit|sw|land|guard|ko|cut|throw|dash|quake|explode)/.test(n)?p*rnd(.95,1.05):p,pan)})(SND.play);};
+// ---------- the fisher with a fish: legs, then the upper half riding on them, then the fish, then the fingers around it
+sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shPose(f,d);const F=f&&!d.shd&&!d.refl&&!d.gho&&k==f.pose&&fshOut(f),R=m&&m.ph?f&&k==f.pose?ride(f):[m.ox,m.up]:0,up=()=>{old(k,d);if(m&&m.ph)old('WU',{...d,ox:R[0],oy:R[1]})};
+ if(!F)return up();const h=fshAt(f);if(!h[3]){fshOn(f,k,d);return up()}up();fshOn(f,k,d);old('Wh'+(m.ph?71:k.slice(1)),R?{...d,ox:R[0],oy:R[1]}:d)})(sprite);
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='029b5736',BD='12/24 23:10';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='8032fc68',BD='12/24 23:32';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -3679,7 +3700,7 @@ function title(){ONI=0;DAY.fn=()=>{const e=scr=='ttl'&&$('#ttl .dyt small');if(e
  menu('#ttl',[{cls:'tl',t:T('影ノ十番勝負','SHADOW GAUNTLET',d.hs?'倒れるまで、影をたおし続けろ':'まずはここから。操作も教える',`<i><img src="${DATA.im.u_l3}" alt=""></i>${d.hs?`<u><s>ハイスコア</s>${d.hs.toLocaleString()}</u>`:''}`),f:()=>RUN.menu()},{cls:'tl dyt',t:T('今日の影','DAILY SHADOW',DAY.lb(),ob(0)),f:()=>DAY.menu()},{cls:'tl k1',t:T('1戦だけ','VERSUS CPU','サクッと1本',ob(1)),f:levels},...(MB?[]:[{cls:'tl',t:T('ふたりで','2 PLAYERS','1台で対戦',ic(PIC.twin)),f:()=>{twoP=true;select()}}]),{cls:'tl k2',t:T('友達と対戦','ONLINE','ふたりで押すだけ',ob(2)),f:()=>NET.menu()},{cls:'tl k3',t:T('練習','TRAINING','全部の技をためす',ob(3)),f:()=>{twoP=false;select('free')}},...(MB?[{cls:'tl k4',t:T('秘密のコード','SECRET CODE','？？？',ob(4)),f:secret}]:[]),{cls:'tl k5',t:T('操作・設定','SETTINGS','ボタン・音・画質',ob(5)),f:settings}],{cols:2});M.wide=1}
 // the fourth one is a secret: hold a finger down and sweep it from one side of the screen to the other a few times, and one more card slams in on the right. from then on a drag scrolls. no hint anywhere on the screen
 // how much the oni has to lose against each hero, measured so that a good player wins about one match in ten
-let ONI=0;const ONIH={p:2.2,o:1.92,B:1.9,y:1.62,k:1.2,a:1.32,e:1.4,r:1.05,D:1.25,U:2.2,H:1.5,i:1.25,m:1.4,J:1.6,Q:1.47,L:1.5,V:1.55,X:1.52,W:1,n:5.4},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
+let ONI=0;const ONIH={p:2.2,o:1.92,B:1.9,y:1.62,k:1.2,a:1.32,e:1.4,r:1.05,D:1.25,U:2.2,H:1.5,i:1.25,m:1.4,J:1.6,Q:1.47,L:1.5,V:1.8,X:1.52,W:1.15,n:5.4},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
 const lvCard=(i,go)=>({cls:'lvp'+(i>2?' oni':''),t:`<i>${DIF[i][0]}</i><s class="bg"><img data-u="u_b${i}" alt=""></s><s class="wh w${i}"><img data-u="u_l${i>2?'3o':i}" alt=""><u></u></s><b>${i>2?'鬼':AI[i].n}</b><em>${DIF[i][1]}</em>`,f:()=>go(i)}),
 lvArt=()=>document.querySelectorAll('#mnu [data-u]').forEach(e=>late(e,e.dataset.u));
 function levels(){let gone=0;twoP=false;ONI=0;show('mnu');document.body.classList.add('lvs');SKIN.el('k');HD('#mnu','つよさをえらぶ','DIFFICULTY');
@@ -3727,11 +3748,11 @@ Q:{d:'小さくて速い。高い攻撃は頭の上を通りすぎる。うし�
 L:{d:'左手で当てるほど計算がたまる。たまったら、右の機械の拳で重い一発。',m:[['空気砲','技','s1'],['ロケットナックル','前＋技','s2'],['ジェットアッパー','下＋技','s3'],['計算中','後ろ＋技','s5'],['メテオナックル','空中で技','s4'],['最大出力','超必殺','su'],['すべて計算ずみ','前＋超必殺','su2']]},
 V:{d:'続けて当てると音が重なる。4発目は和音になって、大きくひびく。',m:[['音符','技','s1'],['音の波','前＋技','s2'],['フォルテ','下＋技','s3'],['スピンターン','後ろ＋技','s5'],['急降下トリル','空中で技','s4'],['超絶技巧','超必殺','su'],['ジャジャジャジャーン','前＋超必殺','su2']]},
 X:{d:'コンパスと三角定規の使い手。手も長いし、曲がる弾と円のしかけで近づかせない。',m:[['サインカーブ','技','s1'],['コンパス突き','前＋技','s2'],['かち上げ三角','下＋技','s3'],['円の内がわ','後ろ＋技','s5'],['急所刺し','空中で技','s4'],['大円陣','超必殺','su'],['証明終了','前＋超必殺','su2']]},
-W:{d:'釣れた魚で3回なぐれる。大物ほど威力が高くて、サメが最強。釣ってる間はスキだらけ。',m:[['釣り','技','s1'],['竿しばき','前＋技','s2'],['大あたり竿あげ','下＋技','s3'],['前まわり','後ろ＋技','s5'],['飛びこみキック','空中で技','s4'],['一本釣り','超必殺','su'],['大漁祭り','前＋超必殺','su2']]}});
+W:{d:'釣れた魚で3回なぐれる。大物ほど強くて、サメが最強。ふっとばされると魚も飛んでいく。',m:[['釣り','技','s1'],['竿しばき','前＋技','s2'],['大あたり竿あげ','下＋技','s3'],['前まわり','後ろ＋技','s5'],['飛びこみキック','空中で技','s4'],['一本釣り','超必殺','su'],['大漁祭り','前＋超必殺','su2']]}});
 // pictures go to the graphics card only for the fighters in use
-const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.[wABC]?\d\d$/.test(k);
+const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^(.[wABC]?\d\d|WU|Wh\d\d)$/.test(k);
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
-let SHC=null;const RICH=(navigator.deviceMemory||4)>=6;const small=(a,k)=>{const s=LITE?.45:!MB?1:k[1]=='w'?RICH?.72:.55:RICH?.88:.7;if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
+let SHC=null;const RICH=(navigator.deviceMemory||4)>=6;const small=(a,k)=>{const s=LITE?.45:!MB?1:k[1]=='w'||/^WA/.test(k)?RICH?.72:.55:RICH?.88:.7;if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
 // a phone keeps a picture once: what it was made from goes as soon as it is on the graphics card, and is fetched from the browser's own store when it is needed again
 const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},pkN=c=>FPI.has(c)?'f_'+c+(c<'a'?'_':''):'c_'+c,tossCh=c=>toss(pkN(c),k=>isPose(k.replace('_n',''),c)||fxOf(c).includes(k.slice(2)));
 // the big pictures of the menus come after the title. e shows picture k as soon as it is here, unless something else was asked for in the meantime
