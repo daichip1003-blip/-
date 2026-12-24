@@ -498,7 +498,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=1fd48957':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=6553f447':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -678,7 +678,7 @@ const shr=i=>{if(!LITE)return i;const c=document.createElement('canvas');c.width
 function buildFilm(IM){for(const n in FILM){const[c,r,loop]=FILM[n];SHT[n]={t:tex(shr(IM['v_'+n]),{raw:1}),c,r,n:c*r,loop,src:'v_'+n}}for(const n of['ice1','ice2','rock1','rock2','iceF','rockF','hole','slash','slam','wave','iceB','volt','hana','rockB','kf','kt1','kt2','kt3',...FXS])SHT[n]={t:tex(shr(IM['v_'+n]))};for(const n of['iceP','rockP'])SHT[n]={src:'v_'+n}}
 // touch every picture and program once while loading, so the first hit of the first fight never waits
 // the pictures of one fighter's own effects, once through the card before they are needed
-function warmFx(l){for(const c of l)for(const n of FXC[c]||[])if(SHT[n]&&SHT[n].t&&!SHT[n].w){SHT[n].w=1;quad(SHT[n].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0)}for(const m of[3,4])sculpt('or',CAM.x,CAM.y,40,40,0,m,.02,{fa:RG.or,t:0})}
+function warmFx(l){for(const c of l)for(const n of fxOf(c))if(SHT[n]&&SHT[n].t&&!SHT[n].w){SHT[n].w=1;quad(SHT[n].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0)}for(const m of[3,4])sculpt('or',CAM.x,CAM.y,40,40,0,m,.02,{fa:RG.or,t:0})}
 function warm(){try{begin();for(const n in FILM)sheet(n,0,0,4,4,0,0,PAL.fire,1);for(const n in SHT)if(SHT[n].t&&!SHT[n].n)quad(SHT[n].t,0,0,4,4,0,0,0,1,1,1,1,1,1,0);for(let m=0;m<3;m++)flame('kt2',0,0,4,4,0,m,PAL.fire,1,0);for(let m=0;m<3;m++)sculpt('or',0,0,4,4,0,m,.02,{fa:RG.or,t:0});cellQ(GLOW,0,0,4,4,0,1,1,1,1,1);for(const k in SP)if(SP[k].t)quad(SP[k].t,0,0,4,4,0,0,0,1,1,1,1,1,1,0);end();gl.finish()}catch(e){console.warn(e)}}
 
 // ---------- the sculpted flames made for こうせい: one still picture each, and this program keeps it moving for real.
@@ -913,7 +913,7 @@ function multi(f,k){for(let i=1;i<=AB.has(f,'multi');i++)G.later.push({t:i*6,f:(
 const refund=f=>{const n=AB.has(f,'refu');if(n)f.gauge=35*n};
 function trySuper(f){if(f.gauge<100||G.phase!='fight'||!f.gr)return false;if(f.ch=='n'&&f.inp.g&&!f.goldUsed&&!f.gold){f.gauge=0;f.goldUsed=true;f.mv=f.m=null;f.set('goldc');G.cine={type:'gold',own:f.side,t:0,d:150};f.inv=200;sfx('gold',1);SND.music('gold',1.9);UI.golden();return true}
  f.gauge=0;const s2=f.face>0?f.inp.r:f.inp.l;f.sn=s2?1:0;f.start(s2?'su2':'su');refund(f);f.inv=30;f.sup=1;G.cine={type:'cut',own:f.side,t:0,d:56};sfx('cut',1);UI.cut(f);return true}
-const PALT=['fire','blue','dark','green','white'],pal0=f=>PAL[f.gold>0?'gold':f.c.sh?'shad':f.c.hero?f.c.pal:f.ch=='n'?'purp':PALT[+f.alt||0]];
+const PALT=['fire','blue','dark','green','white'],pal0=f=>PAL[f.ln?(CH[f.ln].hero?CH[f.ln].pal:'fire'):f.gold>0?'gold':f.c.sh?'shad':f.c.hero?f.c.pal:f.ch=='n'?'purp':PALT[+f.alt||0]];
 function special(f,I){AB.skill(f);const d=I.d,fw=f.face>0?I.r:I.l,bw=f.face>0?I.l:I.r;if(!f.gr){if(f.ads>1)return false;f.ads=2;f.start('s4');return true}f.start(d?'s3':fw?'s2':bw?'s5':'s1');return true}
 function atkFn(f,o){const t=f.t,m=f.mv,pl=pal0(f);if(f.m.nu)return mvStep(f,o,t,pl);
  if(m=='ch'){f.vx*=.8;if(t%3==0)P({x:f.x+rnd(-240,240),y:GY-rnd(60,640),l:14,s0:rnd(20,50),s1:8,k:STAR,pal:pl});const hx=f.x-f.face*120,hy=GY-380;if(t%2)flames(hx,hy,2,40+t*1.2,pl,3,2,16);if(t%8==0)ring(hx,hy,240-t*2,pl,12,0);if(t==30){sfx('just',.6,1.5);flashAt(hx,hy,90,pl)}if(!f.inp.a||t>=44||t>=(AB.has(f,'chg')?16:99)){f.start('hv');f.chg=Math.min(1,t/30);sfx('fire',.8,.8);return}}
@@ -1008,7 +1008,7 @@ function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;if(f.wt0>0&&f.st=='atk'){f.wt0
  f.trail.forEach(q=>q.a-=.035);f.trail=f.trail.filter(q=>q.a>0)}
 // one look for one meaning, for friends and shadows alike: white = does not flinch, pale blue = cannot be hit, red = no guard helps
 const NOG=[1,1,1,0];const ivOn=f=>f.inv>0&&!G.fin&&!G.cine&&G.phase=='fight'&&!!(f.st=='atk'&&f.m||f.st=='dash'||f.st=='idle'),gbOn=f=>f.st=='atk'&&f.m&&f.m.h&&f.t>1&&f.m.h.some(h=>h.gb&&f.t<=h.b)&&!G.fin&&!G.cine&&G.phase=='fight';function stGlow(f){if(G.fin||G.cine||G.phase!='fight')return NOG;const m=f.st=='atk'&&f.m,w=.5+.5*Math.sin(G.tick*.45);if(m&&m.h&&m.h.some(h=>h.gb&&f.t<=h.b&&f.t>1))return[1,.10,.06,.13+.11*w];if(ivOn(f))return[.55,.85,1,.16+.08*w];if(m&&m.arm&&(!m.h||f.t<=m.h[m.h.length-1].b))return[1,1,1,.12+.09*w];return NOG}
-function poseOf(f){const c=f.ch,op=f.pose;let p='00';if(f.st=='walk')f.wt=0;else f.wt++;f.br=1;switch(f.st){case'walk':p=wk(f);f.br=0;break;case'crouch':case'js':case'land':p='20';break;case'getup':p='20';break;case'air':p='21';break;case'dash':p=f.dd>0?'11':'21';break;case'guard':case'gstun':p='03';break;case'atk':{for(const[t,q]of f.m.p)if(f.t>=t)p=q;f.br=.3;break}case'throw':p=f.t<16?'30':'12';break;case'rush':p=f.t>=80?'22':['10','12','10','13'][(f.t>>2)%4];break;case'hurt':case'thrown':case'launch':p='32';break;case'down':p='33';break;case'win':p=c=='n'?'00':'31';break;case'intro':p=f.ip||'00';break;case'fin':p=f.fp||'00'}
+function poseOf(f){const c=f.ch,op=f.pose;let p='00';if(f.st=='walk')f.wt=0;else f.wt++;f.br=1;switch(f.st){case'walk':p=wk(f);f.br=0;break;case'crouch':case'js':case'land':p='20';break;case'getup':p='20';break;case'air':p='21';break;case'dash':p=f.dd>0?'11':'21';break;case'guard':case'gstun':p='03';break;case'atk':{for(const[t,q]of f.m.p)if(f.t>=t)p=q;if(f.ln&&f.mv=='su2')p=lnPose(f,p);f.br=.3;break}case'throw':p=f.t<16?'30':'12';break;case'rush':p=f.t>=80?'22':['10','12','10','13'][(f.t>>2)%4];break;case'hurt':case'thrown':case'launch':p='32';break;case'down':p='33';break;case'win':p=c=='n'?'00':'31';break;case'intro':p=f.ip||'00';break;case'fin':p=f.fp||'00'}
  p=stPose(f,p);
  if(f.st=='idle'&&f.wt<5&&!f.c.sh)p=wk(f);
  // golden: the big gestures have pictures cast in gold
@@ -1709,15 +1709,19 @@ S2T('o',{T:96,p:[[0,'20'],[10,'11'],[38,'13'],[39,'12'],[70,'31']],fx(f,o,t,X,Y,
  dr(f,o,t,X,Y,F){if(t<8||t>58)return;const q=pal0(f),g=ss(8,30,t)*cl((58-t)/10),a=t<40?-1.95+.1*Math.sin(t*.9)*.2:mix(-1.95,.02,ss(40,45,t)),x=X+F*40,y=GY-430*(1-ss(40,45,t)*.82),L=(t<40?1150:2300)*g,c=Math.cos(a)*F,s=Math.sin(a),r=Math.atan2(s,c),cx=x+c*L/2,cy=y+s*L/2;cellQ(GLOW,cx,cy,L*1.15,340,r,...q[1],.7*g,1);cellQ(WHITE,cx,cy,L,46*g,r,...q[1],.9,0);cellQ(WHITE,cx,cy,L,20*g,r,1,1,1,1,0);cellQ(STAR,x+c*L,y+s*L,260*g,260*g,t*.1,...q[0],.9,1)}});
 // ---- みらい: a clock is hung on them. five seconds later it pays back what they took in the meantime
 S2T('r',{T:46,p:[[0,'31'],[13,'30'],[34,'00']],fx(f,o,t,X,Y,F,q){if(t==3)sfx('just',.8,.6);if(t==15){sfx('don',.9,.9);f.clk=50;if(o.hp>0&&o.st!='down'){o.tb=300;o.tbh=o.hp;o.tbr=G.round;UI.say('5秒後に爆発','just',80,f.side);ring(o.x,GY-o.y-300,460,q,22,1);if(s2ok(o)&&hurt(f,o,{d:46,k:'m',hs:34,bs:18,kb:6},o.x,GY-o.y-300,{sp:1,px:X}))f.touch=2}else UI.say('届かない','ctr',40,f.side)}}});
-hStep=(old=>f=>{if(f.tb>0&&G.phase=='fight'){const a=f.op,q=pal0(a);if(f.tbr!=G.round||f.hp<=0)f.tb=0;else{if(f.tb>1){f.tb--;if(f.tb%60==0)sfx('move',1,f.tb<100?1.5:1.1,f.x);if(f.tb<60&&f.tb%12==0)sfx('move',.8,1.9,f.x)}if(f.tb==1&&hurtable(f)&&!(a.tst>0)){f.tb=0;const back=Math.min(f.max*.22,Math.max(0,f.tbh-f.hp)*.5);if(f.hp-back>1)AB.raw(a,f,back);const y=GY-f.y-290;sfx('explode',1,.9);sfx('just',1,.6);rgbF([.8,.7,1],.5);boom(f.x,y,520,q,40);{const x=f.x;fxl(30,(e,u)=>{const z=.75+.75*(1-(1-u)**3);fxp(e.t<4?'rc2':'rc3',x,y,(e.t<4?753:934)*z,(e.t<4?692:730)*z,0,cl((1-u)*2))})}vfx('shock',f.x,y,1300,1100,32,q);hurt(a,f,{d:165+Math.round(back*.15),gb:1,k:'h',hs:30,bs:20,kb:14,up:22},f.x,y,{sp:1,px:a.x,stop:20});impact(f.x,y,6,q[0],.16);shake(38);UI.say(back>20?`時間切れ! +${Math.round(back)}`:'時間切れ!','ctr',70,a.side)}}}old(f)})(hStep);
+hStep=(old=>f=>{if(f.ln){if(f.st=='rush'||f.st=='atk'&&f.mv=='su2'||G.pj.some(p=>p.own==f.side&&LNK.has(p.kind)))f.lnt=20;else if(--f.lnt<=0)f.ln=null}
+ if(f.tb>0&&G.phase=='fight'){const a=f.op,q=a.c.sh?pal0(a):PAL.time;if(f.tbr!=G.round||f.hp<=0)f.tb=0;else{if(f.tb>1){f.tb--;if(f.tb%60==0)sfx('move',1,f.tb<100?1.5:1.1,f.x);if(f.tb<60&&f.tb%12==0)sfx('move',.8,1.9,f.x)}if(f.tb==1&&hurtable(f)&&!(a.tst>0)){f.tb=0;const back=Math.min(f.max*.22,Math.max(0,f.tbh-f.hp)*.5);if(f.hp-back>1)AB.raw(a,f,back);const y=GY-f.y-290;sfx('explode',1,.9);sfx('just',1,.6);rgbF([.8,.7,1],.5);boom(f.x,y,520,q,40);{const x=f.x;fxl(30,(e,u)=>{const z=.75+.75*(1-(1-u)**3);fxp(e.t<4?'rc2':'rc3',x,y,(e.t<4?753:934)*z,(e.t<4?692:730)*z,0,cl((1-u)*2))})}vfx('shock',f.x,y,1300,1100,32,q);hurt(a,f,{d:165+Math.round(back*.15),gb:1,k:'h',hs:30,bs:20,kb:14,up:22},f.x,y,{sp:1,px:a.x,stop:20});impact(f.x,y,6,q[0],.16);shake(38);UI.say(back>20?`時間切れ! +${Math.round(back)}`:'時間切れ!','ctr',70,a.side)}}}old(f)})(hStep);
 // ---- たっぴー: calls a train of lightning
 S2T('p',{T:66,p:[[0,'11'],[10,'31'],[52,'00']],fx(f,o,t,X,Y,F,q){if(t==2)sfx('fire',.6,1.8);if(t==11){sfx('don',.8,1.5);UI.say('出発進行!','just',60,f.side);shoot(f,'train',{x:cl(X-F*900,-STG,STG),q:X-F*1700,s:F,y:200,life:150,hits:0});f.inv=30}}});
 function trainDraw(p,pal){const s=p.s,g=cl(p.t/8);for(let i=0;i<4;i++){const L=430,x=p.q-s*(L*.5+i*(L+22)),y=GY-215;if(Math.abs(x-CAM.x)>2100)continue;cellQ(GLOW,x,GY,L*1.3,120,0,...pal[1],.6,1);cellQ(WHITE,x,y,L,330,0,.10,.11,.17,g,0);cellQ(WHITE,x,y+62,L,44,0,1,.80,.08,g,0);cellQ(WHITE,x,y-158,L,16,0,.34,.37,.48,g,0);for(let j=0;j<4;j++)cellQ(WHITE,x+(j-1.5)*100,y-62,74,104,0,1,.95,.66,g,0);for(const j of[-1,1])cellQ(WHITE,x+j*130,GY-28,120,34,0,.05,.05,.08,g,0);
   if(i==0){cellQ(WHITE,x+s*(L/2-18),y-62,40,120,0,.55,.85,1,g,0);cellQ(GLOW,x+s*L/2,y+60,520,420,0,1,.95,.6,.9,1);cellQ(STAR,x+s*L/2,y+60,300,300,p.t*.2,1,1,.85,1,1);cellQ(STREAK,x+s*(L/2+330),y+60,760,190,s<0?Math.PI:0,1,.95,.6,.5,1)}}}
 // ---- ひでいち: borrows it. against a friend it is their own, against a shadow somebody else's each time
 const LEND='mkaieorp';
+// ... and does it in a pose of his own that goes with it: the one the owner strikes -> his
+const LNK=new Set(['kball','train','cap','stove']),LNP={m:{20:'45'},k:{11:'44'},a:{'03':'43',11:'44',30:'51'},i:{20:'43',30:'10'},e:{20:'51',22:'51',13:'12'},o:{20:'61',11:'51',13:'12'},r:{30:'56'},p:{31:'10','00':'31'},H:{30:'10'},B:{30:'12'},U:{41:'43',30:'10'},D:{11:'44',30:'43','03':'43',13:'12',22:'51',20:'45'}},
+ lnPose=(f,p)=>f.ln=='H'&&p=='30'?f.t%8<4?'12':'10':(LNP[f.ln]||{})[p]||p;
 S2T('k',{T:58,p:[[0,'11'],[6,'10']],h:JSON.parse(JSON.stringify(MV.k.su2.h)),fx(f,o,t,X,Y,F,q){if(t==1)sfx('dash',1,.8);if(t>4&&t<24&&!f.touch){f.vx=F*36;if(t%5==0)jet(X+F*120,GY-300,F,900,560,q,16)}if(f.touch==2&&o.hp>0&&(o.st=='hurt'||o.st=='launch')){thaw(o);f.set('rush');f.mv=f.m=null;o.mv=o.m=null;o.set('thrown');o.held=1;o.y=0;o.vx=o.vy=0;o.rot=0}}});
-S2T('y',{T:60,p:[[0,'30']],fx(f,o,t,X,Y,F,q){if(t!=1)return;f.ln2=(f.ln2??-1)+1;const c=!o.c.sh&&S2[o.ch]&&o.ch!='y'?o.ch:LEND[(f.ln2*3)%8];f.m=S2[c];sfx('grav',.6,1.6);flames(X,GY-260,14,130,q,6,4,26);UI.say('借りるぞ「'+CH[c].sup2+'」','just',80,f.side)}});
+S2T('y',{T:60,p:[[0,'30']],fx(f,o,t,X,Y,F,q){if(t!=1)return;f.ln2=(f.ln2??-1)+1;const c=!o.c.sh&&S2[o.ch]&&o.ch!='y'?o.ch:LEND[(f.ln2*3)%8];f.m=S2[c];f.ln=c;f.lnt=20;sfx('grav',.6,1.6);flames(X,GY-260,14,130,q,6,4,26);UI.say('借りるぞ「'+CH[c].sup2+'」','just',80,f.side)}});
 for(const c of'maieorpy')MV[c].su2=S2[c];
 hPj=(old=>(p,a,d,pal,Y)=>{
  if(p.kind=='kball'){const s=p.s;if(p.dead)return null;p.sp=Math.min(17,(p.sp||7)+.35);p.x+=s*p.sp;p.r=Math.min(250,p.r+2);p.y=p.r;p.rl+=s*p.sp/p.r;if(p.t%6==0)dust(p.x-s*p.r*.6,1,1);
@@ -2285,6 +2289,8 @@ const FXS=['yb','ys1','ys2','ys3','rn','rc1','rc2','rc3','pb','pt1','pt2','pt3',
 const FXD={ys1:[564,286],ys2:[742,547],ys3:[810,725],rc1:[700,680],rc2:[753,692],rc3:[934,730],pt1:[296,600],pt2:[491,758],pt3:[725,788],as1:[809,270],as2:[850,477],as3:[902,696],mt1:[433,413],mt2:[602,724],mt3:[591,646],nh1:[480,461],nh2:[440,434],nh3:[430,399],nh4:[387,403],nh5:[498,257],hc1:[714,454],hc2:[701,548],hc3:[686,564],hc4:[659,601],hc5:[774,425],hc6:[671,635],ht1:[642,404],ht2:[776,423],ht3:[412,483],ht4:[641,577],ht5:[419,736],ht6:[764,651],uf1:[685,660],uf2:[656,648],uf3:[676,657],uf4:[774,635],uf5:[679,603],uf6:[583,713],ds1:[608,616],ds2:[655,698],ds3:[715,524],ds4:[703,678],ds5:[737,535],ds6:[596,705],kk:[722,449],km:[647,613],tr1:[823,414],tr2:[701,344],em:[524,666],ew:[779,554],os:[746,217],ob:[249,721],rd:[674,610],rw:[499,663],yx:[692,664],ac:[686,456]};
 // these belong to one fighter and are only on the graphics card while they are
 const FXC={H:['hc1','hc2','hc3','hc4','hc5','hc6'],B:['ht1','ht2','ht3'],U:['uf2','uf3','uf4','uf5','uf6'],D:['ds1','ds2','ds3','ds4','ds5','ds6'],k:['kk','km'],p:['tr1','tr2'],e:['em','ew'],o:['os'],r:['rd','rw'],y:['yx']};
+// the pictures of the supers ひでいち borrows: against a shadow their owner is not here to bring them
+const LFX=['kk','os','tr1','tr2','rd','rw'],fxOf=c=>[...(FXC[c]||[]),...(c=='y'?LFX:[])];
 // 0 stiff with a glint running over it, 1 a ring turning in its own plane (fa: half axes and tilt), 2 a long beam rushing right. hf cuts a ring into the half behind (-1) and in front (1)
 const pSC=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D t;uniform vec4 fa;uniform vec4 fr;
 float h2(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*437.58);}float n2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
@@ -2342,7 +2348,7 @@ trainDraw=(old=>(p,pal)=>{if(!SHT.tr1)return old(p,pal);const s=p.s,K=.92,L1=823
 clockF=(old=>(x,y,R,a,tm,c=PAL.time,sy=1)=>{if(!SHT.rd||R<90||sy!=1)return old(x,y,R,a,tm,c,sy);if(a<.01)return;const A=Math.min(1,a*1.15);a>.02&&pic4('rd',x,y,R*2.55,0,A);for(const[q,l,w]of[[tm,.62,.030],[tm/12,.42,.046]]){const b=q-TAU/4,X=x+Math.cos(b)*R*l*.42,Y=y+Math.sin(b)*R*l*.42;cellQ(WHITE,X+3,Y+5,R*l,R*w*1.5,b,.07,.02,.12,A*.8,0);cellQ(WHITE,X,Y,R*l,R*w,b,1,.86,.48,A,0)}})(clockF);
 hDraw=(old=>p=>{if(p.kind=='trap'&&SHT.ew&&!G.f[p.own].c.sh){const g=p.t<8?.4+.68*p.t/8:1+.02*Math.sin(p.t*.12);return fxg('ew',p.x,GY-8,165*g,165*g*.58,0,p.t/12,0,[0,0],p.life-p.t<60&&p.t%8<4?.5:1)}old(p)})(hDraw);
 // quick pops need no memory of their own: they ride on the list of short-lived things
-hStep=(old=>f=>{old(f);if(f.ch=='k'&&f.st=='rush'&&SHT.kk&&f.t%8==0&&f.t<78){const o=f.op;pop4('kk',o.x-f.face*(70+f.t%3*22),GY-o.y-[250,430,330,500,380][(f.t>>3)%5],310,13,{f:f.face,vx:f.face*12,s0:.6,fd:3,r:f.face*[.12,-.14,0,.2,-.06][(f.t>>3)%5]})}
+hStep=(old=>f=>{old(f);if((f.ch=='k'||f.ln=='k')&&f.st=='rush'&&SHT.kk&&f.t%8==0&&f.t<78){const o=f.op;pop4('kk',o.x-f.face*(70+f.t%3*22),GY-o.y-[250,430,330,500,380][(f.t>>3)%5],310,13,{f:f.face,vx:f.face*12,s0:.6,fd:3,r:f.face*[.12,-.14,0,.2,-.06][(f.t>>3)%5]})}
  if(f.ch=='y'&&f.st=='atk'&&f.mv=='su'&&f.cg&&SHT.yx&&f.t>18&&f.t<100&&f.t%12==0)pop4('yx',f.op.x,GY-f.op.y-300,470,15,{r:f.t*.7,s0:.35})})(hStep);
 hOver=(old=>f=>{const o=f.op;if(f.tb>0&&SHT.rw&&!G.fin){const u=f.tb,b=u<60?1+.12*Math.sin(u*.9):1,y=GY-f.y-f.c.h-130;cellQ(GLOW,f.x,y+10,300*b,320*b,0,.05,.02,.12,.6,0);fxg('rw',f.x,y,150*b,199*b,.05*Math.sin(u*.1),(300-u)/14);if(u<120)cellQ(GLOW,f.x,y+16,190*b,190*b,0,1,.25,.1,(.5-u/300)*1.4,1);const t=f.tb;f.tb=0;old(f);f.tb=t}else old(f);
  if(f.st!='atk'||f.c.sh)return;if(f.ch=='k'&&f.mv=='s4'&&f.t>=9)fxg('km',f.x-f.face*40,GY-f.y-130,470*f.face,445,0,(f.t-7)/9,0,[-.7,-.7]);
@@ -2351,10 +2357,12 @@ for(const m of new Set([S2.a,MV.a.su2])){const f0=m.fx;m.fx=(f,o,t,...z)=>{const
 {
  // the long blade and the cut it leaves
  const cut4=(x,y,w,r,l=22,th=.034)=>SHT.os&&fxl(l,(e,u)=>{const g=Math.min(1,.35+e.t/5);fxs('os',x,y,w,w*th*(1-u*.75),r,(e.t+1)/4*1.12,u*1.35-.42,0,.95)});
- for(const b of new Set([S2.o,MV.o.su2])){const d0=b.dr,b0=b.fx;b.dr=(f,o,t,X,Y,F)=>{if(!SHT.os||f.ch!='o')return d0(f,o,t,X,Y,F);if(t<8||t>39)return;
+ for(const b of new Set([S2.o,MV.o.su2])){const d0=b.dr,b0=b.fx;b.dr=(f,o,t,X,Y,F)=>{if(!SHT.os||f.ch!='o'&&f.ln!='o')return d0(f,o,t,X,Y,F);if(t<8||t>39)return;
+  // no sword of his own: the light itself becomes one in the raised hand
+  if(f.ch!='o'){const g=ss(8,30,t),L=640*g,a=-1.15+.03*Math.sin(t*.8),c=Math.cos(a)*F,s=Math.sin(a),x=X-F*62,y=GY-f.y-505;fxs('os',x+c*L*.46,y+s*L*.46,L,(30+16*g+4*Math.sin(t*1.7)),Math.atan2(s,c),1.2,-.5,0,.6+.4*g);cellQ(GLOW,x,y,130*g,130*g,0,.5,.8,1,.5,1);return}
   // light runs up the very blade he is holding and grows out past its tip
   const g=ss(8,34,t),L=170+330*g,a=-.80,c=Math.cos(a)*F,s=Math.sin(a),x=X-F*56,y=GY-f.y-424;fxs('os',x+c*L*.5,y+s*L*.5,L*1.1,22+9*g+3*Math.sin(t*1.7),Math.atan2(s,c),1.2,-.5,0,.55+.4*g)};
- b.fx=(f,o,t,X,Y,F,q)=>{b0(f,o,t,X,Y,F,q);if(f.ch!='o')return;if(t==41)fxl(22,(e,u)=>{const z=560*(1+.10*u);fxs('oc',X+F*170,GY-330,-F*z*.86,z,0,(e.t+1)/6*1.12,u*1.4-.42,2,.92)});if(t==44)cut4(X+F*820,GY-26,1250,F<0?Math.PI:0,26,.028)}}
+ b.fx=(f,o,t,X,Y,F,q)=>{b0(f,o,t,X,Y,F,q);if(f.ch!='o'&&f.ln!='o')return;if(t==41)fxl(22,(e,u)=>{const z=560*(1+.10*u);fxs('oc',X+F*170,GY-330,-F*z*.86,z,0,(e.t+1)/6*1.12,u*1.4-.42,2,.92)});if(t==44)cut4(X+F*820,GY-26,1250,F<0?Math.PI:0,26,.028)}}
  hAtk=(old=>(f,o)=>{old(f,o);if(f.ch!='o'||f.mv!='su'||f.c.sh)return;const t=f.t;if(t==24)cut4((f.x+o.x)/2,GY-340,1350,-.2*f.face+(f.face<0?Math.PI:0),26,.030);if(t==68)for(const r of[.45,-.5])cut4(o.x,GY-300,900,r,22)})(hAtk)}
 
 // ---------- show: how big a blow looks. weak ones stay quick, medium ones bend the body, heavy ones stop the world, push the picture and throw the other one across the stage.
@@ -2784,7 +2792,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=9;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=10;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='https://claude.ai/artifact/EdxUaQC5u2qYSMBpNuvhfJ';
@@ -2929,7 +2937,7 @@ if(MB){document.body.classList.add('sp');for(const t of['contextmenu','gesturest
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='1fd48957',BD='12/24 11:13';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='6553f447',BD='12/24 11:27';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -3022,17 +3030,17 @@ const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.w?\d\d$/.test
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
 let SHC=null;const small=(a,k)=>{const s=LITE?.45:!MB?1:k[1]=='w'?.55:.7;if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
 // a phone keeps a picture once: what it was made from goes as soon as it is on the graphics card, and is fetched from the browser's own store when it is needed again
-const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},tossCh=c=>toss('c_'+c,k=>isPose(k.replace('_n',''),c)||(FXC[c]||[]).includes(k.slice(2)));
+const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},tossCh=c=>toss('c_'+c,k=>isPose(k.replace('_n',''),c)||fxOf(c).includes(k.slice(2)));
 async function bringCh(c){for(let n=0;;n++)try{await pack('c_'+c);break}catch(e){if(n>3)throw e;await new Promise(r=>setTimeout(r,400*(n+1)))}
  const ks=Object.keys(DATA.im).filter(k=>isPose(k,c)),g=async q=>{const i=new Image();i.src=DATA.im[q];try{await i.decode()}catch(e){await new Promise(r=>{if(i.complete)r();else i.onload=i.onerror=r})}return i};
- for(const n of FXC[c]||[])if(!SHT[n]&&DATA.im['v_'+n]){const a=await g('v_'+n);if(LC[c]&&!SHT[n])SHT[n]={t:tex(a)}}
+ for(const n of fxOf(c))if(!SHT[n]&&DATA.im['v_'+n]){const a=await g('v_'+n);if(LC[c]&&!SHT[n])SHT[n]={t:tex(a)}}
  // six at a time: fast, but the phone keeps breathing
  let z=0,tw=performance.now();await Promise.all(Array.from({length:6},async()=>{while(z<ks.length){const k=ks[z++],a=await g(k),n=DATA.im[k+'_n']?await g(k+'_n'):0;if(!LC[c]||SP[k])continue;SP[k]={t:tex(small(a,k),{mip:MB?0:1}),...solid(a)};if(n)SP[k].n=tex(n,{raw:1});if(c=='k'&&k=='k00')IMG[k]=a}}));
  // how each picture bends is worked out now, a few at a time. it used to happen on the first use of every pose: in the middle of a punch
  for(const k of ks)if(RIG.j[k]&&!RW[k]){RW[k]||weigh(k);if(performance.now()-tw>7){await new Promise(r=>setTimeout(r));tw=performance.now()}}tossCh(c)}
 // every picture of both fighters goes through the graphics card once before the bell
 function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!SP[k].w){SP[k].w=1;quad(SP[k].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0);if(SP[k].n)quad(SP[k].n,0,0,4,4,0,0,0,1,1,1,1,1,1,0)}warmFx(l);end();render(1);gl.finish()}catch(e){console.warn(e)}}
-const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of FXC[c]||[])if(SHT[n]){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
+const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of fxOf(c))if(SHT[n]&&!Object.keys(LC).some(q=>fxOf(q).includes(n))){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
  // only the fighters in use stay on the graphics card. phones close a page that keeps more
  trimCh=(l,n=KEEP)=>{for(const c of[...LRU])if(LRU.length>n&&!l.includes(c)&&!(G&&!G.over&&G.f.some(f=>f.ch==c)))dropCh(c)};
 function loadCh(l){const w=l.filter((c,i)=>INFO[c]&&l.indexOf(c)==i),nw=w.filter(c=>!LC[c]).length;if(nw)trimCh(w,Math.max(0,KEEP-nw));return Promise.all(w.map(c=>{LRU=LRU.filter(q=>q!=c).concat(c);return LC[c]||(LC[c]=bringCh(c).catch(e=>{delete LC[c];throw e}))})).then(()=>trimCh(w))}

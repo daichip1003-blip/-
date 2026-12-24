@@ -93,17 +93,17 @@ const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.w?\d\d$/.test
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
 let SHC=null;const small=(a,k)=>{const s=LITE?.45:!MB?1:k[1]=='w'?.55:.7;if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
 // a phone keeps a picture once: what it was made from goes as soon as it is on the graphics card, and is fetched from the browser's own store when it is needed again
-const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},tossCh=c=>toss('c_'+c,k=>isPose(k.replace('_n',''),c)||(FXC[c]||[]).includes(k.slice(2)));
+const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},tossCh=c=>toss('c_'+c,k=>isPose(k.replace('_n',''),c)||fxOf(c).includes(k.slice(2)));
 async function bringCh(c){for(let n=0;;n++)try{await pack('c_'+c);break}catch(e){if(n>3)throw e;await new Promise(r=>setTimeout(r,400*(n+1)))}
  const ks=Object.keys(DATA.im).filter(k=>isPose(k,c)),g=async q=>{const i=new Image();i.src=DATA.im[q];try{await i.decode()}catch(e){await new Promise(r=>{if(i.complete)r();else i.onload=i.onerror=r})}return i};
- for(const n of FXC[c]||[])if(!SHT[n]&&DATA.im['v_'+n]){const a=await g('v_'+n);if(LC[c]&&!SHT[n])SHT[n]={t:tex(a)}}
+ for(const n of fxOf(c))if(!SHT[n]&&DATA.im['v_'+n]){const a=await g('v_'+n);if(LC[c]&&!SHT[n])SHT[n]={t:tex(a)}}
  // six at a time: fast, but the phone keeps breathing
  let z=0,tw=performance.now();await Promise.all(Array.from({length:6},async()=>{while(z<ks.length){const k=ks[z++],a=await g(k),n=DATA.im[k+'_n']?await g(k+'_n'):0;if(!LC[c]||SP[k])continue;SP[k]={t:tex(small(a,k),{mip:MB?0:1}),...solid(a)};if(n)SP[k].n=tex(n,{raw:1});if(c=='k'&&k=='k00')IMG[k]=a}}));
  // how each picture bends is worked out now, a few at a time. it used to happen on the first use of every pose: in the middle of a punch
  for(const k of ks)if(RIG.j[k]&&!RW[k]){RW[k]||weigh(k);if(performance.now()-tw>7){await new Promise(r=>setTimeout(r));tw=performance.now()}}tossCh(c)}
 // every picture of both fighters goes through the graphics card once before the bell
 function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!SP[k].w){SP[k].w=1;quad(SP[k].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0);if(SP[k].n)quad(SP[k].n,0,0,4,4,0,0,0,1,1,1,1,1,1,0)}warmFx(l);end();render(1);gl.finish()}catch(e){console.warn(e)}}
-const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of FXC[c]||[])if(SHT[n]){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
+const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of fxOf(c))if(SHT[n]&&!Object.keys(LC).some(q=>fxOf(q).includes(n))){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
  // only the fighters in use stay on the graphics card. phones close a page that keeps more
  trimCh=(l,n=KEEP)=>{for(const c of[...LRU])if(LRU.length>n&&!l.includes(c)&&!(G&&!G.over&&G.f.some(f=>f.ch==c)))dropCh(c)};
 function loadCh(l){const w=l.filter((c,i)=>INFO[c]&&l.indexOf(c)==i),nw=w.filter(c=>!LC[c]).length;if(nw)trimCh(w,Math.max(0,KEEP-nw));return Promise.all(w.map(c=>{LRU=LRU.filter(q=>q!=c).concat(c);return LC[c]||(LC[c]=bringCh(c).catch(e=>{delete LC[c];throw e}))})).then(()=>trimCh(w))}

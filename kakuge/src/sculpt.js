@@ -4,6 +4,8 @@ const FXS=['yb','ys1','ys2','ys3','rn','rc1','rc2','rc3','pb','pt1','pt2','pt3',
 const FXD={ys1:[564,286],ys2:[742,547],ys3:[810,725],rc1:[700,680],rc2:[753,692],rc3:[934,730],pt1:[296,600],pt2:[491,758],pt3:[725,788],as1:[809,270],as2:[850,477],as3:[902,696],mt1:[433,413],mt2:[602,724],mt3:[591,646],nh1:[480,461],nh2:[440,434],nh3:[430,399],nh4:[387,403],nh5:[498,257],hc1:[714,454],hc2:[701,548],hc3:[686,564],hc4:[659,601],hc5:[774,425],hc6:[671,635],ht1:[642,404],ht2:[776,423],ht3:[412,483],ht4:[641,577],ht5:[419,736],ht6:[764,651],uf1:[685,660],uf2:[656,648],uf3:[676,657],uf4:[774,635],uf5:[679,603],uf6:[583,713],ds1:[608,616],ds2:[655,698],ds3:[715,524],ds4:[703,678],ds5:[737,535],ds6:[596,705],kk:[722,449],km:[647,613],tr1:[823,414],tr2:[701,344],em:[524,666],ew:[779,554],os:[746,217],ob:[249,721],rd:[674,610],rw:[499,663],yx:[692,664],ac:[686,456]};
 // these belong to one fighter and are only on the graphics card while they are
 const FXC={H:['hc1','hc2','hc3','hc4','hc5','hc6'],B:['ht1','ht2','ht3'],U:['uf2','uf3','uf4','uf5','uf6'],D:['ds1','ds2','ds3','ds4','ds5','ds6'],k:['kk','km'],p:['tr1','tr2'],e:['em','ew'],o:['os'],r:['rd','rw'],y:['yx']};
+// the pictures of the supers ひでいち borrows: against a shadow their owner is not here to bring them
+const LFX=['kk','os','tr1','tr2','rd','rw'],fxOf=c=>[...(FXC[c]||[]),...(c=='y'?LFX:[])];
 // 0 stiff with a glint running over it, 1 a ring turning in its own plane (fa: half axes and tilt), 2 a long beam rushing right. hf cuts a ring into the half behind (-1) and in front (1)
 const pSC=prog(VSH,HP+`varying vec2 v;varying vec4 k;uniform sampler2D t;uniform vec4 fa;uniform vec4 fr;
 float h2(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*437.58);}float n2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
@@ -61,7 +63,7 @@ trainDraw=(old=>(p,pal)=>{if(!SHT.tr1)return old(p,pal);const s=p.s,K=.92,L1=823
 clockF=(old=>(x,y,R,a,tm,c=PAL.time,sy=1)=>{if(!SHT.rd||R<90||sy!=1)return old(x,y,R,a,tm,c,sy);if(a<.01)return;const A=Math.min(1,a*1.15);a>.02&&pic4('rd',x,y,R*2.55,0,A);for(const[q,l,w]of[[tm,.62,.030],[tm/12,.42,.046]]){const b=q-TAU/4,X=x+Math.cos(b)*R*l*.42,Y=y+Math.sin(b)*R*l*.42;cellQ(WHITE,X+3,Y+5,R*l,R*w*1.5,b,.07,.02,.12,A*.8,0);cellQ(WHITE,X,Y,R*l,R*w,b,1,.86,.48,A,0)}})(clockF);
 hDraw=(old=>p=>{if(p.kind=='trap'&&SHT.ew&&!G.f[p.own].c.sh){const g=p.t<8?.4+.68*p.t/8:1+.02*Math.sin(p.t*.12);return fxg('ew',p.x,GY-8,165*g,165*g*.58,0,p.t/12,0,[0,0],p.life-p.t<60&&p.t%8<4?.5:1)}old(p)})(hDraw);
 // quick pops need no memory of their own: they ride on the list of short-lived things
-hStep=(old=>f=>{old(f);if(f.ch=='k'&&f.st=='rush'&&SHT.kk&&f.t%8==0&&f.t<78){const o=f.op;pop4('kk',o.x-f.face*(70+f.t%3*22),GY-o.y-[250,430,330,500,380][(f.t>>3)%5],310,13,{f:f.face,vx:f.face*12,s0:.6,fd:3,r:f.face*[.12,-.14,0,.2,-.06][(f.t>>3)%5]})}
+hStep=(old=>f=>{old(f);if((f.ch=='k'||f.ln=='k')&&f.st=='rush'&&SHT.kk&&f.t%8==0&&f.t<78){const o=f.op;pop4('kk',o.x-f.face*(70+f.t%3*22),GY-o.y-[250,430,330,500,380][(f.t>>3)%5],310,13,{f:f.face,vx:f.face*12,s0:.6,fd:3,r:f.face*[.12,-.14,0,.2,-.06][(f.t>>3)%5]})}
  if(f.ch=='y'&&f.st=='atk'&&f.mv=='su'&&f.cg&&SHT.yx&&f.t>18&&f.t<100&&f.t%12==0)pop4('yx',f.op.x,GY-f.op.y-300,470,15,{r:f.t*.7,s0:.35})})(hStep);
 hOver=(old=>f=>{const o=f.op;if(f.tb>0&&SHT.rw&&!G.fin){const u=f.tb,b=u<60?1+.12*Math.sin(u*.9):1,y=GY-f.y-f.c.h-130;cellQ(GLOW,f.x,y+10,300*b,320*b,0,.05,.02,.12,.6,0);fxg('rw',f.x,y,150*b,199*b,.05*Math.sin(u*.1),(300-u)/14);if(u<120)cellQ(GLOW,f.x,y+16,190*b,190*b,0,1,.25,.1,(.5-u/300)*1.4,1);const t=f.tb;f.tb=0;old(f);f.tb=t}else old(f);
  if(f.st!='atk'||f.c.sh)return;if(f.ch=='k'&&f.mv=='s4'&&f.t>=9)fxg('km',f.x-f.face*40,GY-f.y-130,470*f.face,445,0,(f.t-7)/9,0,[-.7,-.7]);
@@ -70,8 +72,10 @@ for(const m of new Set([S2.a,MV.a.su2])){const f0=m.fx;m.fx=(f,o,t,...z)=>{const
 {
  // the long blade and the cut it leaves
  const cut4=(x,y,w,r,l=22,th=.034)=>SHT.os&&fxl(l,(e,u)=>{const g=Math.min(1,.35+e.t/5);fxs('os',x,y,w,w*th*(1-u*.75),r,(e.t+1)/4*1.12,u*1.35-.42,0,.95)});
- for(const b of new Set([S2.o,MV.o.su2])){const d0=b.dr,b0=b.fx;b.dr=(f,o,t,X,Y,F)=>{if(!SHT.os||f.ch!='o')return d0(f,o,t,X,Y,F);if(t<8||t>39)return;
+ for(const b of new Set([S2.o,MV.o.su2])){const d0=b.dr,b0=b.fx;b.dr=(f,o,t,X,Y,F)=>{if(!SHT.os||f.ch!='o'&&f.ln!='o')return d0(f,o,t,X,Y,F);if(t<8||t>39)return;
+  // no sword of his own: the light itself becomes one in the raised hand
+  if(f.ch!='o'){const g=ss(8,30,t),L=640*g,a=-1.15+.03*Math.sin(t*.8),c=Math.cos(a)*F,s=Math.sin(a),x=X-F*62,y=GY-f.y-505;fxs('os',x+c*L*.46,y+s*L*.46,L,(30+16*g+4*Math.sin(t*1.7)),Math.atan2(s,c),1.2,-.5,0,.6+.4*g);cellQ(GLOW,x,y,130*g,130*g,0,.5,.8,1,.5,1);return}
   // light runs up the very blade he is holding and grows out past its tip
   const g=ss(8,34,t),L=170+330*g,a=-.80,c=Math.cos(a)*F,s=Math.sin(a),x=X-F*56,y=GY-f.y-424;fxs('os',x+c*L*.5,y+s*L*.5,L*1.1,22+9*g+3*Math.sin(t*1.7),Math.atan2(s,c),1.2,-.5,0,.55+.4*g)};
- b.fx=(f,o,t,X,Y,F,q)=>{b0(f,o,t,X,Y,F,q);if(f.ch!='o')return;if(t==41)fxl(22,(e,u)=>{const z=560*(1+.10*u);fxs('oc',X+F*170,GY-330,-F*z*.86,z,0,(e.t+1)/6*1.12,u*1.4-.42,2,.92)});if(t==44)cut4(X+F*820,GY-26,1250,F<0?Math.PI:0,26,.028)}}
+ b.fx=(f,o,t,X,Y,F,q)=>{b0(f,o,t,X,Y,F,q);if(f.ch!='o'&&f.ln!='o')return;if(t==41)fxl(22,(e,u)=>{const z=560*(1+.10*u);fxs('oc',X+F*170,GY-330,-F*z*.86,z,0,(e.t+1)/6*1.12,u*1.4-.42,2,.92)});if(t==44)cut4(X+F*820,GY-26,1250,F<0?Math.PI:0,26,.028)}}
  hAtk=(old=>(f,o)=>{old(f,o);if(f.ch!='o'||f.mv!='su'||f.c.sh)return;const t=f.t;if(t==24)cut4((f.x+o.x)/2,GY-340,1350,-.2*f.face+(f.face<0?Math.PI:0),26,.030);if(t==68)for(const r of[.45,-.5])cut4(o.x,GY-300,900,r,22)})(hAtk)}
