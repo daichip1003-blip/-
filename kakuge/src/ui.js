@@ -130,9 +130,9 @@ async function bringCh(c){for(let n=0;;n++)try{await pack(pkN(c));break}catch(e)
  // six at a time: fast, but the phone keeps breathing
  let z=0,tw=performance.now();await Promise.all(Array.from({length:6},async()=>{while(z<ks.length){const k=ks[z++],a=await g(k),n=DATA.im[k+'_n']?await g(k+'_n'):0;if(!LC[c]||SP[k])continue;const q=small(a,k);SP[k]={t:tex(q,{mip:MB?0:1}),w:q.naturalWidth||q.width,h:q.naturalHeight||q.height,...solid(a)};if(n)SP[k].n=tex(n,{raw:1});if(c=='k'&&k=='k00')IMG[k]=a}}));
  // how each picture bends is worked out now, a few at a time. it used to happen on the first use of every pose: in the middle of a punch
- for(const k of ks)if(RIG.j[k]&&!RW[k]){RW[k]||weigh(k);if(performance.now()-tw>7){await new Promise(r=>setTimeout(r));tw=performance.now()}}keepWin(c);tossCh(c)}
+keepWin(c);tossCh(c)}
 // every picture of both fighters goes through the graphics card once before the bell
-function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!SP[k].w){SP[k].w=1;quad(SP[k].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0);if(SP[k].n)quad(SP[k].n,0,0,4,4,0,0,0,1,1,1,1,1,1,0)}warmFx(l);end();render(1);gl.finish()}catch(e){console.warn(e)}}
+function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!SP[k].wm){SP[k].wm=1;quad(SP[k].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0);if(SP[k].n)quad(SP[k].n,0,0,4,4,0,0,0,1,1,1,1,1,1,0)}warmFx(l);end();render(1);gl.finish()}catch(e){console.warn(e)}}
 const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of fxOf(c))if(SHT[n]&&!Object.keys(LC).some(q=>fxOf(q).includes(n))){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
  // only the fighters in use stay on the graphics card. phones close a page that keeps more
  trimCh=(l,n=KEEP)=>{for(const c of[...LRU])if(LRU.length>n&&!l.includes(c)&&!(G&&!G.over&&(G.f.some(f=>f.ch==c)||G.tw&&G.tw.ch==c)))dropCh(c)};

@@ -578,7 +578,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=a990b05c':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=1e80a12d':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -796,43 +796,10 @@ function windEnd(x,t,l){const u=t/l,e=1-(1-u)**2,H=TW*.9*(1+.22*e);flame('mt3',x
 // the ball: nose first, it lives from the first step (a short swell) to the last
 function fireball(x,y,s,pal,t,rot=0,z=1){const g=(.55+.45*cl(t/5))*z*(1+.03*Math.sin(t*.9)),w=430*g;cellQ(GLOW,x+s*40,y,360*g,300*g,0,...pal[1],.42,1);flame('kf',x-s*78,y,w*s,Math.abs(w)*248/420,rot,1,pal,1,t/60+.3)}
 
-// ---------- joints. every picture knows its 14 joints; between two pictures the bones turn, so an arm swings out instead of popping out.
-// how it moves comes from measured people (CMU motion capture): the sway of a boxer on guard, the walk, and the snap of a punch
+// ---------- joints. every picture knows its 14 joints: where a fist, a head or an eye is. nothing is bent with them
 const RIG=DATA.rig,RBN=[[1,0,1.15],[14,1,1.6],[2,3,.8],[3,4,.8],[5,6,.8],[6,7,.8],[8,9,1.05],[9,10,.95],[11,12,1.05],[12,13,.95]];
 const hipm=J=>[(J[16]+J[22])/2,(J[17]+J[23])/2],wrapA=a=>a-Math.round(a/TAU)*TAU;
 function bones(J){const h=hipm(J),P=i=>i==14?h:[J[i*2],J[i*2+1]];return RBN.map(([a,b])=>{const p=P(a),q=P(b),dx=q[0]-p[0],dy=q[1]-p[1];return[p[0],p[1],Math.atan2(dy,dx),Math.hypot(dx,dy)||1]})}
-// turn skeleton J by r towards O. what is too far to turn like a real joint is simply the next pose, never a melted one. a bone never turns or stretches so far that the picture would tear
-const CHN=[[14,1],[1,0],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[14,8],[8,9],[9,10],[14,11],[11,12],[12,13]];
-function toward(J,O,r,mx=.6){if(r==0)return J;const S=new Float32Array(30),j=[...J,...hipm(J)],o=[...O,...hipm(O)];const cx=cl(o[28]-j[28],-70,70),cy=cl(o[29]-j[29],-60,60);S[28]=j[28]+cx*r;S[29]=j[29]+cy*r;
- for(const[a,b]of CHN){const x=j[b*2]-j[a*2],y=j[b*2+1]-j[a*2+1],X=o[b*2]-o[a*2],Y=o[b*2+1]-o[a*2+1];let vx,vy;if(b==2||b==5||b==8||b==11){vx=x+cl(X-x,-9,9)*r;vy=y+cl(Y-y,-9,9)*r}else{const l=Math.hypot(x,y)||1,q0=wrapA(Math.atan2(Y,X)-Math.atan2(y,x)),m=b>7&&b<14?mx*.5:mx,q=(Math.abs(q0)>m?sgn(q0)*m*m/Math.abs(q0):q0)*r,s=Math.pow(cl((Math.hypot(X,Y)||1)/l,.96,1.04),r),c=Math.cos(q)*s,n=Math.sin(q)*s;vx=x*c-y*n;vy=x*n+y*c}S[b*2]=S[a*2]+vx;S[b*2+1]=S[a*2+1]+vy}
- // the standing foot stays on the ground (not for somebody lying down)
- const f=Math.min(j[21],j[27]),g=Math.min(S[21],S[27]);if(f<70&&j[1]>200){const d=f-g;for(let i=1;i<30;i+=2)S[i]+=d}return S}
-// turn single bones by small angles: [head, torso, armA x2, armB x2, legA x2, legB x2]
-function bend(J,A,k){const S=new Float32Array(J),turn=(a,ids,q)=>{if(!q)return;const c=Math.cos(q),s=Math.sin(q),x=a==14?hipm(J)[0]:S[a*2],y=a==14?hipm(J)[1]:S[a*2+1];for(const i of ids){const X=S[i*2]-x,Y=S[i*2+1]-y;S[i*2]=x+X*c-Y*s;S[i*2+1]=y+X*s+Y*c}};
- turn(14,[1,0,2,3,4,5,6,7],-A[1]*k);turn(1,[0],-A[0]*k);turn(2,[3,4],-A[2]*k);turn(3,[4],-A[3]*k);turn(5,[6,7],-A[4]*k);turn(6,[7],-A[5]*k);return S}
-const RW={};
-function weigh(k){const m=META[k],J=RIG.j[k],nx=META._.NX,ny=META._.NY,n=(nx+1)*(ny+1),B=bones(J),W=RW[k]={n,ix:new Uint8Array(n*4),w:new Float32Array(n*12),B};for(let j=0,i=0;j<=ny;j++)for(let q=0;q<=nx;q++,i++){const X=q/nx*m.w-m.ax,Y=m.h*(1-j/ny),L=B.map((b,z)=>{const c=Math.cos(b[2]),s=Math.sin(b[2]),dx=X-b[0],dy=Y-b[1],u=dx*c+dy*s,p=-dx*s+dy*c,o=u<0?-u:u>b[3]?u-b[3]:0;return[(12+Math.hypot(p,o))/RBN[z][2],z,u,p]}).sort((a,b)=>a[0]-b[0]).slice(0,4);const e=-4-5*cl(1.35-L[0][0]/70);let t=0;for(const l of L)t+=l[4]=(l[0]/L[0][0])**e;L.forEach((l,z)=>{W.ix[i*4+z]=l[1];W.w.set([l[4]/t,l[2],l[3]],i*12+z*3)})}return W}
-const DFB=[0,1].map(()=>new Float32Array(1400)),TB=new Float32Array(60),LBN=new Float32Array(10),RBK=new Float32Array(10);
-function deform(f){const k=picK(f),J=RIG.j[k],S=f.rs;if(!J||!S||S.k!=k||!S.s)return null;const W=RW[k]||weigh(k),N=bones(S.s),o=DFB[f.side&1];for(let b=0;b<10;b++){const n=N[b],c=Math.cos(n[2]),s=Math.sin(n[2]),r=n[3]/W.B[b][3];LBN[b]=r>1.35?W.B[b][3]:0;RBK[b]=r;TB.set([n[0],n[1],c*r,s*r,-s,c],b*6)}
- for(let i=0,a=0,q=0;i<W.n;i++,a+=4){let x=0,y=0;for(let z=0;z<4;z++,q+=3){const w=W.w[q],p=W.w[q+2],b=W.ix[a+z],t=b*6;let u=W.w[q+1];if(LBN[b]&&u>LBN[b])u=LBN[b]+(u-LBN[b])/RBK[b];x+=w*(TB[t]+u*TB[t+2]+p*TB[t+4]);y+=w*(TB[t+1]+u*TB[t+3]+p*TB[t+5])}o[i*2]=x;o[i*2+1]=y}return o}
-// the same bones after the whole body has turned in the air, so a fall ends in the lying picture without a jump
-function laid(J,r,h){const S=new Float32Array(J),c=Math.cos(r),s=Math.sin(r);for(let i=0;i<S.length;i+=2){const x=J[i],y=J[i+1]-h*.45;S[i]=x*c+y*s;S[i+1]=-x*s+y*c+78}return S}
-// once per step: where are the bones now?
-const SNAP=[1,.52,.2,.05],FALLN=[.36,.26,.17,.09,.04],BACK=[1,.86,.70,.55,.42,.31,.22,.15,.09,.05,.02];
-const calmLook=f=>f.st=='idle'||f.st=='walk'||f.st=='guard'||f.st=='crouch'||f.st=='land'||f.st=='air';
-function rigStep(f){const k=picK(f),J=k&&RIG.j[k],sh=f.c.sh;if(sh&&J)fpLean(f);f.wh=(f.wh||0)+(f.whv||0);f.whv=((f.whv||0)-f.wh*.20)*.80;if(!J)return;let R=f.rs;if(!R)R=f.rs={k,s:null,t:99,o:J,c:BACK};const isW=sh?q=>q[1]=='4':q=>q[1]=='w',wk=isW(k);
- if(R.k!=k){const w0=R.k&&isW(R.k);if(!(wk&&w0&&R.t>8)){R.o=R.s||RIG.j[R.k]||J;if(f.q_&&f.q_.r&&f.st=='down')R.o=laid(R.o,f.q_.r*f.face,META[R.k].h);R.t=wk&&w0?R.t:0;R.c=f.st=='atk'&&f.t<=(f.m&&f.m.h?f.m.h[0].b:20)||f.st=='hurt'||f.st=='launch'||f.st=='throw'||f.st=='rush'?SNAP:f.st=='down'?FALLN:BACK}R.k=k}else if(!G.stop)R.t++;
- const W2=sh&&wk&&fpWalk(f);let S=W2?toward(J,RIG.j[W2[1]],W2[2],.8):J,r=R.c[Math.min(R.t,R.c.length-1)];if(R.t>=R.c.length||G.stop&&f.st=='atk'&&f.touch)r=0;if(r>0&&R.o)S=toward(S,R.o,r*(R.c==SNAP?.62:.95));
- // an attack loads before it leaves: lean into the next picture
- if(f.st=='atk'&&f.m&&f.m.p){const n=f.m.p.find(q=>q[0]>f.t);const nk=n&&(sh?fpOf(f,n[1]):f.ch+n[1]);if(n&&n[0]-f.t<4&&RIG.j[nk])S=toward(S,RIG.j[nk],.10*(4-n[0]+f.t),.7)}
- // after the blow the limb flows back on its own instead of hanging in the air
- if(f.st=='atk'&&f.m&&f.m.h&&f.gr&&!f.m.sp&&!G.stop){const e=f.m.h[f.m.h.length-1].b+3,I=RIG.j[f.ch+'00'];if(f.t>e&&I)S=toward(S,I,ss(e,Math.max(e+8,f.m.T),f.t)*.7,.75)}
- if(!G.fin&&(calmLook(f)||f.lk)){const o=f.op,e=calmLook(f)?cl((o.y-f.y+(o.st=='down'?-330:0))/Math.max(260,Math.abs(o.x-f.x)),-.5,.9):0;f.lk=mix(f.lk||0,e,.14);if(Math.abs(f.lk)>.01)S=bend(S,[-f.lk*.55,-f.lk*.16,0,0,0,0],1);else f.lk=0}
- if(f.hp<f.max*.25&&f.hp>0&&calmLook(f)){const u=Math.sin(G.tick*.11);S=bend(S,[.10,.10+.035*u,.05*u,0,.05*u,0],1)}
- const calmS=f.st=='idle'||f.st=='guard'||f.st=='crouch'||f.st=='intro'||f.st=='win'?1:f.st=='walk'?.35:0;R.a=mix(R.a||0,calmS*(f.wth>0?.3:1),.12);if(R.a>.02){const n=RIG.sway.length,q=(G.tick/156*n+f.side*17)%n,i=q|0,A=RIG.sway[i],B=RIG.sway[(i+1)%n],u=q-i;S=bend(S,A.map((v,z)=>mix(v,B[z],u)),R.a*(k[1]+k[2]=='00'?1.25:.8));const d=mix(A[11],B[11],u)*f.c.h*R.a;for(let i=1;i<16;i+=2)S[i]+=d;S[17]+=d;S[23]+=d}
- if(Math.abs(f.wh)>.004){const w=f.wh;S=bend(S,[w*1.2,w*.7,-w*.6,-w*.4,-w*.6,-w*.4],1)}
- if(sh&&f.pose[1]=='b')S=bend(S,[.6,.75,.5,.6,.5,.6],1);
- if(sh&&f.axu)S=fpArm(f,S,k);R.s=S===J?null:S}
 // ---------- outlines: how far a body reaches at each height (16 px steps), so a fist and a jaw really meet
 const NB=64,EC={};
 function edges(f){const sc=f.sc||1,pk_=picK(f);if(pk_&&f.axu>.3&&f.axp&&f.st=='atk'){const u=f.axu,p=f.axp;f.axu=0;const e=edges(f);f.axu=u;if(!e)return e;const F=new Float32Array(e[0]),n=Math.round(p[1]*sc/16);for(let i=Math.max(0,n-3);i<n+3;i++)F[i]=Math.max(F[i],(p[0]+(f.lx||0))*sc);return[F,e[1]]}if(pk_){const lx=Math.round((f.lx||0)/6)*6,id=pk_+'|'+sc.toFixed(2)+'|'+lx;if(EC[id])return EC[id];const e=RIG.e[pk_],m=META[pk_];if(!e)return null;const F=new Float32Array(NB).fill(-999),B=new Float32Array(NB).fill(999);for(let i=0;i<NB;i++){const r=Math.floor((i+.5)*16/(m.h*sc)*RIG.NR);if(r<RIG.NR&&e[0][r]>-900){F[i]=(e[0][r]+lx)*sc;B[i]=(e[1][r]+lx)*sc}}return EC[id]=[F,B]}
@@ -875,7 +842,7 @@ function moStep(f){const m=f.im;if(m&&!(m.hold&&G.stop>0)&&++m.t>=m.c.length)f.i
  const h=heavyNow(f,4,3);if(!h){if(f.wl){f.wl.forEach(w=>w[3]+=G.stop?.3:1.6);f.wl=f.wl.filter(w=>w[3]<7);if(!f.wl.length)f.wl=null}return}
  if(f.wm!=f.mvId){f.wm=f.mvId;f.wl=null}if(G.stop)return;const p=limb(f,h);if(!p)return;const W=f.wl||(f.wl=[]),[sx,sy]=moScale(f);W.forEach(w=>w[3]++);W.push([f.x+f.face*p[0]*sx,f.y+p[1]*sy,f.y+p[2],0]);if(W.length>7)W.shift()}
 // two faint copies of the pose of this very moment, so an old pose never flashes up
-function ghosts(f,D,al){const iv=ivOn(f);if(f.gone||!f.hx_||!iv&&(!(f.ga>0)||f.gk!='dash'))return;const H=f.hx_,n=H.length-1,c=iv?[.5,.82,1]:pal0(f)[1],gx=iv?34:MO.ghX,d0=D(f,0);for(let i=2;i>0;i--){const k=i*MO.gh;if(n-k<1)continue;const a=H[n-k-1],b=H[n-k];let x=mix(a[0],b[0],al),y=mix(a[1],b[1],al);if((iv||f.st!='dash')&&Math.abs(x-f.x)+Math.abs(y-f.y)<gx*i){x=f.x-f.face*gx*i;y=f.y}if(Math.abs(x-f.x)>420)continue;const d={...d0,x,y,alpha:(iv?[.42,.24][i-1]:MO.ghA[i-1]*f.ga)*(f.alpha??1),flash:[...c,iv?.6:.35]};if(f.c.sh)body(f,{...d,gho:1});else sprite(f.pose,{...d,gho:1,df:f.dfm})}}
+function ghosts(f,D,al){const iv=ivOn(f);if(f.gone||!f.hx_||!iv&&(!(f.ga>0)||f.gk!='dash'))return;const H=f.hx_,n=H.length-1,c=iv?[.5,.82,1]:pal0(f)[1],gx=iv?34:MO.ghX,d0=D(f,0);for(let i=2;i>0;i--){const k=i*MO.gh;if(n-k<1)continue;const a=H[n-k-1],b=H[n-k];let x=mix(a[0],b[0],al),y=mix(a[1],b[1],al);if((iv||f.st!='dash')&&Math.abs(x-f.x)+Math.abs(y-f.y)<gx*i){x=f.x-f.face*gx*i;y=f.y}if(Math.abs(x-f.x)>420)continue;const d={...d0,x,y,alpha:(iv?[.42,.24][i-1]:MO.ghA[i-1]*f.ga)*(f.alpha??1),flash:[...c,iv?.6:.35]};if(f.c.sh)body(f,{...d,gho:1});else sprite(f.pose,{...d,gho:1})}}
 // the air a heavy blow cuts: a soft crescent laid along the path the fist or the foot really took, thin at both ends
 function wind(f,pal){const h=heavyNow(f,4,3),W=(f.wl||[]).slice();if(h&&W.length){const p=limb(f,h);if(p){const[sx,sy]=moScale(f);W.push([f.x+f.face*p[0]*sx,f.y+p[1]*sy,f.y+p[2],0])}}if(W.length<2)return;
  const ext=f.ch=='o'?1.55:1.05,cx=f.x,cy=W[W.length-1][2],po=w=>[Math.atan2(w[1]-cy,w[0]-cx),Math.hypot(w[0]-cx,w[1]-cy)*ext],Pt=[];for(let i=1;i<W.length;i++){const[a0,r0]=po(W[i-1]),[a1,r1]=po(W[i]);let q=wrapA(a1-a0);if(Math.abs(q)>.7&&Math.cos(a0+q/2)*f.face<0)q-=sgn(q)*TAU;const len=Math.abs(q)*r1+Math.abs(r1-r0);if(len<5)continue;const n=Math.min(9,Math.ceil(len/44));for(let j=Pt.length?1:0;j<=n;j++){const u=j/n,a=a0+q*u,r=mix(r0,r1,u);Pt.push([cx+Math.cos(a)*r,GY-(cy+Math.sin(a)*r),mix(W[i-1][3],W[i][3],u)])}}
@@ -937,7 +904,8 @@ class F{constructor(ch,side,alt,ctl){Object.assign(this,{ch,side,alt,ctl,c:CH[ch
 }
 const free=f=>f.st=='idle'||f.st=='walk'||f.st=='crouch'||f.st=='guard';
 function sfx(n,v=1,p=1,x=0){if(G&&G.mode=='sim')return;SND.play(n,v,p,cl(x/1100,-1,1)*.6)}
-const shake=(p)=>{G.shk=Math.max(G.shk,p)};
+// a big shock (the ground breaking, a super landing) also holds the picture for a blink, whether it hits somebody or not
+const shake=(p)=>{G.shk=Math.max(G.shk,p);if(p>=22&&G.phase=='fight'&&!G.fin&&!G.cine&&G.tick-(G.gst??-99)>28){G.gst=G.tick;G.stop=Math.max(G.stop,p>=40?7:p>=30?5:4)}};
 function newGame(o){VF=[];G={opt:o,f:[],pj:[],round:1,time:60*60,phase:'intro',t:0,stop:0,shk:0,slow:0,cine:null,fin:null,mode:o.mode,hpN:o.hpN||2200,tick:0,acc:0,dark:0,field:0,fz:0,over:false,later:[],slowE:0};G.f=[new F(o.p[0],0,o.alt||0,o.ctl[0]),new F(o.p[1],1,o.p[0]==o.p[1]?(o.alt==1?2:1):0,o.ctl[1])];G.f.forEach(f=>f.reset());PA=[];POST.rings=[]}
 // ---- hits
 // nobody is held helpless for longer than this: the blow after it throws them clear
@@ -1212,12 +1180,12 @@ function drawGame(al=0){const dk=1-G.dark*.93,slow=G.cine&&G.cine.type=='cut'?.3
  for(const f of G.f)if(!f.gone){const s=cl(1-f.y/620,.25,1),w=(f.st=='down'?520:360)*(1+.18*f.lp);cellQ(GLOW,f.x,GY+4,w*s,w*.2*s,0,0,0,0,(.85+.15*f.lp)*s**1.4,0);cellQ(GLOW,f.x,GY+4,w*.7*s,w*.13*s,0,0,0,0,(.6+.3*f.lp)*s**1.4,0);cellQ(GLOW,f.x,GY+5,w*.86*s,w*.10*s,0,0,0,0,.95*s**2,0)}
  const ord=G.fin?[1-G.fin.own,G.fin.own]:G.f[0].st=='atk'||G.f[0].st=='throw'?[1,0]:[0,1];const D=(f,refl)=>{const L=LIT.a,fi=G.field,wk=f.weak>0||false,lit=[LIT.c[0],LIT.c[1],LIT.c[2],L*.34*cl(1.3-Math.abs(LIT.x-f.x)/900)];const T=(G.cine||G.fin)&&b<1&&!(G.cine&&G.cine.own==f.side)?Math.max(.06,b):1,m2=f.alt&&f.c.hero?[.72,.82,1.2]:[1,1,1];const heat=f.heat>2?(f.heat-2)*.045:0;if(heat&&!lit[3]){const c=pal0(f)[1];lit[0]=c[0];lit[1]=c[1];lit[2]=c[2];lit[3]=heat*(1+.4*Math.sin(G.tick*.3))}
   const mp=mvPose(f,al);return{f,x:f.x,y:f.y+mp[1],face:f.face,lean:f.lean,sx:moScale(f,al)[0]*mp[2],sy:moScale(f,al)[1],c1:f.c1*f.face,c2:f.c2*f.face,br:f.br,rot:(f.rot||0)*(f.st=='launch'||f.held==2||G.fin?1:0)+mp[0],t:(G.tick+al)/60+(f.side*1.7),tint:[T*(1+fi*.08)*m2[0],T*(1-fi*.03)*m2[1],T*(1-fi*.12)*m2[2],1],flash:f.fl>0?[...f.flc,.26]:stGlow(f),lit,alt:f.ch=='k'?f.alt:0,gp:f.gp,wth:cl(f.wth/20),alpha:f.alpha,dim:f.dim,sc:(f.sc||1)*(f.wth>0?.96:1),refl}};
- for(const i of ord){const f=G.f[i];const pk_=!f.gone&&!G.field&&picK(f);if(pk_){const lx=f.c.sh?(f.lx||0)*f.face:0,df=f.dfm=deform(f),d1=D(f,1),d0=D(f,0);d1.x+=lx;d0.x+=lx;if(f.diss)d1.alpha=d0.alpha=1-f.diss;if(ART.at.rf>0&&!(f.c.sh&&f.pose[1]=='b'))sprite(pk_,{...d1,df});if(f.st!='down')sprite(pk_,{...d0,df,shd:1,alpha:(d0.alpha??1)*cl(1-f.y/700,.3,1),tint:[0,0,0,1],flash:0,lit:0,gp:0})}}
+ for(const i of ord){const f=G.f[i];const pk_=!f.gone&&!G.field&&picK(f);if(pk_){const lx=f.c.sh?(f.lx||0)*f.face:0,d1=D(f,1),d0=D(f,0);d1.x+=lx;d0.x+=lx;if(f.diss)d1.alpha=d0.alpha=1-f.diss;if(ART.at.rf>0&&!(f.c.sh&&f.pose[1]=='b'))sprite(pk_,d1);if(f.st!='down')sprite(pk_,{...d0,shd:1,alpha:(d0.alpha??1)*cl(1-f.y/700,.3,1),tint:[0,0,0,1],flash:0,lit:0,gp:0})}}
  if(gf||G.f.some(f=>f.heat>=4)){for(const f of G.f){if(f.gone)continue;const c=f.gold>0?PAL.gold:f.heat>=4?pal0(f):0;if(c&&!G.fin&&G.tick%2==0&&f.heat>=4&&!G.stop)P({x:f.x-f.face*30+rnd(-110,110),y:GY-f.y-rnd(170,520),vx:rnd(-1,1),vy:-rnd(4,8),l:22,s0:rnd(60,95),s1:12,rot:rnd(TAU),vr:rnd(-.05,.05),k:FLAME+(Math.random()*4|0),pal:c,a:.6,back:1})}}
  for(const p of G.pj)if(p.kind=='grav'){const y=GY-p.y;cellQ(GLOW,p.x,y,420,420,0,.45,.12,.9,.8,1)}
  const twist=bk=>{for(const p of G.pj)if(p.kind=='tornado'){const a=G.f[p.own],pal=pal0(a),g=cl(p.t/12)*cl(((p.life||140)-p.t)/16);if(bk){if(!cold(pal))cellQ(GLOW,p.x,GY-330,760,1250,0,...pal[1],.25*g,1);cellQ(GLOW,p.x,GY+4,1100,190,0,...pal[1],(cold(pal)?.15:.7)*g,1)}if(!bk){if(a.ch=='k')twister(p.x,p.t+AL,Math.min((p.life||140)-p.t,p.bm?6-(p.t+AL-p.bm):99),pal);else if(a.ch=='m')windTw(p.x,p.t+AL,Math.min((p.life||140)-p.t,p.bm?6-(p.t+AL-p.bm):99));else drawV(VM.swirl,p.x,GY-570*g,1120,1230*g+4,0,0,pal,g,p.own*.3)}}};twist(true);
  nbDraw();drawFx(true);
- for(const i of ord){const f=G.f[i];if(f.gone)continue;if(gbOn(f)){const w=.5+.5*Math.sin(G.tick*.45),H=(f.c.H||560)*(f.sc||1);cellQ(GLOW,f.x,GY-f.y-H*.5,H*1.25,H*1.7,0,1,.06,.03,.5+.12*w,1)}ghosts(f,D,al);for(const q of f.trail)if(q.ec)sprite(q.k,{...D(f,0),x:q.x,y:q.y,face:q.f,alpha:q.a*.6,flash:[...pal0(f)[1],.7]});if(f.c.sh)body(f,D(f,0));else sprite(f.pose,{...D(f,0),df:deform(f)});hOver(f);if(f.st=='atk'&&f.m&&f.m.h&&!f.m.nw&&!['su2','s4'].includes(f.mv)){const h=f.m.h[Math.max(0,f.hitIx)]||f.m.h[0];const H=f.m.h.find(z=>f.t>=z.a-2&&f.t<=z.b+6);if(H){if(H.k!='h'){const u=cl((f.t-H.a+2)/(H.b-H.a+8)),q=f.pose.slice(1),pl=f.gold>0||f.c.sh||f.c.hero||f.ch=='n'||f.heat>1||f.m.sp||f.mv=='hv'?pal0(f):PAL.hit;arc(q=='22'?'u':q=='13'||q=='23'?'k':q=='20'?'k':'j',f.x,GY-f.y-(q=='23'?190:q=='20'?120:q=='22'?400:420),f.face,u,pl,f.mv=='hv'?1.35:f.ch=='n'?1.08:1)}}}if(!(f.st=='atk'&&f.m&&f.m.nw))wind(f,f.gold>0||f.c.sh||f.c.hero||f.ch=='n'?pal0(f):PAL.hit);if(f.ch=='n'&&f.weak>0&&f.st!='down'){const hy=GY-f.y-(META[f.pose].h-30),a=.6+.4*Math.sin(G.tick*.5);cellQ(GLOW,f.x+f.face*30,hy,230,230,0,.4,1,.25,a,1);cellQ(STAR,f.x+f.face*30,hy,260,260,G.tick*.05,.7,1,.5,a*.9,1)}}
+ for(const i of ord){const f=G.f[i];if(f.gone)continue;if(gbOn(f)){const w=.5+.5*Math.sin(G.tick*.45),H=(f.c.H||560)*(f.sc||1);cellQ(GLOW,f.x,GY-f.y-H*.5,H*1.25,H*1.7,0,1,.06,.03,.5+.12*w,1)}ghosts(f,D,al);for(const q of f.trail)if(q.ec)sprite(q.k,{...D(f,0),x:q.x,y:q.y,face:q.f,alpha:q.a*.6,flash:[...pal0(f)[1],.7]});if(f.c.sh)body(f,D(f,0));else sprite(f.pose,D(f,0));hOver(f);if(f.st=='atk'&&f.m&&f.m.h&&!f.m.nw&&!['su2','s4'].includes(f.mv)){const h=f.m.h[Math.max(0,f.hitIx)]||f.m.h[0];const H=f.m.h.find(z=>f.t>=z.a-2&&f.t<=z.b+6);if(H){if(H.k!='h'){const u=cl((f.t-H.a+2)/(H.b-H.a+8)),q=f.pose.slice(1),pl=f.gold>0||f.c.sh||f.c.hero||f.ch=='n'||f.heat>1||f.m.sp||f.mv=='hv'?pal0(f):PAL.hit;arc(q=='22'?'u':q=='13'||q=='23'?'k':q=='20'?'k':'j',f.x,GY-f.y-(q=='23'?190:q=='20'?120:q=='22'?400:420),f.face,u,pl,f.mv=='hv'?1.35:f.ch=='n'?1.08:1)}}}if(!(f.st=='atk'&&f.m&&f.m.nw))wind(f,f.gold>0||f.c.sh||f.c.hero||f.ch=='n'?pal0(f):PAL.hit);if(f.ch=='n'&&f.weak>0&&f.st!='down'){const hy=GY-f.y-(META[f.pose].h-30),a=.6+.4*Math.sin(G.tick*.5);cellQ(GLOW,f.x+f.face*30,hy,230,230,0,.4,1,.25,a,1);cellQ(STAR,f.x+f.face*30,hy,260,260,G.tick*.05,.7,1,.5,a*.9,1)}}
  for(const p of G.pj){const y=GY-p.y,a=G.f[p.own],pal=pal0(a);hDraw(p);
   if(p.kind=='fire'){const s=sgn(p.vx);cellQ(GLOW,p.x,GY+4,460,70,0,...pal[1],.4,1);if(G.f[p.own].ch=='k')fireball(p.x,y,s,pal,p.t+AL,Math.atan2(-p.vy,Math.abs(p.vx))*s);else if(G.f[p.own].ch=='y'&&!G.f[p.own].c.sh)flame('yb',p.x-s*90,y,s*480,200,0,1,PAL.fire,1,p.t/60+.2);else drawV(VM.comet,p.x-s*70,y,s*520,300,Math.atan2(-p.vy,Math.abs(p.vx))*s,0,pal,1,p.own*.4+.1)}
   if(p.kind=='grav'){cellQ(GLOW,p.x,GY+4,520,80,0,...pal[1],.5,1);const s=cl(p.t/8)*(1+.04*Math.sin(p.t*.4));drawV(VM.hole,p.x,y,470*s,470*s,.25,0,pal,1,.2)}
@@ -1568,7 +1536,7 @@ hStep=(old=>f=>{if(f.thru>0)f.thru--;if(f.clk>0)f.clk--;if(f.rwc>0)f.rwc--;const
  if(f.ch=='y'){if(f.cln>0){f.cln--;if(G.tick%9==0)flames(f.x-f.face*150+rnd(-50,50),GY-f.y-rnd(60,440),1,60,PAL.cloud,2,3,20)}if(f.shd_)for(const s of f.shd_)s.t++;for(const p of G.pj)if(p.own!=f.side&&CPY[p.kind]&&f.cpk!=p.kind&&!p.dead){f.cpk=p.kind;sfx('just',.5,.7);UI.say('もらった!','just',44,f.side)}}
  old(f)})(hStep);
 // a gentle trim so that the ten stand in their agreed order
-const BAL={m:1.39,k:.94,a:.555,i:1.09,e:1.08,o:1.19,r:1.11,p:1.15,y:.90,n:1.13,H:1.17,B:1.25,U:1.22,D:.91},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;m*=hMul4(a,d);if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
+const BAL={m:1.45,k:.98,a:.575,i:1.09,e:1.04,o:1.19,r:1.11,p:1.15,y:.90,n:1.13,H:1.17,B:1.25,U:1.22,D:1.0},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;m*=hMul4(a,d);if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
 // what the little text over the gauge says
 const gimmick=f=>{switch(f.ch){case'k':return f.heat?'火力 '+'▲'.repeat(f.heat):'';case'o':return f.ki>=110?'研ぎ澄まし　次の一撃 1.5倍':'';case'r':return(f.fs>=480?'先読み OK':'')+(f.rwc>0?'':'　巻き戻し OK');case'p':return f.vol>=100?'帯電 MAX':'帯電 '+'▲'.repeat((f.vol||0)/25|0);case'y':return'コピー：'+CPN[f.cpk||'orb'];case'i':return'';case'B':return f.tau>0?'次の一撃 1.4倍':'';case'D':return f.hp<f.max*.72?'怒り '+'▲'.repeat(1+(f.hp<f.max*.5)+(f.hp<f.max*.3)):'';default:return''}};
 // 「もう見た」: a hit he has already seen simply misses
@@ -2047,7 +2015,7 @@ Object.assign(CH,{
 J:{name:'いとしゅん',hero:1,hp:1150,walk:13.6,back:10.2,jump:26,dash:39,w:74,h:590,pal:'head',line:'頭、かしたろか？',sup:'大回転石頭',sup2:'いん石あたま'},
 Q:{name:'こてら',hero:1,hp:930,walk:18.4,back:13.4,jump:29,dash:45,w:56,h:392,pal:'tiny',line:'ちっさい言うな!',sup:'かたぐるま連打',sup2:'今日だけ巨人'}});
 
-Object.assign(MASS,{J:1.12,Q:.74});Object.assign(MK,{J:1.22,Q:1.36});Object.assign(BAL,{J:1.1,Q:1.03});
+Object.assign(MASS,{J:1.12,Q:.74});Object.assign(MK,{J:1.22,Q:1.36});Object.assign(BAL,{J:1.1,Q:1.09});
 Object.assign(FRD,{Q:{a1:[4,1],a2:[9,-2],a3:[13,-8]}});
 // a skull hits something hard: a dull knock, a burst of little stars and bits of stone
 const gon=(x,y,z=1)=>{sfx('ko',.45*z,1.45,x);sfx('hitH',.8,.75,x);flashAt(x,y,110*z,PAL.hit,9);sparks(x,y,0,26*z,1,PAL.hit);for(let i=0;i<5;i++){const a=i/5*TAU+x;P({x:x+Math.cos(a)*50*z,y:y+Math.sin(a)*40*z,vx:Math.cos(a)*7*z,vy:Math.sin(a)*6*z-3,g:.35,l:26,s0:62*z,s1:16,rot:a,vr:.12,k:STAR,pal:PAL.gold})}shards(x,y,4,[.44,.38,.34],.8)},
@@ -3042,7 +3010,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=14;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=15;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='https://claude.ai/artifact/EdxUaQC5u2qYSMBpNuvhfJ';
@@ -3351,7 +3319,7 @@ function fpEye(f){const k=picK(f),e=k&&META[k]&&META[k].e;if(!e)return null;cons
 eyeAt=(old=>f=>{const e=f.c.sh&&picOn(f)&&fpEye(f);return e?[f.x+f.face*e[0],GY-f.y-e[1]]:old(f)})(eyeAt);
 limb=(old=>(f,h)=>{if(!f.c.sh||!picOn(f))return old(f,h);const k=picK(f),J=f.rs&&f.rs.k==k&&f.rs.s||RIG.j[k];if(!J)return null;const s=f.sc||1,j=[4,7,10,13].filter(i=>i<9||J[i*2+1]>110).sort((a,b)=>J[b*2]-J[a*2])[0];return[(J[j*2]+(f.lx||0))*s,J[j*2+1]*s,j>7?f.c.h*.5:f.c.h*.74]})(limb);
 fields=()=>{G.f.forEach((f,i)=>{if(f.c.sh&&!f.gone&&!picOn(f))field(f,i)});if(G.tw&&!picOn(G.tw))field(G.tw,2)};
-body=(old=>(f,d)=>{if(!picOn(f))return old(f,d);const k=picK(f),q=f.pose.slice(1),s=d.sc||1,o={lean:0,c1:0,c2:0,br:0,t:G.tick/60,...d,x:d.x+(f.lx||0)*d.face*s,df:deform(f)};
+body=(old=>(f,d)=>{if(!picOn(f))return old(f,d);const k=picK(f),q=f.pose.slice(1),s=d.sc||1,o={lean:0,c1:0,c2:0,br:0,t:G.tick/60,...d,x:d.x+(f.lx||0)*d.face*s};
  if(q=='bl'){o.rot=(f.rot||0)*.8;o.sc=s*.82;o.y+=26}
  if(o.flash&&!(f.fl>0))o.flash=[...o.flash.slice(0,3),o.flash[3]*.45];
  if(d.gho){sprite(k,o);return}
@@ -3366,7 +3334,7 @@ stepTwin=(old=>()=>{old();const w=G&&G.tw;if(w&&picOn(w)){w.op=w.op||G.f[0];w.hp
 
 // ---------- figures. a picture is never bent: it is shown exactly as it was made, moved, turned and sized as one stiff piece.
 // what used to be bridged by bending is now bridged by half transparent copies of where the body just was
-rigStep=f=>{const k=picK(f),J=k&&RIG.j[k];if(f.c.sh&&J)fpLean(f);if(J)f.rs={k,s:null}};
+const rigStep=f=>{const k=picK(f),J=k&&RIG.j[k];if(f.c.sh&&J)fpLean(f);if(J)f.rs={k,s:null}};
 // the one with the long arms now throws the whole body forward to get there
 FLX.l={xW:330,xL:345,xO:130};delete FAX.l;
 const AFT={dash:[3,.46],atk:[2,.40],launch:[3,.30]};
@@ -3394,7 +3362,7 @@ const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);ret
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='a990b05c',BD='12/24 17:26';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='1e80a12d',BD='12/24 18:00';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -3524,9 +3492,9 @@ async function bringCh(c){for(let n=0;;n++)try{await pack(pkN(c));break}catch(e)
  // six at a time: fast, but the phone keeps breathing
  let z=0,tw=performance.now();await Promise.all(Array.from({length:6},async()=>{while(z<ks.length){const k=ks[z++],a=await g(k),n=DATA.im[k+'_n']?await g(k+'_n'):0;if(!LC[c]||SP[k])continue;const q=small(a,k);SP[k]={t:tex(q,{mip:MB?0:1}),w:q.naturalWidth||q.width,h:q.naturalHeight||q.height,...solid(a)};if(n)SP[k].n=tex(n,{raw:1});if(c=='k'&&k=='k00')IMG[k]=a}}));
  // how each picture bends is worked out now, a few at a time. it used to happen on the first use of every pose: in the middle of a punch
- for(const k of ks)if(RIG.j[k]&&!RW[k]){RW[k]||weigh(k);if(performance.now()-tw>7){await new Promise(r=>setTimeout(r));tw=performance.now()}}keepWin(c);tossCh(c)}
+keepWin(c);tossCh(c)}
 // every picture of both fighters goes through the graphics card once before the bell
-function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!SP[k].w){SP[k].w=1;quad(SP[k].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0);if(SP[k].n)quad(SP[k].n,0,0,4,4,0,0,0,1,1,1,1,1,1,0)}warmFx(l);end();render(1);gl.finish()}catch(e){console.warn(e)}}
+function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!SP[k].wm){SP[k].wm=1;quad(SP[k].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0);if(SP[k].n)quad(SP[k].n,0,0,4,4,0,0,0,1,1,1,1,1,1,0)}warmFx(l);end();render(1);gl.finish()}catch(e){console.warn(e)}}
 const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of fxOf(c))if(SHT[n]&&!Object.keys(LC).some(q=>fxOf(q).includes(n))){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
  // only the fighters in use stay on the graphics card. phones close a page that keeps more
  trimCh=(l,n=KEEP)=>{for(const c of[...LRU])if(LRU.length>n&&!l.includes(c)&&!(G&&!G.over&&(G.f.some(f=>f.ch==c)||G.tw&&G.tw.ch==c)))dropCh(c)};

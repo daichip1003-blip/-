@@ -21,7 +21,7 @@ function fpEye(f){const k=picK(f),e=k&&META[k]&&META[k].e;if(!e)return null;cons
 eyeAt=(old=>f=>{const e=f.c.sh&&picOn(f)&&fpEye(f);return e?[f.x+f.face*e[0],GY-f.y-e[1]]:old(f)})(eyeAt);
 limb=(old=>(f,h)=>{if(!f.c.sh||!picOn(f))return old(f,h);const k=picK(f),J=f.rs&&f.rs.k==k&&f.rs.s||RIG.j[k];if(!J)return null;const s=f.sc||1,j=[4,7,10,13].filter(i=>i<9||J[i*2+1]>110).sort((a,b)=>J[b*2]-J[a*2])[0];return[(J[j*2]+(f.lx||0))*s,J[j*2+1]*s,j>7?f.c.h*.5:f.c.h*.74]})(limb);
 fields=()=>{G.f.forEach((f,i)=>{if(f.c.sh&&!f.gone&&!picOn(f))field(f,i)});if(G.tw&&!picOn(G.tw))field(G.tw,2)};
-body=(old=>(f,d)=>{if(!picOn(f))return old(f,d);const k=picK(f),q=f.pose.slice(1),s=d.sc||1,o={lean:0,c1:0,c2:0,br:0,t:G.tick/60,...d,x:d.x+(f.lx||0)*d.face*s,df:deform(f)};
+body=(old=>(f,d)=>{if(!picOn(f))return old(f,d);const k=picK(f),q=f.pose.slice(1),s=d.sc||1,o={lean:0,c1:0,c2:0,br:0,t:G.tick/60,...d,x:d.x+(f.lx||0)*d.face*s};
  if(q=='bl'){o.rot=(f.rot||0)*.8;o.sc=s*.82;o.y+=26}
  if(o.flash&&!(f.fl>0))o.flash=[...o.flash.slice(0,3),o.flash[3]*.45];
  if(d.gho){sprite(k,o);return}

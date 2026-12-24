@@ -1,6 +1,6 @@
 // ---------- figures. a picture is never bent: it is shown exactly as it was made, moved, turned and sized as one stiff piece.
 // what used to be bridged by bending is now bridged by half transparent copies of where the body just was
-rigStep=f=>{const k=picK(f),J=k&&RIG.j[k];if(f.c.sh&&J)fpLean(f);if(J)f.rs={k,s:null}};
+const rigStep=f=>{const k=picK(f),J=k&&RIG.j[k];if(f.c.sh&&J)fpLean(f);if(J)f.rs={k,s:null}};
 // the one with the long arms now throws the whole body forward to get there
 FLX.l={xW:330,xL:345,xO:130};delete FAX.l;
 const AFT={dash:[3,.46],atk:[2,.40],launch:[3,.30]};
