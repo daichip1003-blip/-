@@ -207,3 +207,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lvp.oni{--c:#a63cff!important}.lvp.oni .bg img{object-position:60% 30%}
 .lvp .w3{height:680px;width:688px;margin-left:-392px;bottom:96px}.w3 u{left:58%;top:16%;background:radial-gradient(closest-side,#e0a0ffcc,#a030ff00)!important}.lvp.on .w3{scale:1.02}
 .lvp.oni b{font-size:150px;line-height:1;bottom:84px;text-shadow:0 0 30px #b04bff,0 5px 0 #1a0030}.lvp.oni.on b{font-size:168px}
+.lvs #mnu .menu.four{right:calc(-510px - var(--x)*.7)}.lvs #mnu.on .menu.four .lvp{animation:none}
+.lvs #mnu.on .menu.four .lvp.oni{animation:oni_ .42s backwards cubic-bezier(.3,0,.2,1)}@keyframes oni_{0%{transform:translateX(700px) scale(1.5);opacity:0;filter:brightness(4)}70%{transform:translateX(-26px) scale(1.03);opacity:1;filter:brightness(2)}100%{transform:none;filter:none}}
+#vs .nmv .r small.on_,#vs .nmv small.on_,#vs small.on_{font-size:84px!important;line-height:1!important;color:#e9c8ff;text-shadow:0 0 22px #a43cff,0 4px 0 #1c0038}

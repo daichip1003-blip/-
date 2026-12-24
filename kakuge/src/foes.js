@@ -192,8 +192,8 @@ function aiE(f,o){const A=f.ai||(f.ai={cd:50,g:0,last:0,wm:0}),I=blank(),c=f.c,R
  if(f.st=='atk'&&f.touch==2)A.cd=Math.min(A.cd,10/L.ag);
  if(c.twin&&!G.tw&&f.hp>0)G.tw=mate(f,c);
  const dx=o.x-f.x,d=Math.abs(dx),fw=dx>0?'r':'l',bw=dx>0?'l':'r',gu=o.st=='guard'||o.st=='gstun'||(o.gh||0)>.3;
- const fit=(x=0)=>c.mv.filter(m=>d>=m[1]-20&&d<=m[2]&&!(m[0]=='gr'&&iq<.3)),pickM=l=>{const w=l.map(m=>m[3]*(gu?brk_(f,m[0])?1+4*iq:1-.4*Math.min(1,iq):1)*(m[0]==A.last?.35:1));let s=w.reduce((a,b)=>a+b,0)*R();return l.find((m,i)=>(s-=w[i])<=0)||l[0]};
- const hitM=m=>{A.last=m[0];f.faceOp();f.start(m[0]);A.wm=0;A.cd=rnd(...c.rest)*(L.oni?.55:1)*(f.ph2?.6:1)*(1-.3*Math.min(1.3,iq))};
+ const fit=(x=0)=>c.mv.filter(m=>d>=m[1]-20&&d<=m[2]&&!(m[0]=='gr'&&iq<.3)&&!(L.oni&&d<520&&act1(f,m[0])>26&&ONIA.gap(o)<act1(f,m[0])-4)),pickM=l=>{const w=l.map(m=>m[3]*(gu?brk_(f,m[0])?1+4*iq:1-.4*Math.min(1,iq):1)*(m[0]==A.last?.35:1));let s=w.reduce((a,b)=>a+b,0)*R();return l.find((m,i)=>(s-=w[i])<=0)||l[0]};
+ const hitM=m=>{A.last=m[0];f.faceOp();f.start(m[0]);A.wm=0;A.cd=rnd(...c.rest)*(L.oni?.5:1)*(f.ph2?.6:1)*(1-.3*Math.min(1.3,iq))};
  // a blow that connected runs into the next one. against a guard it turns into a throw or a breaker
  if(f.st=='atk'){const m=f.m;if(iq>.2&&m&&m.h&&f.touch&&f.gr&&f.mv!='su'&&A.ck!=f.mvId&&f.t>m.h[m.h.length-1].b+Math.max(1,7-6*iq)){A.ck=f.mvId;if((A.cn||0)<Math.round(.6+1.7*iq)&&R()<.15+.5*Math.min(1.2,iq)){let l=fit().filter(q=>q[0]!=f.mv&&(gu||act1(f,q[0])<32));if(l.length){A.cn=(A.cn||0)+1;hitM(pickM(l))}}}return}
  if(!free(f))return;A.cn=0;
@@ -205,7 +205,7 @@ function aiE(f,o){const A=f.ai||(f.ai={cd:50,g:0,last:0,wm:0}),I=blank(),c=f.c,R
  if(o.st=='atk'&&!o.touch&&o.m&&o.m.h&&o.t>o.m.h[0].b&&d<620&&A.wp!=o.mvId){A.wp=o.mvId;if(R()<(.4+.25*iq)*(L.sm||1))A.cd=0}
  if(A.g>0&&!c.shield){A.g--;I.g=1;return}
  // the special: full gauge, right distance, and never two in a row
- if(c.su&&f.gauge>=100&&iq>.05&&!(A.sc>t)&&d>=c.su[2]-10&&d<=c.su[3]&&f.gr&&!['down','getup','thrown'].includes(o.st)&&R()<.09){if(f.ch!='j'||f.hp<f.max*.8)return useSu(f)}
+ if(c.su&&f.gauge>=100&&iq>.05&&!(L.oni&&ONIA.gap(o)<14)&&!(A.sc>t)&&d>=c.su[2]-10&&d<=c.su[3]&&f.gr&&!['down','getup','thrown'].includes(o.st)&&R()<.09){if(f.ch!='j'||f.hp<f.max*.8)return useSu(f)}
  // someone jumps in: meet them or step away
  if(o.gr)A.air=0;else if(!A.air&&o.st!='launch'&&d<420&&iq>.3){A.air=1;if(R()<.5*iq){const up=c.mv.find(m=>{const h=MV[f.ch][m[0]].h;return h&&h[0].y[1]>=560&&h[0].a<=24});if(up&&R()<.6)return hitM(up);if(!c.heavy&&R()<.5){I.q=1;I[bw]=1;return}A.g=20}}
  const go=()=>{if(A.wm){if(d<c.pref+(A.wm>0?0:120)&&A.wm>0||d>c.pref-20&&A.wm<0)A.wm=0;else I[A.wm>0?fw:bw]=1}else if(d>c.pref+70)A.wm=1;else if(d<c.pref-140&&d<420)A.wm=-1;
@@ -216,6 +216,43 @@ function aiE(f,o){const A=f.ai||(f.ai={cd:50,g:0,last:0,wm:0}),I=blank(),c=f.c,R
  if(o.st=='down'||o.st=='getup'||o.st=='thrown'){if(iq>.3&&o.st=='getup'&&A.ok!=o.mvId+'_'+o.st_.dealt+f.st_.dealt){const l=fit().filter(m=>act1(f,m[0])-(f.ld||0)*.5+o.t>=14);if(l.length){A.ok=o.mvId+'_'+o.st_.dealt+f.st_.dealt;if(R()<.25+.45*Math.min(1.2,iq))return hitM(pickM(l))}}A.cd=Math.min(A.cd,iq>.3?8:10);A.cd=Math.max(A.cd,4);go();return}
  if(A.cd>0){A.cd-=L.ag;go();return}
  const l=fit();if(!l.length){A.cd=3;go();return}hitM(pickM(l))}
+// ---------- the oni: it hits no harder than anybody else, it just never makes a mistake. guards at the very last moment, slips every throw,
+// feints out of its own swing when yours would land first, and walks through every gap you leave
+const ONIA={left(o){const m=o.m;if(!m||!m.h)return[];const w=o.wt0||0;return m.h.filter((h,i)=>i>o.hitIx&&h.b+w>=o.t).map(h=>({h,e:h.a+w-o.t}))},
+ // how long the other one still cannot do anything
+ gap(o){if(o.st=='atk'&&o.m&&!this.left(o).length&&!o.m.thr&&o.st!='rush')return Math.max(0,(o.T0>o.t?o.T0:o.m.T)-o.t);if(o.st=='gstun'||o.st=='hurt')return Math.max(0,o.stun-o.t);if(o.st=='land')return Math.max(0,o.stun-o.t);return 0},
+ // frames until something reaches me, 99 = nothing is coming
+ due(f,o,d){let e=99;if(o.st=='rush')e=0;if(o.st=='atk'&&o.m){const l=this.left(o),s=/^su/.test(o.mv||'');for(const q of l)if(d<q.h.x[1]+(s?900:240)+(o.m.go||0)*4+Math.abs(o.vx)*Math.max(0,q.e))e=Math.min(e,Math.max(0,q.e));if(!l.length&&!o.m.h&&(s||o.m.sp&&d<520)&&o.t<(s?200:44))e=Math.min(e,Math.max(0,8-o.t));if(o.y>60&&d<420&&o.vy<0)e=Math.min(e,2)}
+  for(const p of G.pj){if(p.own==f.side||p.dead)continue;const x=(f.x-p.x)*sgn(p.vx||f.x-p.x);if(x<-60)continue;const v=Math.max(1,Math.abs(p.vx)),q=(Math.abs(f.x-p.x)-150)/v;if(q<14)e=Math.min(e,Math.max(0,q))}return e},
+ grab:o=>o.st=='atk'&&o.m&&o.m.thr&&o.t<=o.m.thr[1]?Math.max(0,o.m.thr[0]+(o.wt0||0)-o.t):99};
+aiE=(old=>(f,o)=>{const L=G.opt.en;if(!L.oni||G.phase!='fight')return old(f,o);const A=f.ai||(f.ai={cd:20,g:0,last:0,wm:0}),I=blank(),c=f.c,dx=o.x-f.x,d=Math.abs(dx),fw=dx>0?'r':'l',bw=dx>0?'l':'r';
+ // now and then it misreads a move, and that is the way in
+ if(A.rm!=o.mvId){A.rm=o.mvId;A.miss=Math.random()<L.er}
+ const e=A.miss?99:ONIA.due(f,o,d),g=A.miss?99:ONIA.grab(o),act=l=>act1(f,l[0]);
+ // a guard at the last moment lets it answer at once
+ if(f.st=='gstun'&&f.just>0&&f.stun>3)f.stun=3;
+ const hit=m=>{f.inp=blank();A.last=m[0];f.faceOp();f.start(m[0]);A.wm=0;A.g=0;A.cd=6},near=x=>c.mv.filter(m=>x<=m[2]&&x>=m[1]-20);
+ if(f.st=='atk'&&f.gr){const m=f.m,h0=m&&(m.h?m.h[0].a:m.thr?m.thr[0]:m.w||24),end=m&&!f.touch&&f.t>(m.h?m.h[m.h.length-1].b:m.thr?m.thr[1]:h0+30);
+  // still winding up and the other one is faster: drop it and guard
+  if(h0&&!f.touch&&f.alpha>.9&&(f.t<h0-2&&(e<h0-f.t+1||o.inv>h0-f.t)&&e<16||end&&e<5||g<4&&d<300&&(f.t<h0-2||end))){f.mv=f.m=null;f.set('idle');f.vx=0}
+  // it landed: go on for as long as the other one cannot answer
+  else if(m&&m.h&&f.touch==2&&f.t>m.h[m.h.length-1].b&&A.ck!=f.mvId){const r=ONIA.gap(o),l=near(d).filter(q=>act(q)<=r+1&&!MV[f.ch][q[0]].thr);if(l.length&&(A.cn||0)<4){A.ck=f.mvId;const n=(A.cn||0)+1;hit(l[Math.random()*l.length|0]);A.cn=n;return}}
+  if(f.st=='atk')return old(f,o)}
+ if(!free(f)&&f.st!='gstun')return old(f,o);
+ if(f.st=='gstun'){f.inp=I;I.g=1;return}
+ if(g<4&&d<330){f.inp=I;if(!A.jp){A.jp=1;if(G.tick%2&&Math.abs(f.x)<STG-200){I.q=1;I[bw]=1}else{I.u=1;I[bw]=1}}return}A.jp=0;
+ // the last moment is what makes the difference: too early is only a guard
+ if(e<=3||f.st=='guard'&&e<12){f.inp=I;I.g=1;return}
+ const gap=ONIA.gap(o);
+ // every opening is taken: the hardest blow that still fits, or a dash to get there
+ if(gap>0&&!(o.inv>4)&&o.st!='gstun'&&o.y<200){const l=near(d).filter(q=>act(q)<=gap+2&&!MV[f.ch][q[0]].thr).sort((a,b)=>MV[f.ch][b[0]].h?.reduce((s,h)=>s+h.d,0)-MV[f.ch][a[0]].h?.reduce((s,h)=>s+h.d,0)||0);if(l.length&&!A.cp){A.cn=0;return hit(l[0])}if(d>330&&gap>16&&f.st!='dash'){f.inp=I;I.q=1;I[fw]=1;return}}
+ // a swing is on its way: stand still and wait for it
+ if(e<26&&d<620){f.inp=I;if(d>260&&e>8)I[fw]=1;return}
+ // somebody who hides behind the guard is thrown
+ if((o.st=='guard'||(o.gh||0)>.3)&&d<240&&MV[f.ch].gr&&f.rn_!=o.blk+'_'+(G.tick/50|0)){f.rn_=o.blk+'_'+(G.tick/50|0);return hit(['gr',0,250,2])}
+ // closes the distance on its feet, not by waiting
+ if(d>c.pref+170&&o.st!='down'&&!c.fly&&G.tick%(d>800?34:58)==0){f.inp=I;I.q=1;I[fw]=1;return}
+ if(A.cd>14)A.cd=14;old(f,o)})(aiE);
 // ---------- a partner who stands behind you: the twin's other half, a small brawler, or a mushroom that heals. a hit sends it away for a while
 function mate(f,c,h=0){return{x:-f.x*.6,y:0,face:1,t:0,st:'idle',cd:150,c,sc:h?.72:c==f.c?1:.8,mv:null,m:null,sk:null,vx:0,wp:0,al:0,ch:c.sh.x,pose:'w00',tk:0,heal:h,out:0,s1:0}}
 function stepTwin(){const w=G.tw;if(!w)return;const f=G.f[1],o=G.f[0];w.t++;w.al=mix(w.al,f.dead||w.out>0?0:1,.08);if(f.dead||G.phase!='fight'){w.pose=w.ch+'00';if(w.al<.03&&f.dead)G.tw=null;if(w)skel(w);return}
