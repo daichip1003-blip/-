@@ -1,5 +1,9 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#07040f"><title>俺格</title><meta name="claude:search" content="ブラウザで遊べる2D対戦格闘ゲームの試作版。CPU戦、1台で2人対戦、練習モードがあり、キーボード・ゲームパッド・スマホのタッチで操作する。3DCG風キャラ、炎や重力の必殺技、派手なK.O.演出。"><script>// Android: the whole screen and sideways from the very first touch, already while it loads; a page may not do it without a touch. iPhone ignores it
-(function(){var no=0,busy=0,d=document,r=d.documentElement;if(!r.requestFullscreen||!matchMedia('(pointer:coarse)').matches)return;
+(function(){var no=0,busy=0,d=document,r=d.documentElement;
+// inside another app (Claude, LINE, Instagram...) the app forbids it: LINE is told to use the real browser, the others get a way out on the title
+var ua=navigator.userAgent,hub=/github\.io$/.test(location.hostname);if(hub&&/ Line\//.test(ua)&&!/openExternalBrowser/.test(location.search)){location.replace(location.pathname+'?openExternalBrowser=1'+location.hash);return}
+if(/Android/.test(ua)&&(!d.fullscreenEnabled||/; wv\)/.test(ua))){var U='daichip1003-blip.github.io/-/kakuge/';addEventListener('DOMContentLoaded',function(){var e=d.createElement('a');e.id='ful';e.textContent='全画面で開く';e.target='_blank';e.rel='noopener';e.href=hub?'intent://'+U+location.hash+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+U)+';end':'https://'+U;d.querySelector('#ttl .logo').append(e)})}
+if(!r.requestFullscreen||!matchMedia('(pointer:coarse)').matches)return;
 function go(){if(d.fullscreenElement||busy||no>2||window.matchMedia('(display-mode:fullscreen)').matches)return;try{if(scr=='game')return}catch(e){}busy=1;r.requestFullscreen({navigationUI:'hide'}).then(function(){no=busy=0;return screen.orientation.lock('landscape')}).catch(function(){if(!d.fullscreenElement)no++;busy=0})}
 addEventListener('touchend',go,true);addEventListener('click',go,true);
 if(/github\.io$/.test(location.hostname)){var l=d.createElement('link');l.rel='manifest';l.href='app.webmanifest';d.head.append(l)}})();</script><script>/*RELAY*/</script><style>
@@ -15,7 +19,7 @@ if(/github\.io$/.test(location.hostname)){var l=d.createElement('link');l.rel='m
 <div class="scr" id="mnu"><div class="pan"></div><div class="hd"></div><div class="menu"></div><div id="hub"></div><div id="side"></div></div>
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
-<div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><script>if(document.documentElement.requestFullscreen&&matchMedia("(pointer:coarse)").matches)document.querySelector("#load div").textContent="よみこみ中　タップで全画面"</script><i><b></b></i></div></div>
+<div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><script>if(document.fullscreenEnabled&&!/; wv\)/.test(navigator.userAgent)&&matchMedia("(pointer:coarse)").matches)document.querySelector("#load div").textContent="よみこみ中　タップで全画面"</script><i><b></b></i></div></div>
 <!--DATA--><script>
 /*CODE*/
 </script></body></html>
