@@ -198,3 +198,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #res.ov .tip{padding:10px 0;background:linear-gradient(90deg,#0b0c1100,#0b0c11c0 14% 86%,#0b0c1100)}#res.ov .tip:empty{display:none}
 .dy .fo img{filter:drop-shadow(0 6px 10px #0008);padding:0}
 .dy .fo:before{background:var(--dot),linear-gradient(150deg,#6c7488,#1c2030)}
+#rfl{position:absolute;display:none;pointer-events:none}#rfl img{position:absolute;left:0;width:100%;transform:scaleY(-1);filter:blur(3px);-webkit-mask:linear-gradient(0deg,#0008,#0000 26%);mask:linear-gradient(0deg,#0008,#0000 26%)}#rfl.fl img{transform:scale(-1,-1)}
+#rfl:before{content:"";position:absolute;left:0;right:0;top:-46px;height:84px;background:radial-gradient(closest-side,#120a04f0,#120a0499 50%,#0000)}#res.on #rfl{animation:rf_ .5s .15s backwards}@keyframes rf_{0%{opacity:0}}
+#res.ov .pan{background:linear-gradient(0deg,#0b0c11e6 0,#0b0c1100 16%),radial-gradient(circle at 430px 480px,var(--c),#0000 640px);opacity:.26}
+#res.ov #rim,#res.lose.ov #rim{filter:drop-shadow(0 0 26px #ffcf7a66)}
