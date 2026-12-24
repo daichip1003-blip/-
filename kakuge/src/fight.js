@@ -239,7 +239,9 @@ function poseOf(f){const c=f.ch,op=f.pose;let p='00';if(f.st=='walk')f.wt=0;else
 const wk=f=>{const n=META._.WN;return'w'+String(Math.floor(f.wp*n)%n).padStart(2,'0')};
 // ---- rounds
 // what drifts through the air of this place
-function amb(){const m=ART.at.amb,X=CAM.x+rnd(-1100,1100);if(m=='snow'){for(let i=0;i<5;i++)P({x:X+rnd(-900,900),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),s0:rnd(7,20),s1:rnd(7,16),k:GLOW,add:0,a:.8,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})}
+// far flakes are small and many, near ones large and few
+const flake=()=>{const s=Math.random()<.16?rnd(66,92):rnd(32,54);return{s0:s,s1:s}};
+function amb(){const m=ART.at.amb,X=CAM.x+rnd(-1100,1100);if(m=='snow'){for(let i=0;i<5;i++)P({x:X+rnd(-900,900),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),...flake(),k:GLOW,add:0,sn:1,a:.95,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})}
  else if(m=='mote')P({x:X,y:GY-rnd(80,900),vx:rnd(-.5,.5),vy:rnd(-.4,.3),l:rnd(140,240),s0:rnd(5,10),s1:3,pal:PAL.gold,a:.35,back:1});
  else if(m=='fly')P({x:X,y:GY-rnd(120,620),vx:rnd(-1,1),vy:rnd(-.6,.6),l:rnd(90,150),s0:rnd(10,16),s1:3,pal:PAL.green,a:.7,back:1});
  else P({x:X,y:GY-rnd(50,900),vx:rnd(-.8,.8),vy:-rnd(.3,1.4),l:rnd(90,170),s0:rnd(5,13),s1:3,pal:pal0(G.f[0]),a:.5,back:1})}

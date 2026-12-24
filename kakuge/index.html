@@ -648,7 +648,7 @@ body.qdm #big{display:none}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=2687acd1':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=94aa9172':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -768,7 +768,7 @@ function flashAt(x,y,s,pal=PAL.hit,l=9){l=Math.min(l,12);P({x,y,l,s0:s*1.1,s1:s*
 function ring(x,y,r,pal=PAL.hit,l=16,k=1,flat=1){if(k<=0)return;if(GY-y<120)vfx('dust',x,GY-r*.24,r*1.9,r*.62,Math.max(26,l*1.4),pal==PAL.ice?pal:PAL.iron);else sparks(x,y,0,Math.min(26,r*.05),.6,pal)}
 let LIT={x:0,c:[1,1,1],a:0};const light=(x,c,a)=>{LIT={x,c,a}};
 function stepFx(sp=1){stepV(sp);for(const p of PA){p.t+=sp;const d=1-p.dr*sp;p.vx*=d;p.vy=p.vy*d+p.g*sp;p.x+=p.vx*sp;p.y+=p.vy*sp;p.rot+=p.vr*sp;if(p.fl&&p.y>GY+14&&p.vy>0){p.y=GY+14;p.vy*=-.35;p.vx*=.6;p.vr*=.55}}PA=PA.filter(p=>p.t<p.l);LIT.a*=.84**sp;const f=POST.flash;f[3]*=.80**sp;POST.ln*=.9**sp;for(const b of BOLT)b.t+=sp;BOLT=BOLT.filter(b=>b.t<b.l);for(const d of DEC)d.t+=sp;DEC=DEC.filter(d=>d.t<d.l)}
-function drawFx(back){drawVF(back);for(const p of PA){if(!!p.back!==back)continue;const u=p.t/p.l,c=p.add?col(p.pal,u):p.pal[0],s=mix(p.s0,p.s1,p.add||p.k>=SHARD&&!p.add?1-(1-u)**2:1-(1-u)**3);let a=p.a*(p.add?(u<.6?1:(1-u)/.4):p.k>=SHARD&&!p.add?cl((1-u)*4):(1-u)**1.4*cl(p.t/3));
+function drawFx(back){drawVF(back);for(const p of PA){if(!!p.back!==back)continue;const u=p.t/p.l,c=p.add?col(p.pal,u):p.pal[0],s=mix(p.s0,p.s1,p.add||p.k>=SHARD&&!p.add?1-(1-u)**2:1-(1-u)**3);let a=p.a*(p.sn?cl(p.t/14)*cl((1-u)*7):p.add?(u<.6?1:(1-u)/.4):p.k>=SHARD&&!p.add?cl((1-u)*4):(1-u)**1.4*cl(p.t/3));
  if(p.st){const v=Math.hypot(p.vx,p.vy);cellQ(p.k,p.x-p.vx*.9,p.y-p.vy*.9,Math.max(14,v*2.6+10),s*2.6,Math.atan2(p.vy,p.vx),c[0],c[1],c[2],a*rnd(.7,1),1)}else cellQ(p.k,p.x,p.y,s,s*p.asp,p.rot,c[0],c[1],c[2],a,p.add)}}
 let calm=false;const rgbF=(c,a)=>{a*=calm?.12:.3;const f=POST.flash;if(a>f[3]){f[0]=(c[0]+2)/3;f[1]=(c[1]+2)/3;f[2]=(c[2]+2)/3;f[3]=a}};
 // ---- impact frame, zoom blur, focus lines, lightning, scorch marks, attack arcs
@@ -1188,7 +1188,9 @@ function poseOf(f){const c=f.ch,op=f.pose;let p='00';if(f.st=='walk')f.wt=0;else
 const wk=f=>{const n=META._.WN;return'w'+String(Math.floor(f.wp*n)%n).padStart(2,'0')};
 // ---- rounds
 // what drifts through the air of this place
-function amb(){const m=ART.at.amb,X=CAM.x+rnd(-1100,1100);if(m=='snow'){for(let i=0;i<5;i++)P({x:X+rnd(-900,900),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),s0:rnd(7,20),s1:rnd(7,16),k:GLOW,add:0,a:.8,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})}
+// far flakes are small and many, near ones large and few
+const flake=()=>{const s=Math.random()<.16?rnd(66,92):rnd(32,54);return{s0:s,s1:s}};
+function amb(){const m=ART.at.amb,X=CAM.x+rnd(-1100,1100);if(m=='snow'){for(let i=0;i<5;i++)P({x:X+rnd(-900,900),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),...flake(),k:GLOW,add:0,sn:1,a:.95,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})}
  else if(m=='mote')P({x:X,y:GY-rnd(80,900),vx:rnd(-.5,.5),vy:rnd(-.4,.3),l:rnd(140,240),s0:rnd(5,10),s1:3,pal:PAL.gold,a:.35,back:1});
  else if(m=='fly')P({x:X,y:GY-rnd(120,620),vx:rnd(-1,1),vy:rnd(-.6,.6),l:rnd(90,150),s0:rnd(10,16),s1:3,pal:PAL.green,a:.7,back:1});
  else P({x:X,y:GY-rnd(50,900),vx:rnd(-.8,.8),vy:-rnd(.3,1.4),l:rnd(90,170),s0:rnd(5,13),s1:3,pal:pal0(G.f[0]),a:.5,back:1})}
@@ -3925,7 +3927,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='2687acd1',BD='12/25 5:00';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='94aa9172',BD='12/25 5:05';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -4315,7 +4317,7 @@ launch=(old=>(o,q)=>{old(o,q);if(!G)return;if(!o.net&&!o.run){if(SEC.v.MOON)G.mo
 showResult=(old=>()=>{if(SEC.rn||SEC.ran())return;if(ONI&&!NET.on&&!GH.w&&G.kow==0){const d=SEC.d(),c=G.f[0].ch;if(c!='n'&&!(d.g||'').includes(c)){d.g=(d.g||'')+c;store.save();SEC.found('gd');toast(`${CH[c].name}の金の姿が使える。キャラ選択で絵を長押し`,1)}}SEC.tp=0;old()})(showResult);
 aiS=(old=>(f,o,L)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o,L)})(aiS);aiE=(old=>(f,o)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o)})(aiE);
 aq=(old=>m=>{old(m);if(SEC.v.RETRO){Q.w=300;setQ()}})(aq);
-amb=(old=>()=>{old();if(SEC.snow()&&ART.at.amb!='snow'&&G)for(let i=0;i<3;i++)P({x:CAM.x+rnd(-1500,1500),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),s0:rnd(7,18),s1:rnd(7,14),k:GLOW,add:0,a:.7,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})})(amb);
+amb=(old=>()=>{old();if(SEC.snow()&&ART.at.amb!='snow'&&G)for(let i=0;i<3;i++)P({x:CAM.x+rnd(-1500,1500),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),...flake(),k:GLOW,add:0,sn:1,a:.95,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})})(amb);
 FOEM.say=(old=>function(k){const t=old.call(this,k);return t||(NET.on||twoP?'':SEC.hint())})(FOEM.say);
 pSel=(old=>()=>{old();SEC.art(SL.cur)})(pSel);
 versus=(old=>()=>{if(SL.mode=='cpu'&&!twoP&&!GH.w&&!ONI&&SEC.night()&&SL.p[1]&&Math.random()<.34){SL.p[1]='C';SL.ng=1}else SL.ng=0;old()})(versus);

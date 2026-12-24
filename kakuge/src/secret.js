@@ -25,7 +25,7 @@ launch=(old=>(o,q)=>{old(o,q);if(!G)return;if(!o.net&&!o.run){if(SEC.v.MOON)G.mo
 showResult=(old=>()=>{if(SEC.rn||SEC.ran())return;if(ONI&&!NET.on&&!GH.w&&G.kow==0){const d=SEC.d(),c=G.f[0].ch;if(c!='n'&&!(d.g||'').includes(c)){d.g=(d.g||'')+c;store.save();SEC.found('gd');toast(`${CH[c].name}の金の姿が使える。キャラ選択で絵を長押し`,1)}}SEC.tp=0;old()})(showResult);
 aiS=(old=>(f,o,L)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o,L)})(aiS);aiE=(old=>(f,o)=>{if(SEC.wait(f)){f.inp=blank();return}old(f,o)})(aiE);
 aq=(old=>m=>{old(m);if(SEC.v.RETRO){Q.w=300;setQ()}})(aq);
-amb=(old=>()=>{old();if(SEC.snow()&&ART.at.amb!='snow'&&G)for(let i=0;i<3;i++)P({x:CAM.x+rnd(-1500,1500),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),s0:rnd(7,18),s1:rnd(7,14),k:GLOW,add:0,a:.7,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})})(amb);
+amb=(old=>()=>{old();if(SEC.snow()&&ART.at.amb!='snow'&&G)for(let i=0;i<3;i++)P({x:CAM.x+rnd(-1500,1500),y:GY-rnd(500,1250),vx:rnd(-1.6,.2),vy:rnd(2.4,5),l:rnd(150,230),...flake(),k:GLOW,add:0,sn:1,a:.95,pal:[[.9,.94,1],[.9,.94,1],[.9,.94,1]],back:Math.random()<.7?1:0})})(amb);
 FOEM.say=(old=>function(k){const t=old.call(this,k);return t||(NET.on||twoP?'':SEC.hint())})(FOEM.say);
 pSel=(old=>()=>{old();SEC.art(SL.cur)})(pSel);
 versus=(old=>()=>{if(SL.mode=='cpu'&&!twoP&&!GH.w&&!ONI&&SEC.night()&&SL.p[1]&&Math.random()<.34){SL.p[1]='C';SL.ng=1}else SL.ng=0;old()})(versus);
