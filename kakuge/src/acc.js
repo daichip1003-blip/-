@@ -3,7 +3,7 @@
 // the password itself is never stored and never sent. forgotten = lost, nobody can look it up
 let STAG='orekaku-save-1';
 const b64e=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)},b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const SETK=['vb','vs','calm','nw','slo','eq','lv','pad3','col'],RECK=['hs','hsk','hsi','hsc','rk','max','guard','wins','on','run','tut','lc','nick'];
+const SETK=['vb','vs','calm','nw','slo','eq','lv','pad3','col'],RECK=['hs','hsk','hsi','hsc','rk','max','guard','wins','on','run','tut','lc','nick','dy'];
 const ACC={a:null,st:'',bz:0,
  load(){try{const a=JSON.parse(localStorage.getItem('kakuge_acc')||'null');if(a&&/^[0-9a-f]{64}$/.test(a.k)&&/^[0-9a-f]{64}$/.test(a.e)&&nickOk(a.n))this.a=a}catch(e){}return this.a},
  keep(){try{this.a?localStorage.setItem('kakuge_acc',JSON.stringify(this.a)):localStorage.removeItem('kakuge_acc')}catch(e){}},
@@ -23,11 +23,11 @@ const ACC={a:null,st:'',bz:0,
  // a note from outside is only taken in the shape we know
  good(o){const r={},n=(v,m)=>typeof v=='number'&&isFinite(v)&&v>=0&&v<=m,I=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m,ch=c=>typeof c=='string'&&c.length==1&&(HERO.includes(c)||c=='n');if(!o||typeof o!='object')return r;
   for(const k of['vb','vs'])if(n(o[k],1))r[k]=o[k];for(const k of['calm','nw','slo','eq','tut'])if(o[k]!=null)r[k]=o[k]?1:0;if(I(o.lv,2))r.lv=o.lv;if(I(o.col,COL.length-1))r.col=o.col;for(const k of['hs','max','guard','wins'])if(I(o[k],1e8))r[k]=o[k];if(ch(o.hsk))r.hsk=o.hsk;if(I(o.hsi,999))r.hsi=o.hsi;if(ch(o.lc))r.lc=o.lc;if(nickOk(o.nick))r.nick=nickOk(o.nick);
-  if(o.hsc&&typeof o.hsc=='object'){r.hsc={};for(const c in o.hsc)if(ch(c)&&I(o.hsc[c],1e8))r.hsc[c]=o.hsc[c]}if(o.rk&&HERO.includes(o.rk.c)&&I(o.rk.p,1e7)&&I(o.rk.i,999))r.rk={p:o.rk.p,c:o.rk.c,i:o.rk.i};if(o.pad3&&typeof o.pad3=='object')r.pad3=o.pad3;if(o.run===null||o.run&&typeof o.run=='object'&&ch(o.run.ch))r.run=o.run;if(o.on)r.on=ONR.clean(o.on);return r},
+  if(o.hsc&&typeof o.hsc=='object'){r.hsc={};for(const c in o.hsc)if(ch(c)&&I(o.hsc[c],1e8))r.hsc[c]=o.hsc[c]}if(o.rk&&HERO.includes(o.rk.c)&&I(o.rk.p,1e7)&&I(o.rk.i,999))r.rk={p:o.rk.p,c:o.rk.c,i:o.rk.i};if(o.dy&&HERO.includes(o.dy.c)&&I(o.dy.p,1e6)&&I(o.dy.d,1e6))r.dy={d:o.dy.d,p:o.dy.p,c:o.dy.c};if(o.pad3&&typeof o.pad3=='object')r.pad3=o.pad3;if(o.run===null||o.run&&typeof o.run=='object'&&ch(o.run.ch))r.run=o.run;if(o.on)r.on=ONR.clean(o.on);return r},
  // two copies of one account: the better record always stays, everything else follows the newer copy
- merge(a,b){const r={...a,...b},hi=(a.hs||0)>(b.hs||0)?a:b;for(const k of['hs','hsk','hsi'])if(hi[k]!==undefined)r[k]=hi[k];for(const k of['max','guard','wins'])r[k]=Math.max(a[k]||0,b[k]||0);r.hsc={...a.hsc};for(const c in b.hsc||{})r.hsc[c]=Math.max(r.hsc[c]||0,b.hsc[c]);r.rk=((a.rk||{}).p||0)>((b.rk||{}).p||0)?a.rk:b.rk||a.rk;if(!r.rk)delete r.rk;r.on=ONR.merge(a.on,b.on);return r},
+ merge(a,b){const r={...a,...b},hi=(a.hs||0)>(b.hs||0)?a:b;for(const k of['hs','hsk','hsi'])if(hi[k]!==undefined)r[k]=hi[k];for(const k of['max','guard','wins'])r[k]=Math.max(a[k]||0,b[k]||0);r.hsc={...a.hsc};for(const c in b.hsc||{})r.hsc[c]=Math.max(r.hsc[c]||0,b.hsc[c]);r.rk=((a.rk||{}).p||0)>((b.rk||{}).p||0)?a.rk:b.rk||a.rk;if(!r.rk)delete r.rk;{const x=a.dy,y=b.dy;if(x||y)r.dy=!y||x&&(x.d>y.d||x.d==y.d&&x.p>y.p)?x:y}r.on=ONR.merge(a.on,b.on);return r},
  put(o){for(const k of[...SETK,...RECK])delete store.d[k];Object.assign(store.d,{vb:.55,vs:.9,lv:1,wins:0,max:0,guard:0},o);store.save();calm=!!store.d.calm;SND.vol.b=store.d.vb;SND.vol.s=store.d.vs;SND.apply();if(MB&&$('#pad').reset)$('#pad').reset();layout()},
- swap(k){try{k?localStorage.setItem('kakuge_key',k):localStorage.removeItem('kakuge_key')}catch(e){}RANK.k=null;RANK.kk=k||null;RANK.at=0},
+ swap(k){try{k?localStorage.setItem('kakuge_key',k):localStorage.removeItem('kakuge_key')}catch(e){}RANK.k=null;RANK.kk=k||null;RANK.at=DAY.at=0;DAY.l=null},
  // the running account: take in what another phone left, leave what is new here
  async sync(force){const a=this.a;if(!a||!this.can()||scr=='game')return;if(this.bz)return this.bz;const now=JSON.stringify(this.pick());if(!force&&now==this.last&&Date.now()-(this.at||0)<6e4)return;this.st='go';return this.bz=(async()=>{const got=await this.pull(a);if(this.a!=a)return;if(got===null){this.st='no';return}
    let mine=this.good(this.pick()),out=mine;if(got&&got.t>(a.t||0)){const her=this.good(got.d);out=now!=a.h?this.merge(her,mine):this.merge(mine,her);if(scr!='game')this.put(out)}
@@ -35,6 +35,7 @@ const ACC={a:null,st:'',bz:0,
    const t=Date.now(),r=await this.talk(a.k,'',await this.note(a.k,STAG,await this.lock(a,{v:1,t,d:JSON.parse(s)})));if(r.took){a.t=t;a.h=this.last=s;this.at=Date.now();this.keep();this.st='ok'}else this.st='no'})().catch(()=>{this.st='no'}).then(()=>{this.bz=0;this.fn&&this.fn()})},
  async make(n,pw){const a=await this.derive(n,pw),old=await this.pull(a);if(old===null)throw Error('net');if(old)return this.enter(a,old);const ok=RANK.me()&&RANK.k,t=Date.now(),d=this.good({...this.pick(),nick:store.d.nick||n}),r=await this.talk(a.k,'',await this.note(a.k,STAG,await this.lock(a,{v:1,t,d})));if(!r.took)throw Error('net');
   // the record moves over: the old signature leaves an empty note, so nobody stands on the board twice
+  if(store.d.dy&&ok)this.talk(ok,'',await this.note(ok,DTAG,JSON.stringify({n:'',c:'k',p:0,i:1}))).catch(()=>{});
   if(store.d.rk&&ok)this.talk(ok,'',await this.note(ok,RTAG,JSON.stringify({n:'',c:'k',p:0,i:1}))).catch(()=>{});
   try{localStorage.removeItem('kakuge_guest')}catch(e){}this.swap(a.k);this.a=a;this.put(d);a.t=t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);return'new'},
  enter(a,old){try{if(!this.a)localStorage.setItem('kakuge_guest',JSON.stringify({d:this.pick(),k:RANK.me()&&RANK.k}))}catch(e){}this.swap(a.k);this.a=a;this.put(this.good(old.d));a.t=old.t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);return'in'},

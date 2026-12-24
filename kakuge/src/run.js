@@ -46,7 +46,7 @@ let RUN={s:null,sd(){const d=store.d;d.hsc=d.hsc||{};d.hs=d.hs||0;d.far=d.far||0
  tick(){const s=this.s;if(!s)return;const[a,b]=G.f;if(G.tw)stepTwin();else if(b.c.twin&&0);if(G.phase!='fight')return;s.t++;G.ft=(G.ft||0)+1;a.goldX=s.ab.gold;s.mx=Math.max(s.mx,a.combo);const dv=a.st_.dealt-G.sd;if(dv>0){G.sd=a.st_.dealt;this.score(dv*(1+Math.min(40,a.combo)*.05)*(1+s.i*.15))}this.ally();this.tut();
   if(G.mod=='rain'&&G.ft%95==60){const w=Math.random()<.5?0:1;shoot(G.f[w],'rain',{x:cl(G.f[1-w].x+rnd(-260,260),-STG,STG),y:1350,vy:-6,big:Math.random()<.3,life:140,rt:rnd(TAU)})}
   if(G.bonus)this.eggs()},
- clock(){const s=this.s;return G.bonus?Math.max(0,Math.ceil(G.bonus.t/60)):s.i+1+'番'},
+ clock(){const s=this.s;return G.bonus?Math.max(0,Math.ceil(G.bonus.t/60)):s.day?Math.max(0,Math.ceil(75-(G.ft||0)/60)):s.i+1+'番'},
  draw(){this.allyDraw();this.orbDraw();if(G.cutl){const c=G.cutl,u=++c.t/22;if(u>=1)G.cutl=null;else{const x=(c.x0+c.x1)/2,w=Math.abs(c.x1-c.x0);cellQ(WHITE,x,GY-230,w*1.2,14*(1-u),0,1,.95,.8,1-u,1);cellQ(GLOW,x,GY-230,w*1.8,240*(1-u),0,1,.6,.1,1-u,1)}}
   if(G.mod=='dark')POST.vig=2.6;else POST.vig=.55;const B=G.bonus;if(B)for(const e of B.e){cellQ(GLOW,e.x,GY+4,170,32,0,0,0,0,cl(1-(GY-e.y)/1300)*.8,0);if(e.g)cellQ(GLOW,e.x,e.y,340,340,0,1,.7,.2,.7,1);quad(e.g?NASUG:NASU,e.x,e.y,150,225,e.r,0,0,1,1,1.1,1.1,1.1,1,0)}},
  // bonus: smash falling eggplants
