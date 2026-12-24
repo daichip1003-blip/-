@@ -1,4 +1,5 @@
 // ---------- the glove (L), the piano (V), the compass (X) and the rod (W). written in the format of moves.js
+const SQ3={};
 Object.assign(PAL,{glove:[[.86,.97,1],[.30,.70,.95],[.05,.22,.42]],note:[[1,.97,.86],[.90,.74,.36],[.34,.22,.05]],calc:[[1,.96,.72],[.95,.76,.14],[.36,.24,.02]],sea:[[.90,1,1],[.26,.74,.72],[.02,.26,.30]]});
 for(const[k,c]of[['glove',[.74,.80,.86]],['note',[.82,.80,.72]],['calc',[.82,.80,.70]],['sea',[.76,.84,.84]]]){PAL[k].cold=1;PAL[k].puff=c}
 Object.assign(CH,{
@@ -101,14 +102,34 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
  jg:{name:'上向きの矢印',p:[[0,'20'],[4,'42'],[12,'22']],T:35,h:[HB(4,8,-80,300,140,950,24,'m',{...SOFT,up:13}),HB(13,19,-90,330,150,1000,46,'h',{up:19,kb:8})],fx(f,o,t,X,Y,F){if(at(t,4,12))sfx('swL',1,1.3);if(t==14)pin(o.x,GY-o.y-260)}},
  wl:{name:'かどの二等分',p:[[0,'11'],[4,'10'],[11,'41'],[16,'12'],[23,'71'],[29,'52']],T:46,v:[[1,6],[4,0]],h:[HB(5,8,0,360,180,560,20,'m',{hs:32,kb:0}),HB(16,19,0,360,180,560,22,'m',{hs:36,kb:0}),HB(30,35,0,410,160,600,54,'h',{up:18,kb:8})],fx(f,o,t){if(at(t,5,16,30)){sfx('swL',.9,1.3);if(f.touch)pin(o.x,GY-430,t==30?1.2:.6)}}},
  x:{name:'別解',sp:1,p:[[0,'61'],[8,'30'],[14,'20'],[21,'22']],T:44,iv:[1,8],h:[HB(9,12,-100,440,0,900,22,'m',{hs:36,kb:0}),HB(22,28,-120,360,0,960,58,'h',{up:23,kb:8})],nw:1,fx(f,o,t){if(t<8||t>13&&t<20)rushTo(f,o,t<8?300:200,.3);if(at(t,9,22)){sfx('swH',.9,1.3);pin(o.x,GY-o.y-330)}}}});
- // three set squares close in from three sides. what was to be shown
- S2T('X',{T:136,p:[[0,'71'],[18,'75'],[62,'71'],[78,'52'],[106,'00']],nw:1,fx(f,o,t,X,Y,F,q){f.vx=0;if(t==1){f.inv=50;f.hzx=null;sfx('grav',.8,1.6)}if(t<100)G.dark=Math.max(G.dark,.5);if(t==18){f.hzx=o.x;f.hzy=o.y;f.tri=0;sfx('swH',1,1.2)}
-   if(t>18&&t<50){f.hzx=mix(f.hzx,cl(o.x,-STG,STG),t<44?.25:0);if(t%6==0)sfx('swL',.5,1.2+t*.01)}
-   if(t==52){sfx('guard',1,1.3,f.hzx);sfx('cut',1,1.1,f.hzx);shake(20);if(s2ok(o)&&Math.abs(o.x-f.hzx)<250&&o.y<640){const g=s2gd(o);f.touch=g?1:2;f.tri=g?0:1;hurt(f,o,{d:Math.round((g?35:75)*MK.X),k:'m',hs:64,bs:34,kb:0,up:o.gr?0:7,nj:1},o.x,GY-o.y-300,{sp:1,px:X,stop:10})}}
-   if(t>52&&t<82&&f.tri&&(o.st=='hurt'||o.st=='launch')&&s2ok(o)){o.vx=0;o.x=mix(o.x,f.hzx,.3);if(o.st=='launch'){o.y=Math.max(o.y,60);o.vy=Math.max(o.vy,1)}else o.stun=Math.max(o.stun,4)}
-   if(t==78){sfx('dash',1,1.2);sfx('cut',1,.9);const x0=X+F*250,x1=f.hzx+F*900,y=GY-420;fxl(24,(e,u)=>{const x=mix(x0,x1,cl(e.t/4));ray(x0,y,x,y,26*(1-u),PAL.calc[1],.5*(1-u),1);ray(x0,y,x,y,10*(1-u)+2,[1,1,.92],1-u)})}
-   if(t==82){const x=f.hzx;sfx('explode',1,.9,x);rgbF(q[0],.45);shake(40);impact(x,GY-400,6,q[0],.16);shards(x,GY-300,22,[.98,.78,.12],1.4);if(s2ok(o)&&(o.x-X)*F>-40&&Math.abs(o.x-X)<1700&&o.y<700){const g=s2gd(o);f.touch=2;hurt(f,o,{d:Math.round((g?85:185)*MK.X),k:'h',hs:30,bs:30,kb:30,up:18},o.x,GY-o.y-320,{sp:1,px:X,stop:18})}}if(t==96)UI.say('証明終了','just',60,f.side)},
-   dr(f,o,t){if(t<18||t>=82||f.hzx==null)return;const k=ss(20,52,t),R=mix(620,190,k)*(1+(t>52?.02*Math.sin(t*2):0)),a=cl((t-18)/8);for(let i=0;i<3;i++){const q=i/3*TAU-Math.PI/2+(1-k)*5,x=f.hzx+Math.cos(q)*R,y=GY-310+Math.sin(q)*R*.86;fxp('xtr',x,y,250,235,q+Math.PI/2+(1-k)*4,a)}if(t>52)for(let i=0;i<3;i++){const q=i/3*TAU-Math.PI/2,r=q+TAU/3;ray(f.hzx+Math.cos(q)*R,GY-310+Math.sin(q)*R*.86,f.hzx+Math.cos(r)*R,GY-310+Math.sin(r)*R*.86,6,PAL.calc[0],.8)}}});
+ // the set square as a solid thing: a thick frame with a front, a back and six walls, turned in space and seen in perspective
+ const rc=(L,r)=>L.flatMap((c,i)=>{const n=v=>{const l=Math.hypot(v[0]-c[0],v[1]-c[1]);return[c[0]+(v[0]-c[0])*r/l,c[1]+(v[1]-c[1])*r/l]},a=n(L[(i+2)%3]),b=n(L[(i+1)%3]);return[a,[(a[0]+b[0]+c[0]*.9)/2.9,(a[1]+b[1]+c[1]*.9)/2.9],b]}),SQO=rc([[189,-5],[301,282],[-5,282]],27),SQI=rc([[176,103],[224,228],[94,228]],12),
+ // p: x,y on the screen, z = how far away (minus = towards us), w = width, th = thickness, sp = spin, pi = how flat it lies, ro = bank
+ sq3=(p,al=1,flat)=>{if(al<.02||!SHT.xtr)return;const k=p.w/300,D=1150,cs=Math.cos(p.sp),sn=Math.sin(p.sp),cp=Math.cos(p.pi),sp=Math.sin(p.pi),cr=Math.cos(p.ro),sr=Math.sin(p.ro),h=(p.th||p.w*.075)/2,
+  T=(u,v,n)=>{const x0=(u-162)*k,y0=(v-185)*k,x1=x0*cs-y0*sn,y1=x0*sn+y0*cs,y2=y1*cp-n*sp,z2=y1*sp+n*cp,s=D/(D+Math.max(-700,p.z+z2));return[p.x+(x1*cr-y2*sr)*s,p.y+(x1*sr+y2*cr)*s]},
+  ar=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),near=ar(T(0,0,-h),T(300,0,-h),T(0,282,-h))>0?-h:h,
+  ny=near<0?sp:-sp,nz=near<0?-cp:cp,lit=.72+.34*cl(ny*.9+.55)+.12*Math.abs(nz),C=[T(0,0,near),T(300,0,near),T(0,282,near),T(300,282,near)];
+  if(!flat){const W=[13/16+.0,0],wall=(L,out)=>{for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length],A=T(...a,-h),B=T(...b,-h),a_=T(...a,h),b_=T(...b,h),q=ar(A,B,a_);if(out?q<0:q>0)continue;const ex=(b[0]-a[0]),ey=(b[1]-a[1]),l=Math.hypot(ex,ey),nx=ey/l*(out?1:-1),nyy=-ex/l*(out?1:-1),wy=(nx*sn+nyy*cs)*cp*cr+(nx*cs-nyy*sn)*sr,g=.40+.42*cl(.5-wy*.6);quad4(FXT,[A,B,a_,b_],[3/4+.1,3/8+.05,3/4+.15,3/8+.07],1*g,.66*g,.05*g,al,0)}};wall(SQI,0);wall(SQO,1)}
+  quad4(SHT.xtr.t,C,[0,0,1,1],lit,lit,lit*.96,al,0);const gl_=Math.max(0,Math.cos(p.sp*1+p.pi*2.2))**10*cl(1.2-Math.abs(nz));if(!flat&&gl_>.03)quad4(SHT.xtr.t,C,[0,0,1,1],1,.95,.7,gl_*.55*al,1)},
+ // where it is at time t: out past him, three times round him (behind, in front, behind...), straight back through him, into the hand
+ sqAt=(f,t)=>{const F=f.face,c=f.hzx??f.x+F*500,hx=f.x+F*301,hy=GY-f.y-430,R=370;let x,z,y,w=430,ro=0,pi=1.05;
+  if(t<34){const u=cl((t-18)/16),e=u*(2-u)*.35+u*.65;x=mix(hx,c+F*R,e);z=-330*Math.sin(u*Math.PI)**1.2;y=mix(hy,GY-365,u)-70*Math.sin(u*Math.PI);w=mix(190,430,ss(0,.6,u));pi=mix(.25,1.05,ss(0,.7,u));ro=-F*.25*Math.sin(u*Math.PI)}
+  else if(t<94){const q=(t-34)/10*Math.PI;x=c+F*R*Math.cos(q);z=360*Math.sin(q);y=GY-365-85*Math.sin(q/3)-Math.max(0,z)*.40-Math.min(0,z)*.12;pi=1.05+.22*Math.sin(q*.5);ro=F*(.30*Math.sin(q*.5)+.12*Math.cos(q))}
+  else{const u=cl((t-94)/22),e=u*u*(1.6-.6*u);x=mix(c+F*R,hx,e);z=-430*Math.sin(u*Math.PI)**1.3;y=mix(GY-365,hy,u)-60*Math.sin(u*Math.PI);w=mix(430,190,ss(.6,1,u));pi=mix(1.05,.2,ss(.65,1,u));ro=F*.3*Math.sin(u*Math.PI)}
+  return{x,y,z,w,sp:F*t*.47,pi,ro}},
+ sqNow=f=>G.stop>0?f.t:f.t-1+AL,sqOn=f=>f.st=='atk'&&f.m&&f.m.sqb&&f.t>18&&f.t<116,
+ sqDraw=(f,back)=>{if(!sqOn(f))return;const t=sqNow(f),p=sqAt(f,t),sc=1150/(1150+p.z);if(back)cellQ(GLOW,p.x,GY+4-p.z*.05,p.w*1.15*sc,p.w*.2*sc,0,0,0,0,.62,0);if(p.z>0!=!!back)return;for(const k of[3,2,1])if(t-k*.8>18)sq3(sqAt(f,t-k*.8),[0,.24,.15,.08][k],1);sq3(p)};
+ SQ3.d=sq3;
+ // thrown like a boomerang: it goes round him near and far, and comes back to the hand
+ S2T('X',{sqb:1,T:142,p:[[0,'71'],[18,'83'],[34,'82'],[107,'83'],[116,'74'],[130,'00']],nw:1,fx(f,o,t,X,Y,F,q){f.vx=0;if(t==1){f.inv=62;f.hzx=null;sfx('grav',.8,1.6)}if(t<112)G.dark=Math.max(G.dark,.42);
+   if(t==18){f.hzx=cl(o.x,-STG,STG);f.tri=0;sfx('swH',1,1.1);sfx('dash',.7,1.3);puff(X,6);fxl(100,()=>sqDraw(f,1),{back:true})}
+   if(t>18&&t<94)f.hzx=mix(f.hzx,cl(o.x,-STG,STG),f.tri?.3:.07);if(t>18&&t<112&&t%5==0){const z=sqAt(f,t).z;sfx('swL',cl(.45-z/900,.15,.8),1.25-z/1500,sqAt(f,t).x)}
+   const on=s2ok(o)&&Math.abs(o.x-f.hzx)<300&&o.y<680,n=t==28?0:t>38&&t<94&&(t-39)%10==0?(t-29)/10:-1;
+   if(n>=0&&on){const g=s2gd(o),d=n?14:34;if(hurt(f,o,{d:Math.round((g?d*.46:d)*MK.X),k:'m',hs:34,bs:20,kb:0,up:o.gr?0:7,nj:1},o.x,GY-o.y-300,{sp:1,px:X,stop:n?3:7})){f.touch=g?1:2;f.tri=g?0:1}sfx('cut',.8,1+n*.07,o.x);shake(n?9:18)}
+   if(t>28&&t<102&&f.tri&&(o.st=='hurt'||o.st=='launch')&&s2ok(o)){o.vx=0;if(o.st=='launch'){o.y=Math.max(o.y,60);o.vy=Math.max(o.vy,1)}else o.stun=Math.max(o.stun,4)}
+   if(t==102){const x=f.hzx;sfx('swH',1,.8);if(on){const g=s2gd(o);sfx('explode',.9,1,x);sfx('cut',1,.8,x);rgbF(q[0],.4);shake(38);impact(x,GY-o.y-340,6,q[0],.16);f.touch=2;hurt(f,o,{d:Math.round((g?70:142)*MK.X),k:'h',hs:30,bs:30,kb:26,up:19},o.x,GY-o.y-320,{sp:1,px:X,stop:16})}}
+   if(t==116){sfx('guard',.9,1.5);f.vx=-F*7;puff(X,4);flashAt(X+F*301,GY-430,110,PAL.calc,9)}if(t==118)UI.say('証明終了','just',60,f.side)},
+   dr(f){sqDraw(f,0)}});
  // ==== たかし: he goes fishing in the middle of a fight, and hits people with whatever bites
  MV.W=mvs(1.05,{a1:{p:[[0,'11'],[3,'10']]},a2:{p:[[0,'41'],[6,'12']]},a3:{p:[[0,'72'],[9,'73']],h:[HB(9,14,0,320,200,560,66,'h',{hs:26,bs:17,kb:17,up:13})]},fk:{p:[[0,'20'],[8,'13']]},up:{p:[[0,'20'],[5,'22']]},aj:{p:[[0,'21'],[4,'23']]},aj2:{p:[[0,'21'],[4,'64']]},hv:{p:[[0,'72'],[5,'73']]},ch:{p:[[0,'72']]}});
  // every fish swings alike. only the weight of the blow is its own
@@ -149,7 +170,7 @@ const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wt
 
 }
 for(const c of'LVXW')MV[c].su2=S2[c];
-for(const c of'LVXW')LNP[c]={24:'23',25:'20',34:'11',35:'31',41:'11',52:'12',71:'31',72:'20',73:'31',74:'10',75:'12'};
+for(const c of'LVXW')LNP[c]={24:'23',25:'20',34:'11',35:'31',41:'11',52:'12',71:'31',72:'20',73:'31',74:'10',75:'12',82:'00',83:'10'};
 Object.assign(CPY,{lsh:{y:430,vx:27,life:62},note:{y:410,vx:22,life:95},grf:{y:420,vx:25,life:85},rul:{y:430,vx:25,life:80}});Object.assign(CPN,{lsh:'空気砲',note:'音符',grf:'サインカーブ',rul:'三角定規'});for(const k of['lsh','note','grf','rul'])SHOT.add(k),RFL.add(k);
 // ---- what flies
 hPj=(old=>(p,a,d,pal,Y)=>{const k=MK[a.ch]||1,H=(d_,kd,o)=>({d:Math.round(d_*k),k:kd,hs:26,bs:15,kb:11,...o});switch(p.kind){
@@ -168,7 +189,7 @@ hDraw=(old=>p=>{const y=GY-p.y,s=sgn(p.vx)||1,u=p.t+AL,g=cl(u/5),sh=(w,a=.45)=>c
  case'note':{const b=(p.n||0)%2,w=(b?128:104)*g;sh(150);return fxp(b?'vn2':'vn1',p.x,y,w,w*(b?.921:1.18),.2*Math.sin(u*.22)+(p.st?.35*s:0),1)}
  case'onpa':{const z=(250+u*7)*g;sh(300);return fxp('vsw',p.x-s*30,y,z*s,z*.97,0,.72*cl((p.life-p.t)/8))}
  case'grf':{const x0=p.x0??p.x,D=Math.abs(p.x-x0),f=v=>GY-420-130*Math.sin(v/118)*(p.sg||1);sh(150);let q=null;for(let v=Math.max(0,D-430);v<=D+.1;v+=Math.max(6,Math.min(430,D)/16)){const r=[x0+s*v,f(v)];if(q){const a=cl((v-D+430)/430);ray(...q,...r,16*a+2,PAL.calc[2],.5*a);ray(...q,...r,8*a+1,PAL.calc[0],.95*a)}q=r}const r=Math.atan2(-Math.cos(D/118)*(p.sg||1)*1.1,1);cellQ(GLOW,p.x,y,150,150,0,...PAL.calc[1],.6,1);for(const k of[2.5,-2.5])ray(p.x+s*26*Math.cos(r),y+26*Math.sin(r),p.x+s*(26*Math.cos(r)+58*Math.cos(r+k)),y+26*Math.sin(r)+58*Math.sin(r+k),11,PAL.calc[0],1);return}
- case'rul':sh(170);return fxp('xtr',p.x,y,150*g,141*g,s*u*.36,1);
+ case'rul':sh(170);return SQ3.d({x:p.x,y,z:-60*Math.sin(u*.12),w:185*g,sp:s*u*.40,pi:.75+.3*Math.sin(u*.16),ro:-s*.22});
  case'fsr':{const q=FSH[p.n],[W,H]=FXD[q[1]],w=q[2]*(p.big?1.7:1);cellQ(GLOW,p.x,GY+4,w*.9,w*.15,0,0,0,0,.6*cl(1-p.y/1700,.15,1),0);return fxp(q[1],p.x,y,w,w*H/W,1.45+.12*Math.sin(u*.6),1)}}
  old(p)})(hDraw);
 // ---- the fish in his hands. with a fish he stands, walks, guards and jumps in pictures of their own: both fists around the tail.
