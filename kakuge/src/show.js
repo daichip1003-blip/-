@@ -80,7 +80,7 @@ function shCam(s){const[a,b]=G.f,e=s.ev,live=!G.fin&&!G.cine&&!G.bonus&&G.phase!
  s.ax=x-x0;s.ay=y-y0;s.az=z/z0;CAM.x=x;CAM.y=y;CAM.z=z;
  // the shake swings instead of rattling
  s.ph+=1.45;const m=G.shk*(calm?.35:.62)/z;CAM.sx=Math.sin(s.ph)*m;CAM.sy=Math.sin(s.ph*1.31+1)*m*.7;
- s.dk=s.dk>.01?s.dk*(G.stop>0?.985:.90):0;s.qk*=.955;for(const c of s.cr)c.t++;s.cr=s.cr.filter(c=>c.t<190);if(s.qk>.25&&!G.fin&&!G.field)shFall(s)}
+ s.dk=s.dk>.01?s.dk*(G.stop>0?.985:.90):0;s.qk*=.955;if(s.rd)s.rd=G.stop>0?1:s.rd>.03?s.rd*.86:0;for(const c of s.cr)c.t++;s.cr=s.cr.filter(c=>c.t<190);if(s.qk>.25&&!G.fin&&!G.field)shFall(s)}
 // ---- the place answers. u,v on the painting, size, colour. the lights swing and dip when the ground is struck; at rest nothing is drawn
 const LAMPS=[[[.13,.34,620,[1,.32,.14]],[.87,.34,620,[.25,.5,1]]],[[.72,.11,460,[.8,.95,1]],[.108,.44,420,[.8,.95,1]],[.44,.336,300,[.8,.95,1]],[.60,.336,300,[.8,.95,1]]],[[.45,.455,330,[1,.66,.28]],[.55,.455,330,[1,.66,.28]],[.118,.49,340,[1,.66,.28]],[.885,.49,340,[1,.66,.28]]],[[.56,.12,620,[.9,.92,.85]]],[[.68,.39,300,[1,.36,.14]],[.732,.35,320,[1,.36,.14]],[.448,.285,300,[.8,.9,1]]],[[.60,.03,700,[.4,.55,.9]]],[[.355,.43,460,[1,.86,.6]],[.645,.43,460,[1,.86,.6]]],[]];
 // what shakes loose: how it falls, how big, colour
@@ -88,7 +88,10 @@ const FALL=[[.62,.58,.66],[.66,.66,.64],[.95,.97,1.02],[.60,.48,.38],[.62,.64,.6
 function shFall(s){if(G.tick%(lowQ()?5:2))return;const i=stI,c=FALL[i]||ART.at.dust,x=CAM.x+rnd(-1,1)*VW*.55/CAM.z,y=Math.max(GY-1500,CAM.y-560/CAM.z);if(i==5)P({x,y:GY-rnd(260,620),vx:rnd(-2.5,2.5),vy:rnd(-3,1),g:.09,dr:.03,l:rnd(50,80),s0:rnd(16,28),s1:rnd(14,22),asp:.42,rot:rnd(TAU),vr:rnd(-.16,.16),k:SHARD,add:0,back:1,fl:1,pal:[c]});
  else if(i==2)P({x,y,vx:rnd(-.6,.6),vy:rnd(7,12),g:.12,l:rnd(60,80),s0:rnd(20,46),s1:rnd(14,30),k:GLOW,add:0,a:.9,back:1,pal:[c]});else P({x,y,vx:rnd(-.5,.5),vy:rnd(5,11),g:.2,l:rnd(50,70),s0:rnd(26,60),s1:rnd(60,120),rot:rnd(TAU),k:SMOKE+(Math.random()*4|0),add:0,a:.2,back:1,pal:[c]})}
 // behind the fighters
-drawDec=(old=>()=>{old();const s=G.sw;if(!s)return;const D=1-G.dark*.7;
+drawDec=(old=>()=>{old();const s=G.sw;if(!s)return;
+ // the blow that decides it: while the world stands still the place behind them turns to one deep red
+ if(s.ev&&s.ev.last&&!G.fin&&s.rd!==0){const a=s.rd??(s.rd=1),c=camU();cellQ(WHITE,c[0],c[1],(VW+700)/CAM.z,1700/CAM.z,0,.30,.012,.02,.86*a,0)}
+ const D=1-G.dark*.7;
  if(s.qk>.04&&!G.field){const L=LAMPS[stI]||[],t=G.tick,q=Math.min(1,s.qk*1.2);for(let i=0;i<L.length;i++){const[u,v,w,c]=L[i],x=(u-.5)*BGW,y=GY+(v-.885)*BGH,sw=Math.sin(t*.21+i*1.7),fl=calm?0:.35*Math.max(0,Math.sin(t*.47+i*2.1));if(Math.abs(x-CAM.x)>VW/2/CAM.z+w*.4)continue;if(fl*q>.03)cellQ(GLOW,x,y,w*.6,w*.6,0,0,0,0,fl*q,0);cellQ(GLOW,x+sw*60*q,y+18,w*1.05,w*.95,0,c[0],c[1],c[2],.55*q*D,1);cellQ(GLOW,x*.86+sw*150*q,GY+30,w*2,w*.24,0,c[0],c[1],c[2],.30*q*D,1)}}
  for(const c of s.cr){const a=cl((190-c.t)/60),n=c.t<8?Math.ceil(c.t/2):4;for(const l of c.L){if(l[5]>=n)continue;cellQ(WHITE,l[0],l[1]+2.4,l[2],l[3]*.7,l[4],.75,.72,.70,a*.20,0);cellQ(WHITE,l[0],l[1],l[2],l[3],l[4],.02,.015,.02,a*.82,0)}}
  for(const f of G.f){const q=f.q_;if(!q||f.gone)continue;if(q.cb>.05){const c=pal0(f)[1];cellQ(GLOW,q.x,GY+8,760+520*q.cb,150+60*q.cb,0,c[0],c[1],c[2],.85*q.cb,1)}shWind(q)}})(drawDec);

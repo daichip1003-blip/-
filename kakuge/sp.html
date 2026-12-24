@@ -374,7 +374,7 @@ i.pc.R{--k:#e8301a}i.pc.G{--k:#159a48}i.pc.B{--k:#1672e8}i.pc.Y{--k:#e08a00}i.pc
 .sp #pz{border:2px solid #ffffff66;border-radius:99px;transform:none}
 /* a size smaller: the fight is the picture, the numbers only frame it */
 #hud .p0,#hud .p1{scale:.9;bottom:auto;height:1200px;width:calc((960px + var(--x)*.86)/.9)}#hud .p0{transform-origin:0 0}#hud .p1{transform-origin:100% 0}#tm{scale:.88;transform-origin:50% 0}
-#big{font-size:230px;top:370px}#big.rd{font-size:160px;top:420px}#big.ko{font-size:340px;top:320px}
+#big{font-size:230px;top:370px}#big.rd{font-size:160px;top:420px}#big.ko{font-size:340px;top:150px}
 /* ================= title and fighter select: ink plates in front of a dotted wall in the fighter's colour ================= */
 #ui{--pap:#f3f1ec;--dot:radial-gradient(circle,#0003 34%,#0000 37%) 0 0/30px 30px}
 @keyframes sl_{0%{opacity:0;translate:-140px 0}}@keyframes sr_{0%{opacity:0;translate:160px 0}}
@@ -619,7 +619,7 @@ body:not(.hub):not(.ped) #mnu .menu:not(:has(>:nth-child(6)))>.mi:last-child{min
 
 #cod .scl{position:absolute;left:640px;right:60px;top:44px;text-align:right;font-size:28px;line-height:1.35;color:#fffa}#cod .scl b{color:var(--y);font-size:34px}
 #cod:is(.num,.wt,.nk) .scl{display:none}
-body.fgt #toast{top:236px}body.fgt #toast.on{animation:tsg 2.6s}@keyframes tsg{0%{opacity:0;transform:translate(-50%,-30px)}8%,88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-30px)}}
+body.fgt #toast{top:236px;opacity:0}body.fgt #toast.on{animation:tsg 2.6s}@keyframes tsg{0%{opacity:0;transform:translate(-50%,-30px)}8%,88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-30px)}}
 </style></head><body><div id="root"><div id="fit"><canvas id="gl"></canvas><div id="ui">
 <div id="hud" class="off"><div id="lo"><i></i><i></i></div><div class="p0"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div class="p1"><div class="bar"><i class="lag"></i><i class="fill"></i></div><div class="face"><img alt=""></div><div class="gdb"><i></i></div><div class="nm"></div><div class="pips"></div><div class="heat"></div><div class="sty"></div><div class="gg"><u></u><b><i></i></b></div><div class="gt"></div><div class="sbx">0</div><div class="cmb"><b class="num"></b><span class="wd hit">HIT</span><u></u></div><div class="say"></div><div class="mvn"></div></div><div id="tm"></div><div id="cur"></div></div>
 <div id="lst"></div><div id="big" class="num"><span class="gold"></span></div><div id="cut"><div class="bd"></div><img alt=""><p class="min"></p></div><div id="gn" class="min"><span class="gold">ゴールデン茄子モード</span></div><div id="nbn" class="min"><b>なすびボーイ</b></div><div id="fnm" class="min"></div><div id="nm2"></div><div id="tut"></div><div id="fs"><b></b><p></p><i></i></div><div id="bos"></div><div id="tk" class="ser"></div>
@@ -633,7 +633,7 @@ body.fgt #toast{top:236px}body.fgt #toast.on{animation:tsg 2.6s}@keyframes tsg{0
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=06367076':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=61b0eb29':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1035,7 +1035,7 @@ function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
  d.mv=null;d.m=null;d.face=-dir;d.sup=0;if(h.up||!d.gr){d.jug=(d.jug||0)+(open&&!h.nj?1:0);d.vy=(h.up||12)*(d.c.heavy?.68:1)*Math.max(.55,1-.09*d.jug);if(!h.up)d.vy=Math.max(d.vy,11);d.vx=dir*h.kb*(d.gr?.8:.62)/Math.sqrt(mass(d));d.y=Math.max(d.y,2);d.set('launch');d.bounce=big&&h.kb>11;d.gbd=big&&!d.gbo&&!/^a\d/.test(a.mv||'')&&(d.jug||0)<4?1:0;if(h.dn&&d.y>40){d.vy=-30;d.vx=dir*7;d.spk=1}if(big&&h.kb>=16)d.hlk+=45;if((d.jug>6||d.hlk>LOCK)&&!(d.tst>0)){d.inv=60;if(d.hlk>LOCK){d.vy=17;d.vx=dir*21;d.spk=0;d.bounce=0}}}
  else{d.set('hurt');d.stun=Math.round(h.hs*Math.max(.55,1-.05*(a.combo-1)));d.kd=big?MO.kbH:MO.kbN;d.vx=dir*(h.kb+2)*(big?MO.kbB:1)*(MASS[d.ch]?MASS[d.ch]**-.35:1)*(o.px==null&&!a.c.sh?1+cl(a.vx*dir/90,0,.2):1);d.lv+=dir*d.face*-.03;if(d.hlk>LOCK&&!(d.tst>0)&&!d.ice){d.vy=15;d.vx=dir*22;d.y=2;d.inv=60;d.set('launch')}}
  d.whv=(d.whv||0)+dir*-d.face*(big?.15:h.k=='m'?.10:.065)*(d.c.sh?1:(GY-hy-d.y>d.c.h*.6?1:-.7)*mass(d)**-.4);poseOf(d);if(d.c.sh){d.whk=1;for(let i=0;i<5;i++)skel(d);d.whk=0}hAfter(a,d,h,o);return'hit'}
-function ko(a,d,dir){const last=a.wins+1>=G.opt.need;a.wins++;d.set('launch');d.vy=16;d.vx=dir*13;d.y=2;d.face=-dir;d.dead=1;d.gold=0;d.bounce=1;G.phase='ko';G.t=0;G.kow=a.side;G.last=last;G.slow=50;rgbF([1,1,1],.75);shake(34);sfx('ko',1);ring(d.x,GY-330,620,PAL.hit,30,2);sparks(d.x,GY-330,dir,160,1.6);impact(d.x,GY-330,7,[1,1,1],.2);SND.music(null,.4);UI.big('K.O.','ko',100);UI.hud()}
+function ko(a,d,dir){const last=a.wins+1>=G.opt.need;a.wins++;d.set('launch');d.vy=16;d.vx=dir*13;d.y=2;d.face=-dir;d.dead=1;d.gold=0;d.bounce=1;G.phase='ko';G.t=0;G.kow=a.side;G.last=last;G.slow=50;rgbF([1,1,1],.75);shake(34);sfx('ko',1);ring(d.x,GY-330,620,PAL.hit,30,2);sparks(d.x,GY-330,dir,160,1.6);impact(d.x,GY-330,7,[1,1,1],.2);SND.music(null,.4);last&&G.mode!='sim'?(later(()=>G&&G.phase=='ko'&&UI.big('K.O.','ko',100),780)):UI.big('K.O.','ko',100);UI.hud();if(last&&G.mode!='sim')UI.cin(3000)}
 // ---- projectiles
 function shoot(f,kind,o){G.pj.push(Object.assign({own:f.side,kind,t:0,hits:1,last:-99,vx:0,vy:0,y:300,dead:0},o))}
 const spk=(x,pal)=>{sparks(x,GY-300,0,70,1.4,pal);shake(34);impact(x,GY-300,4,pal[0],.12);sfx('explode',.9,.9,x);rgbF(pal[1],.35);dust(x,14,1.8)};
@@ -3140,7 +3140,7 @@ function shCam(s){const[a,b]=G.f,e=s.ev,live=!G.fin&&!G.cine&&!G.bonus&&G.phase!
  s.ax=x-x0;s.ay=y-y0;s.az=z/z0;CAM.x=x;CAM.y=y;CAM.z=z;
  // the shake swings instead of rattling
  s.ph+=1.45;const m=G.shk*(calm?.35:.62)/z;CAM.sx=Math.sin(s.ph)*m;CAM.sy=Math.sin(s.ph*1.31+1)*m*.7;
- s.dk=s.dk>.01?s.dk*(G.stop>0?.985:.90):0;s.qk*=.955;for(const c of s.cr)c.t++;s.cr=s.cr.filter(c=>c.t<190);if(s.qk>.25&&!G.fin&&!G.field)shFall(s)}
+ s.dk=s.dk>.01?s.dk*(G.stop>0?.985:.90):0;s.qk*=.955;if(s.rd)s.rd=G.stop>0?1:s.rd>.03?s.rd*.86:0;for(const c of s.cr)c.t++;s.cr=s.cr.filter(c=>c.t<190);if(s.qk>.25&&!G.fin&&!G.field)shFall(s)}
 // ---- the place answers. u,v on the painting, size, colour. the lights swing and dip when the ground is struck; at rest nothing is drawn
 const LAMPS=[[[.13,.34,620,[1,.32,.14]],[.87,.34,620,[.25,.5,1]]],[[.72,.11,460,[.8,.95,1]],[.108,.44,420,[.8,.95,1]],[.44,.336,300,[.8,.95,1]],[.60,.336,300,[.8,.95,1]]],[[.45,.455,330,[1,.66,.28]],[.55,.455,330,[1,.66,.28]],[.118,.49,340,[1,.66,.28]],[.885,.49,340,[1,.66,.28]]],[[.56,.12,620,[.9,.92,.85]]],[[.68,.39,300,[1,.36,.14]],[.732,.35,320,[1,.36,.14]],[.448,.285,300,[.8,.9,1]]],[[.60,.03,700,[.4,.55,.9]]],[[.355,.43,460,[1,.86,.6]],[.645,.43,460,[1,.86,.6]]],[]];
 // what shakes loose: how it falls, how big, colour
@@ -3148,7 +3148,10 @@ const FALL=[[.62,.58,.66],[.66,.66,.64],[.95,.97,1.02],[.60,.48,.38],[.62,.64,.6
 function shFall(s){if(G.tick%(lowQ()?5:2))return;const i=stI,c=FALL[i]||ART.at.dust,x=CAM.x+rnd(-1,1)*VW*.55/CAM.z,y=Math.max(GY-1500,CAM.y-560/CAM.z);if(i==5)P({x,y:GY-rnd(260,620),vx:rnd(-2.5,2.5),vy:rnd(-3,1),g:.09,dr:.03,l:rnd(50,80),s0:rnd(16,28),s1:rnd(14,22),asp:.42,rot:rnd(TAU),vr:rnd(-.16,.16),k:SHARD,add:0,back:1,fl:1,pal:[c]});
  else if(i==2)P({x,y,vx:rnd(-.6,.6),vy:rnd(7,12),g:.12,l:rnd(60,80),s0:rnd(20,46),s1:rnd(14,30),k:GLOW,add:0,a:.9,back:1,pal:[c]});else P({x,y,vx:rnd(-.5,.5),vy:rnd(5,11),g:.2,l:rnd(50,70),s0:rnd(26,60),s1:rnd(60,120),rot:rnd(TAU),k:SMOKE+(Math.random()*4|0),add:0,a:.2,back:1,pal:[c]})}
 // behind the fighters
-drawDec=(old=>()=>{old();const s=G.sw;if(!s)return;const D=1-G.dark*.7;
+drawDec=(old=>()=>{old();const s=G.sw;if(!s)return;
+ // the blow that decides it: while the world stands still the place behind them turns to one deep red
+ if(s.ev&&s.ev.last&&!G.fin&&s.rd!==0){const a=s.rd??(s.rd=1),c=camU();cellQ(WHITE,c[0],c[1],(VW+700)/CAM.z,1700/CAM.z,0,.30,.012,.02,.86*a,0)}
+ const D=1-G.dark*.7;
  if(s.qk>.04&&!G.field){const L=LAMPS[stI]||[],t=G.tick,q=Math.min(1,s.qk*1.2);for(let i=0;i<L.length;i++){const[u,v,w,c]=L[i],x=(u-.5)*BGW,y=GY+(v-.885)*BGH,sw=Math.sin(t*.21+i*1.7),fl=calm?0:.35*Math.max(0,Math.sin(t*.47+i*2.1));if(Math.abs(x-CAM.x)>VW/2/CAM.z+w*.4)continue;if(fl*q>.03)cellQ(GLOW,x,y,w*.6,w*.6,0,0,0,0,fl*q,0);cellQ(GLOW,x+sw*60*q,y+18,w*1.05,w*.95,0,c[0],c[1],c[2],.55*q*D,1);cellQ(GLOW,x*.86+sw*150*q,GY+30,w*2,w*.24,0,c[0],c[1],c[2],.30*q*D,1)}}
  for(const c of s.cr){const a=cl((190-c.t)/60),n=c.t<8?Math.ceil(c.t/2):4;for(const l of c.L){if(l[5]>=n)continue;cellQ(WHITE,l[0],l[1]+2.4,l[2],l[3]*.7,l[4],.75,.72,.70,a*.20,0);cellQ(WHITE,l[0],l[1],l[2],l[3],l[4],.02,.015,.02,a*.82,0)}}
  for(const f of G.f){const q=f.q_;if(!q||f.gone)continue;if(q.cb>.05){const c=pal0(f)[1];cellQ(GLOW,q.x,GY+8,760+520*q.cb,150+60*q.cb,0,c[0],c[1],c[2],.85*q.cb,1)}shWind(q)}})(drawDec);
@@ -3907,7 +3910,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='06367076',BD='12/25 4:40';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='61b0eb29',BD='12/25 4:46';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
