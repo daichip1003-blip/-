@@ -280,6 +280,8 @@ let acc=0,pt=0,lvl=0,HZ=16.667;const dts=[];
 heavySnd();const TIER=MB?[[2080,true,.85],[1920,false,.7],[1760,false,.52],[1600,false,.4],[1360,false,.32],[1040,false,.3]]:[[1920,true,1],[1680,true,.85],[1440,true,.65],[1200,true,.5],[1000,false,.4],[760,false,.3]];
 const mxW=()=>Math.round($('#fit').clientWidth*Math.min(devicePixelRatio||1,3));
 function quality(m){lvl=m==1?0:m==2?3:Math.min(5,Math.max(LITE?2:0,store.d.lv6??(touch?1:0)));aq()}function aq(mx=mxW()){const t=TIER[lvl];Q={w:Math.max(480,Math.min(t[0],mx)),post:t[1],parts:t[2]};setQ()}
+// a hot phone on one bad day must not mean a blurred picture for ever: a new day forgets half of the failures and tries 120 again
+{const d=store.d,n=Math.floor(Date.now()/864e5);if(d.pd!==n){if(d.pd!==undefined){for(const k in d.pf||{})d.pf[k]=d.pf[k]>>1;if(d.f120===0)delete d.f120}d.pd=n;store.save()}}
 // watch the last second: many late pictures lower the quality one step; a whole calm fight lets it climb again
 const PF={n:0,late:0,calm:0,strike:0,fail:store.d.pf||(store.d.pf={}),trial:0,bn:0,bl:0,hot:0,
  see(raw){if(raw>90)return;const lt=raw>HZ*1.6&&raw>19;
