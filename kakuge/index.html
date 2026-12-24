@@ -651,7 +651,7 @@ body.qdm #big{display:none}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=6b88026d':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=f796fc47':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -3560,6 +3560,8 @@ const WEB={opt:ICE,lib:0,P:null,code:'',pr:null,rm:null,miss:null,load(){return 
  async call(code,live,ms){const P=this.live()?this.P:await this.up();if(!P||P=='busy')return null;const room=this.mk(0),t0=performance.now();let why='none',no=0;while(live()&&performance.now()-t0<ms&&!P.destroyed){if(P.disconnected){this.back();await wait(400);continue}const c=P.connect(WPRE+code,{reliable:false,serialization:'json'});if(!c){await wait(500);continue}room.take(c);
    const r=await new Promise(res=>{const tm=setTimeout(()=>res('slow'),9000),iv=setInterval(()=>live()||end('off'),200),end=v=>{clearTimeout(tm);clearInterval(iv);this.miss=null;res(v)};this.miss=()=>end('none');c.on('open',()=>end(1))});this.miss=null;if(r===1&&live())return room;room.drop(c);why=r;if(r=='none')await wait(700)}return why}};
 document.addEventListener('visibilitychange',()=>WEB.back());
+// back in the middle of a fight: the waiting clock starts anew and there is a breath before it goes on (the other side waits for our presses meanwhile)
+{let t=0;document.addEventListener('visibilitychange',()=>{const n=performance.now();if(document.hidden)t=n;else if(t){if(NET.on&&NET.play){for(const k in TP)TP[k]=0;if(NET.stT)NET.stT=n;if(n-t>700)NET.bkT=n+1300}t=0}})}
 // ---- who is waiting right now. a waiting room says so every few seconds through the same free relays the ranking uses; nothing is kept there
 let LTAG='orekaku-room-1';
 const LOBBY={so:null,l:new Map(),me:null,ok:0,fn:null,LK:25050,
@@ -3626,7 +3628,7 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
   u=this.screen(OUT?'コードで対戦':'コードを入れる',OUT?'CODE':'JOIN',c=>{const d=/^(?:Digit|Numpad)(\d)$/.exec(c);if(d)put(d[1]);else if(c=='Backspace')put('けす');else if(c=='Enter'||c=='NumpadEnter')put('決定')});
   for(const c of['1','2','3','4','5','6','7','8','9','けす','0','決定']){const b=document.createElement('button');b.textContent=c;if(c.length>1)b.className=c=='決定'?'ok':'del';b.onclick=()=>put(c);u.k.append(b)}dr();if(OUT)u.n.textContent='好きな4けたを、友達と同じにして打つ';if(pre)for(const c of pre)put(c)},
  mine(){return this.st&&this.st.id},
- open(r,me){Object.assign(this,{room:r,me,on:1,op:null,pr:null,rt:[],pk:null,opk:null,cur:null,ohT:0,hdT:0,dl:0,goneT:0,raw:null,ag:0,play:0,bad:0,wt:0,sl:0,lastP:0,ghost:0,D:6});this.st={v:NVER,id:Array.from({length:12},()=>B32[Math.random()*32|0]).join(''),k:me?'g':'h',w:null,pk:null,s:null,n:0,f:0,i:'',c:null,ag:0,sl:0,g:9,by:0,nm:store.d.nick||'ゲスト',hd:0,wl:ONR.wl()};this.onm='';this.owl=null;this.un=r.onPeers(()=>this.read(),()=>this.lost('つながりが切れた'));this.tm=setInterval(()=>this.beat(),50);this.send()},
+ open(r,me){Object.assign(this,{room:r,me,on:1,op:null,pr:null,rt:[],pk:null,opk:null,cur:null,ohT:0,hdT:0,dl:0,goneT:0,raw:null,ag:0,play:0,bkT:0,awT:0,bad:0,wt:0,sl:0,lastP:0,ghost:0,D:6});this.st={v:NVER,id:Array.from({length:12},()=>B32[Math.random()*32|0]).join(''),k:me?'g':'h',w:null,pk:null,s:null,n:0,f:0,i:'',c:null,ag:0,sl:0,g:9,by:0,nm:store.d.nick||'ゲスト',hd:0,wl:ONR.wl()};this.onm='';this.owl=null;this.un=r.onPeers(()=>this.read(),()=>this.lost('つながりが切れた'));this.tm=setInterval(()=>this.beat(),50);this.send()},
  send(x){if(!this.room)return;Object.assign(this.st,x||{});const n=performance.now();this.st.p=Math.round(n);this.st.e=this.pr?[this.pr.p,Math.round(n-this.prT)]:null;this.st.hd=document.hidden?1:0;this.hdT=document.hidden?this.hdT||n:0;this.lastP=n;Promise.resolve(this.room.presence({...this.st})).catch(()=>{})},
  beat(){if(!this.on)return;this.read();const n=performance.now();if(n-this.lastP>(this.play?70:110))this.send();if(this.op&&!this.play&&n-this.prT>(document.hidden?6e4:12e3))return this.lost('相手とのつながりが切れた');if(this.op&&!this.play&&this.ohT&&n-this.ohT>6e4)return this.lost('相手がもどってこなかった');
   // one has decided: the other gets twenty seconds, then whoever is on the screen is taken. nobody waits for ever
@@ -3672,8 +3674,8 @@ const NET={on:0,play:0,me:0,room:null,ns:undefined,F:0,key:null,
  // what the thumbs do right now. a press while the button still counts as held waits one frame, so it is never swallowed
  sample(){const I=blank();if(scr=='game'){for(const c in held)if(held[c]){const m=pmap(c);if(m)I[m[1]]=1}for(const k in pad[0])if(pad[0][k])I[k]=1;if(touch)for(const k in TP)if(TP[k])I[k]=1;for(const k in tap[0]){if(this.bit>>NB9.indexOf(k)&1)I[k]=0;else{I[k]=1;delete tap[0][k]}}if(I.l&&I.r)I.l=I.r=0}else tap[0]={};return this.bit=enc9(I)},
  // may the next frame be played?
- step(){this.read();if(!this.play)return false;const F=this.F,S=this.me;if(this.L.length<=F+this.D){const v=this.sample();while(this.L.length<=F+this.D)this.L.push(v)}
-  const r=this.R[F];if(r===undefined){const n=performance.now();if(!this.stT){this.stT=n;this.mn=-1}const w=n-this.stT;if(w>700)this.note(F<2?'相手のじゅんびを待ってる…':'通信待ち…');if(n-this.lastP>45)this.push();if(w>(F<2?45e3:12e3))this.lost('相手とのつながりが切れた');return false}
+ step(){this.read();if(!this.play)return false;{const n=performance.now();if(n<this.bkT){this.note('つづきから始まる…');if(n-this.lastP>45)this.push();return false}if(this.bkT){this.bkT=0;this.note('')}}const F=this.F,S=this.me;if(this.L.length<=F+this.D){const v=this.sample();while(this.L.length<=F+this.D)this.L.push(v)}
+  const r=this.R[F];if(r===undefined){const n=performance.now();if(!this.stT){this.stT=n;this.mn=-1}const w=n-this.stT,aw=this.ohT&&F>1;/* a call or a message: the other one gets time to come back */if(aw)this.awT=n;const lim=F<2||n-(this.awT||-1e9)<3e3?45e3:12e3;if(w>700)this.note(F<2?'相手のじゅんびを待ってる…':aw?`相手が別の画面を見てる。もどるのを待ってる… あと${Math.max(0,Math.ceil((lim-w)/1e3))}秒`:n-(this.awT||-1e9)<3e3?'相手がもどった! すぐ始まる':'通信待ち…');if(n-this.lastP>45)this.push();if(w>lim)this.lost(aw?'相手がもどってこなかった':'相手とのつながりが切れた');return false}
   if(this.stT){this.stT=0;this.note('')}const v=[0,0];v[S]=this.L[F];v[1-S]=r;delete this.R[F];for(let s=0;s<2;s++){const up=v[s]&~this.now[s];for(let i=0;i<9;i++)if(up>>i&1)this.ac[s][NB9[i]]=1;this.now[s]=v[s]}
   this.gm.push(this.rl-F);if(this.gm.length>70)this.gm.shift();this.mn=Math.min(...this.gm);this.F++;if(this.F%2==0)this.push();return true},
  inp(f){const s=f.side,I=blank(),v=this.now[s];for(let i=0;i<9;i++)if(v>>i&1)I[NB9[i]]=1;for(const k in this.ac[s]){I[k]=1;f.old[k]=0}this.ac[s]={};f.inp=I},
@@ -3933,7 +3935,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='6b88026d',BD='12/25 6:11';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='f796fc47',BD='12/25 6:21';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
