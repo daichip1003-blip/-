@@ -193,14 +193,14 @@ function aiE(f,o){const A=f.ai||(f.ai={cd:50,g:0,last:0,wm:0}),I=blank(),c=f.c,R
  if(c.twin&&!G.tw&&f.hp>0)G.tw=mate(f,c);
  const dx=o.x-f.x,d=Math.abs(dx),fw=dx>0?'r':'l',bw=dx>0?'l':'r',gu=o.st=='guard'||o.st=='gstun'||(o.gh||0)>.3;
  const fit=(x=0)=>c.mv.filter(m=>d>=m[1]-20&&d<=m[2]&&!(m[0]=='gr'&&iq<.3)),pickM=l=>{const w=l.map(m=>m[3]*(gu?brk_(f,m[0])?1+4*iq:1-.4*Math.min(1,iq):1)*(m[0]==A.last?.35:1));let s=w.reduce((a,b)=>a+b,0)*R();return l.find((m,i)=>(s-=w[i])<=0)||l[0]};
- const hitM=m=>{A.last=m[0];f.faceOp();f.start(m[0]);A.wm=0;A.cd=rnd(...c.rest)*(f.ph2?.6:1)*(1-.3*Math.min(1.3,iq))};
+ const hitM=m=>{A.last=m[0];f.faceOp();f.start(m[0]);A.wm=0;A.cd=rnd(...c.rest)*(L.oni?.55:1)*(f.ph2?.6:1)*(1-.3*Math.min(1.3,iq))};
  // a blow that connected runs into the next one. against a guard it turns into a throw or a breaker
  if(f.st=='atk'){const m=f.m;if(iq>.2&&m&&m.h&&f.touch&&f.gr&&f.mv!='su'&&A.ck!=f.mvId&&f.t>m.h[m.h.length-1].b+Math.max(1,7-6*iq)){A.ck=f.mvId;if((A.cn||0)<Math.round(.6+1.7*iq)&&R()<.15+.5*Math.min(1.2,iq)){let l=fit().filter(q=>q[0]!=f.mv&&(gu||act1(f,q[0])<32));if(l.length){A.cn=(A.cn||0)+1;hitM(pickM(l))}}}return}
  if(!free(f))return;A.cn=0;
  // see the swing coming: guard, or slip back out of reach
- if(o.st=='atk'&&o.t<3+2*iq&&d<430&&A.sn!=o.mvId){A.sn=o.mvId;if(R()<Math.min(.8,(c.gd+.10+.12*iq)*(L.sm||1))&&iq>=0){if(!c.heavy&&iq>.4&&R()<.35)A.dg=1;else A.g=24}}
+ if(o.st=='atk'&&o.t<3+2*iq&&d<430&&A.sn!=o.mvId){A.sn=o.mvId;if(R()<Math.min(L.oni?.96:.8,(c.gd+.10+.12*iq)*(L.sm||1))&&iq>=0){if(!c.heavy&&iq>.4&&R()<.35)A.dg=1;else A.g=24}}
  if(A.dg){A.dg=0;I.q=1;I[bw]=1;A.cd=Math.min(A.cd,14);return}
- {const p=G.pj.find(p=>p.own!=f.side&&p.kind!='trap'&&p.kind!='wall'&&!p.seen&&Math.abs(p.x-f.x)<470);if(p){p.seen=1;if(R()<Math.min(.85,(.34+.28*iq)*(L.sm||1))){if(c.heavy||c.shield||R()<.4)A.g=26;else{I.u=1;I[fw]=1;return}}}}
+ {const p=G.pj.find(p=>p.own!=f.side&&p.kind!='trap'&&p.kind!='wall'&&!p.seen&&Math.abs(p.x-f.x)<470);if(p){p.seen=1;if(R()<Math.min(L.oni?.96:.85,(.34+.28*iq)*(L.sm||1))){if(c.heavy||c.shield||R()<.4)A.g=26;else{I.u=1;I[fw]=1;return}}}}
  // a missed swing is an invitation
  if(o.st=='atk'&&!o.touch&&o.m&&o.m.h&&o.t>o.m.h[0].b&&d<620&&A.wp!=o.mvId){A.wp=o.mvId;if(R()<(.4+.25*iq)*(L.sm||1))A.cd=0}
  if(A.g>0&&!c.shield){A.g--;I.g=1;return}

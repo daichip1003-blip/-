@@ -202,3 +202,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #rfl:before{content:"";position:absolute;left:0;right:0;top:-46px;height:84px;background:radial-gradient(closest-side,#120a04f0,#120a0499 50%,#0000)}#res.on #rfl{animation:rf_ .5s .15s backwards}@keyframes rf_{0%{opacity:0}}
 #res.ov .pan{background:linear-gradient(0deg,#0b0c11e6 0,#0b0c1100 16%),radial-gradient(circle at 430px 480px,var(--c),#0000 640px);opacity:.26}
 #res.ov #rim,#res.lose.ov #rim{filter:drop-shadow(0 0 26px #ffcf7a66)}
+/* the fourth difficulty: nobody is told about it */
+#mnu:after{content:"";position:absolute;inset:0 calc(0px - var(--x));pointer-events:none;opacity:var(--on,0);transition:opacity .2s;background:radial-gradient(circle at 50% 50%,#0000 30%,#6a12b0aa 78%,#2a0050f0)}
+.lvp.oni{--c:#a63cff!important}.lvp.oni .bg img{object-position:60% 30%}
+.lvp .w3{height:680px;width:688px;margin-left:-392px;bottom:96px}.w3 u{left:58%;top:16%;background:radial-gradient(closest-side,#e0a0ffcc,#a030ff00)!important}.lvp.on .w3{scale:1.02}
+.lvp.oni b{font-size:150px;line-height:1;bottom:84px;text-shadow:0 0 30px #b04bff,0 5px 0 #1a0030}.lvp.oni.on b{font-size:168px}
