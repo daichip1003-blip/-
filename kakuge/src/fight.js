@@ -154,6 +154,8 @@ function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;if(f.wt0>0&&f.st=='atk'){f.wt0
   if(f.pr('q')){f.set('dash');f.dd=bw?-1:1;if(f.dd<0)f.inv=9;sfx('dash',.7,1,f.x);dust(f.x,3,.6);if(f.gold>0){flames(f.x,GY-300,14,120,PAL.gold,6,3,18);const X=cl(f.x+f.face*f.dd*420,-STG,STG);f.x=f.dd>0&&Math.abs(o.x-f.x)<620?o.x-f.face*170:X;f.x=cl(f.x,-STG,STG);flames(f.x,GY-300,14,120,PAL.gold,6,3,18);f.set('idle')}break}
   if(!(f.rst>0)&&f.pr('a')){f.start(I.d?'up':fw?'fk':bw?mvIf(f,'bk','a1'):mvNow(f,'a1'));break}if(!(f.rst>0&&!f.rsh)&&f.pr('k')){special(f,I);break}
   if(f.buf.u>0){f.buf.u=0;f.set('js');break}
+  // holding attack always ends in a charge, walking or not, and again after the last one
+  if(!c.sh&&act&&f.ha>=20&&!(f.rst>0)){f.start('ch');break}
   if(I.d){f.st='crouch';break}
   if(fw||bw){f.st='walk';f.vx=mix(f.vx,f.face*(fw?c.walk:-c.back)*slowK*AB.spd(f)*eqN(f),G.mod=='ice'?.06:.36);const s=META._.stride[f.ch]||f.c.sh.st;const w=f.wp;f.wp=((f.wp+f.vx*f.face/s)%1+1)%1;if((w<.5)!=(f.wp<.5))sfx('step',.35,f.ch=='n'?.7:1,f.x);f.wr++}else{if(f.st=='walk'&&f.wr>16)brake(f,.55);f.wr=0;f.st='idle'}break}
  case'js':if(f.t>=4){const fw=I.r-I.l;f.vy=c.jump;f.vx=fw*9;f.y=1;f.set('air');sfx('jump',.6);dust(f.x,3,.5)}break;
