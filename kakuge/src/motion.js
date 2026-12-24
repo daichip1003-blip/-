@@ -1,7 +1,7 @@
 // ---------- the feel of moving: every number that decides how far, how high and how squashed lives here.
 // PC and phone are built from this same file, so the two can never drift apart
 const MO={
- hang:5,hangG:.72,fallG:1.12,            // jump: floats while |speed| < hang, then drops a little faster
+ hang:5,hangG:.88,fallG:1.10,            // jump: floats while |speed| < hang, then drops a little faster
  slip:.80,dashSlip:.86,dashSlipT:10,     // how a walk and a dash run out
  kbN:.86,kbH:.80,kbB:.86*.20/(.14*.80),  // a heavy blow bursts out and brakes hard, over the same distance as before
  land:[1.03,.955],jump:[.985,1.02],reach:[1.012,1],

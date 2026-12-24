@@ -1,6 +1,6 @@
 // ---------- four more friends: sword, time, thunder and shadow
-Object.assign(PAL,{sword:[[.96,.98,1],[.45,.66,1],[.08,.16,.55]],time:[[1,.93,.72],[.72,.46,1],[.28,.08,.6]],volt:[[1,1,.86],[.42,.74,1],[.10,.28,.95]],cloud:[[1,.50,.52],[.80,.03,.16],[.12,0,.12]]});
-for(const[k,c]of[['sword',[.74,.80,.92]],['time',[.80,.72,.98]],['volt',[.78,.90,1.05]],['cloud',[.13,.05,.15]]]){PAL[k].cold=1;PAL[k].puff=c}
+Object.assign(PAL,{sword:[[.96,.98,1],[.45,.66,1],[.08,.16,.55]],time:[[1,.93,.72],[.72,.46,1],[.28,.08,.6]],volt:[[1,1,.86],[1,.84,.28],[.82,.48,.02]],cloud:[[1,.50,.52],[.80,.03,.16],[.12,0,.12]]});
+for(const[k,c]of[['sword',[.74,.80,.92]],['time',[.80,.72,.98]],['volt',[1.02,.96,.76]],['cloud',[.13,.05,.15]]]){PAL[k].cold=1;PAL[k].puff=c}
 Object.assign(CH,{
 o:{name:'こうしろう',hero:1,hp:980,walk:10.2,back:8,jump:27,dash:40,w:72,h:540,pal:'sword',line:'お前ケツ出せっ!',sup:'無明一刀',sup2:'天地両断'},
 r:{name:'みらい',hero:1,hp:960,walk:10.2,back:8.4,jump:27,dash:38,w:68,h:550,pal:'time',line:'やめろお前!',sup:'世界停止',sup2:'五秒後の予約'},
@@ -55,7 +55,7 @@ hAtk=(old=>(f,o)=>{const t=f.t,m=f.mv,F_=f.face,c=f.ch,X=f.x,Y=GY-f.y,pal=pal0(f
   if(m=='s3'&&t==5){sfx('explode',.6,1.6);f.vx=F_*8;G.later.push({t:9,f:()=>{if(Math.abs(o.x-f.x)<420&&o.st=='launch'){sky(o.x,pal,1.4);AB.raw(f,o,24)}}});for(let i=0;i<3;i++)bolt(X+F_*60,GY,X+F_*rnd(0,200),GY-rnd(600,900),pal,1,13)}
   if(m=='s4'){if(t<8){f.vx*=.8;f.vy=2}if(t==8)sfx('dash',.9,1.5);if(t>=8){f.vx=F_*27;f.vy=-25;if(t%2)bolt(X-F_*30,Y-200,X-F_*260,Y-480,pal,.6,8)}if(t>8&&f.gr){f.vx=0;sky(X+F_*90,pal,1.6);sfx('explode',.8,1.5);shake(16);shoot(f,'nova',{x:X+F_*90,y:120,r:230,life:9,h:{d:42,k:'h',hs:24,bs:16,kb:8,up:17}});f.set('land');f.stun=14;f.mv=f.m=null}}
   if(m=='s5'&&t==9){for(const p of G.pj)if(p.kind=='rod'&&p.own==f.side)p.dead=1;shoot(f,'rod',{x:cl(X+F_*190,-STG,STG),y:0,life:330+150*AB.has(f,'p2')});sfx('guard',.6,1.4);dust(X+F_*190,4,.8)}
-  if(m=='su'){if(t==3)vfx('hole',CAM.x,GY-1010,1900,420,92,pal,{back:true});if(t>6&&t<74&&t%5==0)shoot(f,'strike',{x:cl(mix(X+F_*200,o.x+grnd(-240,240),t<16?.5:.88),-STG,STG),dl:9,life:34});if(t==76)shoot(f,'strike',{x:cl(o.x,-STG,STG),dl:8,big:1,life:40})}
+  if(m=='su'){if(t>6&&t<74&&t%5==0)shoot(f,'strike',{x:cl(mix(X+F_*200,o.x+grnd(-240,240),t<16?.5:.88),-STG,STG),dl:9,life:34});if(t==76)shoot(f,'strike',{x:cl(o.x,-STG,STG),dl:8,big:1,life:40})}
  }else{
   if(m=='s1'&&t==11){const k=f.cpk||'orb';for(let i=0;i<=AB.has(f,'multi');i++){const q=CPY[k];shoot(f,k,{x:X+F_*200,...q,y:q.y+i*64,vx:F_*q.vx,vv:F_*34,dl:0})}sfx('swH',.8,.8,X);sfx('grav',.35,1.8);flames(X+F_*190,GY-420,8,90,pal,6,2,18)}
   if(m=='s2'){if(t==5){flames(X,GY-120,12,130,pal,6,3,24);sfx('grav',.5,1.7);f.inv=16}if(t>=5&&t<15)f.alpha=cl(1-(t-4)/4);if(t==14){f.x=cl(o.x-o.face*170,-STG+30,STG-30);f.faceOp();f.thru=6;sfx('dash',.8,.9);flames(f.x,GY-140,10,120,pal,6,3,22)}if(t>14)f.alpha=1;if(t==17){f.vx=f.face*13;sfx('swH')}}
