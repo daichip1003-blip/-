@@ -37,7 +37,7 @@ from mask import masks
 MSK,CEL=masks(A,sp)
 mk=lambda c:'MK_('+J({k:v for k,v in MSK.items() if k[0]==c})+','+J({k:v for k,v in CEL.items() if k[0]==c})+');'
 for q in sp.values():q.pop('c',0)   # nothing bends any more
-PO={c:{} for c in IDS if c!='k'};P={c:{} for c in IDS+FID};base={};late={};foe={};oni={}   # late = the big menu pictures, fetched after the title is up
+PO={c:{} for c in IDS if c not in 'kn'};P={c:{} for c in IDS+FID};base={};late={};foe={};oni={}   # late = the big menu pictures, fetched after the title is up
 LFX=set(re.findall(r"'(\w+)'",re.search(r'LFX=\[([^\]]*)\]',open('src/sculpt.js').read()).group(1)))   # what ひでいち borrows goes along with him too
 for f in sorted(os.listdir(A)):
     if f.endswith('.webp') and not re.match(r'stage\d',f) and own(f[:-5])!=HOLD and not re.match(r'(A_|T_|b|u_e)'+HOLD+r'\.|'+HOLD+r'w?\d',f):k=f[:-5];(PO[k[2]] if re.match(r'[AT]_.$',k) and k[2] in PO else P[own(k)] if own(k) else oni if k[:3]=='u_o' else late if re.match(r'u_(e|b|r|l[012]|l3o)',k) else foe if k[:2]=='e_' else base)[k]=b64(A+f)
