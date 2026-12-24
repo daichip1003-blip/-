@@ -185,3 +185,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #ttl .tl i.o1{width:160px}#ttl .tl i.o2{width:154px}#ttl .tl i.o3{width:156px}#ttl .tl i.o4{width:124px;right:2px}#ttl .tl i.o5{width:138px;right:4px}
 #ttl .tl:first-child i{clip-path:inset(-60px 0 0 0)}#ttl .tl:first-child i img{left:2px;height:262px}
 #ttl .tl i.o4{width:108px}#ttl .tl:first-child i{clip-path:polygon(0 0,calc(100% + 13px) 0,calc(100% - 14px) 100%,0 100%)}
+
+/* ================= fighter select: what the fighter is made of rises behind ================= */
+#sel .wm{display:none}#elm{background:none!important;overflow:hidden;clip-path:polygon(1058px 0,1622px 0,1490px 100%,925px 100%)}#elm img{position:absolute;left:1262px;bottom:52px;width:790px;height:900px;object-fit:contain;object-position:50% 100%;transform:translate(-50%,0);transform-origin:50% 100%}
+/* ================= result: the place, the winner on the left, the word on the right ================= */
+#rbg{position:absolute;left:calc(0px - var(--x));top:0;width:calc(1920px + var(--x)*2);height:1080px;object-fit:cover;object-position:50% 60%}#res.on #rbg{animation:rb_ 14s ease-out both}@keyframes rb_{0%{transform:scale(1.14)}100%{transform:scale(1.02)}}
+#res.ov .pan{background:linear-gradient(0deg,#0b0c11e6 0,#0b0c1100 30%),radial-gradient(circle at 430px 480px,var(--c),#0000 760px);opacity:.55}
+#res.ov #rim{display:block;filter:drop-shadow(0 18px 20px #0009)}#res.on.ov #rim{animation:rl_ .5s cubic-bezier(.1,.9,.2,1)}@keyframes rl_{0%{transform:translateX(-420px) scale(1.15);opacity:0}}
+#res.ov .w{left:840px;right:0;top:330px;bottom:auto;text-align:center}#res.ov .w span{font-size:130px}#res .w .wd.win,#res .w .wd.los{width:708px;height:330px;background-size:contain;background-repeat:no-repeat;background-position:50%}#res.on.ov .w{animation:wd_ .42s .22s backwards cubic-bezier(.2,.9,.3,1)}@keyframes wd_{0%{transform:scale(2.6);opacity:0}60%{transform:scale(.94);opacity:1}80%{transform:scale(1.03)}}
+#res.ov .tip{left:840px;right:40px;top:640px;bottom:auto;font-size:36px;text-wrap:balance;text-shadow:0 2px 8px #000,0 0 3px #000}#res.ov .menu{left:760px;right:0;bottom:60px}
+#rim.fl{scale:-1 1}#res.lose #rim{filter:none}#res.lose.ov #rim{filter:drop-shadow(0 18px 20px #0009)}
+#res.ov .tip{padding:10px 0;background:linear-gradient(90deg,#0b0c1100,#0b0c11c0 14% 86%,#0b0c1100)}#res.ov .tip:empty{display:none}
