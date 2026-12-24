@@ -1,7 +1,7 @@
 // ---------- the cook (Z). blows with the meat hammer bring in ingredients, and he eats what he has got together. written in the format of moves.js
 Object.assign(PAL,{cook:[[1,.95,.84],[.96,.56,.22],[.40,.10,.02]]});PAL.cook.cold=1;PAL.cook.puff=[.84,.79,.72];
 Object.assign(CH,{Z:{name:'しげき',hero:1,hp:1130,walk:13.4,back:9.8,jump:25.5,dash:37,w:70,h:508,pal:'cook',line:'おかわり、あるで',sup:'特製ハンバーグ',sup2:'フルコース'}});
-MASS.Z=1.14;MK.Z=1.3;BAL.Z=.94;
+MASS.Z=1.14;MK.Z=1.3;BAL.Z=.91;
 // the menu: name, picture, how wide in the game, when it is swallowed, health back, how much harder he hits and for how long
 const DISH=[['おにぎり','zon',118,20,45,1,0],['ラーメン','zra',168,26,70,1.15,480],['ステーキ','zst',200,32,110,1.3,600]],
  // food held at the mouth: it comes down into the hands and gets smaller bite by bite

@@ -7,7 +7,7 @@ L:{name:'りょうすけ',hero:1,hp:1050,walk:14.6,back:11,jump:27,dash:40,w:62,
 V:{name:'たなしゅん',hero:1,hp:980,walk:15.4,back:11.6,jump:28,dash:41,w:60,h:575,pal:'note',line:'そういうことですねー',sup:'超絶技巧',sup2:'ジャジャジャジャーン'},
 X:{name:'あきまさ',hero:1,hp:1040,walk:14.4,back:10.8,jump:27,dash:40,w:62,h:562,pal:'calc',line:'机の隙間は心の隙間',sup:'大円陣',sup2:'証明終了'},
 W:{name:'たかし',hero:1,hp:1090,walk:14,back:10.4,jump:26,dash:39,w:66,h:562,pal:'sea',line:'Would you go up?',sup:'一本釣り',sup2:'大漁祭り'}});
-Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1.29,V:1.44,X:1.43,W:1.28});
+Object.assign(MASS,{L:1,V:.92,X:1,W:1.08});Object.assign(MK,{L:1.24,V:1.3,X:1.3,W:1.3});Object.assign(BAL,{L:1.29,V:1.52,X:1.43,W:1.28});
 // what たかし may pull out: picture, length in the game, weight of the blow, out of a hundred
 const FSH=[['長靴','wbt',215,.5,10],['イワシ','wiw',290,1,33],['タイ','wta',285,1.5,27],['カツオ','wka',340,2,17],['マグロ','wmg',420,3,8],['サメ','wsh',520,5,5]],
  fshPick=()=>{let r=grnd(0,100);for(let i=0;i<6;i++)if((r-=FSH[i][4])<0)return i;return 1},

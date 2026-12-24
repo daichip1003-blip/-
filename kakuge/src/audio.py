@@ -19,7 +19,11 @@ def at(x,t):return np.concatenate([np.zeros(int(t*SR)),x])
 def verb(x,d=1.,g=.25,k=6):
     ir=nz(d)*np.exp(-T(d)*k);ir/=np.sqrt((ir**2).sum());return add(x,fftconvolve(x,ir)*g)
 def hit(z):
-    d=.28+.14*z;t=T(d);return np.tanh((sweep(170+40*z,42,d,20)*np.exp(-t*10/z**.5)*1.6+bp(nz(d),400,3600)*np.exp(-t*38)*2.4+bp(nz(d),2500,9000)*np.exp(-t*70)*1.6+lp(nz(d),200)*np.exp(-t*9)*2.2*min(z,2)*.5)*1.5)
+    # contact, body, weight. a phone speaker gives almost nothing under 400 Hz, so what is heard there is the slap (700-1800) and the first ten thousandths
+    d=.28+.14*z;t=T(d);low=(sweep(170+40*z,42,d,20)*np.exp(-t*10/z**.5)*1.5+lp(nz(d),200)*np.exp(-t*9)*2.*min(z,2)*.5)
+    body=bp(nz(d),520,1700)*np.exp(-t*(34-5*z))*(4.6+1.5*z)+np.sin(2*np.pi*np.cumsum(330+520*np.exp(-t*42))/SR)*np.exp(-t*(26-4*z))*(.8+.25*z)
+    tick=bp(nz(d),2200,8500)*np.exp(-t*120)*4.2
+    x=np.tanh((low*.62+body+tick)*1.25);return x
 def boom(d=1.8):t=T(d);return np.tanh((sweep(100,28,d,3.5)*np.exp(-t*2)*2+lp(nz(d),420)*np.exp(-t*2.8)*4.5+bp(nz(d),500,4000)*np.exp(-t*8)*1.4)*1.3)
 def whoosh(d,a=400,b=2600):x=nz(d);u=np.linspace(0,1,len(x));return (bp(x,a,b)*(1-u)+bp(x,b*.6,min(b*2,18000))*u)*np.sin(np.pi*u)**2*2
 def fire(d):x=nz(d);t=T(d);u=t/d;return (bp(x,120,900)*1.6+bp(nz(d),900,5000)*(.4+.6*(lp(nz(d),30)*8).clip(0,1)))*np.sin(np.pi*u**.55)**1.3*1.6
@@ -29,13 +33,13 @@ def rise(d,a,b):t=T(d);u=t/d;ph=2*np.pi*np.cumsum(a*(b/a)**u)/SR;return (np.sin(
 def saw(f,d,det=.004,h=14):t=T(d);return sum(np.sin(2*np.pi*f*(1+q*det)*n*t+q*n)/n for q in(-1,0,1) for n in range(1,h) if f*n<9000)*.35
 def sfx():
     grav=lambda d:np.sin(2*np.pi*np.cumsum(70+25*np.sin(2*np.pi*6*T(d)))/SR)*np.sin(np.pi*T(d)/d)**.6+.4*lp(nz(d),200)*np.sin(np.pi*T(d)/d)
-    S=dict(hitL=hit(.7),hitM=hit(1.2),hitH=add(hit(2.2),crack()*.5),guard=add(sum(np.sin(2*np.pi*q*T(.3))*np.exp(-T(.3)*k) for q,k in[(620,22),(1130,28),(1890,34)])*.4,bp(nz(.3),700,4200)*np.exp(-T(.3)*45)*1.6),
+    S=dict(hitL=hit(.7),hitM=hit(1.2),hitH=add(hit(2.2),crack()*.3),guard=add(sum(np.sin(2*np.pi*q*T(.3))*np.exp(-T(.3)*k) for q,k in[(620,22),(1130,28),(1890,34)])*.4,bp(nz(.3),700,4200)*np.exp(-T(.3)*45)*1.6),
      just=add(bell(1568,.9,5)*.7,bell(2349,.9,6)*.4,hit(.6)*.4),swL=whoosh(.16,900,4000)*.6,swH=whoosh(.26,300,2600)*.9,jump=whoosh(.2,300,1500)*.5,land=lp(nz(.2),260)*np.exp(-T(.2)*26)*5,step=lp(nz(.12),420)*np.exp(-T(.12)*45)*3,dash=whoosh(.24,600,5000)*.8,
      fire=fire(.55),explode=verb(add(boom(1.3),fire(.8)*.7),.8,.2),tornado=add(fire(2.4)*1.1,rise(2.4,45,110)*.35),grav=grav(1.),quake=verb(add(boom(1.6),at(lp(nz(1.),130)*np.exp(-T(1.)*3)*5,.05)),.8,.15),
      cut=verb(add(whoosh(.5,300,7000)*1.2,at(add(boom(1.2)*.8,bell(196,1.2,3)*.4),.12)),1.,.25),gold=verb(add(bell(1568,1.4)*.4,at(rise(1.5,55,240)*.8,.3),at(add(boom(2.2),crack()*.6,bell(392,2.2,1.6)*.4),1.82)),1.,.2),
      wither=np.sin(2*np.pi*np.cumsum(520*np.exp(-T(.9)*2.4)*(1+.05*np.sin(2*np.pi*9*T(.9))))/SR)*np.exp(-T(.9)*2),throw_=add(whoosh(.2,200,1500),at(hit(1.4),.05)),move=bell(880,.09,40)*.5,ok=add(bell(660,.35,9),at(bell(990,.4,8),.06))*.6,back=bell(440,.2,18)*.5,
-     don=verb(add(sweep(75,30,1.2,5)*np.exp(-T(1.2)*3)*2,lp(nz(1.2),120)*np.exp(-T(1.2)*5)*4),1.2,.4,3),round_=verb(add(bell(147,1.4,2.4)*.8,hit(1.8)),1.2,.3),fight=verb(add(boom(1.)*.8,saw(110,.5)*np.exp(-T(.5)*5),saw(220,.5)*np.exp(-T(.5)*5)*.6),.8,.25),
-     ko=verb(add(boom(2.6),crack(),at(bell(98,2.4,1.2)*.6,.02)),1.5,.35,3),launch=np.sin(2*np.pi*np.cumsum(500+1300*T(1.)**1.2)/SR)*np.sin(np.pi*T(1.))*.25+whoosh(1.,1500,6000)*.3,hanabi=verb(add(boom(2.),at(crack(1.3)*1.2,.25)),1.6,.4,3),poof=add(whoosh(.4,300,2500),bell(523,.5,7)*.3,at(bell(784,.5,7)*.3,.08)),drop=sweep(1400,180,1.,1.6)*np.linspace(.1,.5,SR))
+     don=verb(add(np.sin(2*np.pi*np.cumsum(190+160*np.exp(-T(1.2)*30))/SR)*np.exp(-T(1.2)*16)*.8,bp(nz(.2),350,900)*np.exp(-T(.2)*40)*1.6,sweep(75,30,1.2,5)*np.exp(-T(1.2)*3)*2,lp(nz(1.2),120)*np.exp(-T(1.2)*5)*4),1.2,.4,3),round_=verb(add(bell(147,1.4,2.4)*.8,hit(1.8)),1.2,.3),fight=verb(add(boom(1.)*.8,saw(110,.5)*np.exp(-T(.5)*5),saw(220,.5)*np.exp(-T(.5)*5)*.6),.8,.25),
+     ko=verb(add(hit(2.6)*1.3,boom(2.6)*.8,bp(nz(1.1),450,1600)*np.exp(-T(1.1)*7)*2.2,crack(),at(bell(98,2.4,1.2)*.6,.02)),1.5,.35,3),launch=np.sin(2*np.pi*np.cumsum(500+1300*T(1.)**1.2)/SR)*np.sin(np.pi*T(1.))*.25+whoosh(1.,1500,6000)*.3,hanabi=verb(add(boom(2.),at(crack(1.3)*1.2,.25)),1.6,.4,3),poof=add(whoosh(.4,300,2500),bell(523,.5,7)*.3,at(bell(784,.5,7)*.3,.08)),drop=sweep(1400,180,1.,1.6)*np.linspace(.1,.5,SR))
     # last in the file, so that all the others stay where they are: glass that gives way, glass that breaks, the oni's roar
     def ice(d,n):
         o=np.zeros(int(d*SR))
