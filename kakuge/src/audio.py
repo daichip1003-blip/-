@@ -36,6 +36,16 @@ def sfx():
      wither=np.sin(2*np.pi*np.cumsum(520*np.exp(-T(.9)*2.4)*(1+.05*np.sin(2*np.pi*9*T(.9))))/SR)*np.exp(-T(.9)*2),throw_=add(whoosh(.2,200,1500),at(hit(1.4),.05)),move=bell(880,.09,40)*.5,ok=add(bell(660,.35,9),at(bell(990,.4,8),.06))*.6,back=bell(440,.2,18)*.5,
      don=verb(add(sweep(75,30,1.2,5)*np.exp(-T(1.2)*3)*2,lp(nz(1.2),120)*np.exp(-T(1.2)*5)*4),1.2,.4,3),round_=verb(add(bell(147,1.4,2.4)*.8,hit(1.8)),1.2,.3),fight=verb(add(boom(1.)*.8,saw(110,.5)*np.exp(-T(.5)*5),saw(220,.5)*np.exp(-T(.5)*5)*.6),.8,.25),
      ko=verb(add(boom(2.6),crack(),at(bell(98,2.4,1.2)*.6,.02)),1.5,.35,3),launch=np.sin(2*np.pi*np.cumsum(500+1300*T(1.)**1.2)/SR)*np.sin(np.pi*T(1.))*.25+whoosh(1.,1500,6000)*.3,hanabi=verb(add(boom(2.),at(crack(1.3)*1.2,.25)),1.6,.4,3),poof=add(whoosh(.4,300,2500),bell(523,.5,7)*.3,at(bell(784,.5,7)*.3,.08)),drop=sweep(1400,180,1.,1.6)*np.linspace(.1,.5,SR))
+    # last in the file, so that all the others stay where they are: glass that gives way, glass that breaks, the oni's roar
+    def ice(d,n):
+        o=np.zeros(int(d*SR))
+        for q in np.sort(rng.random(n)**1.6)*d*.6:
+            f=rng.uniform(1800,6500);l=rng.uniform(.03,.12);x=(np.sin(2*np.pi*f*T(l))+.6*np.sin(2*np.pi*f*1.53*T(l)))*np.exp(-T(l)*55)+bp(nz(l),2500,12000)*np.exp(-T(l)*150)*2;i=int(q*SR);x=x[:len(o)-i];o[i:i+len(x)]+=x*rng.uniform(.4,1)
+        return o
+    def growl(d):
+        t=T(d);u=t/d;f=62*(1+.35*np.sin(np.pi*u**.6))*(1+.05*lp(nz(d),14)*6);ph=2*np.pi*np.cumsum(f)/SR;x=sum(np.sin(ph*k+k)/k**.55 for k in range(1,40))*(1+.7*np.sin(ph*.5))*(1+.6*np.sin(2*np.pi*27*t))+nz(d)*.9
+        y=bp(x,220+80,620)*1.5+bp(x,900,1500)*.8+lp(x,150)*.9+bp(x,2300,3200)*.25;return np.tanh(y*.55)*np.minimum(1,t*9)*np.minimum(1,(d-t)*2.2)
+    S['crk']=verb(add(ice(.5,9),hit(.6)*.35,crack(.3)*.6),.5,.15);S['glass']=verb(add(ice(1.8,150)*.9,crack(.6)*1.4,boom(1.4)*.7,hp(nz(1.),4000)*np.exp(-T(1.)*6)*.5),1.,.2);S['roar']=verb(add(growl(1.7),boom(1.7)*.35),1.2,.3,3)
     M={};buf=[];p=.1;buf.append(np.zeros(int(.1*SR)))
     for k,x in S.items():
         x=x/np.abs(x).max()*.9;f=min(400,len(x)//4);x[-f:]*=np.linspace(1,0,f);M[k.rstrip('_')]=[round(p,3),round(len(x)/SR,3)];x=np.concatenate([x,np.zeros(int(.12*SR))]);buf.append(x);p+=len(x)/SR
