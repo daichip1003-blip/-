@@ -2,8 +2,8 @@ import sys,json,cv2,numpy as np
 from scipy import ndimage as nd
 from PIL import Image
 from parts import P
-from shape import X as EXT,WH
-from patch import synth,rim
+from shape import X as EXT,WH,OWN,SOFT
+from patch import synth,rim,soft
 A='/home/user/-/kakuge/assets/'
 def poly(ps):
     m=np.zeros((640,640),np.uint8)
@@ -50,6 +50,8 @@ def cut(c):
                 q=L==k+1;r=grow0(q,4)&~q&al2;v=own2[r];v=v[v!=i]
                 if len(v):own2[q]=np.bincount(v+1).argmax()-1
                 elif sz[k]<60:al2[q]=False;im[q,3]=0;al[q]=0
+    for (c_,n_),(t_,ps) in OWN.items():
+        if c_==c:own2[(own2==names.index(n_))&(poly(ps)>0)]=names.index(t_) if t_ in names else -1
     out=[];fr=[i for i,n in enumerate(names) if P[c][n][2]>0]
     ys,xs=np.mgrid[0:640,0:640]
     def grow(m,r):return cv2.dilate(m.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)))>0
@@ -65,7 +67,8 @@ def cut(c):
         if bare:q[...,3]=al*m;return q
         oth=al2&~(own2==(names.index(n) if n in names else -1));E=EXT.get(c,{}).get(n);e=poly(E)>0 if E else np.zeros_like(m)
         if E and n!='body' and c!='u' and n!='br':e=cv2.GaussianBlur(e.astype(np.float32),(0,0),9)>.5
-        h=e&al2&~m
+        if(c,n)==('x','body'):m=m&~(e&((al<235)|(grow(oth&(own2<=names.index('ar'))&(own2>=names.index('al')),8)&(ys>330))));h=e&al2&~m
+        else:h=e&al2&~m
         # ragged edges of the cut become smooth, thin scraps go. the outline of the drawing itself stays
         full=(m|h).astype(np.uint8);k=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1));near=grow(oth,9)
         sm=cv2.morphologyEx(cv2.morphologyEx(full,cv2.MORPH_CLOSE,k(7)),cv2.MORPH_OPEN,k(4));sm=cv2.GaussianBlur(sm.astype(np.float32),(0,0),2.5)>.5
@@ -77,8 +80,9 @@ def cut(c):
             src=m0&deep&~glow
             if src.sum()<900:src=m0&~glow
             if src.sum()<300:src=m0
-            q[...,:3]=synth(im[...,:3],m0,h,src)
-            if n=='body' or c=='u' or n=='br':q[...,:3]=rim(q[...,:3],full,h&~nd.binary_dilation(m0,iterations=1)&((ys>400)|(c!='j')),al,m0,(190,100,45) if c=='x' else None)
+            if(c,n) in SOFT:q[...,:3]=soft(im[...,:3],m0,h,(m0&deep&~glow) if c=='x' else (m0&deep&(im[...,:3].max(2)<60)),SOFT[(c,n)])
+            else:q[...,:3]=synth(im[...,:3],m0,h,src)
+            if (c,n) not in SOFT and(n=='body' or c=='u' or n=='br'):q[...,:3]=rim(q[...,:3],full,h&~nd.binary_dilation(m0,iterations=1)&((ys>400)|(c!='j')),al,m0,(190,100,45) if c=='x' else None)
         a=np.where(m0,al,255.)*full
         d=cv2.GaussianBlur(full.astype(np.float32),(0,0),1.);a=np.where(h,255*np.clip((d-.25)*2,0,1),a);return np.dstack([q[...,:3],a])
     res={}

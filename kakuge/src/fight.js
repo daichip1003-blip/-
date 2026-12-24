@@ -235,6 +235,7 @@ function stepGame(){G.tick++;for(const f of G.f){if(f.nx){const q=Math.abs(f.nx)
  {const su=G.f.some(f=>f.st=='rush'||f.st=='atk'&&f.mv&&f.mv.startsWith('su'))||G.pj.some(p=>['tornado','nasu','rain'].includes(p.kind));if(!G.fin)G.dark=mix(G.dark,Math.max(su?.62:0,G.phase=='intro'?G.nd||0:0),.12)}nbAura();
  if(Q.parts>.5&&G.tick%9==0&&!G.field)amb();
  for(const f of G.f)if(f.aln){if(!G.stop||f.st!='atk'){f.aln=null;continue}const o=f.op,z=meet(f,o,f.y+f.aln[0],f.y+f.aln[1]);if(!z||Math.abs(f.aln[2])>190)continue;const v=cl((z.o-14)*.5,-34,44);f.aln[2]+=v;const w=v<0?v*.4:v,X=cl(o.x+f.face*w,-STG,STG),m=X-o.x;o.x=X;f.x=cl(f.x+(v<0?-f.face*v*.6:m-f.face*w),-STG,STG)}
+ if(G.tz){TZ.step();return}
  if(G.stop>9&&G.phase=='fight')G.stop=9;
  if(G.stop>0){G.stop=Math.max(0,G.stop-HSTOP);stepV(.8);for(const f of G.f){if(f.fl>0)f.fl--;if(f.c.sh&&!f.gone)skel(f)}stepFx(.3);return}
  if(G.slow>0){G.slow--;if(G.tick%3){stepFx(.34);return}}
@@ -243,7 +244,7 @@ function stepGame(){G.tick++;for(const f of G.f){if(f.nx){const q=Math.abs(f.nx)
  if(G.phase=='intro'){if(G.t==1){for(const f of G.f)f.set('intro');G.io=nbIntro()?100:0}if(G.io){const n=nbIntro();if(n)nbIn(n,G.t-(n.side?55:0));if(G.t==268)G.nd=0}const fast=G.round>1||G.opt.quick;if(G.run?G.t==1+G.io*1.6&&!fast:G.t==(fast?20:110+G.io)){UI.big(G.round>2||G.round==G.opt.need*2-1?'FINAL ROUND':'ROUND '+G.round,'rd',62);sfx('round')}if(G.t==(fast?G.run?80:88:178+G.io)){UI.big('FIGHT!','ft',46);sfx('fight');G.phase='fight';G.t=0;for(const f of G.f)f.set('idle');SND.music('battle',.05)}}
  else if(G.phase=='fight'){if(G.slowE>0)G.slowE--;if(G.opt.run)RUN.tick();else if(G.tw)stepTwin();if(!G.opt.free&&!G.opt.run&&G.time>0&&!--G.time)timeup();if(G.opt.free){const d=G.f[1];if(d.sinceHit>50){d.hp=Math.min(d.max,d.hp+30)}a.hp=Math.max(a.hp,a.max*.3);a.gauge=100;if(a.ch=='n'&&!a.gold&&!a.wth)a.goldUsed=false;if(d.hp<d.max*.15)d.hp=d.max*.15}}
  else if(G.phase=='ko'){{const d=G.f[1-G.kow];if(d.c.sh&&(G.opt.nofin||!G.last)&&G.t>36){d.diss=Math.min(1,d.diss+.018);if(G.t%2)flames(d.x+rnd(-90,90),GY-d.y-rnd(20,300),2,70,PAL.shad,2,5,34)}}if(G.last&&!G.opt.nofin&&!G.f[G.kow].c.sh&&G.t==40){startFin();return}if((!G.last||G.f[G.kow].c.sh)&&G.t==60){G.f[G.kow].set('win')}const tk=G.last&&G.opt.nofin&&G.opt.run&&G.mode!='sim'&&G.kow==0;if(tk&&G.t==66){G.f[0].set('win');UI.taunt(G.f[0])}if(G.t==(tk?168:G.last?120:150))nextRound()}
- clash();
+ clash();if(G.tz){stepFx(1);return}
  for(const f of G.f){if(f.tst>0){f.ts0=Math.max(f.ts0||0,f.tst);if(--f.tst<=0){f.ts0=0;sfx('just',.7,.7);flashAt(f.x,GY-f.y-300,120,PAL.time)}f.lag=Math.max(f.lag,f.hp);continue}if(G.slowE>0&&f.side==1&&G.t%3){f.t0=1;continue}if(f.ctl=='cpu')f.c.sh?aiE(f,f.op):aiS(f,f.op,G.opt.lv||AI[1]);else if(f.ctl=='dummy')f.inp=blank();else readInp(f);step(f)}
  // body push
  // a jump really goes over the other one now: above knee height they no longer shove each other
@@ -314,6 +315,7 @@ function camera(){const[a,b]=G.f;let x=(a.x+b.x)/2,d=Math.abs(a.x-b.x),z=cl(VW/(
  if(G.phase=='intro'&&G.round==1&&!G.opt.quick){const N=G.io||0,A=a.ch=='n'?55+N:55,f=G.t<A?a:b;if(G.t<105+N){x=f.x;z=1.7;y=GY-330;k=G.t<3||G.t==A?1:.1;if(f.ch=='n'){const u=G.t-(f.side?55:0);z=u<51?1.02:u<96?1.2+.012*(u-51):1.28;y=u<51?GY-470:GY-(u<96?250:360);k=u<3?1:u<52?.1:.14}}}
  if(c){const f=G.f[c.own];if(c.type=='gold'){const t=c.t;x=f.x;z=t<34?1.9:t<92?1.45:t<112?3.1:1.25;y=t<34?GY-470:t<92?GY-330:t<112?GY-520:GY-350;k=t==92||t==112?1:.14}else{x=f.x+f.face*120;z=1.5;y=GY-330;k=.2}}
  else if(G.phase=='ko'&&!G.fin&&G.t<40){const f=G.f[1-G.kow];x=mix(f.x,x,.3);z=1.45;y=GY-300-f.y*.5}
+ if(G.tz)[x,y,z,k]=TZ.cam();
  if(G.bonus){x=a.x;z=1;y=GY-424}
  if(G.fin&&G.fin.cam){[x,y,z]=G.fin.cam;k=.12}else if(G.fin){const t=G.fin.t,w=G.f[G.fin.own],l=w.op;if(w.ch=='k'){if(t<62){x=(w.x+l.x)/2;z=1.35;y=GY-290}else if(t<250){x=l.x;z=1;y=t<104?Math.min(GY-l.y,GY-420):t<150?-250:-420;k=.12}else{x=mix(w.x,l.x,.25);z=1.02;y=t<290?-420:GY-424}}
   else if(t<150){x=mix(w.x,l.x,.62);z=1.3;y=GY-370}else{x=(w.x+l.x)/2;z=1.15;y=GY-354}}

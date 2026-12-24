@@ -35,3 +35,22 @@ def rim(rgb,shape,new,al,m,col=None):
     e=m&(cv2.erode((al>200).astype(np.uint8),np.ones((7,7),np.uint8))==0);v=rgb[e]
     if len(v)<30:return rgb
     l=v.max(1);c=np.median(v[l>=np.percentile(l,60)],0);c=c if col is None else np.array(col,float);d=cv2.distanceTransform(shape.astype(np.uint8),cv2.DIST_L2,5);u=np.exp(-((d-1.5)/2.2)**2)*.75;out=rgb.copy();q=new[...,None]*u[...,None];return out*(1-q)+c*q
+
+def soft(rgb,known,hole,src,ball=None):
+    "shading without a pattern: how light falls off towards the edge of the ball, joined softly to what is there"
+    Y,X=np.mgrid[0:640,0:640].astype(np.float32);base=np.zeros_like(rgb,np.float32)
+    if ball:
+        cx,cy,a,b=ball;d=np.hypot((X-cx)/a,(Y-cy)/b);ok=known&(rgb.max(2)>0)&~(cv2.dilate(((rgb[...,0]-rgb[...,2])>45).astype(np.uint8)*(d<.86).astype(np.uint8),np.ones((9,9),np.uint8))>0)&(Y>300)
+        t=np.linspace(0,1,41);v=np.array([[np.median(rgb[ok&(np.abs(d-u)<.03)][:,k]) if (ok&(np.abs(d-u)<.03)).sum()>30 else np.nan for u in t] for k in range(3)])
+        for k in range(3):
+            g=~np.isnan(v[k]);w=np.interp(t,t[g],v[k][g]);w[3:-3]=np.convolve(w,np.ones(7)/7,'valid') if len(w)>6 else w[3:-3];base[...,k]=np.interp(d,t,w)
+        # a soft sheen low on the belly and the warm light along the edge, as on the part that shows
+        e=np.exp(-((1-d)*130/4.5)**2)[...,None];base=base*(1-e*.8)+np.array([196,104,44],np.float32)*e*.8
+    else:base[:]=np.median(rgb[src],0) if src.any() else 20
+    # the difference at the border fades out inside
+    w=(known&(src if ball is None else (rgb[...,0]-rgb[...,2]<45))).astype(np.float32);D=(rgb-base)*w[...,None];o=np.zeros_like(base);W=np.zeros((640,640),np.float32)
+    for sg,g in((5,1.),(14,.3),(34,.08)):
+        k=cv2.GaussianBlur(w,(0,0),sg);o+=cv2.GaussianBlur(D,(0,0),sg)*g;W+=k*g
+    o=o/np.maximum(W,1e-3)[...,None];f=np.clip(cv2.distanceTransform((~known).astype(np.uint8),cv2.DIST_L2,5)/(70 if ball else 34),0,1);o*=((1-f)**2)[...,None]
+    n=cv2.GaussianBlur(np.random.RandomState(3).normal(0,1,(640,640)).astype(np.float32),(0,0),.9)*2.2
+    z=np.clip(base+o+n[...,None],0,255);out=rgb.copy();out[hole]=z[hole];return out
