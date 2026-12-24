@@ -8,8 +8,8 @@ const TQ=[];let toastT=0;const toast=(t,g)=>{TQ.push([t,g]);if(!toastT)nextToast
 const baseHp=ch=>ch=='n'?1500:CH[ch].hp;
 Object.assign(RUN,{
  boss:i=>i<10?null:i%5==4,pool(i){return i<10?POOL[i]:i%5==4?[['h','q','f'][(i/5|0)%3]]:['z','t','s','d','l','w']},
- keep(){const s=this.s,d=store.d;if(s)d.run={...s,seed:SEED,i0:0};store.save()},
- resume(){const r=this.sd().run;if(!r)return;SEED=r.seed||0;this.s={...r};delete this.s.seed;loadCh([this.s.ch,this.s.al].filter(Boolean));this.route()},
+ keep(){const s=this.s,d=store.d;if(s){d.run={...s,seed:SEED,i0:0};back(1)}store.save()},
+ resume(){const r=this.sd().run;if(!r)return;SEED=r.seed||0;this.s={...r};delete this.s.seed;loadCh([this.s.ch,this.s.al].filter(Boolean)).catch(()=>{});const q=this.s.pend;if(q)return q.b?this.chest(q.h):this.cards(q.t,q.h);this.route()},
  av(r){const s=this.s;return CARDS.filter(c=>c[3]==r&&(s.ab[c[0]]||0)<c[4]&&(!c[6]||c[6]==s.ch)&&!(c[0]=='c2'&&s.ab.c2))},
  rnd1(r){for(;r>=0;r--){const a=this.av(r);if(a.length)return a[R0()*a.length|0]}return this.av(0)[0]||this.av(1)[0]||CB.pow},
  add(c){const s=this.s,k=c[0];s.ab[k]=(s.ab[k]||0)+1;if(k=='hp'&&s.hp!=null)s.hp+=150;if(k=='c2'&&s.hp!=null)s.hp=Math.round(s.hp*.75);if(k=='ally'&&!s.al){const o=HERO.filter(h=>h!=s.ch);s.al=o[R0()*o.length|0];loadCh([s.ch,s.al])}let nw=null;for(const D of DUO)if(s.ab[D[1]]&&s.ab[D[2]]&&!s.duo.includes(D[0])){s.duo.push(D[0]);nw=D;if(D[4])s.ab[D[4]]=1;}store.save();return nw},
