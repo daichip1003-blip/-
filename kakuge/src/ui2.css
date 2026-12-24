@@ -149,3 +149,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #cut:not(.on),#cut:not(.on) *,#cut:not(.on) .bd:before{animation:none!important}#cut:not(.on){display:none}
 .off *,.off *:before,.off *:after{animation-play-state:paused!important}
 .cmb,.sty,.say,.mvn,#cur,.fill{will-change:auto!important}
+
+#lby{margin-bottom:22px}#lby p{height:64px;line-height:64px;padding:0 24px;font-size:29px;color:#ffffff9c;background:#ffffff10}#lby button{display:flex;width:100%;height:84px;margin-bottom:8px;align-items:center;justify-content:space-between;padding:0 24px;font:900 38px NJ;color:#fff;background:#ffffff24;border:0;border-left:10px solid var(--y);text-align:left}#lby i{font-style:normal;font-size:32px;color:#1a1200;background:var(--y);padding:6px 26px}
