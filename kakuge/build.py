@@ -29,15 +29,15 @@ for c in IDS:
     sp.update(j)
 FX4={n:c for c,l in re.findall(r"(\w):\[([^\]]*)\]",re.search(r'const FXC=\{(.*?)\};',open('src/sculpt.js').read()).group(1)) for n in re.findall(r"'(\w+)'",l)}   # their own effects travel with the fighter
 own=lambda k:FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+r']w?\d\d(_n)?$',k) else None
-P={c:{} for c in IDS};base={};late={}   # late = the big menu pictures, fetched after the title is up
+P={c:{} for c in IDS};base={};late={};foe={}   # late = the big menu pictures, fetched after the title is up
 LFX=set(re.findall(r"'(\w+)'",re.search(r'LFX=\[([^\]]*)\]',open('src/sculpt.js').read()).group(1)))   # what ひでいち borrows goes along with him too
 for f in sorted(os.listdir(A)):
-    if f.endswith('.webp') and not re.match(r'stage\d',f):k=f[:-5];(P[own(k)] if own(k) else late if re.match(r'u_(e|b|r|l[012])',k) else base)[k]=b64(A+f)
+    if f.endswith('.webp') and not re.match(r'stage\d',f):k=f[:-5];(P[own(k)] if own(k) else late if re.match(r'u_(e|b|r|l[012])',k) else foe if k[:2]=='e_' else base)[k]=b64(A+f)
 for n in sorted(LFX):P['y']['v_'+n]=b64(A+'v_'+n+'.webp')
 J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
 os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+RG(rd(A+'rig.json'))+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
 packs['peer']=rd(A+'peerjs.min.js')   # MIT, only loaded on the plain web page
-packs['u']='PACK('+J(late)+');'
+packs['u']='PACK('+J(late)+');';packs['e']='PACK('+J(foe)+');'   # e = the shadows
 for c in IDS:packs['c_'+c]='PACK('+J(P[c])+');'
 for f in sorted(os.listdir(A)):
     m=re.match(r'stage(\d)\.webp$',f)

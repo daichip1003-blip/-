@@ -196,3 +196,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #res.ov .tip{left:840px;right:40px;top:640px;bottom:auto;font-size:36px;text-wrap:balance;text-shadow:0 2px 8px #000,0 0 3px #000}#res.ov .menu{left:760px;right:0;bottom:60px}
 #rim.fl{scale:-1 1}#res.lose #rim{filter:none}#res.lose.ov #rim{filter:drop-shadow(0 18px 20px #0009)}
 #res.ov .tip{padding:10px 0;background:linear-gradient(90deg,#0b0c1100,#0b0c11c0 14% 86%,#0b0c1100)}#res.ov .tip:empty{display:none}
+.dy .fo img{filter:drop-shadow(0 6px 10px #0008);padding:0}
+.dy .fo:before{background:var(--dot),linear-gradient(150deg,#6c7488,#1c2030)}
