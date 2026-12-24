@@ -4,7 +4,7 @@ Object.assign(CH,{
 J:{name:'いとしゅん',hero:1,hp:1150,walk:13.6,back:10.2,jump:26,dash:39,w:74,h:590,pal:'head',line:'頭、かしたろか？',sup:'大回転石頭',sup2:'いん石あたま'},
 Q:{name:'こてら',hero:1,hp:930,walk:18.4,back:13.4,jump:29,dash:45,w:56,h:392,pal:'tiny',line:'ちっさい言うな!',sup:'かたぐるま連打',sup2:'今日だけ巨人'}});
 
-Object.assign(MASS,{J:1.12,Q:.74});Object.assign(MK,{J:1.22,Q:1.36});Object.assign(BAL,{J:1.15,Q:1.09});
+Object.assign(MASS,{J:1.12,Q:.74});Object.assign(MK,{J:1.22,Q:1.36});Object.assign(BAL,{J:1.12,Q:1.09});
 Object.assign(FRD,{Q:{a1:[4,1],a2:[9,-2],a3:[13,-8]}});
 // a skull hits something hard: a dull knock, a burst of little stars and bits of stone
 const gon=(x,y,z=1)=>{sfx('ko',.45*z,1.45,x);sfx('hitH',.8,.75,x);flashAt(x,y,110*z,PAL.hit,9);sparks(x,y,0,26*z,1,PAL.hit);for(let i=0;i<5;i++){const a=i/5*TAU+x;P({x:x+Math.cos(a)*50*z,y:y+Math.sin(a)*40*z,vx:Math.cos(a)*7*z,vy:Math.sin(a)*6*z-3,g:.35,l:26,s0:62*z,s1:16,rot:a,vr:.12,k:STAR,pal:PAL.gold})}shards(x,y,4,[.44,.38,.34],.8)},
