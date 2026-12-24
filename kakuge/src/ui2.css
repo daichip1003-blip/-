@@ -300,3 +300,4 @@ body.fgt #toast{top:236px;opacity:0}body.fgt #toast.on{animation:tsg 2.6s}@keyfr
 body.qdm #big{display:none}
 #res .tip s{text-decoration:none;display:inline-block;white-space:nowrap;margin:0 18px}
 #res.on~.stb.yo{top:40px}#sel.on~.stb.yo{right:auto;left:50%;margin-left:-190px;top:560px}#sel.on~.stb.me{top:760px}
+#rnd{position:absolute;left:calc(280px - var(--x)*.6);bottom:26px;height:69px;padding:0 40px;border:0;font:900 30px NJ;color:#fff;background:#2c303c;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);white-space:nowrap;z-index:9;cursor:pointer}#rnd:active{background:var(--y);color:#111}
