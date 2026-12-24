@@ -298,3 +298,5 @@ body.fgt #toast{top:236px;opacity:0}body.fgt #toast.on{animation:tsg 2.6s}@keyfr
 #qd i{position:absolute;left:0;right:0;top:250px;font:900 420px/1 NJ;font-style:normal;color:#fff;-webkit-text-stroke:18px #c3121c;paint-order:stroke fill;pointer-events:none}#qd i.fk{font-size:110px;top:400px;-webkit-text-stroke:0;color:#fffb;text-shadow:0 0 20px #000}#qd i.go{animation:qdg .16s both}@keyframes qdg{0%{transform:scale(2.2)}100%{transform:none}}
 #qd button{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);height:72px;padding:0 44px;border:0;border-radius:36px;font:900 30px NJ;color:#fff;background:#0b0c11d0;box-shadow:inset 0 0 0 3px #fff5}
 body.qdm #big{display:none}
+#res .tip s{text-decoration:none;display:inline-block;white-space:nowrap;margin:0 18px}
+#res.on~.stb.yo{top:40px}#sel.on~.stb.yo{right:auto;left:50%;margin-left:-190px;top:560px}#sel.on~.stb.me{top:760px}
