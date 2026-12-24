@@ -76,19 +76,20 @@ lvArt=()=>document.querySelectorAll('#mnu [data-u]').forEach(e=>late(e,e.dataset
 function levels(){let gone=0;twoP=false;ONI=0;show('mnu');document.body.classList.add('lvs');SKIN.el('k');HD('#mnu','つよさをえらぶ','DIFFICULTY');
  const go=i=>{if(gone||SWP.busy)return;gone=1;ONI=i>2?1:0;if(!ONI){store.d.lv=i;store.save()}else{SND.play('don',1,.6);buzz(60)}document.querySelectorAll('.lvp').forEach((e,j)=>e.classList.add(j==i?'go':'no'));const m=M;setTimeout(()=>{if(M===m&&scr=='mnu')select('cpu')},340)};
  menu('#mnu',AI.map((a,i)=>lvCard(i,go)),{i:store.d.lv,back:title,row:1});lvArt();$('#side').innerHTML='';bk(title);SWP.arm(go);const m=M;setTimeout(()=>{if(M===m)pack('o').catch(()=>{})},900)}
-const SWP={NEED:3,WIDE:600,id:null,n:0,side:0,busy:0,mute:0,open:0,sc:0,arm(go){this.go=go;this.id=null;this.n=this.busy=this.open=0;this.m=M;this.to(0);this.glow(0);const m=$('#mnu');m.querySelector('.menu').classList.remove('four','swp');ONV.drop();if(this.on)return;this.on=1;
+// back and forth anywhere on the picture: three short strokes, with or without lifting the finger. STK = how short, part of the width
+const SWP={NEED:3,STK:.05,WAIT:1500,WIDE:600,id:null,n:0,side:0,busy:0,mute:0,open:0,sc:0,arm(go){this.go=go;this.id=null;this.n=this.busy=this.open=0;this.m=M;this.to(0);this.glow(0);const m=$('#mnu');m.querySelector('.menu').classList.remove('four','swp');ONV.drop();if(this.on)return;this.on=1;
   // 0..1 across the picture, also when the phone picture is turned
   const at=e=>rot?e.clientY/innerHeight:e.clientX/innerWidth,here=()=>scr=='mnu'&&M===this.m&&document.body.classList.contains('lvs');
-  m.addEventListener('pointerdown',e=>{this.mute=0;if(!here()||this.id!=null)return;this.id=e.pointerId;this.n=0;this.side=0;this.x0=this.lx=at(e);this.s0=this.sc;this.v=0;if(!this.open)this.mv(at(e))});
+  m.addEventListener('pointerdown',e=>{this.mute=0;if(!here()||this.id!=null&&!e.isPrimary)return;this.id=e.pointerId;if(performance.now()-(this.tl||-1e9)>this.WAIT)this.n=0;this.side=0;this.ex=at(e);this.x0=this.lx=at(e);this.s0=this.sc;this.v=0});
   addEventListener('pointermove',e=>{if(e.pointerId!=this.id||!here())return;const x=at(e);if(!this.open)return this.mv(x);if(this.busy)return;if(Math.abs(x-this.x0)>.015)this.mute=1;if(this.mute){this.v=(x-this.lx)*VW;this.lx=x;this.to(this.s0-(x-this.x0)*VW)}});
-  for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(e.pointerId!=this.id)return;this.id=null;this.n=0;if(!this.busy){this.glow(0);$('#mnu .menu').classList.remove('swp')}if(this.open&&this.mute&&here())this.to(this.sc-this.v*7,1);if(this.mute)setTimeout(()=>this.mute=0,60);else if(k=='pointerup'&&this.open&&here()){const b=e.target.closest&&e.target.closest('.lvp');
+  for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(e.pointerId!=this.id)return;this.id=null;if(!this.busy){const t=this.tl;setTimeout(()=>{if(this.tl==t&&this.id==null&&!this.busy&&here()){this.n=0;this.glow(0);$('#mnu .menu').classList.remove('swp')}},this.WAIT)}if(this.open&&this.mute&&here())this.to(this.sc-this.v*7,1);if(this.mute)setTimeout(()=>this.mute=0,60);else if(k=='pointerup'&&this.open&&here()){const b=e.target.closest&&e.target.closest('.lvp');
    // right after a scroll the browser sometimes keeps the click to itself
    this.ck=0;if(b)setTimeout(()=>{if(!this.ck&&here()&&b.isConnected)b.click()},90)}});
   m.addEventListener('click',e=>{this.ck=1;if(this.mute&&here()){e.stopPropagation();e.preventDefault()}},true)},
  to(x,ease){this.sc=cl(x,0,this.open?this.WIDE:0);const s=$('#mnu .menu').style;s.transition=ease?'translate .38s cubic-bezier(.15,.8,.2,1)':'none';s.translate=this.sc?-this.sc+'px 0':''},
- mv(x){const s=x<.17?-1:x>.83?1:0;if(!s||s==this.side||this.busy)return;const first=!this.side;this.side=s;if(first)return;this.mute=1;const n=++this.n;if(n==1)ONV.prep();if(n<2)return;$('#mnu .menu').classList.add('swp');
+ mv(x){const d=x-this.ex,s=Math.sign(d);if(this.busy)return;if(s==this.side){this.ex=x;return}if(Math.abs(d)<this.STK)return;this.ex=x;this.side=s;this.mute=1;const w=performance.now();if(w-(this.tl||-1e9)>this.WAIT)this.n=0;this.tl=w;const n=++this.n;if(n==1)ONV.prep();if(n<2)return;$('#mnu .menu').classList.add('swp');
   if(n<this.NEED){this.glow((n-1)/this.NEED);SND.play('grav',.25+n*.1,.5+n*.08);buzz(12+n*6);const d=n*2.5;kick($('#mnu .menu'),[{transform:`translateX(${s*d}px)`},{transform:`translateX(${-s*d}px)`},{transform:'none'}],160);return}
-  this.n=0;this.show()},
+  this.n=0;this.tl=0;this.show()},
  glow(v){$('#mnu').style.setProperty('--on',v)},
  show(){const m=M,it=lvCard(3,this.go),b=document.createElement('button'),R=$('#mnu .menu');this.busy=1;this.open=1;SND.play('quake',.8,.8);buzz(90);b.className=it.cls;b.onclick=()=>{if(M!==m)return;m.i=3;pick(0)};
   ONV.play(()=>{this.glow(0);m.items.push(it);m.e.append(b);m.e.classList.add('four');m.i=3;paint();lvArt();this.to(this.WIDE)},gone=>{R.classList.remove('swp');if(gone)return;this.busy=0;kick(b,[{transform:'scale(1.22)'},{transform:'scale(.98)',offset:.6},{transform:'none'}],380)})}};
