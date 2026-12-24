@@ -69,7 +69,7 @@ function title(){ONI=0;DAY.fn=()=>{const e=scr=='ttl'&&$('#ttl .dyt small');if(e
  menu('#ttl',[{cls:'tl',t:T('影ノ十番勝負','SHADOW GAUNTLET',d.hs?'倒れるまで、影をたおし続けろ':'まずはここから。操作も教える',`<i><img src="${DATA.im.u_l3}" alt=""></i>${d.hs?`<u><s>ハイスコア</s>${d.hs.toLocaleString()}</u>`:''}`),f:()=>RUN.menu()},{cls:'tl dyt',t:T('今日の影','DAILY SHADOW',DAY.lb(),ob(0)),f:()=>DAY.menu()},{cls:'tl k1',t:T('1戦だけ','VERSUS CPU','サクッと1本',ob(1)),f:levels},...(MB?[]:[{cls:'tl',t:T('ふたりで','2 PLAYERS','1台で対戦',ic(PIC.twin)),f:()=>{twoP=true;select()}}]),{cls:'tl k2',t:T('友達と対戦','ONLINE','ふたりで押すだけ',ob(2)),f:()=>NET.menu()},{cls:'tl k3',t:T('練習','TRAINING','全部の技をためす',ob(3)),f:()=>{twoP=false;select('free')}},...(MB?[{cls:'tl k4',t:T('秘密のコード','SECRET CODE','？？？',ob(4)),f:secret}]:[]),{cls:'tl k5',t:T('操作・設定','SETTINGS','ボタン・音・画質',ob(5)),f:settings}],{cols:2});M.wide=1}
 // the fourth one is a secret: hold a finger down and sweep it from one side of the screen to the other a few times, and one more card slams in on the right. from then on a drag scrolls. no hint anywhere on the screen
 // how much the oni has to lose against each hero, measured so that a good player wins about one match in ten
-let ONI=0;const ONIH={p:1.8,o:1.4,B:1.2,y:1.25,k:.85,a:.85,e:.9,r:.8,n:2.6},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
+let ONI=0;const ONIH={p:2.1,o:1.8,B:1.55,y:1.45,k:.87,a:1.1,e:.98,r:.95,D:1.3,U:1.35,H:1.15,i:1.1,m:1.05,J:1.5,Q:1.15,n:2.6},DIF=[['EASY','まずはここから'],['NORMAL','ふつうに殴り合える'],['HARD','本気の相手'],['ONI','勝てると思うな']];
 const lvCard=(i,go)=>({cls:'lvp'+(i>2?' oni':''),t:`<i>${DIF[i][0]}</i><s class="bg"><img data-u="u_b${i}" alt=""></s><s class="wh w${i}"><img data-u="u_l${i>2?'3o':i}" alt=""><u></u></s><b>${i>2?'鬼':AI[i].n}</b><em>${DIF[i][1]}</em>`,f:()=>go(i)}),
 lvArt=()=>document.querySelectorAll('#mnu [data-u]').forEach(e=>late(e,e.dataset.u));
 function levels(){let gone=0;twoP=false;ONI=0;show('mnu');document.body.classList.add('lvs');SKIN.el('k');HD('#mnu','つよさをえらぶ','DIFFICULTY');
@@ -261,11 +261,13 @@ let OWE=0;function beat(raw){if(raw>3&&raw<60){dts.push(raw);if(dts.length>90)dt
  // whole refreshes only, so motion stays even; what is rounded away is owed to the next picture, so the clock can never run ahead of real time
  // (on screens that switch between 60 and 120 it used to run up to twice as fast)
  OWE+=raw;const d=Math.max(0,Math.round(OWE/HZ))*HZ;OWE=cl(OWE-d,-HZ,HZ);return d}
+// 120 pictures a second where the phone can hold it. too many late ones, and it goes back to 60 for good
+const FAST={n:0,l:0,see(raw){if(store.d.f120===0||lvl>1||store.d.ql)return false;if(raw<60){this.n++;if(raw>13)this.l++;if(this.n>=150){if(this.l>this.n*.12){store.d.f120=0;store.save();HZ=16.667;dts.length=0}this.n=this.l=0}}return true}};
 function frame(t){requestAnimationFrame(frame);const raw=Math.min(100,t-pt);pt=t;const dt=beat(raw);readPads();if(scr=='vs'){vsT-=dt/16.7;if(vsT<=0&&vsR)launch(LASTO,false)}
  const adv=scr=='game'||NET.play;if(uiT.length&&(adv||scr=='sel')){for(const u of uiT)u.t-=dt/16.7;const d=uiT.filter(u=>u.t<=0);uiT=uiT.filter(u=>u.t>0);d.forEach(u=>u.f())}
  if(!adv&&!ONV.on&&SWP.n<2)SKIN.frame(dt);if(!G||!adv){acc=0;return}acc+=dt*(NET.play?NET.pace():G.opt.free&&store.d.slo&&scr=='game'?.5:1);let n=0;while(acc>=16.6&&n<4){if(NET.play&&!NET.step()){acc=Math.min(acc,18);break}tick();if(NET.play)NET.after();acc-=16.667;n++;if(!G)return}if(n==4)acc=0;if(acc<0)acc=0;
  // 60 and 120: one new picture per step is already even. everything else gets in-between pictures
- const even=HZ>16||HZ>8&&HZ<8.6;if((n||!even)&&!(SL.skip&&scr=='sel')){render(even?1:cl(acc/16.667));if(n){UI.tick();MB&&feel()}}
+ const even=HZ>16||HZ>8&&HZ<8.6&&!FAST.see(raw);if((n||!even)&&!(SL.skip&&scr=='sel')){render(even?1:cl(acc/16.667+1-HZ/16.667));if(n){UI.tick();MB&&feel()}}
  if(store.d.ql==0)PF.see(raw)}
 // なすびボーイ goes back to sleep when the game is closed: nothing is written down, and a page brought back from the browser's memory forgets too
 addEventListener('pageshow',e=>{if(e.persisted){unlocked=false;title()}});

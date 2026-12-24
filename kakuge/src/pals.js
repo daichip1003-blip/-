@@ -5,7 +5,7 @@ Object.assign(CH,{
 H:{name:'さとる',hero:1,hp:1040,walk:16,back:12,jump:28,dash:42,w:68,h:535,pal:'cap',line:'やりますねぇ',sup:'巨大キャップ落とし',sup2:'千枚キャップ'},
 B:{name:'はるき',hero:1,hp:1080,walk:15.2,back:12,jump:28,dash:41,w:66,h:530,pal:'trap',line:'推薦取り消すぞ',sup:'罠まつり',sup2:'煙の中の袋だたき'},
 U:{name:'いくこ',hero:1,hp:950,walk:13.8,back:10.4,jump:27,dash:40,w:62,h:505,pal:'pan',line:'オッケー？',sup:'乱れ打ちフルスイング',sup2:'最強火力'},
-D:{name:'かずき',hero:1,hp:1180,walk:12.6,back:9.4,jump:25,dash:37,w:86,h:590,pal:'roar',line:'独断と偏見で',sup:'かみなり一喝',sup2:'三連頭突き',heavy:1}});
+D:{name:'かずき',hero:1,hp:1060,walk:12.6,back:9.4,jump:25,dash:37,w:86,h:590,pal:'roar',line:'独断と偏見で',sup:'かみなり一喝',sup2:'三連頭突き',heavy:1}});
 Object.assign(MASS,{H:1,B:.92,U:.86,D:1.36});Object.assign(MK,{H:1.38,B:1.55,U:1.32,D:1.14});
 const RFL=new Set([...SHOT,'orb','naz','cap','shout','bomb','iwa']);
 Object.assign(FRD,{D:{a1:[5,-1],a2:[10,-4],a3:[15,-9],fk:[15,-9]}});
