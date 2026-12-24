@@ -33,7 +33,7 @@ P={c:{} for c in IDS};base={}
 LFX=set(re.findall(r"'(\w+)'",re.search(r'LFX=\[([^\]]*)\]',open('src/sculpt.js').read()).group(1)))   # what ひでいち borrows goes along with him too
 for f in sorted(os.listdir(A)):
     if f.endswith('.webp') and not re.match(r'stage\d',f):k=f[:-5];(P[own(k)] if own(k) else base)[k]=b64(A+f)
-for n in LFX:P['y']['v_'+n]=b64(A+'v_'+n+'.webp')
+for n in sorted(LFX):P['y']['v_'+n]=b64(A+'v_'+n+'.webp')
 J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
 os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{}};function PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+RG(rd(A+'rig.json'))+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
 packs['peer']=rd(A+'peerjs.min.js')   # MIT, only loaded on the plain web page
