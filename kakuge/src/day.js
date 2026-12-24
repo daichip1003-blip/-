@@ -6,6 +6,9 @@ const DAY=Object.assign(Object.create(RANK),{l:null,st:'',at:0,bz:0,again:0,up:0
  // days are counted in Japan, wherever the phone is
  n:()=>Math.floor((Date.now()+9*36e5)/864e5),left:()=>{const m=1440-Math.floor(((Date.now()+9*36e5)%864e5)/6e4);return m>90?`あと${Math.round(m/60)}時間`:`あと${m}分`},
  of(n=this.n()){const k=DEEP[n*7%DEEP.length],big='gYT'.includes(k)||CH[k].twin;let mod=DMOD[n*4%DMOD.length+0];if(big&&(mod=='big'||mod=='mate'||mod=='heal'))mod='dark';return{n,k,mod,gift:DGIFT[n*5%DGIFT.length]}},
+ lb(){const p=this.rk()?this.pos():0;return(p?p+'位　':'')+this.left()},
+ // my note from another phone of the same account was better: it counts here too
+ mine(r){if(r.i==this.n()%1000){store.d.dy={d:this.n(),p:r.p,c:r.c};store.save()}},
  tag:()=>DTAG,me(){const p=RANK.me();this.k=RANK.k;return p},
  rk(){const q=store.d.dy,n=this.n();return q&&q.d==n&&HERO.includes(q.c)?{p:q.p,c:q.c,i:n%1000}:null},
  clean(l){const i=this.n()%1000;return RANK.clean(l).filter(r=>r.i==i)},

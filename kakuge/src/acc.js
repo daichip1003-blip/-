@@ -30,15 +30,15 @@ const ACC={a:null,st:'',bz:0,
  swap(k){try{k?localStorage.setItem('kakuge_key',k):localStorage.removeItem('kakuge_key')}catch(e){}RANK.k=null;RANK.kk=k||null;RANK.at=DAY.at=0;DAY.l=null},
  // the running account: take in what another phone left, leave what is new here
  async sync(force){const a=this.a;if(!a||!this.can()||scr=='game')return;if(this.bz)return this.bz;const now=JSON.stringify(this.pick());if(!force&&now==this.last&&Date.now()-(this.at||0)<6e4)return;this.st='go';return this.bz=(async()=>{const got=await this.pull(a);if(this.a!=a)return;if(got===null){this.st='no';return}
-   let mine=this.good(this.pick()),out=mine;if(got&&got.t>(a.t||0)){const her=this.good(got.d);out=now!=a.h?this.merge(her,mine):this.merge(mine,her);if(scr!='game')this.put(out)}
+   let mine=this.good(this.pick()),out=mine;if(got&&got.t>(a.t||0)){const her=this.good(got.d);out=now!=a.h?this.merge(her,mine):this.merge(mine,her);if(scr=='game'||scr=='vs'||scr=='load'){this.st='';return}this.put(out)}
    const s=JSON.stringify(this.pick());if(got&&s==JSON.stringify(got.d)){a.t=got.t;a.h=this.last=s;this.at=Date.now();this.keep();this.st='ok';return}
    const t=Date.now(),r=await this.talk(a.k,'',await this.note(a.k,STAG,await this.lock(a,{v:1,t,d:JSON.parse(s)})));if(r.took){a.t=t;a.h=this.last=s;this.at=Date.now();this.keep();this.st='ok'}else this.st='no'})().catch(()=>{this.st='no'}).then(()=>{this.bz=0;this.fn&&this.fn()})},
  async make(n,pw){const a=await this.derive(n,pw),old=await this.pull(a);if(old===null)throw Error('net');if(old)return this.enter(a,old);const ok=RANK.me()&&RANK.k,t=Date.now(),d=this.good({...this.pick(),nick:store.d.nick||n}),r=await this.talk(a.k,'',await this.note(a.k,STAG,await this.lock(a,{v:1,t,d})));if(!r.took)throw Error('net');
   // the record moves over: the old signature leaves an empty note, so nobody stands on the board twice
   if(store.d.dy&&ok)this.talk(ok,'',await this.note(ok,DTAG,JSON.stringify({n:'',c:'k',p:0,i:1}))).catch(()=>{});
   if(store.d.rk&&ok)this.talk(ok,'',await this.note(ok,RTAG,JSON.stringify({n:'',c:'k',p:0,i:1}))).catch(()=>{});
-  try{localStorage.removeItem('kakuge_guest')}catch(e){}this.swap(a.k);this.a=a;this.put(d);a.t=t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);return'new'},
- enter(a,old){try{if(!this.a)localStorage.setItem('kakuge_guest',JSON.stringify({d:this.pick(),k:RANK.me()&&RANK.k}))}catch(e){}this.swap(a.k);this.a=a;this.put(this.good(old.d));a.t=old.t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);return'in'},
+  try{localStorage.removeItem('kakuge_guest')}catch(e){}this.swap(a.k);this.a=a;this.put(d);a.t=t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);DAY.sync(1);return'new'},
+ enter(a,old){try{if(!this.a)localStorage.setItem('kakuge_guest',JSON.stringify({d:this.pick(),k:RANK.me()&&RANK.k}))}catch(e){}this.swap(a.k);this.a=a;this.put(this.good(old.d));a.t=old.t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);DAY.sync(1);return'in'},
  async login(n,pw){const a=await this.derive(n,pw),old=await this.pull(a);if(old===null)throw Error('net');if(!old)throw Error('none');return this.enter(a,old)},
  // what the phone held before the login comes back
  async out(){await this.sync(1);if(this.st!='ok')throw Error('net');let g=null;try{g=JSON.parse(localStorage.getItem('kakuge_guest')||'null');localStorage.removeItem('kakuge_guest')}catch(e){}this.a=null;this.keep();this.swap(g&&/^[0-9a-f]{64}$/.test(g.k)?g.k:null);this.put(g?this.good(g.d):{});RANK.l=(RANK.l||[]).filter(r=>r);this.last=this.st=''},

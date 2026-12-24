@@ -7,6 +7,7 @@ B:{name:'はるき',hero:1,hp:1080,walk:15.2,back:12,jump:28,dash:41,w:66,h:530,
 U:{name:'いくこ',hero:1,hp:950,walk:13.8,back:10.4,jump:27,dash:40,w:62,h:505,pal:'pan',line:'オッケー？',sup:'乱れ打ちフルスイング',sup2:'最強火力'},
 D:{name:'かずき',hero:1,hp:1180,walk:12.6,back:9.4,jump:25,dash:37,w:86,h:590,pal:'roar',line:'独断と偏見で',sup:'かみなり一喝',sup2:'三連頭突き',heavy:1}});
 Object.assign(MASS,{H:1,B:.92,U:.86,D:1.36});Object.assign(MK,{H:1.38,B:1.55,U:1.32,D:1.14});
+const RFL=new Set([...SHOT,'orb','naz','cap','shout','bomb','iwa']);
 Object.assign(FRD,{D:{a1:[5,-1],a2:[10,-4],a3:[15,-9],fk:[15,-9]}});
 // a still picture that jumps out, swells a little and goes: w = width in the game, r = turn, vx vy = drift
 const BST={uf3:.62,hc6:.7,ds4:.66,ds3:.68,ds1:.74,ds2:.74,yx:.8,uf5:.8,hc1:.8,hc2:.8,hc3:.8,hc5:.8};
@@ -71,7 +72,6 @@ const bonk=(x,y,w=430)=>{sfx('hitH',1,.8,x);sfx('ko',.35,1.3,x);pop4('ds4',x,y,w
    if(u==72){f.face=f.s2f;f.x=wrapS(o.x-f.face*200);f.alpha=1;f.m={...f.m,p:[[0,'13']]};sfx('swH',1,.8)}if(u==77){bang4(o.x,GY-330,520);s2end(f,o,{d:150,kb:26,up:17,px:f.x})}if(u==96)f.m={...f.m,p:[[0,'31']]};if(u>116)s2stop(f,8)}});
  // ==== いくこ: short arms, one iron pan. it answers every shot
  MV.U=mvs(1.08,{a1:{p:[[0,'11'],[3,'10']]},a2:{p:[[0,'41'],[6,'12']],h:[HB(7,10,0,330,280,520,44,'m',{hs:24,bs:14,kb:9})]},a3:{p:[[0,'43'],[8,'30']],h:[HB(9,13,0,360,230,520,66,'h',{hs:26,bs:17,kb:15,up:13})]},fk:{p:[[0,'42'],[8,'13']]},up:{p:[[0,'51'],[5,'22']]},aj:{p:[[0,'21'],[4,'23']]},aj2:{p:[[0,'64'],[4,'23']]},hv:{p:[[0,'41'],[5,'12']]},ch:{p:[[0,'41']]}});
- const RFL=new Set([...SHOT,'orb','naz','cap','shout','bomb']);
  // anything that flies at her while the pan is moving goes back where it came from
  const back4=(f,R=330)=>{for(const p of G.pj)if(p.own!=f.side&&!p.dead&&RFL.has(p.kind)&&(p.x-f.x)*f.face>-60&&Math.abs(p.x-f.x)<R&&p.y<f.y+720){p.own=f.side;p.vx=f.face*Math.max(26,Math.abs(p.vx)*1.15);p.vy=0;p.y=Math.max(p.y,300);p.t=Math.min(p.t,3);p.s=f.face;p.rt=0;p.hits=1;p.last=-99;p.d=Math.round((p.d||40)*1.2);if(p.vv)p.vv=p.vx;gain(f,8);G.stop=9;sfx('guard',1,1.5,p.x);sfx('just',.8,1.3,p.x);pop4('uf3',p.x,GY-p.y,380,18,{s0:.3});UI.say('打ち返した!','just',45,f.side)}};
  const kan=(x,y,w=380)=>{sfx('guard',1,1.35,x);sfx('hitM',.6,.8,x);pop4('uf3',x,y,w,17,{s0:.3})},arc4=(f,w=470,r=0,dx=170,dy=390)=>{const x=f.x+f.face*dx,y=GY-f.y-dy,s=f.face;w*=.70;fxl(15,(e,u)=>fxs('uf2',x,y,w*s*(.94+.10*u),w*.98*(.94+.10*u),(r-.35+.5*Math.min(1,e.t/7))*s,(e.t+1)/7*1.1,u*1.4-.42,1,.8))};
@@ -156,8 +156,9 @@ hDraw=(old=>p=>{const y=GY-p.y,s=p.s||sgn(p.vx)||1,u=p.t+AL-(p.dl||0),fw=(n,x,yy
  case'stove':if(u<0)return;{const L=p.life-(p.dl||0),W=p.big?400:270,g=cl(u/6)*(1+.05*Math.sin(u*.9)),e=cl((L-u)/9),[w,h]=FXD.uf6,H=W*h/w*g*(.5+.5*e)*(p.big?1.2:1.05);cellQ(GLOW,p.x,GY-H*.35,W*2,H*1.5,0,1,.5,.12,.34*e,1);return fxg('uf6',p.x,GY+34-H/2,W*(.8+.2*g)*(p.x%2>1?-1:1),H,0,(u+1)/9,1-(L-u)/14,[0,-1])}
  case'quak':if(u<0)return;{const g=u<5?.3+.75*u/5:1.05,e=cl((35-u)/8),[w,h]=FXD.ds5,W=340,H=W*h/w*g*(.6+.4*e);return fxg('ds5',p.x,GY+34-H/2,W*s,H,0,(u+1)/7,(u-24)/14,[0,-1])}}
  old(p)})(hDraw);
+let hMulJ=()=>1;
 // ---- what each of them is good at: a caught fish hurts more, a taunt pays, and an angry man hits harder the less he has left
-const hMul4=(a,d)=>{let m=1;if(a.ch=='B'){if(d.tp4>0)m*=1.25+.2*AB.has(a,'B1');if(a.tau>0)m*=1.4}if(a.ch=='D'){const r=a.hp/a.max;m*=1+(.25+.15*AB.has(a,'D1'))*cl((.75-r)/.55)}if(a.ch=='U'&&AB.has(a,'U1')&&d.x*(d.x-a.x)>0&&Math.abs(d.x)>STG-260)m*=1.3;return m};
+const hMul4=(a,d)=>{let m=1;if(a.ch=='B'){if(d.tp4>0)m*=1.25+.2*AB.has(a,'B1');if(a.tau>0)m*=1.4}if(a.ch=='D'){const r=a.hp/a.max;m*=1+(.25+.15*AB.has(a,'D1'))*cl((.75-r)/.55)}if(a.ch=='U'&&AB.has(a,'U1')&&d.x*(d.x-a.x)>0&&Math.abs(d.x)>STG-260)m*=1.3;return m*hMulJ(a,d)};
 hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);if(a.tau>0&&h.d>12&&!a.cg)a.tau=0})(hAfter);
 hStep=(old=>f=>{if(f.tp4>0&&!--f.tp4||f.tp4>0&&f.st!='hurt'&&f.st!='launch')f.tp4=0;if(f.tau>0){f.tau--;if(G.tick%7==0)P({x:f.x+rnd(-90,90),y:GY-f.y-rnd(80,520),vy:-rnd(1,3),l:22,s0:rnd(14,30),s1:4,k:STAR,pal:PAL.gold})}if(f.ch=='D'&&f.hp>0&&f.hp<f.max*.35&&G.phase=='fight'&&G.tick%14==0)smoke(f.x+rnd(-70,70),GY-f.y-590,1,44,[.72,.58,.52],.35,2);old(f)})(hStep);
 hOver=(old=>f=>{old(f);if(f.tp4>0&&f.st=='hurt'){const[W,H]=FXD.ht2;fxp('ht2',f.x+12,GY-14,175,175*H/W)}})(hOver);
