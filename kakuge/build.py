@@ -30,7 +30,7 @@ for c in IDS:
 FID='zdtslwhqfMYSubcxjvgCTNG'
 fj=json.loads(rd(A+'foe.json'));sp['_']['stride'].update(fj.pop('_s'));sp.update(fj)   # the shadows with pictures
 FX4={n:c for c,l in re.findall(r"(\w):\[([^\]]*)\]",re.search(r'const FXC=\{(.*?)\};',open('src/sculpt.js').read()).group(1)) for n in re.findall(r"'(\w+)'",l)}   # their own effects travel with the fighter
-own=lambda k:FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+FID+r']w?\d\d(_n)?$',k) else None
+own=lambda k:FX4[k[2:]] if k[:2]=='v_' and k[2:] in FX4 else k[0] if re.match(r'^['+IDS+FID+r'][wABC]?\d\d(_n)?$',k) else None
 P={c:{} for c in IDS+FID};base={};late={};foe={};oni={}   # late = the big menu pictures, fetched after the title is up
 LFX=set(re.findall(r"'(\w+)'",re.search(r'LFX=\[([^\]]*)\]',open('src/sculpt.js').read()).group(1)))   # what ひでいち borrows goes along with him too
 for f in sorted(os.listdir(A)):

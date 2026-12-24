@@ -12,7 +12,9 @@ const picOn=f=>f.pic??(f.pic=!!(FPI.has(f.ch)&&SP[f.ch+'00']&&RIG.j[f.ch+'00']))
 const fpOf=(f,q)=>f.ch+(q=='32'&&f.st=='launch'?'35':FPQ[f.ch]&&FPQ[f.ch][q]||FP[q]||'00');
 const isWk=q=>q[0]=='w'&&q[1]>='0'&&q[1]<='9';
 // the picture of this moment, for people and for shadows
-const picK=f=>{if(!f.c.sh)return f.pose;if(!picOn(f))return null;const q=f.pose.slice(1);return isWk(q)?fpWalk(f)[0]:fpOf(f,q)};
+const picK=f=>{if(!f.c.sh)return f.pose;if(!picOn(f))return null;const q=f.pose.slice(1),k=isWk(q)?fpWalk(f)[0]:fpOf(f,q);return f.ch=='u'?crowd(f,k):k};
+// the crowd gets smaller with its strength: six, then five, four, three. the one with the cape stays on top
+const crowd=(f,k)=>{const L=' CBA'[kidN(f)-2]?.trim(),q=L?k[0]+L+k.slice(1):k;return META[q]&&SP[q]?q:k};
 // where a shadow has to lean in further than its picture shows, so the blow lands where the fight says it does
 const FLX={z:{xP:72,xQ:56,xO:80},d:{xO:105,ru:50},t:{xP:45},s:{xP:130,xS:220,ru:25},l:{xW:60,xL:70,xO:100},w:{xP:45,ru:65}},
  // arms that grow: how far the fist gets, how high, which arm (first joint)

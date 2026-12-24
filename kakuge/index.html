@@ -578,7 +578,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=edb01171':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=dd316acf':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -3312,7 +3312,9 @@ const picOn=f=>f.pic??(f.pic=!!(FPI.has(f.ch)&&SP[f.ch+'00']&&RIG.j[f.ch+'00']))
 const fpOf=(f,q)=>f.ch+(q=='32'&&f.st=='launch'?'35':FPQ[f.ch]&&FPQ[f.ch][q]||FP[q]||'00');
 const isWk=q=>q[0]=='w'&&q[1]>='0'&&q[1]<='9';
 // the picture of this moment, for people and for shadows
-const picK=f=>{if(!f.c.sh)return f.pose;if(!picOn(f))return null;const q=f.pose.slice(1);return isWk(q)?fpWalk(f)[0]:fpOf(f,q)};
+const picK=f=>{if(!f.c.sh)return f.pose;if(!picOn(f))return null;const q=f.pose.slice(1),k=isWk(q)?fpWalk(f)[0]:fpOf(f,q);return f.ch=='u'?crowd(f,k):k};
+// the crowd gets smaller with its strength: six, then five, four, three. the one with the cape stays on top
+const crowd=(f,k)=>{const L=' CBA'[kidN(f)-2]?.trim(),q=L?k[0]+L+k.slice(1):k;return META[q]&&SP[q]?q:k};
 // where a shadow has to lean in further than its picture shows, so the blow lands where the fight says it does
 const FLX={z:{xP:72,xQ:56,xO:80},d:{xO:105,ru:50},t:{xP:45},s:{xP:130,xS:220,ru:25},l:{xW:60,xL:70,xO:100},w:{xP:45,ru:65}},
  // arms that grow: how far the fist gets, how high, which arm (first joint)
@@ -3369,7 +3371,7 @@ const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);ret
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='edb01171',BD='12/24 18:30';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='dd316acf',BD='12/24 19:06';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -3485,7 +3487,7 @@ D:{d:'大声で弾も相手もふきとばす。体力がへるほど怒って�
 J:{d:'頭がでかくて、かたい。頭突きの最中は、飛んできた弾を頭ではね返す。',m:[['ヘディングシュート','技','s1'],['ロケット頭突き','前＋技','s2'],['かち上げ頭突き','下＋技','s3'],['仁王立ち','後ろ＋技','s5'],['まっさかさま','空中で技','s4'],['大回転石頭','超必殺','su'],['いん石あたま','前＋超必殺','su2']]},
 Q:{d:'小さくて速い。高い攻撃は頭の上を通りすぎる。うしろから殴ると威力が上がる。',m:[['股くぐり','技','s1'],['スライディング','前＋技','s2'],['ちびアッパー','下＋技','s3'],['足もとグルグル','後ろ＋技','s5'],['ふんづけ三連','空中で技','s4'],['かたぐるま連打','超必殺','su'],['今日だけ巨人','前＋超必殺','su2']]}});
 // pictures go to the graphics card only for the fighters in use
-const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.w?\d\d$/.test(k);
+const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.[wABC]?\d\d$/.test(k);
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
 let SHC=null;const RICH=(navigator.deviceMemory||4)>=6;const small=(a,k)=>{const s=LITE?.45:!MB?1:k[1]=='w'?RICH?.72:.55:RICH?.88:.7;if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
 // a phone keeps a picture once: what it was made from goes as soon as it is on the graphics card, and is fetched from the browser's own store when it is needed again

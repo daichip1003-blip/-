@@ -35,21 +35,36 @@ def build(c,R,q,S):
         q0=R[n].astype(np.float32)/255;pm=q0.copy();pm[...,:3]*=pm[...,3:]
         w=cv2.warpAffine(pm,(T@M[n])[:2],(W+300,W),flags=cv2.INTER_CUBIC);w=np.clip(w,0,1);w[...,:3]=np.minimum(w[...,:3],w[...,3:]);can=w+can*(1-w[...,3:])
     return can,{n:T@m for n,m in M.items()}
+# the crowd with one, two, three of them gone: who is missing, and where the others go
+LESS=dict(A=(('k5',),dict(k4=(70,0))),B=(('k4','k5'),dict(k6=(0,148))),C=(('k2','k4','k5'),dict(k1=(95,0),k3=(-35,0),k6=(30,148))))
+def fewer(P):
+    o=dict(P)
+    for L,(_,mv) in LESS.items():
+        for k,q in P.items():
+            q=dict(q)
+            if k not in('33','35'):
+                for n,(x,y) in mv.items():
+                    v=tup(q.get(n,0));q[n]=(v[0],v[1]+x,min(v[2]+y,262) if n=='k6' else v[2]+y)
+            o[L+k]=q
+    return o
 def main(c,save=True):
     R=cut.cut(c);S=pose.K[c];poses={'00':{},**pose.Z[c],**pose.walk(c)}
+    if '-n' not in sys.argv:np.savez(f'R_{c}.npz',**R)
     if c=='u':R['body']=np.zeros((640,640,4),np.uint8)
+    if c=='u':poses=fewer(poses)
     meta={};J={};E={};out={};lift=0
     for k,q in sorted(poses.items()):
-        can,M=build(c,R,q,S);a=can[...,3];ys,xs=np.where(a>.12);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;ys2=np.where((a>.5).sum(1)>5)[0];y1=ys2.max()+1
+        R1={n:v for n,v in R.items() if n not in LESS[k[0]][0]} if k[0] in LESS else R;kk,k=k,k[-2:]
+        can,M=build(c,R1,q,S);k0,k=k,kk;a=can[...,3];ys,xs=np.where(a>.12);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;ys2=np.where((a>.5).sum(1)>5)[0];y1=ys2.max()+1
         ax=pose.AX[c]*S+OX
-        if k=='33':ax=(x0+x1)/2
+        if k[-2:]=='33':ax=(x0+x1)/2
         if c=='c' and k!='33':y1=int(round(600*S+OY+(112 if k!='20' else 92)))   # it flies
         im=can[y0:y1,x0:x1];h,w=im.shape[:2];al=im[...,3:];rgb=np.where(al>.02,im[...,:3]/np.maximum(al,.02),0);px=(np.dstack([rgb,al])*255+.5).clip(0,255).astype(np.uint8)
         # colour under the empty part, so the edge stays clean
         n,ex,ey=pose.EYE[c];e=M[n]@np.array([ex,ey,1.]);ev=[round(e[0]-ax),round(y1-e[1])]
         meta[c+k]=dict(w=float(w),h=float(h),ax=round(float(ax-x0),1),c=0,e=ev)
         b=px[...,3]>110;fr=np.where(b)
-        up=(h-fr[0]);ok=(up>60)|(k=='33');rx=fr[1][ok];i=rx.argmax();fx,fy=int(rx[i]-(ax-x0)),int(up[ok][i])
+        up=(h-fr[0]);ok=(up>60)|(k[-2:]=='33');rx=fr[1][ok];i=rx.argmax();fx,fy=int(rx[i]-(ax-x0)),int(up[ok][i])
         J[c+k]=[ev[0],ev[1]+20,ev[0]-20,ev[1]-60,0,int(h*.6),40,int(h*.6),fx,fy,-20,int(h*.6),-50,int(h*.5),fx-20,fy,0,int(h*.4),40,int(h*.2),60,20,-20,int(h*.4),-40,int(h*.2),-60,20]
         F=[];B=[]
         for i in range(NR):

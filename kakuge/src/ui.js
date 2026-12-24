@@ -116,7 +116,7 @@ D:{d:'大声で弾も相手もふきとばす。体力がへるほど怒って�
 J:{d:'頭がでかくて、かたい。頭突きの最中は、飛んできた弾を頭ではね返す。',m:[['ヘディングシュート','技','s1'],['ロケット頭突き','前＋技','s2'],['かち上げ頭突き','下＋技','s3'],['仁王立ち','後ろ＋技','s5'],['まっさかさま','空中で技','s4'],['大回転石頭','超必殺','su'],['いん石あたま','前＋超必殺','su2']]},
 Q:{d:'小さくて速い。高い攻撃は頭の上を通りすぎる。うしろから殴ると威力が上がる。',m:[['股くぐり','技','s1'],['スライディング','前＋技','s2'],['ちびアッパー','下＋技','s3'],['足もとグルグル','後ろ＋技','s5'],['ふんづけ三連','空中で技','s4'],['かたぐるま連打','超必殺','su'],['今日だけ巨人','前＋超必殺','su2']]}});
 // pictures go to the graphics card only for the fighters in use
-const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.w?\d\d$/.test(k);
+const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^.[wABC]?\d\d$/.test(k);
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
 let SHC=null;const RICH=(navigator.deviceMemory||4)>=6;const small=(a,k)=>{const s=LITE?.45:!MB?1:k[1]=='w'?RICH?.72:.55:RICH?.88:.7;if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
 // a phone keeps a picture once: what it was made from goes as soon as it is on the graphics card, and is fetched from the browser's own store when it is needed again
