@@ -112,3 +112,5 @@ hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,s=a.face,mid=(a.x+d.x)/2;if(c!='J'
  if(t==330)finishGame()})(hFin);
 // nobody stands about at a slant: whatever tilt a blow or a thaw left behind goes away on the feet
 hStep=(old=>f=>{old(f);if(f.rot&&!f.held&&(f.st=='idle'||f.st=='walk'||f.st=='guard'||f.st=='crouch')){f.rot=Math.atan2(Math.sin(f.rot),Math.cos(f.rot))*.72;if(Math.abs(f.rot)<.01)f.rot=0}})(hStep);
+// a hold without a holder ends: the held one drops instead of hanging in the air
+hStep=(old=>f=>{old(f);if(f.held&&f.st!='thrown')f.held=0;if(f.st!='thrown'||G.br&&f.held)f.nhl=0;else{const o=G.br&&f.hby||f.op;if(['atk','throw','rush'].includes(o.st)&&o.hp>0||G.fin||G.cine||G.pj.some(p=>p.own==o.side&&p.kind=='kball'&&p.cg)){f.nhl=0;return}if((f.nhl=(f.nhl||0)+1)>6){f.nhl=0;f.held=0;f.rot=0;f.y=Math.max(f.y,4);f.set('launch');f.vy=7;f.vx=0;f.t=30}}})(hStep);
