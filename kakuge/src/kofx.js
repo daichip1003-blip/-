@@ -40,7 +40,7 @@ const KX={K:null,B:[],V:[],O:[],
  // always from the edge of what can be seen, so it is never missed
  front(){this.bursts();if(!this.B.length)return;const z=CAM.z,W=VW/2/z,H=540/z;for(const b of this.B){const x=cl(b.x,CAM.x-W,CAM.x+W),y=cl(b.y,CAM.y-H,CAM.y+H),L=2100*b.s/Math.max(z,.5),u=cl(b.t/b.l),q=u<.34?5*(1-(1-u/.34)**1.7):5+(u-.34)/.66*5.99;lumq('fan',x+Math.cos(b.a)*L*.485,y+Math.sin(b.a)*L*.485,L,L*.92,b.a,q,b.c.map(v=>.25+.75*v),1,{r:FANR,ox:0,tm:b.t*.05+b.sd,stir:.05})}},
  // ---- the way out. every phone works out the same one: k = b over the side, s = up into the sky, f = has fallen already
- leave(f){const n=f.dd_;if(f.kw=='f'||f.y<BR.LOW)return 1;
+ leave(f){const n=f.dd_;if(f.kw=='x'){/* one touch decides: out of the picture, spinning, and the fire comes back in */const D=f.kd_;if(n==1){f.vx=D*Math.max(84,(5900-f.x*D)/58);f.vy=20}f.x+=f.vx;f.y+=f.vy;f.vy-=.5;f.rot-=D*.34;if(n%2)smoke(f.x,GY-f.y-250,1,130,this.pal(f)[1],.32,2);if(Math.abs(f.x)<5800&&n<110)return 0;this.pillar(f.x,GY-f.y-200,D>0?Math.PI-.12:.12,f);return 1}if(f.kw=='f'||f.y<BR.LOW)return 1;
   // on the floor, at rest: a breath, then the body blinks, thinner every time, and is gone
   if(f.st=='down'&&f.gr&&!f.bn)f.kb_=(f.kb_||0)+1;const t=(f.kb_||0)-20;if(t>0){const u=t/56;f.alpha=cl((1-u)*(.62+.38*Math.cos(u*u*26+u*14)))}return t>=56||n>=230?1:0}};
 // ---- the way back: a small lit step carries them down from above. they stay on it, out of reach, until they move (or it gives way)
@@ -53,7 +53,7 @@ camera=(old=>()=>{old();const K=KX.K;if(K){if(G.br){const k=K.red?.22:.16,o=K.t<
 // behind the fighters: whoever is still at it stays in plain sight
 BR.bg=(old=>function(b){old.call(this,b);KX.back();KX.step_();KX.front()})(BR.bg);FLR.bg=(old=>function(b){old.call(this,b);KX.back()})(FLR.bg);
 BR.game=(old=>function(){if(G.zz>0){G.zz--;stepFx(.22);return}old.call(this)})(BR.game);
-BR.ko=(old=>function(a,d,dir){const L=G.f.filter(f=>f.lives>0).length,last=L<3&&d.lives<2&&G.phase=='fight',fell=d.y<-900;old.call(this,a,d,dir);d.kd_=dir||(a!==d?sgn(d.x-a.x):0)||1;d.kw=fell?'f':'b';d.kb_=0;d.pb_=d.pe_=0;d.alpha=1;d.vx=d.kd_*25;d.vy=23;d.rot=0;poseOf(d);if(!fell){G.zz=last?46:13;KX.hold(d.x,GY-d.y-300,last?62:24,last?1.55:1.05,true)}else if(last)KX.hold(cl(d.x,-2600,2600),GY-200,40,.8,1)})(BR.ko);
+BR.ko=(old=>function(a,d,dir){const L=G.f.filter(f=>f.lives>0).length,last=L<3&&d.lives<2&&G.phase=='fight',fell=d.y<-900;old.call(this,a,d,dir);d.kd_=dir||(a!==d?sgn(d.x-a.x):0)||1;d.kw=fell?'f':WHL.is('one')?'x':'b';d.kb_=0;d.pb_=d.pe_=0;d.alpha=1;d.vx=d.kd_*25;d.vy=23;d.rot=0;poseOf(d);if(!fell){G.zz=last?46:13;KX.hold(d.x,GY-d.y-300,last?62:24,last?1.55:1.05,true)}else if(last)KX.hold(cl(d.x,-2600,2600),GY-200,40,.8,1)})(BR.ko);
 BR.fall=(old=>function(f){const x=f.x;old.call(this,f);if(Math.abs(x)>=5800)KX.pillar(x,GY-f.y-200,x>0?Math.PI-.12:.12,f,f.dead?1:.75);else KX.pillar(x,GY+2400,-Math.PI/2-cl(x/9000,-.3,.3),f,f.dead?1:.75)})(BR.fall);
 hurt=(old=>(a,d,h,hx,hy,o={})=>{const r=old(a,d,h,hx,hy,o);if(r=='hit'&&G.br&&/^su/.test(a.mv||'')&&a.zm_!==a.mvId&&!d.dead&&!(G.zz>0)){a.zm_=a.mvId;G.zz=9;KX.hold((a.x+d.x)/2,GY-d.y-300,20,.98,0)}return r})(hurt);
 ko=(old=>(a,d,dir)=>{old(a,d,dir);if(!G.br&&G.phase=='ko'&&G.last&&G.mode!='sim'){poseOf(d);KX.hold(d.x,GY-330,44,0,1)}})(ko);

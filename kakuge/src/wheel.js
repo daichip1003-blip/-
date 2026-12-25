@@ -1,6 +1,6 @@
 // ---------- roulette: once in a while a match between two friends gets one odd rule. the host (or the one phone) rolls, both see the same wheel
 const WHL={P:.125,D:4.3,
- L:[['low','低重力','ふたりともフワフワ飛ぶ','#3f7be0'],['ice','氷の床','足がすべって止まらない','#35b6d8'],['big','巨大化','ふたりともデカい','#e08a1e'],['rain','なすの雨','空からなすが降ってくる','#8a3fe0'],['one','一発勝負','1回当てたら勝ち','#e3202b'],['sup','超必殺まつり','ゲージがどんどんたまる','#d8b01a']],
+ L:[['low','低重力','ふたりともフワフワ飛ぶ','#3f7be0'],['ice','氷の床','足がすべって止まらない','#35b6d8'],['big','巨大化','ふたりともデカい','#e08a1e'],['rain','なすの雨','空からなすが降ってくる','#8a3fe0'],['one','一発勝負','当たったら、ぶっ飛んで終わり','#e3202b'],['sup','超必殺まつり','ゲージがどんどんたまる','#d8b01a']],
  roll(){return Math.random()<this.P?1+(Math.random()*this.L.length|0):0},
  is(k){const w=G&&G.opt.wh;return!!w&&this.L[w-1][0]==k},
  // what the rule does to the two of them. nothing in here may differ between two machines
@@ -28,7 +28,7 @@ const WHL={P:.125,D:4.3,
    x.globalAlpha=i0*(1-e);if(e<1)laid(x,T0,W*.17,200);if(e>0){const q=1+.5*(1-e);x.save();x.translate(W*.71,480);x.scale(q,q);x.globalAlpha=e;laid(x,T1,0,0);x.restore();x.globalAlpha=out(cl((v-.4)/.6));laid(x,T2,W*.71,660)}
    if(fl>.02){x.globalAlpha=Math.min(1,fl);x.fillStyle='#fff';x.fillRect(0,0,W,1080);fl*=Math.exp(-d*11)}if(t>.3)s=TH(d,s);if(t>=this.D)return over();requestAnimationFrame(run)};requestAnimationFrame(run)},
  stop(){const w=this.w;this.w=null;if(w)w.remove()}};
-F.prototype.reset=(old=>function(){old.call(this);if(G&&G.opt.wh&&G.f)WHL.dress(this)})(F.prototype.reset);
+F.prototype.reset=(old=>function(){old.call(this);this.ob=0;if(G&&G.opt.wh&&G.f)WHL.dress(this)})(F.prototype.reset);
 launch=(old=>(o,q)=>{
  if(o.net&&!o.wd){const m=o.net.md;if(m){const id=o.net.i,go=()=>{WHL.busy=0;if(NET.on&&NET.cur&&NET.cur.i==id)launch({...o,wh:m,wd:1},true)};if(o.net.z)return go();vsT=1e9;return WHL.play(m-1,()=>NET.on&&NET.cur&&NET.cur.i==id,go)}}
  // one phone, two people
@@ -36,3 +36,6 @@ launch=(old=>(o,q)=>{
  old(o,q);WHL.set()})(launch);
 tick=(old=>()=>{old();WHL.tick()})(tick);
 title=(old=>()=>{WHL.stop();old()})(title);
+
+// one touch, and it shows: off the walls and back again (1v1), or straight out over the edge (brawl, see KX.leave)
+ko=(old=>(a,d,dir)=>{old(a,d,dir);if(!G||G.br||G.phase!='ko'||!WHL.is('one'))return;G.slow=12;d.vx=(dir||1)*84;d.vy=13;d.y=Math.min(Math.max(d.y,50),200);d.bounce=1;d.ob=3;shake(44)})(ko);
