@@ -22,7 +22,7 @@ const RL={T:{
  W:{n:'場外の釣り人',d:'空中にいる相手、場外の相手には1.35倍。帰ってくる所をねらえ。',p:0.96,k:1.05,t:1,w:.95,s:1,r:1.1},
  Z:{n:'つまみ食い',d:'当てたダメージの一部を食べて回復する。だれかをたおすと大もり。',p:0.89,k:1.08,t:1,w:.86,s:1,r:1.05},
  F:{n:'身がわり',d:'大きい攻撃をくらう瞬間に、近くの相手と入れかわる。10秒に1回。',p:0.95,k:1,t:1,w:1,s:1,r:1.05},
- n:{n:'なす。',d:'なす。',p:1.05,k:1.15,t:.92,w:.6,s:1.02,r:1.05}},
+ n:{n:'なす。',d:'なす。',p:1.75,k:1.3,t:.58,w:.6,s:1.02,r:1.05}},
  no:0,of:f=>RL.T[f.ch]||RL.T.F,
  near(f,x,y,r,no){return G.f.filter(o=>o!==f&&o!==no&&BR.al(o)&&o.inv<=0&&!o.held&&o.st!='thrown'&&o.st!='down'&&Math.hypot(o.x-x,(o.y-y)*.8)<r)},
  // a blow that comes out of the strength itself. it never sets off another one, and never touches the running combo
