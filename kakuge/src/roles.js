@@ -105,7 +105,7 @@ hurt=(old=>(a,d,h,hx,hy,o={})=>{if(!G.br)return old(a,d,h,hx,hy,o);
  if(!RL.no&&a.ch=='o'&&o.px==null&&a.st=='atk'){if(a.rm_!=a.mvId){a.rm_=a.mvId;a.rs_={}}if(d.inv<=0)a.rs_[d.side]=1}
  if(!RL.no&&d.inv<=0&&RL.pw(a,d,h)>RL.of(a).p*RL.of(d).t*1.21)RL.pop(a);const hp=d.hp,ice=d.ice>0,L=d.lives,r=old(a,d,h,hx,hy,o);if(r!='hit')return r;const v=Math.max(0,hp-d.hp);
  // the more has been lost, the further it goes: from about the same as ever to twice as far
- if(!d.dead&&(d.st=='launch'||d.st=='hurt')){const T=RL.of(a).k*RL.of(d).w,g=1-cl(d.hp/d.max),u=T*(d.st=='launch'&&h.k=='h'?.94+1.55*g*g+.4*g:1);d.vx*=u;if(d.st=='launch'&&d.vy>0)d.vy*=Math.min(1.45,1+(u-1)*.45);if(d.st=='launch'&&h.k=='h'&&g>.6&&!RL.no){const z=6+Math.round(8*(g-.6)/.4);d.fz_=Math.max(d.fz_||0,z);if(o.px==null)a.fz_=Math.max(a.fz_||0,z);shake(20)}}
+ if(!d.dead&&(d.st=='launch'||d.st=='hurt')){const T=RL.of(a).k*RL.of(d).w,g=1-cl(d.hp/d.max),u=T*(d.st=='launch'&&h.k=='h'?.98+2.1*g*g+.4*g:1);d.vx*=u;if(d.st=='launch'&&d.vy>0)d.vy*=Math.min(1.45,1+(u-1)*.45);if(d.st=='launch'&&h.k=='h'&&g>.6&&!RL.no){const z=6+Math.round(8*(g-.6)/.4);d.fz_=Math.max(d.fz_||0,z);if(o.px==null)a.fz_=Math.max(a.fz_||0,z);shake(20)}}
  // tied to somebody: they feel it too
  if(!RL.no)for(const e of G.f)if(e.ti&&e.ti.t>0&&!e.out&&(e.ti.a==d.side||e.ti.b==d.side)&&a===e){const q=G.f[e.ti.a==d.side?e.ti.b:e.ti.a];if(BR.al(q)&&v>8){RL.blow(e,q,{d:v*.42/Math.max(.2,powr(e,q,{},{})),k:'m',hs:20,bs:10,kb:5},3,2*q.x-d.x)}}
  if(!RL.no)RL.hit(a,d,h,v,ice,o);return r})(hurt);
