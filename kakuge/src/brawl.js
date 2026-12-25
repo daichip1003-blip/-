@@ -1,29 +1,30 @@
 // ---------- the big brawl: up to four at once on a wide place with ledges to stand on, open edges and a camera that takes everybody in.
 // every fighter keeps the moves they have. each stands on a floor of their own (bs = how high it lies), and while one is being worked out
 // the whole world is moved down by that much, so "the ground" of every move is the ledge under their feet
-const JK=()=>G&&G.br?1.4:1,meI=()=>G&&G.br?BR.me:NET.on?NET.me:0;
+// in the brawl one jump carries everybody up to the lowest ledge, which hangs above their heads: from 860 for the heavy ones to 980 for the light ones, and it is over no later than before
+const JV=c=>G&&G.br?Math.sqrt(3.41*(860+(c.jump*c.jump*.718-450)*.8)):c.jump,meI=()=>G&&G.br?BR.me:NET.on?NET.me:0;
 const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','#3f8cff','#ffe04a','#3ddcae'],LIVES:2,DROP:.3,
  // ---- the places. P = the ground and the ledges [left, right, height, {a: how far it slides, s: how fast}], SET = what stands behind the fighters,
  // FAR = what floats far away (never the same left and right), k = its pictures, G2 = the light at both ends
  // Every place is a painting far behind (hz = how far down its horizon lies) and a solid thing to stand on. LP = a lamp at both ends
  ST:[
   // the ruin above the clouds: three ledges, the classic
-  {k:'br',dm:0.8,hz:.555,P:[[-2050,2050,0],[-1620,-760,540],[760,1620,540],[-430,430,1040]],G2:[1,.78,.36],E:[.62,.58,.52],LP:1,dust:[.72,.62,.55],
+  {k:'br',dm:0.8,hz:.555,P:[[-2050,2050,0],[-1620,-760,800],[760,1620,800],[-430,430,1240]],G2:[1,.78,.36],E:[.62,.58,.52],LP:1,dust:[.72,.62,.55],
    SET:[['pil',-1250,430,1320,1,[.86,.82,.76]],['pil2',1080,470,430,1,[.84,.80,.74]],['pil',1840,470,900,-1,[.80,.76,.70]]],FAR:[['isl',-3300,-260,6500,2300,1,[.92,.86,.78]]]},
   // the roofs at night: one ledge slides from side to side, one hangs still above it
-  {k:'bc',dm:0.92,hz:.51,P:[[-2050,2050,0],[-430,430,540,{a:1240,s:.0062}],[-400,400,1060]],G2:[1,.42,.16],E:[.5,.5,.56],dust:[.55,.58,.70],
+  {k:'bc',dm:0.92,hz:.51,P:[[-2050,2050,0],[-430,430,800,{a:1240,s:.0062}],[-400,400,1590]],G2:[1,.42,.16],E:[.5,.5,.56],dust:[.55,.58,.70],
    SET:[['pil',1450,450,1400,1,[.74,.76,.90]],['pil2',-1380,470,460,1,[.72,.74,.86]]],FAR:[]},
   // the valley of fire: two ledges that reach out over the edge, one low in the middle
-  {k:'bv',dm:0.8,hz:.52,P:[[-2050,2050,0],[-2420,-1380,500],[1380,2420,500],[-560,560,620]],G2:[1,.42,.10],E:[.7,.55,.5],dust:[.62,.42,.36],
+  {k:'bv',dm:0.8,hz:.52,P:[[-2050,2050,0],[-2420,-1380,800],[1380,2420,800],[-560,560,860]],G2:[1,.42,.10],E:[.7,.55,.5],dust:[.62,.42,.36],
    SET:[['pil',-1130,440,900,1,[1.05,.95,.90]],['pil2',860,470,430,1,[.92,.84,.82]],['pil',1720,480,760,-1,[.95,.86,.82]]],FAR:[]},
   // the roof of the school after class: a wide one on either side, nothing in the middle
-  {k:'bs',dm:0.8,hz:.505,P:[[-2050,2050,0],[-1560,-640,560],[640,1560,560]],G2:[1,.74,.40],E:[.66,.58,.50],dust:[.72,.64,.55],
+  {k:'bs',dm:0.8,hz:.505,P:[[-2050,2050,0],[-1560,-640,800],[640,1560,800]],G2:[1,.74,.40],E:[.66,.58,.50],dust:[.72,.64,.55],
    SET:[['pil',-180,480,1420,1,[1.02,.92,.80]],['pil2',1080,440,300,1,[1,.90,.78]],['pil2',-1240,460,300,-1,[.96,.86,.76]]],FAR:[]},
   // the shrine in the snow: three steps, each higher than the last
-  {k:'bn',dm:0.86,hz:.50,P:[[-2050,2050,0],[-1780,-860,470],[-520,420,900],[820,1720,1290]],G2:[1,.74,.36],E:[.52,.58,.72],LP:1,dust:[.86,.92,1],
+  {k:'bn',dm:0.86,hz:.50,P:[[-2050,2050,0],[-1780,-860,800],[-520,420,1160],[820,1720,1520]],G2:[1,.74,.36],E:[.52,.58,.72],LP:1,dust:[.86,.92,1],
    SET:[['pil',1080,500,1120,1,[.80,.84,1]],['pil2',-560,470,620,1,[.80,.84,.98]]],FAR:[]},
   // the harbour on the night of the festival: a ship's deck, two planks on ropes that swing past each other
-  {k:'bh',dm:0.86,hz:.525,P:[[-2050,2050,0],[-420,420,540,{a:1080,s:.0055}],[-380,380,1010,{a:-820,s:.0055}]],G2:[1,.70,.30],E:[.55,.44,.36],LP:1,dust:[.62,.56,.50],
+  {k:'bh',dm:0.86,hz:.525,P:[[-2050,2050,0],[-420,420,800,{a:1080,s:.0055}],[-380,380,1590,{a:-820,s:.0055}]],G2:[1,.70,.30],E:[.55,.44,.36],LP:1,dust:[.62,.56,.50],
    SET:[['pil',-900,520,2100,1,[.92,.84,.78]],['pil2',1180,460,480,1,[.90,.80,.72]]],FAR:[['isl',4300,-420,8200,2500,1,[.80,.78,.86]]]}],
  si:-1,al_:1,S:null,
  // which one: never the same twice in a row. a match with friends names it beforehand
@@ -59,10 +60,11 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','
    this.aim(f);this.pin(f);if(f.ctl=='cpu')this.ai(f);else if(f.ctl=='p')this.inp(f);else if(f.ctl!='x')f.inp=blank();
    {const d=f.inp.r-f.inp.l;f.sdn=d&&d===f.sdr?(f.sdn||0)+1:0;f.sdr=d}
    // these two know real heights only
-   this.out();if(f.rsp>0&&KX.perch(f)||RL.hang(f))continue;const g0=Math.abs(f.y)<3&&Math.abs(f.x)<=this.G1;this.pin(f);
+   this.out();if(f.rsp>0&&KX.perch(f)||RL.hang(f))continue;const g0=Math.abs(f.y)<3&&Math.abs(f.x)<=this.G1,gp=f.bs_>0&&Math.abs(f.y-f.bs_)<3?this.P.find((p,i)=>i&&p[2]===f.bs_&&f.x>p[0]-46&&f.x<p[1]+46):0;this.pin(f);
    step(f);this.more(f);this.out();
    // a blow or a dash made on the ground stops at the brink: nobody is thrown out by their own swing. walking, jumping and moves in the air may go out
    if(g0&&f.y<40&&Math.abs(f.x)>this.G1-14&&(f.st=='atk'||f.st=='dash')&&!f.held){f.x=sgn(f.x)*(this.G1-14);if(f.vx*f.x>0)f.vx=0}
+   if(gp&&f.y<gp[2]+40&&(f.st=='atk'||f.st=='dash')&&!f.held&&(f.x<gp[0]||f.x>gp[1])){const e=f.x<gp[0]?gp[0]:gp[1];if(Math.abs(f.x-e)<120){if(f.vx*(f.x-e)>0)f.vx=0;f.x=e;f.pe_=1}}else if(f.pe_){/* what is left of a dash does not slide over the brink either */if(f.st=='idle'||f.st=='land')f.vx=0;f.pe_=0}
    if(G.stop>0){f.fz_=Math.max(f.fz_||0,Math.min(9,G.stop));G.stop=0}}
   this.push();stepPj();this.pout();G.stop=0;stepFx(1)},
  // the floor under each of them, falling off the edge, coming back
