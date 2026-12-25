@@ -88,8 +88,12 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
   // never over the edge on purpose, and back when it happens
   const E=this.G1;if(f.bs_<-3000){I.d=I.a=I.k=0;st(-X);if(f.vy<0){if(!f.ads||(f.aj||0)<1){I.u=1;f.old.u=0}if(f.y<200&&R()<.2){I.q=1;f.old.q=0}}}else if(Math.abs(X)>E-230&&sgn(I.r-I.l||f.vx)==sgn(X)&&(!top||1)){st(-X);if(I.q)I.q=0}},
  // ---- the eye
+ // the free strip between the stick and the buttons, in the units of the picture: one's own hero stays inside it
+ clear(){if(!touch)return null;const f=G.f[this.me];if(!f||f.out||f.gone)return null;let c=this.cl_;const k=innerWidth+'/'+innerHeight+VW;if(!c||c.k!=k||G.tick%120==0){const S=document.querySelector('#stk'),B=[...document.querySelectorAll('#pad .tb')].filter(b=>b.offsetWidth),W=document.querySelector('#pad').offsetWidth;if(!S||!W||!B.length)return null;const H=Math.min(...B.map(b=>b.offsetLeft));c=this.cl_={k,l:(S.offsetLeft+S.offsetWidth)/W*VW+90,r:H/W*VW-90}}return c.r-c.l>200?{f,l:c.l,r:c.r}:null},
  cam(){const F=G.f.filter(f=>!f.out&&!(f.gone&&f.dd_>90));if(!F.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of F){const w=f.dead?2300:3000,x=cl(f.x,-w,w),y=cl(f.y,-500,f.dead?1200:1900);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-  /* on a phone the thumbs cover both lower corners: keep people out from under them */const w=x1-x0+(touch?1480:1080),h=y1-y0+960,z=cl(Math.min(VW/w,1080/h),.36,1.12),X=(x0+x1)/2,lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
+  /* on a phone the thumbs cover both lower corners: keep people out from under them */const w=x1-x0+(touch?1480:1080),h=y1-y0+960,M=this.clear(),z0=cl(Math.min(VW/w,1080/h),.36,1.12);let z=z0,X=(x0+x1)/2;
+  if(M){const me=M.f.x,mid=X;for(let i=0;i<3;i++){X=cl(mid,me-(M.r-VW/2)/z,me-(M.l-VW/2)/z);z=cl(Math.min(z0,(VW/2-90)/Math.max(1,x1-X,X-x0)),.36,1.12)}}
+  const lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
   if(G.phase=='ko'&&G.f[G.kow]&&!G.f[G.kow].out&&G.t>(G.f.some(f=>f.dead&&!f.out)?92:58)){const f=G.f[G.kow];CAM.x=mix(CAM.x,f.x,.07);CAM.y=mix(CAM.y,GY-f.y-320,.07);CAM.z=mix(CAM.z,1.3,.05)}else{CAM.x=mix(CAM.x,cl(X,-lx,lx),q);CAM.y=mix(CAM.y,Y,q);CAM.z=mix(CAM.z,z,q>.9?1:z<CAM.z?.09:.035)}
   const s=G.shk*(calm?.35:.5)/CAM.z;CAM.sx=Math.sin(G.tick*1.45)*s;CAM.sy=Math.sin(G.tick*1.9+1)*s*.7},
  ord:()=>G.f.map((f,i)=>i).sort((a,b)=>(a==BR.me)-(b==BR.me)||(G.f[a].st=='atk')-(G.f[b].st=='atk')),
@@ -143,7 +147,8 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
   if(touch){const f=G.f[this.me],v=f.gauge>=100;once('sg',Math.floor(f.gauge),v=>{const e=document.querySelector('.tb[data-k=s]');e.style.setProperty('--g',v*3.6+'deg');e.querySelector('em').textContent=v<100?v+'%':'いける'});once('rdy',v,v=>{const e=document.querySelector('.tb[data-k=s]');e.classList.toggle('rdy',v);if(v)kick(e,[{transform:'scale(1.4)'},{transform:'none'}],320)});once('og',false,()=>document.querySelector('.tb[data-k=o]').style.display='none')}},
  say(d,a){const q=this.E&&this.E[G.f.length+1];if(!q)return;q.textContent=a===d?`${this.nm(d)} 落下`:`${this.nm(a)} が ${this.nm(d)} をたおした`;re(q,'on')},
  // ---- coming and going
- async start(o){if(this.ld)return;this.ld=1;const tok=this.tok={};SAY.off();NET.note('じゅんび中…');G=null;uiT=[];RUN.s=null;
+ HINT:['落ちそうな時は、台の端へ。つかまれる','自分をたおした相手をたおすと、1回復活','ふっ飛んだら、行きたい方向を押す','落ちても終わりじゃない。体力がへるだけ','体力がへった相手ほど、遠くへ飛ぶ','足場は、下からならすりぬけて乗れる','3人がかたまった所に、超必殺'],
+ async start(o){if(this.ld)return;this.ld=1;const tok=this.tok={};SAY.off();NET.note('じゅんび中…　'+this.HINT[this.hn_=((this.hn_??(Math.random()*8|0))+1)%this.HINT.length]);G=null;uiT=[];RUN.s=null;
   // four at once must not weigh more than two: everybody is loaded smaller, since the eye is further away
   if(MB&&BRS==1){BRS=.74;for(const c of[...LRU])dropCh(c)}
   try{await Promise.all([loadCh(o.p),this.load(o.st)])}catch(e){this.ld=0;NET.note('');toast('読みこめなかった。電波を見て、もう1回');return title()}
