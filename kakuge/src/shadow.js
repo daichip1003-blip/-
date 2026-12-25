@@ -40,7 +40,7 @@ h:{h1:{p:pk(0,'wP',15,'xP',27,'xQ',42,'wO',54,'xO'),T:88,h:[hb(15,19,0,320,250,5
 q:{q1:{p:pk(0,'wP',16,'xP',22,'xQ',28,'xP',34,'xQ',40,'wP',50,'xP'),T:82,h:[16,22,28,34].map(a=>hb(a,a+3,0,320,230,540,17,'l')).concat([hb(50,55,0,350,230,540,62,'h',{up:15,kb:22})]),go:14,sw:'swL'},q2:{p:pk(0,'31',22,'xP'),T:58,thr:[22,28,280],sw:'swH'},q3:{p:pk(0,'31',26,'xP'),T:72},q4:{p:pk(0,'20',20,'wO',36,'xO'),T:76,h:[hb(36,40,-20,370,0,600,74,'h',{up:14})],sw:'swH'}},
 f:{f1:{p:pk(0,'hw',19,'hx',34,'hu'),T:66,h:[hb(19,24,-20,470,60,520,58,'m',{kb:12}),hb(34,40,-20,430,150,760,62,'h',{up:22,kb:7})],go:14,sw:'swH'},f2:{p:pk(0,'hw',30,'xO'),T:78,arm:1,h:[hb(30,35,-20,450,0,650,96,'h',{gb:1,up:14})],sw:'swH'},f3:{p:pk(0,'31',18,'hx'),T:60},f4:{p:pk(0,'hw',20,'hu'),T:78},f5:{p:pk(0,'hw',46,'hx'),T:112,arm:1,name:'収穫'}}});
 // what each enemy move does over time
-const warn=(f,c=PAL.shad)=>{sfx('move',.8,.6,f.x);const e=eyeAt(f);flashAt(e[0],e[1],44,c,14)};
+const warn=(f,c=PAL.shad)=>{sfx('move',.8,.6,f.x);sfx('wrn',c==PAL.gold?1:.8,c==PAL.gold?.8:1,f.x);const e=eyeAt(f);flashAt(e[0],e[1],44,c,14)};
 let eyeAt=f=>{const k=f.sk,H=f.c.sh.H*(f.sc||1);return k?[f.x+f.face*k[4]*H,GY-f.y-k[5]*H]:[f.x,GY-f.c.h*.88]};
 function slam(f,x,R=1){sfx('quake',.7);shake(24);dust(x,14,1.7);shards(x,GY-10,16,[.3,.22,.3],1);ring(x,GY-20,420*R,PAL.shad,20,1.3);G.crack={x,t:0};scorch(x,200,PAL.shad,160)}
 function wave(f,x,both=1,sp=13,life=52){for(const s of both?[-1,1]:[f.face])shoot(f,'wave',{x:x+s*120,y:30,vx:s*sp,life})}

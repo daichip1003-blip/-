@@ -72,7 +72,7 @@ function powr(a,d,h={},o={}){let m=(a.dm||1)*AB.mul(a,d,h,o)*hMul(a,d);if(a.gold
 function heldHit(f,o,d,k='m'){const v=Math.max(1,Math.round(d*powr(f,o,{d,k},{sp:1})));f.st_.dealt+=Math.min(v,Math.max(0,o.hp-1));o.hp=Math.max(1,o.hp-v);f.combo++;f.comboT=90;f.cd=(f.cd||0)+v;o.sinceHit=0;f.st_.max=Math.max(f.st_.max,f.combo);UI.combo(f);return v}
 // the gauge grows with what a blow is really worth, less and less inside one combo, and never while a super is running
 const gnOf=(a,h)=>h.d*(a.c.sh?1:(BAL[a.ch]||1)*.86)*Math.max(.35,.93**Math.max(0,(a.combo||1)-1)),inSu=a=>a.st=='rush'||a.st=='atk'&&/^su/.test(a.mv||'');
-function gain(f,v){v*=AB.gain(f)*(1+.05*STY.rk(f));const w=f.gauge;f.gauge=cl(f.gauge+v,0,100);if(w<100&&f.gauge>=100&&G.mode!='sim')sfx('just',.5,1.2)}
+function gain(f,v){v*=AB.gain(f)*(1+.05*STY.rk(f));const w=f.gauge;f.gauge=cl(f.gauge+v,0,100);if(w<100&&f.gauge>=100&&G.mode!='sim')/* full: three notes going up. somebody else's: the same, lower and softer */(twoP||f.side==(NET.on?NET.me:0))?sfx('ful',1,1,f.x):sfx('ful',.55,.75,f.x)}
 function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
  if(d.inv>0)AB.dodge(d);if(d.inv>0||d.hp<=0&&!G.fin||d.st=='down'||d.st=='getup'||d.st=='thrown')return false;if(foresee(a,d,h,o))return false;const dir=o.dir||sgn(d.x-(o.px??a.x))||a.face,pal=pal0(a),norm=!a.m||!a.m.sp&&!o.sp;
  if(d.st=='atk'&&d.mv=='s5'&&(d.ch=='k'||d.ch=='o'||d.ch=='J')&&d.t>2&&d.t<30&&h.d<200){d.faceOp();d.start('s5b');d.inv=24;G.stop=18;sfx('just',1,.8);sfx(d.ch=='J'?'ko':'fire',1);impact(hx,hy,4,pal0(d)[0],.12);ring(d.x,GY-280,460,pal0(d),20,1.2);UI.say(d.ch=='o'?'見切った!':d.ch=='J'?'石頭!':'返した!','just',50,d.side);d.st_.just++;if(!o.px&&a.st=='atk')a.T0=Math.max(a.m.T,a.t+30);return'guard'}

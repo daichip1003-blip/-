@@ -22,6 +22,9 @@ const HEFT=(()=>{let nz;const last={};
   guard:(c,t,v,p,r)=>{hard(c,t,[720*r,1130*r,1810*r],.10,.10*v,p);low(c,t,150*r,70,.08,.26*v,p)},
   bnc:(c,t,v,p,r)=>{hard(c,t,[610*r,1015*r,1690*r,2540*r],.22,.17*v,p);crack(c,t,2100*r,1.4,.05,.5*v,p);low(c,t,130*r,45,.22,.75*v,p)},
   parry:(c,t,v,p,r)=>{hard(c,t,[1480*r,2230*r,3345*r,4470*r],.62,.15*v,p,'sine');hard(c,t+.045,[2960*r,4450*r],.42,.08*v,p,'sine');crack(c,t,5200,1.2,.045,.55*v,p);low(c,t,120*r,48,.20,.55*v,p)},
+  ful:(c,t,v,p,r)=>{[784,1047,1568].forEach((f,i)=>{hard(c,t+i*.075,[f*r,f*2*r],i==2?.42:.14,.44*v,p,i==2?'triangle':'sine')})},
+  // the glint in a shadow's eye, heard
+  wrn:(c,t,v,p,r)=>{hard(c,t,[2350*r,3520*r],.13,.34*v,p,'sine')},
   // a guard that breaks: high splinters, so that a phone can say it too
   brk:(c,t,v,p,r)=>{crack(c,t,2600*r,.8,.11,1.9*v,p);hard(c,t,[1240*r,1870*r,2790*r],.26,.55*v,p);[.055,.10,.16,.23].forEach((d,i)=>{crack(c,t+d,(4300-i*620)*r,2.2,.06,(1.4-i*.22)*v,p);hard(c,t+d,[(3300-i*430)*r],.13,.24*v,p,'sine')});low(c,t,210*r,60,.22,.6*v,p)},
   ko:(c,t,v,p,r)=>{low(c,t,130*r,34,.55,.9*v,p);crack(c,t,700,.6,.16,.6*v,p)}};
