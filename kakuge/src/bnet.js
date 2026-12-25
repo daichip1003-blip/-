@@ -14,9 +14,9 @@ const BN={on:0,play:0,host:0,num:'',S:[],me:0,cur:0,cn:null,W:[9e3,2.5e4],
   for(const c of['1','2','3','4','5','6','7','8','9','けす','0','決定']){const b=document.createElement('button');b.textContent=c;if(c.length>1)b.className=c=='決定'?'ok':'del';b.onclick=()=>put(c);u.k.append(b)}dr();u.n.textContent='みんなで同じ4けたを打つ。最初の人が部屋主になる';
   const l=document.createElement('div');l.className='brw_l';u.k.append(l);const L=()=>{if(scr!='cod'||!l.isConnected)return;const r=LOBBY.brs().slice(0,3);l.innerHTML='';for(const q of r){const b=document.createElement('button');b.className='ok inv';b.textContent=`「${q.n}」の部屋に入る`;b.onclick=()=>{if(!busy){v=q.c.slice(1);dr();go()}};l.append(b)}};LOBBY.fn=L;L();if(pre){for(const c of pre)put(c)}},
  // the first one gets the number, the others find it taken and ring
- async enter(num,say){const tok=this.tok={},L=()=>this.tok===tok&&this.on;say('つないでる…');for(let n=0;n<4;n++){const P=await WEB.up('b'+num);if(!L())return'';if(!P)return NET.cant;
+ async enter(num,say){this.re_=0;const tok=this.tok={},L=()=>this.tok===tok&&this.on;say('つないでる…');for(let n=0;n<4;n++){const P=await WEB.up('b'+num);if(!L())return'';if(!P)return NET.cant;
    if(P!='busy'){this.host=1;this.me=0;this.num=num;this.S=[{c:null,nm:store.d.nick||'部屋主',ch:this.ch}];WEB.rm={n:()=>this.S.length-1,take:c=>this.take(c)};LOBBY.say('b'+num,0);this.room();return''}
-   say('部屋が見つかった! 入ってる…');const G_=await WEB.up();if(!L())return'';if(!G_||G_=='busy')return NET.cant;const r=await this.ring(num,L);if(!L())return'';if(r===1)return'';if(r!='none')return r}return'部屋に入れなかった。もう1回ためして'},
+   say('部屋が見つかった! 入ってる…');const G_=await WEB.up();if(!L())return'';if(!G_||G_=='busy')return NET.cant;const r=await this.ring(num,L);if(!L())return'';if(r===1)return'';if(r!='none'){/* one more try by itself: the first knock often only wakes the line up */if(/つながりにくい|すぐ切れた|つながらなかった/.test(r)&&!this.re_){this.re_=1;say('もう1回ためしてる…');n--;continue}this.re_=0;return r}}return'部屋に入れなかった。もう1回ためして'},
  ring(num,L){return new Promise(res=>{const P=WEB.P,c=P&&P.connect(WPRE+'b'+num,{reliable:true,serialization:'json'});let done=0;const end=v=>{if(done)return;done=1;clearTimeout(tm);WEB.miss=null;if(v!==1&&c)try{c.close()}catch(e){}res(v)},tm=setTimeout(()=>end('つながりにくい。同じWi-Fiか、テザリングにすると、つながりやすい'),this.W[0]);if(!c)return end(NET.cant);WEB.miss=()=>end('none');
    c.on('open',()=>this.tell(c,{t:'j',v:NVER,nm:store.d.nick||'ゲスト',ch:this.ch}));c.on('data',d=>{if(!d||typeof d!='object')return;if(!done){if(d.t=='no')return end(typeof d.w=='number'?['満員。4人までしか入れない','ゲームの版がちがう。みんなで開き直して','なすびボーイは、この世にひとりだけ。べつのキャラで'][d.w]||'入れなかった':'入れなかった');if(d.t=='l'&&L()){this.host=0;this.cn=c;this.num=num;this.S=[];end(1);this.hear(d);return}return}if(this.cn===c)this.hear(d)});
    c.on('close',()=>{if(!done)return end('つながったけど、すぐ切れた。もう1回ためして');if(this.cn===c)this.lost('部屋主がぬけた')});c.on('error',()=>end('つながらなかった。もう1回ためして'))})},
@@ -47,7 +47,7 @@ const BN={on:0,play:0,host:0,num:'',S:[],me:0,cur:0,cn:null,W:[9e3,2.5e4],
    this.put(v);if(this.ob.length>=16||this.zs){this.all({t:'f',i:this.cur,f:this.of,k:this.ob,...(this.hh?{h:this.hh[1],hf:this.hh[0]}:{}),...(this.zs?{z:this.zs,zf:this.zf}:{})});this.ob='';this.hh=null;if(this.zs){this.Z[this.zf]=this.zs;this.zs=null}}return true}
   // fell behind (a call, another app): run after them without drawing
   let c=0;while(this.Q.length>14&&c++<10&&G&&!G.over){this.put(this.dec(this.Q.shift()));this.snd();tick();this.after()}
-  if(!G||!this.play)return false;if(!this.Q.length||!this.F&&this.Q.length<4){this.st0=this.st0||n;const w=n-this.st0;if(w>700)NET.note(this.F?'部屋主の電波を待ってる…':'みんなの準備を待ってる…');if(w>45e3)this.lost('部屋主がもどってこなかった');return false}if(this.st0){this.st0=0;NET.note('')}
+  if(!G||!this.play)return false;if(!this.Q.length||!this.F&&this.Q.length<4){this.st0=this.st0||n;const w=n-this.st0;if(w>700)NET.note(this.F?'部屋主の電波を待ってる…':'みんなの準備を待ってる…');if(w>15e3)this.lost('部屋主がもどってこなかった');return false}if(this.st0){this.st0=0;NET.note('')}
   this.put(this.dec(this.Q.shift()));this.snd();return true},
  snd(){const b=NET.sample();this.ib+=B32[b>>5]+B32[b&31];if(this.ib.length>=4){this.tell(this.cn,{t:'i',i:this.cur,k:this.ib});this.ib=''}},
  dec:k=>[0,1,2,3].map(i=>B32.indexOf(k[i*2])*32+B32.indexOf(k[i*2+1])),
@@ -64,5 +64,8 @@ const BN={on:0,play:0,host:0,num:'',S:[],me:0,cur:0,cn:null,W:[9e3,2.5e4],
  after_(){this.play=0;NET.note('');if(this.host){this.news();menu('#res',[{t:'もう1回',f:()=>this.start()},{t:'部屋',f:()=>this.back()},{t:'タイトル',f:title}],{row:1})}else{menu('#res',[{t:'部屋にもどる',f:()=>this.back()},{t:'タイトル',f:title}],{row:1});NET.note('部屋主が「もう1回」を押すのを待ってる…')}},
  back(){NET.note('');G=null;BR.L=BR.E=null;this.room()},
  pmenu(){for(const k in TP)TP[k]=0;show('mnu');HD('#mnu','たたかいは続いてる!','ONLINE');SKIN.el(G.f[BR.me].ch);const b=()=>show(null);menu('#mnu',[{t:'つづける',f:b},{t:'操作を見る',f:()=>how(()=>this.play?this.pmenu():0)},{t:'乱闘をやめる',f:title}],{back:b});$('#side').innerHTML=''},
- lost(t){if(!this.on)return;title();toast(t)},
+ lost(t){if(!this.on)return;
+  // the fight goes on without the keeper: everybody still here finishes it on their own phone, the empty seats are played by the machine
+  if(G&&G.br&&this.play&&!G.over&&(G.phase=='fight'||G.phase=='ko')){this.quit();G.opt.bn=0;if(LASTO)LASTO.bn=0;for(const f of G.f){f.ctl=f.side==BR.me?'p':'cpu';f.inp=blank();f.old=blank()}NET.note('');toast(t+'。CPUがかわりに戦う');return}
+  title();toast(t)},
  quit(){const c=this.cn,S=this.S;Object.assign(this,{on:0,play:0,wait:0,host:0,num:'',S:[],cn:null,M:null,tok:null,u:null});GSEED=0;NET.key=null;NET.note('');LOBBY.hush();WEB.rm=null;setTimeout(()=>{for(const x of[c,...S.map(s=>s.c)])if(x)try{x.close()}catch(e){}},200)}};
