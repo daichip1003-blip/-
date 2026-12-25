@@ -679,7 +679,7 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=11691122':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=965c250e':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1704,7 +1704,7 @@ hStep=(old=>f=>{if(f.thru>0)f.thru--;if(f.clk>0)f.clk--;if(f.rwc>0)f.rwc--;const
 // a gentle trim so that the ten stand in their agreed order
 const BAL={m:1.46,k:1.16,a:.65,i:1.11,e:1.1,o:1.32,r:1.14,p:1.17,y:.92,n:1.13,H:1.23,B:1.36,U:1.26,D:1.08},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;m*=hMul4(a,d);if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
 // what the little text over the gauge says
-const gimmick=f=>{switch(f.ch){case'k':return f.heat?'火力 '+'▲'.repeat(f.heat):'';case'o':return f.ki>=110?'研ぎ澄まし　次の一撃 1.5倍':'';case'r':return(f.fs>=480?'先読み OK':'')+(f.rwc>0?'':'　巻き戻し OK');case'p':return f.vol>=100?'帯電 MAX':'帯電 '+'▲'.repeat((f.vol||0)/25|0);case'y':return'コピー：'+CPN[f.cpk||'orb'];case'i':return'';case'B':return f.tau>0?'次の一撃 1.4倍':'';case'L':return f.cal?'計算 '+'▲'.repeat(f.cal)+(f.cal>2?' OK':''):'';case'V':return f.nt?'♪'.repeat(f.nt):'';case'W':return f.fish?FSH[f.fish.i][0]+' '+'●'.repeat(Math.max(0,f.fish.n)):'';case'F':return '★'.repeat(f.crd||0)+(f.crd>1?' 次は星':'')+(jkMark(f)?'　いれかわり OK':'');case'Z':return(f.ing?'材料 '+'●'.repeat(f.ing)+'　':'')+(f.eat?'攻撃アップ':'');case'D':return f.hp<f.max*.72?'怒り '+'▲'.repeat(1+(f.hp<f.max*.5)+(f.hp<f.max*.3)):'';default:return''}};
+const gimmick=f=>{switch(f.ch){case'k':return f.heat?'火力 '+'▲'.repeat(f.heat):'';case'o':return f.ki>=110?'研ぎ澄まし　次の一撃 1.5倍':'';case'r':return(f.fs>=480?'先読み OK':'')+(f.rwc>0?'':'　巻き戻し OK');case'p':return f.vol>=100?'帯電 MAX':'帯電 '+'▲'.repeat((f.vol||0)/25|0);case'y':return'コピー：'+CPN[f.cpk||'orb'];case'i':return'';case'B':return f.tau>0?'次の一撃 1.4倍':'';case'L':return f.cal?'計算 '+'▲'.repeat(f.cal)+(f.cal>2?' OK':''):'';case'X':return G.f[1-f.side]&&rulOn(f,G.f[1-f.side])?'ちょうどの間合い':'';case'V':return f.nt?'♪'.repeat(f.nt):'';case'W':return f.fish?FSH[f.fish.i][0]+' '+'●'.repeat(Math.max(0,f.fish.n)):'';case'F':return '★'.repeat(f.crd||0)+(f.crd>1?' 次は星':'')+(jkMark(f)?'　いれかわり OK':'');case'Z':return(f.ing?'材料 '+'●'.repeat(f.ing)+'　':'')+(f.eat?'攻撃アップ':'');case'D':return f.hp<f.max*.72?'怒り '+'▲'.repeat(1+(f.hp<f.max*.5)+(f.hp<f.max*.3)):'';default:return''}};
 // 「もう見た」: a hit he has already seen simply misses
 function foresee(a,d,h,o){if(d.ch!='r'||!(d.fs>=480)||h.d<12||!['idle','walk','crouch','land'].includes(d.st)||G.phase!='fight')return false;d.fs=0;d.inv=26;d.clk=34;const x=d.x;d.set('dash');d.dd=-1;d.vx=-d.face*20;sfx('just',.9,1.2,x);UI.say('もう見た','just',50,d.side);if(o.px==null&&a.st=='atk')a.T0=Math.max(a.m.T,a.t+16);gain(d,8);d.st_.just++;return true}
 stepV=(old=>sp=>{for(const s of SLT)s.t+=sp;SLT=SLT.filter(s=>s.t<s.l);old(sp)})(stepV);
@@ -2567,6 +2567,12 @@ hMulJ=(old=>(a,d)=>{let m=old(a,d);if(a.ch=='L'&&a.m&&a.m.gl&&a.cal)m*=1+(.18+.0
 hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);
  if(a.ch=='L'&&!a.cg){if(a.m&&a.m.gl){if(a.cal){puffRing(d.x-a.face*30,GY-d.y-380,a.face,160+110*a.cal,18);if(a.cal==3)UI.say('計算どおり!','ctr',40,a.side)}a.cal=0}else if((a.cal||0)<3){a.cal=(a.cal||0)+1;if(a.cal==3)sfx('just',.5,1.5)}}
  if(a.ch=='V'&&!a.cg&&!/^su/.test(a.mv||'')&&G.tick-(a.ntk??-99)>5){a.ntk=G.tick;a.nt=(a.nt||0)+1;a.ntT=110;sfx('just',.5,.62*[1,1.26,1.498,2][(a.nt-1)%4],d.x);if(a.nt>=4){a.nt=0;for(const i of[1,1.26,1.498])sfx('just',.6,.62*i,d.x);hum(d.x,760,26,1);shake(12);UI.say('和音!','ctr',36,a.side)}}})(hAfter);
+// あきまさ measures: a plain blow or a move that lands at just the right distance counts for more. two thin marks on the floor show where that is
+const RUL=[300,400],rulOn=(a,d)=>{const x=Math.abs(a.x-d.x);return x>=RUL[0]&&x<=RUL[1]};
+hMulJ=(old=>(a,d)=>old(a,d)*(a.ch=='X'&&!a.cg&&!/^su/.test(a.mv||'')&&rulOn(a,d)?1.28:1))(hMulJ);
+hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);if(a.ch=='X'&&!a.cg&&!/^su/.test(a.mv||'')&&h.d>12&&rulOn(a,d)){sfx('just',.45,1.6,d.x);if(G.tick-(a.rlT??-99)>50)UI.say('ぴったり!','just',40,a.side);a.rlT=G.tick}})(hAfter);
+hOver=(old=>f=>{old(f);const d=G.f[1-f.side];if(f.ch!='X'||G.phase!='fight'||G.fin||!f.gr||f.st=='down'||inSu(f)||!d)return;const x=Math.abs(f.x-d.x),al=cl((x-150)/90)*cl((640-x)/90),F=d.x<f.x?-1:1,on=rulOn(f,d);if(al<=0)return;const c=PAL.calc[on?0:1],y=GY+10,q=(on?.95:.5)*al;
+ ray(f.x+F*RUL[0],y,f.x+F*RUL[1],y,on?6:4,c,q);for(let i=0;i<=5;i++){const e=i%5?0:1,X=f.x+F*(RUL[0]+20*i);ray(X,y-(e?15:8),X,y+(e?15:8),e?5:3,c,q)}})(hOver);
 // ---- the last blow of the match
 hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,s=a.face,mid=(a.x+d.x)/2;if(!'LVXW'.includes(c))return old(t,a,d,pal);F.cam=t<14?[mid,GY-300,1.35]:F.cam;
  const say=()=>{F.cam=[a.x,GY-400,1.2];a.fp='31';UI.talk(a,CH[c].line)},fall=(g=1.2)=>{d.vy-=g;d.y=Math.max(0,d.y+d.vy);if(d.y<=0){d.rot=0;d.st='down';sfx('land',1);dust(d.x,9);shake(10);return 1}},big=(x,y,n)=>{sfx('ko',1);sfx('hitH',1);sfx('explode',.9,1);impact(x,y,n,pal[0],.2);rgbF(pal[0],.6);shake(50)};
@@ -3653,7 +3659,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=31;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=32;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='';
@@ -4061,7 +4067,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='11691122',BD='12/25 10:29';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='965c250e',BD='12/25 10:41';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -4189,7 +4195,7 @@ J:{d:'頭がでかくて、かたい。頭突きの最中は、飛んできた�
 Q:{d:'小さくて速い。高い攻撃は頭の上を通りすぎる。うしろから殴ると威力が上がる。',m:[['股くぐり','技','s1'],['スライディング','前＋技','s2'],['ちびアッパー','下＋技','s3'],['足もとグルグル','後ろ＋技','s5'],['ふんづけ三連','空中で技','s4'],['かたぐるま連打','超必殺','su'],['今日だけ巨人','前＋超必殺','su2']]},
 L:{d:'左手で当てるほど計算がたまる。たまったら、右の機械の拳で重い一発。',m:[['空気砲','技','s1'],['ロケットナックル','前＋技','s2'],['ジェットアッパー','下＋技','s3'],['計算中','後ろ＋技','s5'],['メテオナックル','空中で技','s4'],['巨大アーム起動','超必殺','su'],['全方位レーザー','前＋超必殺','su2']]},
 V:{d:'続けて当てると音が重なる。4発目は和音になって、大きくひびく。',m:[['音符','技','s1'],['音の波','前＋技','s2'],['フォルテ','下＋技','s3'],['スピンターン','後ろ＋技','s5'],['急降下トリル','空中で技','s4'],['超絶技巧','超必殺','su'],['ジャジャジャジャーン','前＋超必殺','su2']]},
-X:{d:'コンパスと三角定規の使い手。手も長いし、曲がる弾と円のしかけで近づかせない。',m:[['サインカーブ','技','s1'],['コンパス突き','前＋技','s2'],['かち上げ三角','下＋技','s3'],['円の内がわ','後ろ＋技','s5'],['急所刺し','空中で技','s4'],['大円陣','超必殺','su'],['証明終了','前＋超必殺','su2']]},
+X:{d:'コンパスと三角定規の使い手。床の目盛りの所に相手がいるとき当てると、威力が上がる。',m:[['サインカーブ','技','s1'],['コンパス突き','前＋技','s2'],['かち上げ三角','下＋技','s3'],['円の内がわ','後ろ＋技','s5'],['急所刺し','空中で技','s4'],['大円陣','超必殺','su'],['証明終了','前＋超必殺','su2']]},
 W:{d:'釣れた魚で3回なぐれる。大物ほど強くて、サメが最強。ふっとばされると魚も飛んでいく。',m:[['釣り','技','s1'],['竿しばき','前＋技','s2'],['大あたり竿あげ','下＋技','s3'],['前まわり','後ろ＋技','s5'],['飛びこみキック','空中で技','s4'],['一本釣り','超必殺','su'],['大漁祭り','前＋超必殺','su2']]},
 F:{d:'カードを投げる手品師。床に残ったカードの所へ、一瞬で移動できる。3回目のカードは星で、強い。',m:[['カード投げ','技','s1'],['のびるステッキ','前＋技','s2'],['ハトふんすい','下＋技','s3'],['いれかわり','後ろ＋技','s5'],['トランプの雨','空中で技','s4'],['大脱出の箱','超必殺','su'],['スターカード','前＋超必殺','su2']]},
  Z:{d:'ハンマーで当てるほど材料が集まる。技で食べると回復。3つためたらステーキで攻撃もアップ。',m:[['おむすびころりん／食べる','技','s1'],['おなかタックル','前＋技','s2'],['かち上げハンマー','下＋技','s3'],['ぶん回し','後ろ＋技','s5'],['肉たたき落とし','空中で技','s4'],['特製ハンバーグ','超必殺','su'],['フルコース','前＋超必殺','su2']]}});

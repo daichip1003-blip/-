@@ -277,6 +277,12 @@ hMulJ=(old=>(a,d)=>{let m=old(a,d);if(a.ch=='L'&&a.m&&a.m.gl&&a.cal)m*=1+(.18+.0
 hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);
  if(a.ch=='L'&&!a.cg){if(a.m&&a.m.gl){if(a.cal){puffRing(d.x-a.face*30,GY-d.y-380,a.face,160+110*a.cal,18);if(a.cal==3)UI.say('計算どおり!','ctr',40,a.side)}a.cal=0}else if((a.cal||0)<3){a.cal=(a.cal||0)+1;if(a.cal==3)sfx('just',.5,1.5)}}
  if(a.ch=='V'&&!a.cg&&!/^su/.test(a.mv||'')&&G.tick-(a.ntk??-99)>5){a.ntk=G.tick;a.nt=(a.nt||0)+1;a.ntT=110;sfx('just',.5,.62*[1,1.26,1.498,2][(a.nt-1)%4],d.x);if(a.nt>=4){a.nt=0;for(const i of[1,1.26,1.498])sfx('just',.6,.62*i,d.x);hum(d.x,760,26,1);shake(12);UI.say('和音!','ctr',36,a.side)}}})(hAfter);
+// あきまさ measures: a plain blow or a move that lands at just the right distance counts for more. two thin marks on the floor show where that is
+const RUL=[300,400],rulOn=(a,d)=>{const x=Math.abs(a.x-d.x);return x>=RUL[0]&&x<=RUL[1]};
+hMulJ=(old=>(a,d)=>old(a,d)*(a.ch=='X'&&!a.cg&&!/^su/.test(a.mv||'')&&rulOn(a,d)?1.28:1))(hMulJ);
+hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);if(a.ch=='X'&&!a.cg&&!/^su/.test(a.mv||'')&&h.d>12&&rulOn(a,d)){sfx('just',.45,1.6,d.x);if(G.tick-(a.rlT??-99)>50)UI.say('ぴったり!','just',40,a.side);a.rlT=G.tick}})(hAfter);
+hOver=(old=>f=>{old(f);const d=G.f[1-f.side];if(f.ch!='X'||G.phase!='fight'||G.fin||!f.gr||f.st=='down'||inSu(f)||!d)return;const x=Math.abs(f.x-d.x),al=cl((x-150)/90)*cl((640-x)/90),F=d.x<f.x?-1:1,on=rulOn(f,d);if(al<=0)return;const c=PAL.calc[on?0:1],y=GY+10,q=(on?.95:.5)*al;
+ ray(f.x+F*RUL[0],y,f.x+F*RUL[1],y,on?6:4,c,q);for(let i=0;i<=5;i++){const e=i%5?0:1,X=f.x+F*(RUL[0]+20*i);ray(X,y-(e?15:8),X,y+(e?15:8),e?5:3,c,q)}})(hOver);
 // ---- the last blow of the match
 hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,s=a.face,mid=(a.x+d.x)/2;if(!'LVXW'.includes(c))return old(t,a,d,pal);F.cam=t<14?[mid,GY-300,1.35]:F.cam;
  const say=()=>{F.cam=[a.x,GY-400,1.2];a.fp='31';UI.talk(a,CH[c].line)},fall=(g=1.2)=>{d.vy-=g;d.y=Math.max(0,d.y+d.vy);if(d.y<=0){d.rot=0;d.st='down';sfx('land',1);dust(d.x,9);shake(10);return 1}},big=(x,y,n)=>{sfx('ko',1);sfx('hitH',1);sfx('explode',.9,1);impact(x,y,n,pal[0],.2);rgbF(pal[0],.6);shake(50)};
