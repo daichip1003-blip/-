@@ -1,9 +1,9 @@
 // ---------- the painted pieces of the brawl: the thing each strength is made of, my own arrow, the frame of whoever is out of the picture,
 // the step that brings one back, the words. only what the four on the stage need is on the graphics card. all of it is looks: the fight never asks it anything
 const BX={T:{},L:[],I:{},OWN:{k:'hno',m:'kaz',a:'iwa',i:'kor',e:'ito',o:'mik',r:'tok',y:'kag',p:'den',B:'wan',U:'kuk',D:'sen',J:'mto',Q:'asi',L:'syo',V:'onp',X:'zin',W:'hok',Z:'dsh',F:'tor'},
- ALL:['kat','arw','rng','hik','brk','plt','mdl','mrk'],
+ ALL:['fan','orb','kat','arw','rng','hik','brk','plt','mdl','mrk'],
  async load(l){const w=[...new Set([...this.ALL,...l.map(c=>this.OWN[c]).filter(Boolean)])];for(const n in this.T)if(!w.includes(n)){gl.deleteTexture(this.T[n].t);delete this.T[n]}
-  const m=w.filter(n=>!this.T[n]);if(m.length||!this.I.ipp){await pack('g_bx');for(const n of m){const i=await pict(DATA.im['bx_'+n]);if(!this.T[n])this.T[n]={t:tex(i,{mip:1}),r:i.width/i.height};shut(i)}
+  const m=w.filter(n=>!this.T[n]);if(m.length||!this.I.ipp){await pack('g_bx');for(const n of m){const i=await pict(DATA.im['bx_'+n]);if(!this.T[n])this.T[n]={t:n=='fan'||n=='orb'?LUMT(i):tex(i,{mip:1}),r:i.width/i.height};shut(i)}
    if(!this.I.ipp){this.I.ipp=DATA.im.bx_ipp;document.documentElement.style.setProperty('--ipp',`url(${this.I.ipp})`)}if(MB)toss('g_bx',n=>n.startsWith('bx_')&&n!='bx_res')}
   await Promise.all([...new Set(l)].filter(c=>HERO.includes(c)).map(c=>faces(c).catch(()=>{})));for(const f of l)await this.face(f)},
  // a round head for the frame at the edge
@@ -74,7 +74,7 @@ BR.beat=f=>{const l=(G.kl||[]).filter(e=>e.a==f.side&&e.d!=f.side);return l.leng
 BR.log=function(){SAY.off();let e=$('#rec');if(e){e.remove();return}e=document.createElement('div');e.id='rec';const l=G.kl||[];
  e.innerHTML=`<h3>たおした記録</h3><div class="${l.length>6?'two':''}">${l.map(k=>{const a=G.f[k.a],d=G.f[k.d];return`<p><time>${k.s?'延長':k.t}</time>${a==d?`<span class="slf">自分で落下</span>`:`${BR.chip(a,92,80)}<b>${BR.nam(a)}</b>`}<s></s>${BR.chip(d,92,80)}<b>${BR.nam(d)}</b><em>${k.w?'かたき討ち':k.o?'脱落':''}</em></p>`}).join('')||'<p>だれも たおれてへん</p>'}</div><small>タップでもどる</small>`;
  e.onclick=()=>e.remove();$('#res').append(e)};
-BR.ko=(old=>function(a,d,dir){const n=Math.max(0,7200-G.time)/60|0,e={a:a.side,d:d.side,t:(n/60|0)+':'+String(n%60).padStart(2,'0'),s:G.sdn?1:0};BR.lw=0;old.call(this,a,d,dir);e.w=BR.lw;e.o=d.lives<1;(G.kl=G.kl||[]).push(e)})(BR.ko);
+BR.ko=(old=>function(a,d,dir){const n=Math.max(0,BR.TM-G.time)/60|0,e={a:a.side,d:d.side,t:(n/60|0)+':'+String(n%60).padStart(2,'0'),s:G.sdn?1:0};BR.lw=0;old.call(this,a,d,dir);e.w=BR.lw;e.o=d.lives<1;(G.kl=G.kl||[]).push(e)})(BR.ko);
 BR.say=(old=>function(d,a,w){if(w)BR.lw=1;return old.call(this,d,a,w)})(BR.say);
 BR.leave=(old=>function(){const e=$('#pod');if(e)e.innerHTML='';$('#rec')?.remove();$('#res').classList.remove('pod');return old.call(this)})(BR.leave);
 // a number that has gone wrong must never leave the screen black for good: put it right and go on
