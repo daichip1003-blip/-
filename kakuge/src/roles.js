@@ -30,7 +30,7 @@ const RL={T:{
  al2:f=>!f.out,
  // the name of the strength lights up under one's own gauge when it does something
  pop(f){if(f.side!=BR.me||!BR.E||!BR.E[f.side]||f.pp_>G.tick-100&&f.pp_<=G.tick)return;f.pp_=G.tick;const e=BR.E[f.side];let q=e.querySelector('.str');if(!q){q=document.createElement('div');q.className='str';e.append(q)}q.textContent=RL.of(f).n;re(q,'on')},
- ext(f,h){if(f.st!='atk'||!/^s\d/.test(f.mv||''))return h;const T=RL.of(f),q=T.b&&T.b.includes(f.mv);return T.r==1&&!q?h:{...h,x:[q?Math.min(h.x[0],-h.x[1]*.8):h.x[0]*(h.x[0]<0?T.r:1),h.x[1]*T.r]}},
+ ext(f,h){/* the follow-up blow was made tall to catch one person sent up; among four it must not reach far over the raised arm */if(f.mv=='x'&&h.y[1]>740)return{...h,y:[h.y[0],740]};if(f.st!='atk'||!/^s\d/.test(f.mv||''))return h;const T=RL.of(f),q=T.b&&T.b.includes(f.mv);return T.r==1&&!q?h:{...h,x:[q?Math.min(h.x[0],-h.x[1]*.8):h.x[0]*(h.x[0]<0?T.r:1),h.x[1]*T.r]}},
  crowd:f=>G.f.reduce((n,o)=>n+(o!==f&&BR.al(o)&&Math.abs(o.x-f.x)<1000&&Math.abs(o.y-f.y)<800?1:0),0),
  // pure numbers: asked more than once for the same blow
  pw(a,d,h){const A=RL.of(a),D=RL.of(d);let m=A.p*D.t;switch(a.ch){case'm':if(!a.gr)m*=1.3;break;case'o':if(!RL.no&&a.rm_==a.mvId)m*=1+.35*Math.max(0,Object.keys(a.rs_).length-1);break;case'B':if(d.btr>0)m*=1.5;break;case'Q':if(d.face==sgn(d.x-a.x)&&Math.abs(d.x-a.x)>20)m*=1.5;break;case'L':if(d.lmk>0&&a.rl_===d.side)m*=1.6;break;case'V':m*=.94+.09*RL.crowd(a);break;case'W':if(!d.gr||Math.abs(d.x)>BR.G1)m*=1.35;break}
