@@ -28,3 +28,11 @@ function touches(d,x,y,r){const M=mask(d);if(!M)return touches0(d,x,y,r);const l
 // overlap in pixels between a's leading edge and d's near edge inside a height band; also the height and place where they meet
 function meet0(a,d,y0,y1){const A=edges(a),D=edges(d);if(!A||!D)return null;const dist=(d.x-a.x)*a.face,near=d.face==-a.face?i=>D[0][i]:i=>-D[1][i];let best=-999,Y=0,W=0,X=0;const ay=Math.round(a.y/16),dy=Math.round(d.y/16),v=[];for(let i=Math.max(0,Math.floor(y0/16));i<=y1/16;i++){const p=i-ay,q=i-dy;if(p<0||q<0||p>=NB||q>=NB||A[0][p]<-900||near(q)<-900)continue;const o=A[0][p]+near(q)-dist;v.push([o,i,A[0][p]]);if(o>best)best=o}
  if(best<-900)return null;for(const[o,i,x]of v)if(o>best-14){W++;Y+=(i+.5)*16;X+=x}return{o:best,y:Y/W,x:a.x+a.face*X/W}}
+// ---------- where the soles touch: a dark patch right beneath every foot, so a standing body has weight.
+// from the true shape: the lowest pixels of each column group near the ground, [middle, width, height above the ground line] (a foot set further back stands a little higher)
+const SOL=new Map();
+function soles(f){const M=mask(f);if(!M||M.y0)return null;let S=SOL.get(M);if(S)return S;const C=[];
+ for(let h=M.u*.5;h<76*(f.sc||1);h+=M.u){const q=rowOf(M,h);if(!q)continue;for(let i=0;i<q.length;i+=2){const a=q[i],b=q[i+1];if(b-a<10)continue;const c=C.find(c=>a<c.b+14&&b>c.a-14);if(!c)C.push({a,b,h,A:a,B:b});else{c.a=Math.min(c.a,a);c.b=Math.max(c.b,b);if(h<c.h+16){c.A=Math.min(c.A,a);c.B=Math.max(c.B,b)}}}}
+ S=C.filter(c=>c.B-c.A>24).map(c=>[(c.A+c.B)/2,c.B-c.A,c.h-M.u*.5]);if(SOL.size>200)SOL.clear();SOL.set(M,S);return S}
+function tread(f,gy,u=0){if(f.st=='down'||f.st=='launch'||f.held)return;const S=soles(f),k=cl(1-u/90)*(f.alpha??1);if(!S||k<=0)return;const l=(f.lx||0)*(f.sc||1);
+ for(const[x,w,h]of S){const X=f.x+f.face*(x+l),y=gy-h,a=k*cl(1.25-h/140);cellQ(GLOW,X,y-3,w*3.1,w*.6+30,0,0,0,0,.8*a,0);cellQ(GLOW,X,y-3,w*2.2,w*.26+28,0,0,0,0,a,0);cellQ(GLOW,X,y-3,w*1.8,26,0,0,0,0,a,0);cellQ(GLOW,X,y-3,w*1.6,20,0,0,0,0,a,0)}}
