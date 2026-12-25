@@ -33,9 +33,13 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // ---- the floor under a point: the highest ledge that is not above it
  fl(x,y,w=0,no){let b=-6000;for(const[a,z,t]of this.P)if(t!==no&&x>a-w&&x<z+w&&t<=y+2&&t>b)b=t;return b},
  // everything goes down by h (and the ground line with it). out() puts it back
- pin(q){if(!G.br)return;if(this.h)this.out();const h=q.bs||0;if(h)this.mv(this.h=h)},
+ pin(q){if(!G.br)return;if(this.h)this.out();const h=q.bs||0;if(h){this.note(0);this.mv(this.h=h)}},
+ // whatever is painted later (or happens later) remembers which floor it was begun on
+ note(h){for(const l of[VF,DEC,G.later])for(const e of l)if(e.bh===undefined)e.bh=h;if(G.crack&&G.crack.bh===undefined)G.crack.bh=h},
+ // do something with the ground where it was back then
+ at_(h,f){if(!h||!G||!G.br||this.h)return f();this.pin({bs:h});try{return f()}finally{this.out()}},
  mv(h){for(const f of G.f){f.y-=h;f.oy-=h;f.bs=(f.bs||0)-h}for(const p of G.pj){p.y-=h;p.oy-=h;p.bs=(p.bs||0)-h}GY-=h},
- out(){const h=this.h;if(h){this.h=0;this.mv(-h)}},
+ out(){const h=this.h;if(h){this.note(h);this.h=0;this.mv(-h)}},
  // ---- who fights whom
  al:f=>!f.gone&&!f.out&&f.hp>0,
  near(f,x,y,dir){let b=null,m=1e9;for(const o of G.f){if(o===f||!this.al(o))continue;const dx=o.x-x;let d=Math.abs(dx)+Math.abs(o.y-y)*1.3;if(dir&&sgn(dx)!=dir)d=d*2+400;if(o===f.tgt)d*=.8;if(d<m){m=d;b=o}}return b},
@@ -46,7 +50,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  turn(f){const d=f.sdr;if(f.ctl=='cpu'||f.st=='guard')return false;if(d&&f.sdn>=6){f.face=d;return true}return!d&&f.tgt&&Math.abs(f.tgt.x-f.x)+Math.abs(f.tgt.y-f.y)>1100},
  // ---- one tick
  game(){this.ride();G.dark=Math.min(G.dark,.3);G.slow=0;G.slowE=0;G.z0=0;const last=G.phase=='ko';if(last&&G.t<12&&G.tick%3){stepFx(.4);return}
-  G.t++;for(const q of G.later)q.t--;for(const q of G.later.filter(q=>q.t<=0))q.f();if(!G)return;G.later=G.later.filter(q=>q.t>0);
+  G.t++;for(const q of G.later)q.t--;for(const q of G.later.filter(q=>q.t<=0)){this.at_(q.bh,q.f.bind(q));if(!G)return}G.later=G.later.filter(q=>q.t>0);
   if(G.phase=='intro'){if(G.t==1)for(const f of G.f)f.set('intro');if(G.t==24){UI.big('READY','rd',50);sfx('round')}if(G.t==84){UI.big('FIGHT!','ft',46);sfx('fight');G.phase='fight';G.t=0;for(const f of G.f)f.set('idle');SND.music('battle',.05)}}
   else if(G.phase=='fight'){G.time=Math.max(0,G.time-1);WHL.tick();if(!G.time&&!RL.over())this.fin(1)}
   else if(last){{const w=G.f[G.kow];if(G.t>=78&&!w.out&&!w.wn_&&w.gr&&free(w)){w.wn_=1;w.set('win')}}if(G.t==200){G.over=true;later(()=>this.res(),60)}}
