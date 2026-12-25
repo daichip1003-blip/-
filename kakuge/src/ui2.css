@@ -366,3 +366,8 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 #brh .str{position:absolute;left:44px;top:calc(100% - 56px);font-size:32px;font-weight:900;color:#fff;-webkit-text-stroke:6px #15110c;paint-order:stroke fill;white-space:nowrap;opacity:0}#brh .p1 .str{left:auto;right:44px}#brh .str.on{animation:str 1.3s both}@keyframes str{0%{opacity:0;transform:translateX(-26px)}10%,70%{opacity:1;transform:none}100%{opacity:0}}
 #res.ov.br4 td .fc img{position:absolute;max-width:none;width:auto}
 #inf.br .st.ty{display:none}
+body.wat #pad :is(#stk,.tb){visibility:hidden!important}
+#wt{display:none}body.fgt #wt.on{display:flex;position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0 max(14px,env(safe-area-inset-left));align-items:center;gap:10px;z-index:6;pointer-events:none;color:#fff;font:700 14px NJ,sans-serif}
+#wt p{margin:0;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap}#wt p:empty{display:none}#wt div{display:flex;gap:8px}
+#wt button{pointer-events:auto;cursor:pointer;border:0;padding:0;color:#fff}#wt .wf{width:58px;height:52px;background:var(--pc);padding:2px;border-radius:8px;overflow:hidden;transition:opacity .2s}#wt .wf span{display:block;width:54px;height:48px;border-radius:6px;overflow:hidden;background:linear-gradient(120deg,var(--pc),#15110c);position:relative}#wt .wf img{position:absolute;max-width:none;width:auto}
+#wt .wf.no{opacity:.35}#wt .wf.ko{opacity:.35;filter:grayscale(1)}#wt .rz{margin-left:auto;height:44px;padding:0 18px;border-radius:22px;background:#000a;box-shadow:inset 0 0 0 1.5px #fff8;font:700 14px NJ,sans-serif}

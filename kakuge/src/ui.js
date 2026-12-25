@@ -213,7 +213,7 @@ $('#sel .foot').onclick=()=>navSel('Escape');
 function nextCol(){const d=RUN.sd();let i=+d.col||0;do i=(i+1)%COL.length;while(0);d.col=i;store.save();SND.play('move',.8);pSel()}
 function navSel(c){if(SL.lock){if(SL.skip&&(OK(c)||BK(c))&&document.querySelector('.rv')?.onclick)SL.skip();if(NET.pk&&SL.mode=='net'&&BK(c)){SND.play('back',.7);NET.unpick()}return}if(cmdKey(c))return;if(c=='KeyC'&&SL.cur=='k'&&!twoP)return nextCol();if(BK(c)){SND.play('back',.7);if(SL.who){SL.who=0;SL.p=[];SL.cur=store.d.lc&&(store.d.lc!='n'||unlocked)?store.d.lc:'k';return pSel()}return SL.mode=='run'?DAY.on?DAY.menu():RUN.menu():SL.mode=='cpu'?levels():title()}if(RT(c)||LF(c)||NX(c)||PV(c)){const l=LISTC(),i=l.indexOf(SL.cur),d=RT(c)?1:LF(c)?-1:NX(c)?3:-3;SL.cur=l[Math.abs(d)>1?(i+d<0?i:Math.min(i+d,l.length-1)):(i+d+l.length)%l.length];SND.play('move',.6);pSel();SLS.see()}else if(OK(c)||SL.who&&c=='KeyK')choose()}
 // a fighter's own words, out of their own mouth: a speech bubble whose tail ends at the face
-const BRK={e:['もっとアグレッシブに','行けよ!']};
+const BRK={e:['もっとアグレッシブに','行けよ!'],V:['そういうこと','ですねー'],W:['Would you','go up?'],F:["It's",'showtime!']};
 // where the mouth is in the standing picture, as a share of it
 const MTH={m:[.51,.197],k:[.59,.203],a:[.475,.112],i:[.557,.127],e:[.435,.132],o:[.65,.173],r:[.545,.135],p:[.368,.154],y:[.45,.143],H:[.613,.145],B:[.562,.148],U:[.781,.137],D:[.505,.146],J:[.716,.269],Q:[.546,.398],L:[.64,.146],V:[.505,.19],X:[.384,.145],W:[.52,.127],Z:[.531,.159],F:[.531,.151],n:[.55,.195]},
 // width of that picture for a height of 1
