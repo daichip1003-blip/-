@@ -3,29 +3,29 @@
 // the whole world is moved down by that much, so "the ground" of every move is the ledge under their feet
 // in the brawl one jump carries everybody up to the lowest ledge, which hangs above their heads: from 860 for the heavy ones to 980 for the light ones, and it is over no later than before
 const JV=c=>G&&G.br?Math.sqrt(3.41*(860+(c.jump*c.jump*.718-450)*.8)):c.jump,meI=()=>G&&G.br?BR.me:NET.on?NET.me:0;
-const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','#3f8cff','#ffe04a','#3ddcae'],LIVES:2,DROP:.3,
+const BR={me:0,W:4400,G1:2660,h:0,P:[],S0:[-1800,-620,620,1800],COL:['#f0382c','#3f8cff','#ffe04a','#3ddcae'],LIVES:2,DROP:.3,
  // ---- the places. P = the ground and the ledges [left, right, height, {a: how far it slides, s: how fast}], SET = what stands behind the fighters,
  // FAR = what floats far away (never the same left and right), k = its pictures, G2 = the light at both ends
  // Every place is a painting far behind (hz = how far down its horizon lies) and a solid thing to stand on. LP = a lamp at both ends
  ST:[
   // the ruin above the clouds: three ledges, the classic
-  {k:'br',dm:0.8,hz:.555,P:[[-2050,2050,0],[-1620,-760,800],[760,1620,800],[-430,430,1240]],G2:[1,.78,.36],E:[.62,.58,.52],LP:1,dust:[.72,.62,.55],
-   SET:[['pil',-1250,430,1320,1,[.86,.82,.76]],['pil2',1080,470,430,1,[.84,.80,.74]],['pil',1840,470,900,-1,[.80,.76,.70]]],FAR:[['isl',-3300,-260,6500,2300,1,[.92,.86,.78]]]},
+  {k:'br',dm:0.8,hz:.555,P:[[-2660,2660,0],[-2110,-990,800],[990,2110,800],[-560,560,1240]],G2:[1,.78,.36],E:[.62,.58,.52],LP:1,dust:[.72,.62,.55],
+   SET:[['pil',-1620,430,1320,1,[.86,.82,.76]],['pil2',1400,470,430,1,[.84,.80,.74]],['pil',2390,470,900,-1,[.80,.76,.70]]],FAR:[['isl',-3300,-260,6500,2300,1,[.92,.86,.78]]]},
   // the roofs at night: one ledge slides from side to side, one hangs still above it
-  {k:'bc',dm:0.92,hz:.51,P:[[-2050,2050,0],[-430,430,800,{a:1240,s:.0062}],[-400,400,1590]],G2:[1,.42,.16],E:[.5,.5,.56],dust:[.55,.58,.70],
-   SET:[['pil',1450,450,1400,1,[.74,.76,.90]],['pil2',-1380,470,460,1,[.72,.74,.86]]],FAR:[]},
+  {k:'bc',dm:0.92,hz:.51,P:[[-2660,2660,0],[-560,560,800,{a:1610,s:.0052}],[-520,520,1590]],G2:[1,.42,.16],E:[.5,.5,.56],dust:[.55,.58,.70],
+   SET:[['pil',1880,450,1400,1,[.74,.76,.90]],['pil2',-1790,470,460,1,[.72,.74,.86]]],FAR:[]},
   // the valley of fire: two ledges that reach out over the edge, one low in the middle
-  {k:'bv',dm:0.8,hz:.52,P:[[-2050,2050,0],[-2420,-1380,800],[1380,2420,800],[-560,560,860]],G2:[1,.42,.10],E:[.7,.55,.5],dust:[.62,.42,.36],
-   SET:[['pil',-1130,440,900,1,[1.05,.95,.90]],['pil2',860,470,430,1,[.92,.84,.82]],['pil',1720,480,760,-1,[.95,.86,.82]]],FAR:[]},
+  {k:'bv',dm:0.8,hz:.52,P:[[-2660,2660,0],[-3150,-1790,800],[1790,3150,800],[-730,730,860]],G2:[1,.42,.10],E:[.7,.55,.5],dust:[.62,.42,.36],
+   SET:[['pil',-1470,440,900,1,[1.05,.95,.90]],['pil2',1120,470,430,1,[.92,.84,.82]],['pil',2240,480,760,-1,[.95,.86,.82]]],FAR:[]},
   // the roof of the school after class: a wide one on either side, nothing in the middle
-  {k:'bs',dm:0.8,hz:.505,P:[[-2050,2050,0],[-1560,-640,800],[640,1560,800]],G2:[1,.74,.40],E:[.66,.58,.50],dust:[.72,.64,.55],
-   SET:[['pil',-180,480,1420,1,[1.02,.92,.80]],['pil2',1080,440,300,1,[1,.90,.78]],['pil2',-1240,460,300,-1,[.96,.86,.76]]],FAR:[]},
+  {k:'bs',dm:0.8,hz:.505,P:[[-2660,2660,0],[-2030,-830,800],[830,2030,800]],G2:[1,.74,.40],E:[.66,.58,.50],dust:[.72,.64,.55],
+   SET:[['pil',-230,480,1420,1,[1.02,.92,.80]],['pil2',1400,440,300,1,[1,.90,.78]],['pil2',-1610,460,300,-1,[.96,.86,.76]]],FAR:[]},
   // the shrine in the snow: three steps, each higher than the last
-  {k:'bn',dm:0.86,hz:.50,P:[[-2050,2050,0],[-1780,-860,800],[-520,420,1160],[820,1720,1520]],G2:[1,.74,.36],E:[.52,.58,.72],LP:1,dust:[.86,.92,1],
-   SET:[['pil',1080,500,1120,1,[.80,.84,1]],['pil2',-560,470,620,1,[.80,.84,.98]]],FAR:[]},
+  {k:'bn',dm:0.86,hz:.50,P:[[-2660,2660,0],[-2310,-1120,800],[-680,550,1160],[1070,2240,1520]],G2:[1,.74,.36],E:[.52,.58,.72],LP:1,dust:[.86,.92,1],
+   SET:[['pil',1400,500,1120,1,[.80,.84,1]],['pil2',-730,470,620,1,[.80,.84,.98]]],FAR:[]},
   // the harbour on the night of the festival: a ship's deck, two planks on ropes that swing past each other
-  {k:'bh',dm:0.86,hz:.525,P:[[-2050,2050,0],[-420,420,800,{a:1080,s:.0055}],[-380,380,1590,{a:-820,s:.0055}]],G2:[1,.70,.30],E:[.55,.44,.36],LP:1,dust:[.62,.56,.50],
-   SET:[['pil',-900,520,2100,1,[.92,.84,.78]],['pil2',1180,460,480,1,[.90,.80,.72]]],FAR:[['isl',4300,-420,8200,2500,1,[.80,.78,.86]]]}],
+  {k:'bh',dm:0.86,hz:.525,P:[[-2660,2660,0],[-550,550,800,{a:1400,s:.0047}],[-490,490,1590,{a:-1070,s:.0047}]],G2:[1,.70,.30],E:[.55,.44,.36],LP:1,dust:[.62,.56,.50],
+   SET:[['pil',-1170,520,2100,1,[.92,.84,.78]],['pil2',1530,460,480,1,[.90,.80,.72]]],FAR:[['isl',4300,-420,8200,2500,1,[.80,.78,.86]]]}],
  si:-1,al_:1,S:null,
  // which one: never the same twice in a row. a match with friends names it beforehand
  roll(){let i;do i=Math.random()*this.ST.length|0;while(i===this.wt_);return this.wt_=i},
@@ -61,7 +61,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','
    {const d=f.inp.r-f.inp.l;f.sdn=d&&d===f.sdr?(f.sdn||0)+1:0;f.sdr=d}
    // these two know real heights only
    this.out();if(f.rsp>0&&KX.perch(f)||RL.hang(f))continue;const g0=Math.abs(f.y)<3&&Math.abs(f.x)<=this.G1,gp=f.bs_>0&&Math.abs(f.y-f.bs_)<3?this.P.find((p,i)=>i&&p[2]===f.bs_&&f.x>p[0]-46&&f.x<p[1]+46):0;this.pin(f);
-   step(f);this.more(f);this.out();
+   /* a dash is about a tenth of the ground, not a fifth: whatever carries its owner along fast on the floor does so a good deal less here (a super keeps all of it) */const x0=f.x;step(f);{const d=f.x-x0,v=Math.abs(d);if(v>12&&v<70&&f.gr&&!f.held&&!f.touch&&(f.st=='dash'||f.st=='atk'&&!/^su/.test(f.mv||'')))f.x=x0+sgn(d)*(12+(v-12)*.55)}this.more(f);this.out();
    // a blow or a dash made on the ground stops at the brink: nobody is thrown out by their own swing. walking, jumping and moves in the air may go out
    if(g0&&f.y<40&&Math.abs(f.x)>this.G1-14&&(f.st=='atk'||f.st=='dash')&&!f.held){f.x=sgn(f.x)*(this.G1-14);if(f.vx*f.x>0)f.vx=0}
    if(gp&&f.y<gp[2]+40&&(f.st=='atk'||f.st=='dash')&&!f.held&&(f.x<gp[0]||f.x>gp[1])){const e=f.x<gp[0]?gp[0]:gp[1];if(Math.abs(f.x-e)<120){if(f.vx*(f.x-e)>0)f.vx=0;f.x=e;f.pe_=1}}else if(f.pe_){/* what is left of a dash does not slide over the brink either */if(f.st=='idle'||f.st=='land')f.vx=0;f.pe_=0}
@@ -75,7 +75,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','
   /* the sky ends somewhere: nobody hangs above the picture */if(f.y>2700&&!f.dead&&!(f.rsp>0)){f.y=2700;f.vy=f.vy>0?f.vy*(f.st=='launch'?-.55:0):f.vy}
   if(f.y<-1250&&!f.dead)this.fall(f);return true},
  fall(f){sfx('explode',.8,.7,f.x);const X=cl(f.x,-this.W,this.W);for(let i=0;i<3;i++)P({x:X,y:GY+900,vy:-rnd(20,40),l:26,s0:rnd(260,420),s1:60,k:STREAK,st:1,pal:pal0(f)});G.shk=Math.max(G.shk,14);const a=f.lby&&G.tick-f.lbt<300&&!f.lby.out?f.lby:null,v=Math.round(f.max*this.DROP);f.hp-=v;f.sinceHit=0;if(f.hp<=0){f.hp=0;this.ko(a||f,f,0)}else{const h=f.hp;this.back(f,1);f.hp=h}},
- back(f,keep){const g=f.gauge,hp=f.hp,t=f.tgt,w=f.wins,x=cl(f.x*.4,-1200,1200);f.dead=0;f.dd_=undefined;f.gone=0;f.reset();WHL.dress(f);if(keep){f.hp=hp;f.lag=hp}f.gauge=Math.max(g,f.gauge);f.wins=w;f.tgt=t;f.x=f.ox=x;f.y=f.oy=1750;f.vy=-4;f.bs=0;f.set('air');f.inv=f.sv_=130;f.fz_=0;ring(f.x,GY-f.y-250,400,pal0(f),22,1)},
+ back(f,keep){const g=f.gauge,hp=f.hp,t=f.tgt,w=f.wins,x=cl(f.x*.4,-1500,1500);f.dead=0;f.dd_=undefined;f.gone=0;f.reset();WHL.dress(f);if(keep){f.hp=hp;f.lag=hp}f.gauge=Math.max(g,f.gauge);f.wins=w;f.tgt=t;f.x=f.ox=x;f.y=f.oy=1750;f.vy=-4;f.bs=0;f.set('air');f.inv=f.sv_=130;f.fz_=0;ring(f.x,GY-f.y-250,400,pal0(f),22,1)},
  ko(a,d,dir){d.lives--;d.dead=1;d.dd_=0;if(a!==d){a.kos=(a.kos||0)+1;a.gauge=Math.min(100,a.gauge+20)}d.gold=0;d.held=0;d.set('launch');d.vy=30;d.vx=(dir||0)*30;d.y=Math.max(d.y,(d.bs>-3000?d.bs:d.y)+4);d.bounce=0;d.inv=0;if(d.lives<1)d.rk=G.f.filter(f=>f.lives>0).length+1;sfx('ko',.9);rgbF([1,1,1],.4);shake(26);ring(d.x,GY-d.y-330,620,PAL.hit,30,2);sparks(d.x,GY-d.y-330,dir||1,110,1.6);impact(d.x,GY-d.y-330,5,[1,1,1],.12);
   for(const f of G.f)if(f.tgt===d)f.tgt=null;this.say(d,a);const L=G.f.filter(f=>f.lives>0);if(L.length<2&&G.phase=='fight')this.fin(0,L[0]||a)},
  score:f=>f.lives*10+f.hp/f.max+(f.kos||0)*.01,
@@ -106,10 +106,10 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','
  // ---- the eye
  // the free strip between the stick and the buttons, in the units of the picture: one's own hero stays inside it
  clear(){if(!touch)return null;const f=G.f[this.me];if(!f||f.out||f.gone)return null;let c=this.cl_;const k=innerWidth+'/'+innerHeight+VW;if(!c||c.k!=k||G.tick%120==0){const S=document.querySelector('#stk'),B=[...document.querySelectorAll('#pad .tb')].filter(b=>b.offsetWidth),W=document.querySelector('#pad').offsetWidth;if(!S||!W||!B.length)return null;const H=Math.min(...B.map(b=>b.offsetLeft));c=this.cl_={k,l:(S.offsetLeft+S.offsetWidth)/W*VW+90,r:H/W*VW-90}}return c.r-c.l>200?{f,l:c.l,r:c.r}:null},
- cam(){const F=G.f.filter(f=>!f.out&&!(f.gone&&f.dd_>90));if(!F.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of F){const w=f.dead?2300:3000,x=cl(f.x,-w,w),y=cl(f.y+(f.dead?0:cl((f.y-650)/350)*340)/* somebody high up: their head and mark stay clear of the gauges */,-500,f.dead?1200:2100);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ cam(){const F=G.f.filter(f=>!f.out&&!(f.gone&&f.dd_>90));if(!F.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of F){const w=f.dead?2900:3600,x=cl(f.x,-w,w),y=cl(f.y+(f.dead?0:cl((f.y-650)/350)*340)/* somebody high up: their head and mark stay clear of the gauges */,-500,f.dead?1200:2100);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   /* on a phone the thumbs cover both lower corners: keep people out from under them */const w=x1-x0+(touch&&!WT.on?1480:1080),h=y1-y0+960,M=this.clear(),z0=cl(Math.min(VW/w,1080/h),.36,1.12);let z=z0,X=(x0+x1)/2;
   if(M){const me=M.f.x,mid=X,o=M.f.tgt,ox=o&&this.al(o)&&Math.abs(o.x-me)<1300?o.x:null;for(let i=0;i<3;i++){X=mid;/* the one I fight stays clear of the thumbs too, but I come first */if(ox!=null)X=cl(X,ox-(M.r-VW/2)/z,ox-(M.l-VW/2)/z);X=cl(X,me-(M.r-VW/2)/z,me-(M.l-VW/2)/z);z=cl(Math.min(z0,(VW/2-90)/Math.max(1,x1-X,X-x0)),.36,1.12)}}
-  const lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
+  const lx=Math.max(0,this.W-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
   if(G.phase=='ko'&&G.f[G.kow]&&!G.f[G.kow].out&&G.t>(G.f.some(f=>f.dead&&!f.out)?92:58)){const f=G.f[G.kow];CAM.x=mix(CAM.x,f.x,.07);CAM.y=mix(CAM.y,GY-f.y-320,.07);CAM.z=mix(CAM.z,1.3,.05)}else{CAM.x=mix(CAM.x,cl(X,-lx,lx),q);CAM.y=mix(CAM.y,Y,q);CAM.z=mix(CAM.z,z,q>.9?1:z<CAM.z?.09:.035)}
   /* four people hit something all the time: small blows leave the picture still, big ones shake it as before */const s=G.shk*cl((G.shk-3)/9)*(calm?.35:.5)/CAM.z;CAM.sx=Math.sin(G.tick*1.45)*s;CAM.sy=Math.sin(G.tick*1.9+1)*s*.7},
  ord:()=>G.f.map((f,i)=>i).sort((a,b)=>(a==BR.me)-(b==BR.me)||(G.f[a].st=='atk')-(G.f[b].st=='atk')),
@@ -127,7 +127,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','
   // the painting: so far off that it hardly gets smaller when the eye draws back, its horizon as high as the eye of someone standing
   gl.disable(gl.BLEND);{const Z=12000,k=this.D_/(this.D_+Z),w=Math.max(24600*k,VW/z*1.10),h=w*9/16,W=VW/2/z+50/z,H=540/z+40/z,cx=CAM.x*(1-k),cy=CAM.y+(GY-430-CAM.y)*k+(.5-S.hz)*h;quad(T.sky,cl(cx,CAM.x+W-w/2,CAM.x-W+w/2),cl(cy,CAM.y+H-h/2,CAM.y-H+h/2),w,h,0,0,0,1,1,b*S.dm,b*S.dm,b*S.dm,1,0)}flush();gl.enable(gl.BLEND);
   for(const o of S.FAR){const h=o[4],u=o[2]+(o[0]=='isl'?26*Math.sin(t*.011):0);this.bill(T[o[0]],o[1],u,o[3],h/T[o[0]].r*o[5],h,C(...o[6]))}
-  const[x0,x1]=this.P[0],Z0=this.Z0,Z1=this.Z1,e=C(1,1,1),E=C(...S.E),n=5,w=(x1-x0)/n;
+  const[x0,x1]=this.P[0],Z0=this.Z0,Z1=this.Z1,e=C(1,1,1),E=C(...S.E),n=7,w=(x1-x0)/n;
   for(let i=0;i<n;i++)this.flat(T.top,x0+w*i,x0+w*(i+1),0,Z0,Z1,e,3,5,i&1,1-(i&1));
   // what stands along the back edge
   for(const o of S.SET){const h=o[3];this.bill(T[o[0]],o[1],-4,o[2],h/T[o[0]].r*o[4],h,C(...o[5]))}

@@ -2,7 +2,14 @@
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
 const BV='/*BV*/',BD='/*BD*/';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
-const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
+// a pack is fetched as text and read as plain data. it used to come in as a <script>, and the browser never lets go of the text of a script again: some 3 MB for every fighter that ever stood in the ring, until a phone closed the page around the thirtieth place.
+// where fetching is not allowed (opened as a file, or the page's own rules) the script is still there to fall back on
+const PK={};let PKF=typeof fetch=='function'&&location.protocol!='file:';
+const tagIn=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=()=>{s.remove();r()};s.onerror=()=>{s.remove();j(new Error(u))};document.head.append(s)}),
+ packIn=async n=>{const u=`data/${n}.js`+(OUT?'?v='+BV:'');if(!PKF)return tagIn(u);let t=null;try{const r=await fetch(u);if(r.ok)t=await r.text()}catch(e){}
+  if(t&&t.startsWith('PACK(')){const i=t.indexOf(');MK_('),e=t.lastIndexOf(')');let a=null,b=null;try{a=JSON.parse(t.slice(5,i>0?i:e));if(i>0)b=JSON.parse('['+t.slice(i+6,e)+']')}catch(x){a=null}if(a){PACK(a);if(b)MK_(...b);return}}
+  await tagIn(u);if(t===null)PKF=false/* the script came and the fetch did not: no second asking */},
+ pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():packIn(n).catch(e=>{delete PK[n];throw e}));
 // ---------- sound
 const SND={ctx:null,vol:{b:.55,s:.9},bufs:{},cur:null,nm:null,
  // an iphone can leave the sound stuck after a call or a locked screen. when tapping does not wake it, it is built anew
@@ -193,7 +200,7 @@ function nbReveal(b){const d=document.createElement('div');d.className='rv';cons
  S(150,()=>SND.play('grav',.7,.6));S(1100,()=>SND.play('don',.5,.6));S(1700,()=>SND.play('don',.6,.6));S(2300,()=>{SND.play('grav',1,.55);SND.play('quake',.7,.6)});for(const t of[3400,4100,4800,5350])S(t,()=>{SND.play('explode',.45,1.5);SND.play('move',.5,.5)});
  S(5950,()=>{SND.play('explode',1,.8);SND.play('quake',1);SND.play('launch',1,.7);buzz(70)});for(let i=0;i<6;i++)S(6930+i*270,()=>{SND.play('don',.8+i*.04,.8-i*.03);SND.play('hitH',.5,.7);buzz(30)});S(9300,()=>SND.play('just',.6,.6));return d}
 // he is awake: now where to? every kind of fight is open to him, and he is already the one chosen there
-function nasuGo(){SL.sec=0;twoP=false;DAY.on=0;show('mnu');SKIN.el('n');SND.music('menu',.6);HD('#mnu','なすびボーイ、降臨','どこで暴れる？');menu('#mnu',[{t:'影ノ十番勝負',s:'倒れるまで、影をたおし続ける',f:()=>RUN.menu()},{t:'1戦だけ',s:'つよさをえらんで、サクッと1本',f:levels},{t:'今日の影',s:'なすびボーイは、順位に載らない',f:()=>DAY.menu()},{t:'友達と対戦',s:'強さは対等になる',f:()=>NET.menu()},{t:'練習',s:'全部の技をためす',f:()=>select('free')},{t:'もどる',f:title}],{back:title})}
+function nasuGo(){SL.sec=0;twoP=false;DAY.on=0;show('mnu');SKIN.el('n');SND.music('menu',.6);HD('#mnu','なすびボーイ、降臨','どこで暴れる？');menu('#mnu',[{t:'影ノ十番勝負',s:'倒れるまで、影をたおし続ける',f:()=>RUN.menu()},{t:'1戦だけ',s:'つよさをえらんで、サクッと1本',f:levels},{t:'今日の影',s:'なすびボーイは、順位に載らない',f:()=>DAY.menu()},{t:'友達と対戦',s:'2本先取の真剣勝負',f:()=>NET.menu()},{t:'練習',s:'全部の技をためす',f:()=>select('free')},{t:'もどる',f:title}],{back:title})}
 const CMD=['KeyN','KeyA','KeyS','KeyU'];
 const REVEAL=1; // 0: the code wakes him without the long entrance
 function cmdKey(c){if(unlocked||SL.lock)return false;const b=$('#blk');if(c==CMD[SL.cmd]){SL.cmd++;SND.play('don',.45+SL.cmd*.15,1.25-SL.cmd*.1);b.style.transition='opacity .12s';b.style.opacity=[0,.35,.6,.82,1][SL.cmd];if(SL.cmd==4){SL.lock=1;b.classList.add('eye');SND.music(null);const d=REVEAL?nbReveal(b):document.createElement('i');let fin=0;SL.skip=()=>{if(fin)return;fin=1;SL.skip=null;unlocked=true;SL.lock=0;b.className='';b.style.opacity=0;d.remove();SND.play('explode',.8);SND.play('grav',.8);SL.cur='n';later(()=>SLS.see(1),30);$('#nslot').classList.add('show');$('#sel').classList.add('nb');store.d.lc='n';store.save();if(SL.sec)return nasuGo();pSel();SND.music('menu',.6)};if(!REVEAL)later(()=>SL.skip&&SL.skip(),350);else{later(()=>d.onclick=()=>SL.skip&&SL.skip(),1500);later(()=>SL.skip&&SL.skip(),11200)}}return true}if(SL.cmd){SL.cmd=c==CMD[0]?1:0;b.style.opacity=SL.cmd?.35:0;return SL.cmd>0}return false}
