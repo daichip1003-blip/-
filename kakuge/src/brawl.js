@@ -29,7 +29,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // which one: never the same twice in a row. a match with friends names it beforehand
  roll(){let i;do i=Math.random()*this.ST.length|0;while(i===this.wt_);return this.wt_=i},
  // the ledge that slides takes along whoever stands on it. counted in whole steps, the same on every phone
- ride(){G.mt=(G.mt|0)+1;for(let i=1;i<this.P.length;i++){const p=this.P[i],m=p[3];if(!m)continue;const h=this.S.P[i],x=Math.round(m.a*Math.sin(G.mt*m.s)),d=h[0]+x-p[0];if(d)for(const f of G.f)if(!f.dead&&!f.gone&&!f.out&&f.gr&&f.bs_===p[2]&&f.x>p[0]-46&&f.x<p[1]+46)f.x+=d;p[4]=p[0];p[0]+=d;p[1]+=d}},
+ ride(){G.mt=(G.mt|0)+1;for(let i=1;i<this.P.length;i++){const p=this.P[i],m=p[3];if(!m)continue;const h=this.S.P[i],x=Math.round(m.a*Math.sin(G.mt*m.s)),d=h[0]+x-p[0];if(d)for(const f of G.f)if(!f.dead&&!f.gone&&!f.out&&f.gr&&f.bs_===p[2]&&f.x>p[0]-46&&f.x<p[1]+46)f.x+=d;if(d){/* what was set down on it rides along too */for(const q of G.pj)if(!q.vx&&q.bs===p[2]&&q.y<p[2]+90&&q.x>p[0]-30&&q.x<p[1]+30)q.x+=d;for(const e of VF)if(e.bh===p[2]&&!e.fn&&!e.fol&&e.x>p[0]-30&&e.x<p[1]+30)e.x+=d}p[4]=p[0];p[0]+=d;p[1]+=d}},
  // ---- the floor under a point: the highest ledge that is not above it
  fl(x,y,w=0,no){let b=-6000;for(const[a,z,t]of this.P)if(t!==no&&x>a-w&&x<z+w&&t<=y+2&&t>b)b=t;return b},
  // everything goes down by h (and the ground line with it). out() puts it back
@@ -59,8 +59,11 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
    this.aim(f);this.pin(f);if(f.ctl=='cpu')this.ai(f);else if(f.ctl=='p')this.inp(f);else if(f.ctl!='x')f.inp=blank();
    {const d=f.inp.r-f.inp.l;f.sdn=d&&d===f.sdr?(f.sdn||0)+1:0;f.sdr=d}
    // these two know real heights only
-   this.out();if(f.rsp>0&&KX.perch(f)||RL.hang(f))continue;this.pin(f);
-   step(f);this.more(f);this.out();if(G.stop>0){f.fz_=Math.max(f.fz_||0,Math.min(9,G.stop));G.stop=0}}
+   this.out();if(f.rsp>0&&KX.perch(f)||RL.hang(f))continue;const g0=Math.abs(f.y)<3&&Math.abs(f.x)<=this.G1;this.pin(f);
+   step(f);this.more(f);this.out();
+   // a blow or a dash made on the ground stops at the brink: nobody is thrown out by their own swing. walking, jumping and moves in the air may go out
+   if(g0&&f.y<40&&Math.abs(f.x)>this.G1-14&&(f.st=='atk'||f.st=='dash')&&!f.held){f.x=sgn(f.x)*(this.G1-14);if(f.vx*f.x>0)f.vx=0}
+   if(G.stop>0){f.fz_=Math.max(f.fz_||0,Math.min(9,G.stop));G.stop=0}}
   this.push();stepPj();this.pout();G.stop=0;stepFx(1)},
  // the floor under each of them, falling off the edge, coming back
  live(f){if(f.dead){if(f.dd_===undefined)f.dd_=0;f.dd_++;if(!f.gone){poseOf(f);const w=KX.leave(f);if(!w)return false;if(w==1&&f.kw=='b')KX.pillar(f.x,GY-f.y-200,f.kd_>0?Math.PI-.16:.16,f);f.gone=1;if(f.lives<1){f.out=1;f.dd_=undefined;return false}}if(f.dd_>=118&&f.lives>0&&G.phase=='fight'){this.back(f);return true}if(f.gone)return false}
