@@ -3,7 +3,7 @@
 const BX={T:{},L:[],I:{},OWN:{k:'hno',m:'kaz',a:'iwa',i:'kor',e:'ito',o:'mik',r:'tok',y:'kag',p:'den',B:'wan',U:'kuk',D:'sen',J:'mto',Q:'asi',L:'syo',V:'onp',X:'zin',W:'hok',Z:'dsh',F:'tor'},
  ALL:['kat','arw','rng','hik','brk','plt','mdl','mrk'],
  async load(l){const w=[...new Set([...this.ALL,...l.map(c=>this.OWN[c]).filter(Boolean)])];for(const n in this.T)if(!w.includes(n)){gl.deleteTexture(this.T[n].t);delete this.T[n]}
-  const m=w.filter(n=>!this.T[n]);if(m.length||!this.I.ipp){await pack('g_bx');for(const n of m){const i=new Image();i.src=DATA.im['bx_'+n];await i.decode();if(!this.T[n])this.T[n]={t:tex(i,{mip:1}),r:i.width/i.height}}
+  const m=w.filter(n=>!this.T[n]);if(m.length||!this.I.ipp){await pack('g_bx');for(const n of m){const i=await pict(DATA.im['bx_'+n]);if(!this.T[n])this.T[n]={t:tex(i,{mip:1}),r:i.width/i.height};shut(i)}
    if(!this.I.ipp){this.I.ipp=DATA.im.bx_ipp;document.documentElement.style.setProperty('--ipp',`url(${this.I.ipp})`)}if(MB)toss('g_bx',n=>n.startsWith('bx_')&&n!='bx_res')}
   await Promise.all([...new Set(l)].filter(c=>HERO.includes(c)).map(c=>faces(c).catch(()=>{})));for(const f of l)await this.face(f)},
  // a round head for the frame at the edge

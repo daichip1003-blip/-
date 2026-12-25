@@ -153,9 +153,11 @@ const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im
 const late=(e,k,f)=>{e._w=k;const go=()=>{if(e._w!==k)return;const u=DATA.im[k];if(!u)return;if(e._k!==k){e._k=k;e.src=u}e.style.visibility='';f&&f()};if(DATA.im[k])return go();e.style.visibility='hidden';pack('u').then(go,()=>{})};
 // the pose of victory is kept as a picture, for the result screen
 const WP={},keepWin=c=>{const S=CH[c]&&!CH[c].sh?['66','00']:[];WP[c]=WP[c]||{};for(const n of S)if(DATA.im[c+n])WP[c][c+n]=DATA.im[c+n]};
+// a picture out of a pack, decoded away from the page's own picture store: close() gives its memory back at once. an <img> keeps its unpacked copy for as long as the browser likes, some 7 MB for every hero that came in
+const pict=async u=>{if(window.createImageBitmap&&u&&u.startsWith('data:'))try{const i=u.indexOf(','),b=atob(u.slice(i+1)),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return await createImageBitmap(new Blob([a],{type:u.slice(5,u.indexOf(';'))}),{premultiplyAlpha:'premultiply'})}catch(e){}const i=new Image();i.src=u;await i.decode();return i},shut=i=>{if(i.close)i.close();else if(i.getContext)i.width=i.height=0;else i.src=''};
 async function bringCh(c){if(HERO.includes(c))faces(c).catch(()=>{});for(let n=0;;n++)try{await pack(pkN(c));break}catch(e){if(n>3)throw e;await new Promise(r=>setTimeout(r,400*(n+1)))}
  const ks=Object.keys(DATA.im).filter(k=>isPose(k,c)),g=async q=>{const i=new Image();i.src=DATA.im[q];try{await i.decode()}catch(e){await new Promise(r=>{if(i.complete)r();else i.onload=i.onerror=r})}return i};
- for(const n of fxOf(c))if(!SHT[n]&&DATA.im['v_'+n]){const a=await g('v_'+n);if(LC[c]&&!SHT[n])SHT[n]={t:tex(a)}}
+ for(const n of fxOf(c))if(!SHT[n]&&DATA.im['v_'+n]){const a=await pict(DATA.im['v_'+n]).catch(()=>null);if(a){if(LC[c]&&!SHT[n])SHT[n]={t:tex(a)};shut(a)}}
  // six at a time: fast, but the phone keeps breathing
   // decoded, made smaller and handed over away from the main thread, so nothing on the screen stops for it
  const bm=async k=>{const q=DATA.sd[k];if(!q||!window.createImageBitmap)return null;const u=DATA.im[k],b=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const s=szOf(k),o={premultiplyAlpha:'premultiply'};if(s!=1){o.resizeWidth=Math.round(q[0]*s);o.resizeHeight=Math.round(q[1]*s);o.resizeQuality='high'}return createImageBitmap(new Blob([a],{type:'image/webp'}),o)};
@@ -291,12 +293,12 @@ let resT=0;
 let acc=0,pt=0,lvl=0,HZ=16.667;const dts=[];
 heavySnd();const TIER=MB?[[2080,true,.85],[1920,false,.7],[1760,false,.52],[1600,false,.4],[1360,false,.32],[1040,false,.3]]:[[1920,true,1],[1680,true,.85],[1440,true,.65],[1200,true,.5],[1000,false,.4],[760,false,.3]];
 const mxW=()=>Math.round($('#fit').clientWidth*Math.min(devicePixelRatio||1,3));
-function quality(m){lvl=m==1?0:m==2?3:Math.min(5,Math.max(LITE?2:0,store.d.lv6??(touch?1:0)));aq()}function aq(mx=mxW()){const t=TIER[lvl];Q={w:Math.max(480,Math.min(t[0],mx)),post:t[1],parts:t[2]};setQ()}
+function quality(m){lvl=m==1?0:m==2?3:Math.min(5,Math.max(LITE?2:0,store.d.lv6??(touch?1:0)));aq()}function aq(mx=mxW()){/* four on the wide ground: never above the middle step on a phone */const t=TIER[MB&&typeof BR!='undefined'&&BRS!=1?Math.max(lvl,2):lvl];Q={w:Math.max(480,Math.min(t[0],mx)),post:t[1],parts:t[2]};setQ()}
 // a hot phone on one bad day must not mean a blurred picture for ever: a new day forgets half of the failures and tries 120 again
 {const d=store.d,n=Math.floor(Date.now()/864e5);if(d.pd!==n){if(d.pd!==undefined){for(const k in d.pf||{})d.pf[k]=d.pf[k]>>1;if(d.f120===0)delete d.f120}d.pd=n;store.save()}}
 // watch the last second: many late pictures lower the quality one step; a whole calm fight lets it climb again
-const PF={n:0,late:0,calm:0,strike:0,fail:store.d.pf||(store.d.pf={}),trial:0,bn:0,bl:0,hot:0,
- see(raw){if(raw>90)return;const lt=raw>HZ*1.6&&raw>19;
+const PF={jam:0,n:0,late:0,calm:0,strike:0,fail:store.d.pf||(store.d.pf={}),trial:0,bn:0,bl:0,hot:0,
+ see(raw){/* one long pause is a hitch, a row of them is a phone that cannot keep up at all */if(raw>90){if(++this.jam<5)return;this.jam=0;if(lvl<5){this.n=this.late=this.bn=this.bl=this.calm=0;lvl=Math.min(5,lvl+2);store.d.lv6=lvl;store.save();aq()}return}this.jam=Math.max(0,this.jam-.1);const lt=raw>HZ*1.6&&raw>19;
   // blows are counted on their own: a fight can run smoothly on average and still choke on every punch
   if(G.stop>0||G.f.some(f=>f.st=='atk'||f.st=='rush'))this.hot=24;else if(this.hot>0)this.hot--;if(this.hot){this.bn++;if(lt)this.bl++;if(this.bn>=50){const b=this.bl/this.bn;this.bn=this.bl=0;if(b>.14){this.calm=0;if(lvl<5){this.n=this.late=0;if(this.trial)this.fail[lvl]=(this.fail[lvl]||0)+1;this.trial=0;lvl++;store.d.lv6=lvl;store.save();aq();return}}}}
   this.n++;if(lt)this.late++;if(this.n<60)return;const r=this.late/this.n;this.n=this.late=0;if(r>.22){this.calm=0;if(++this.strike>=2||r>.6){this.strike=0;if(lvl<5){if(this.trial)this.fail[lvl]=(this.fail[lvl]||0)+1;this.trial=0;lvl++;store.d.lv6=lvl;store.save();aq()}}}else{this.strike=Math.max(0,this.strike-1);if(r<.05)this.calm++}},

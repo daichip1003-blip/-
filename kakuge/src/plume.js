@@ -36,8 +36,8 @@ const out=u=>1-(1-u)**3,cs=Math.cos,sn=Math.sin;let CX=null;
 // white to three shades of one paint
 const lut=c=>{const[a,b,d]=C[c].map(hx),L=new Uint8Array(768);for(let i=0;i<256;i++){const u=i/255;for(let k=0;k<3;k++)L[i*3+k]=u<.58?mix(a[k],b[k],(u/.58)**.9):mix(b[k],d[k],((u-.58)/.42)**1.25)}return L};
 const bake=async c=>{if(A[c]||!T_[c])return;await pack('w');const l=list(c),N=LITE?288:448,cols=4,rows=Math.ceil(l.length/cols),cv_=document.createElement('canvas');cv_.width=N*cols;cv_.height=N*rows;const g=cv_.getContext('2d',{willReadFrequently:true}),L=lut(c),U={};g.imageSmoothingQuality='high';
- for(let i=0;i<l.length;i++){const im=new Image;im.src=DATA.im['w_'+l[i]];await im.decode();const[w,h]=W_[l[i]],z=(N-6)/480,x=i%cols*N+3,y=(i/cols|0)*N+3,ww=Math.round(w*z),hh=Math.round(h*z);g.drawImage(im,x,y,ww,hh);const D=g.getImageData(x,y,ww,hh),d=D.data;for(let k=0;k<d.length;k+=4)if(d[k+3]){const q=d[k]*3;d[k]=L[q];d[k+1]=L[q+1];d[k+2]=L[q+2]}g.putImageData(D,x,y);U[l[i]]=[x/cv_.width,y/cv_.height,(x+ww)/cv_.width,(y+hh)/cv_.height];await wait(0)}
- if(!LC[c]||A[c])return;A[c]={t:tex(cv_),U}},
+ for(let i=0;i<l.length;i++){const im=await pict(DATA.im['w_'+l[i]]);const[w,h]=W_[l[i]],z=(N-6)/480,x=i%cols*N+3,y=(i/cols|0)*N+3,ww=Math.round(w*z),hh=Math.round(h*z);g.drawImage(im,x,y,ww,hh);shut(im);const D=g.getImageData(x,y,ww,hh),d=D.data;for(let k=0;k<d.length;k+=4)if(d[k+3]){const q=d[k]*3;d[k]=L[q];d[k+1]=L[q+1];d[k+2]=L[q+2]}g.putImageData(D,x,y);U[l[i]]=[x/cv_.width,y/cv_.height,(x+ww)/cv_.width,(y+hh)/cv_.height];await wait(0)}
+ if(LC[c]&&!A[c])A[c]={t:tex(cv_),U};shut(cv_)},
  drop=c=>{if(A[c]){gl.deleteTexture(A[c].t);delete A[c]}},
  // one piece: centre, width, turn, strength. v0..v1 = only that part of its height
  put=(c,n,x,y,w,r,a,fl=1,hs=1,v0=0,v1=1)=>{const s=A[c];if(!s||a<.01)return;const[W,H]=W_[n],[u0,q0,u1,q1]=s.U[n],h=w*H/W*hs;if(v0>0||v1<1){quad(s.t,x,y+h*((v0+v1)/2-.5),w*fl,h*(v1-v0),0,u0,mix(q0,q1,v0),u1,mix(q0,q1,v1),1,1,1,a,0);return}quad(s.t,x,y,w*fl,h,r,u0,q0,u1,q1,1,1,1,a,0)};
