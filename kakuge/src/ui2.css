@@ -334,18 +334,18 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 .cmb.c1:before{border-left-color:#ffc21c}.cmb.c2:before{border-left-color:#fff;background:linear-gradient(90deg,#7a1408e6 40%,#7a140800)}.cmb.tier{animation:tier .28s cubic-bezier(.2,.9,.3,1)}@keyframes tier{0%{translate:-26px 0;scale:1.22}60%{translate:4px 0;scale:.97}100%{translate:0;scale:1}}
 .sp #inf .mvb{position:relative}.sp #inf .mvb:before{content:"";position:absolute;inset:-18px 0 -46px}
 /* the brawl: four small plates along the top */
-#brh{display:none}body.brw #hud{display:none}body:not(.fgt) #brh{display:none!important}#brh.on{position:absolute;left:calc(0px - var(--x));right:calc(0px - var(--x));top:0;padding:14px 20px 0;display:flex;justify-content:center;gap:21px;pointer-events:none;z-index:3}
-#brh div{position:relative;width:min(22%,470px);height:88px;background:linear-gradient(90deg,#000b,#0007);border-left:10px solid var(--pc);border-radius:8px;overflow:hidden;transition:opacity .3s}
-#brh div.me{background:linear-gradient(90deg,#221c08e0,#0009);box-shadow:inset 0 0 0 3px #ffe08a88}
-#brh img{position:absolute;left:0;top:0;width:88px;height:88px;object-fit:cover;object-position:50% 12%}
-#brh b{position:absolute;left:101px;right:78px;top:5px;font-size:26px;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
-#brh p{position:absolute;left:101px;right:13px;top:44px;height:21px;margin:0;background:#0008;overflow:hidden;transform:skewX(-14deg)}
-#brh p i{position:absolute;inset:0;transform-origin:0 0}#brh .lg{background:#fff9;transition:transform .35s}#brh .fl{background:linear-gradient(#b9ff8c,#46c23a)}#brh .low .fl{background:linear-gradient(#ffb08a,#e2331f)}
-#brh u{position:absolute;left:101px;right:13px;top:70px;height:8px;background:#0008;overflow:hidden;transform:skewX(-14deg)}#brh u i{position:absolute;inset:0;transform-origin:0 0;background:#49b8ff}#brh .full u i{background:#ffd23a}
-#brh s{position:absolute;right:16px;top:10px;display:flex;gap:8px;text-decoration:none}#brh s i{width:21px;height:21px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 3px #000}
-#brh .out{opacity:.35;filter:grayscale(1)}
-#brh em{position:absolute;left:50%;top:calc(112px);transform:translateX(-50%);font:italic 900 44px/1 sans-serif;color:#fff;text-shadow:0 3px 8px #000}
-#brh q{position:absolute;left:50%;top:calc(172px);transform:translateX(-50%);quotes:none;font-size:31px;font-weight:700;color:#fff;background:#000a;padding:8px 31px;border-radius:8px;opacity:0;white-space:nowrap}#brh q::before,#brh q::after{content:none}#brh q.on{animation:brq 2.4s both}@keyframes brq{0%{opacity:0;translate:0 -21px}8%,80%{opacity:1;translate:0}100%{opacity:0}}
+#brh{display:none}body.brw #hud{display:none}body:not(.fgt) #brh{display:none!important}#brh.on{display:block;position:absolute;left:calc(0px - var(--x));right:calc(0px - var(--x));top:0;height:200px;pointer-events:none;z-index:3}
+#brh.on::before{content:"";position:absolute;inset:0;background:linear-gradient(#06070bb0,#06070b00)}
+/* the same plates as in a fight of two, four times: face, bar, gauge, and the lives in the seat's own colour */
+#brh .pl{position:absolute;top:0;width:calc(50% - 120px);height:200px;--w:calc((100% - 24px)/2)}#brh .pl{width:calc((50% - 130px)/2)}#brh .p0{left:calc(var(--i)*(50% - 130px)/2)}#brh .p1{right:calc(var(--i)*(50% - 130px)/2)}
+#brh .face{width:134px;height:124px;--fs:.705;clip-path:polygon(0 0,100% 0,calc(100% - 52px) 100%,0 100%)!important}#brh .face>*{zoom:.705}#brh .p1 .face{left:auto}
+#brh .bar{top:20px;height:42px}#brh .p0 .bar{left:120px;right:10px;clip-path:polygon(28px 0,100% 0,calc(100% - 28px) 100%,0 100%)}#brh .p1 .bar{right:120px;left:10px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 100%,28px 100%)}#brh .bar i{inset:8px 0}#brh .bar:before{border-image-width:0 40px}
+#brh .gg,#brh .gg u{animation:none}#brh .gg{top:64px;bottom:auto;height:30px;width:auto}#brh .p0 .gg{left:96px;right:120px}#brh .p1 .gg{right:96px;left:120px}#brh .gg i{inset:6px 0}#brh .gg:after{border-image-width:0 28px}#brh .p0 .gg b{clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}#brh .p1 .gg b{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 100%,18px 100%)}
+#brh .nn{position:absolute;top:97px;font-size:27px;line-height:32px;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 2px 4px #000,0 0 3px #000}#brh .p0 .nn{left:92px}#brh .p1 .nn{right:92px}#brh .me .nn{color:#ffe08a}
+#brh s{position:absolute;top:68px;display:flex;gap:9px;text-decoration:none}#brh .p0 s{right:28px}#brh .p1 s{left:28px;flex-direction:row-reverse}#brh s i{width:22px;height:22px;transform:rotate(45deg);background:var(--pc);box-shadow:0 0 0 3px #000,0 0 10px var(--pc)}
+#brh .out{opacity:.4;filter:grayscale(1)}
+#brh em{position:absolute;left:50%;top:14px;transform:translateX(-50%) scale(.88);transform-origin:50% 0;white-space:nowrap;font:400 104px/1 AN,NJ;letter-spacing:-2px}#brh em i{font-style:normal;display:inline-block;width:.6em;height:.9em;color:#0000;vertical-align:top;background:url(/*u_num*/) calc(var(--d)*100%/9) 0/1000% 100% no-repeat}#brh em i+i{margin-left:-.03em}
+#brh q{position:absolute;left:50%;top:150px;transform:translateX(-50%);quotes:none;font-size:31px;font-weight:700;color:#fff;background:#000a;padding:8px 31px;border-radius:8px;opacity:0;white-space:nowrap}#brh q::before,#brh q::after{content:none}#brh q.on{animation:brq 2.4s both}@keyframes brq{0%{opacity:0;translate:0 -21px}8%,80%{opacity:1;translate:0}100%{opacity:0}}
 /* two headliners side by side: the gauntlet and the brawl. picture above, paper with the name below */
 .sp #ttl .tl.hl{grid-column:auto;height:262px;overflow:hidden;background:linear-gradient(174deg,#0000 0 57%,var(--pap) 57.4%),radial-gradient(circle at 60% 30%,#ffcf4a,#0000 60%),linear-gradient(100deg,#e08a12 50%,#7c3206 120%)}
 .sp #ttl .tl.hl b{font-size:55px;bottom:16px;left:28px;right:0;z-index:3;color:#101116}.sp #ttl .tl.hl small{top:auto;bottom:86px;left:30px;font-size:25px;z-index:3;color:#2b2d36}.sp #ttl .tl.hl em{display:none}

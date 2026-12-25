@@ -135,7 +135,7 @@ F:{d:'カードを投げる手品師。床に残ったカードの所へ、一�
 // pictures go to the graphics card only for the fighters in use
 const LC={},KEEP=MB?2:3;let LRU=[];const isPose=(k,c)=>k[0]==c&&/^(.[wABC]?\d\d|WU|Wh\d\d)$/.test(k);
 // a phone shows a fighter at about half the size of the pictures: they are made smaller on the way in, the 40 steps of the walk most
-let SHC=null;const RICH=(navigator.deviceMemory||4)>=6;const szOf=k=>BRS*(LITE?.45:!MB?1:k[1]=='w'||/^WA/.test(k)?RICH?.72:.55:RICH?.88:.7),small=(a,k)=>{const s=szOf(k);if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
+let SHC=null;const RICH=(navigator.deviceMemory||4)>=6;const szOf=k=>BRS*(LITE?.45:!MB?1:k[1]=='w'||/^WA/.test(k)?RICH?.8:.6:RICH?1:.82),small=(a,k)=>{const s=szOf(k);if(s==1)return a;const c=SHC||(SHC=document.createElement('canvas')),x=c.getContext('2d');c.width=Math.round(a.naturalWidth*s);c.height=Math.round(a.naturalHeight*s);x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);return c};
 // a phone keeps a picture once: what it was made from goes as soon as it is on the graphics card, and is fetched from the browser's own store when it is needed again
 const toss=(n,f)=>{if(!MB||window.ONE)return;delete PK[n];for(const k in DATA.im)if(f(k))delete DATA.im[k]},pkN=c=>FPI.has(c)?'f_'+c+(c<'a'?'_':''):'c_'+c,tossCh=c=>toss(pkN(c),k=>isPose(k.replace('_n',''),c)||fxOf(c).includes(k.slice(2)));
 // the big pictures of the menus come after the title. e shows picture k as soon as it is here, unless something else was asked for in the meantime
