@@ -373,3 +373,7 @@ body.wat #pad :is(#stk,.tb){visibility:hidden!important}
 #wt .wf.no{opacity:.35}#wt .wf.ko{opacity:.35;filter:grayscale(1)}#wt .rz{margin-left:auto;height:44px;padding:0 18px;border-radius:22px;background:#000a;box-shadow:inset 0 0 0 1.5px #fff8;font:700 14px NJ,sans-serif}
 #brh q.rule{animation:brr 4.6s .5s both}#brh q.rule.on{animation:brq 2.4s both}@keyframes brr{0%{opacity:0}6%,90%{opacity:1}100%{opacity:0}}#brh q.rule i{width:.6em;height:.6em;border-radius:0;transform:rotate(45deg);background:var(--red);margin:0 .4em 0 .15em}
 #brh q.rule{font-size:27px;padding:7px 18px}#wt p{position:absolute;bottom:calc(100% + 5px);font-size:13px}
+/* narrower phones: the event's line stays clear of the name plate */
+@media (max-aspect-ratio:19/10){#evt .tx{bottom:236px}}
+/* a small button is still easy to hit: the finger's area reaches past the picture */
+.sp #bk::after{content:'';position:absolute;inset:-26px -40px}
