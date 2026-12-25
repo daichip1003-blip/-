@@ -33,10 +33,15 @@ const KX={K:null,B:[],
  leave(f){const n=f.dd_,D=f.kd_||1;if(f.kw=='f')return 1;f.ox??=f.x;
   if(f.kw=='s'){const u=n/64;if(n==1)f.ks=f.sc||1;f.x+=D*9*(1-u);f.y+=34*(1-u*.7);f.rot-=D*.24;f.sc=Math.max(.03,f.ks*(1-u)**1.7);if(n<64)return 0;const x=f.x,y=GY-f.y;for(let i=0;i<2;i++)P({x,y,l:26+i*8,s0:200,s1:i?1300:800,rot:i*.78,vr:.03,k:STAR,pal:PAL.white,a:.95});flashAt(x,y,240,PAL.white,16);sfx('just',.8,1.5,x);return 2}
   f.x+=f.vx;f.y+=f.vy;f.vy-=.55;f.rot-=D*.21;if(n%2)smoke(f.x,GY-f.y-250,1,120,this.pal(f)[1],.30,2);return Math.abs(f.x)>=3560||n>=60?1:0}};
+// ---- the way back: a small lit step carries them down from above. they stay on it, out of reach, until they move (or it gives way)
+KX.perch=f=>{const n=f.rp--,I=f.inp,T=150-n;f.vx=f.vy=0;f.y=f.ry=1180+620*(1-Math.min(1,T/34))**3;if(f.st!='idle')f.set('idle');f.t++;poseOf(f);f.inv=Math.max(f.inv,70);f.sv_=f.inv;
+ if(n>1&&!(T>26&&(I.l||I.r||I.u||I.d||I.a||I.k||I.q||I.s))&&!(f.ctl=='cpu'&&T>60))return 1;f.rp=0;f.set('air');f.vy=I.u?16:-4;f.y-=6;f.old.u=1;f.buf.u=0;ring(f.x,GY-f.ry,220,KX.pal(f),16,.6);return 0};
+BR.back=(old=>function(f,keep){old.call(this,f,keep);f.rp=150;f.y=f.oy=f.ry=1800;f.face=f.x>0?-1:1})(BR.back);
+KX.step_=function(){const T=BR.T;for(const f of G.f){if(!(f.rp>0)||f.gone||f.out)continue;const c=this.rgb(BR.COL[f.side]),y=f.ry+(f.oy-f.y)*(1-BR.al_),x=f.x,q=.75+.25*Math.sin(G.tick*.12);cellQ(GLOW,x,GY-y+30,760,300,0,...c,.55*q,1);BR.flat(T.ltop,x-190,x+190,y,-150,190,[.9,.9,.9],2,2);BR.wall(T.lside,x-194,x+194,y+3,y-60,-150,[.8+c[0]*.4,.8+c[1]*.4,.8+c[2]*.4],0,1,.3,.6);cellQ(GLOW,x,GY-y+34,470,46,0,...c,.8*q,1)}};
 stepFx=(old=>(sp=1)=>{old(sp);KX.step(sp)})(stepFx);
 camera=(old=>()=>{old();const K=KX.K;if(K){if(G.br){const k=K.red?.22:.16,o=K.t<K.l-8?1:.4;CAM.x=mix(CAM.x,K.x,k*o);CAM.y=mix(CAM.y,K.y,k*o);CAM.z=mix(CAM.z,calm?mix(CAM.z,K.z,.5):K.z,k*o)}KX.see()}})(camera);
 // behind the fighters: whoever is still at it stays in plain sight
-BR.bg=(old=>function(b){old.call(this,b);KX.back();KX.front()})(BR.bg);FLR.bg=(old=>function(b){old.call(this,b);KX.back()})(FLR.bg);
+BR.bg=(old=>function(b){old.call(this,b);KX.back();KX.step_();KX.front()})(BR.bg);FLR.bg=(old=>function(b){old.call(this,b);KX.back()})(FLR.bg);
 BR.game=(old=>function(){if(G.zz>0){G.zz--;stepFx(.22);return}old.call(this)})(BR.game);
 BR.ko=(old=>function(a,d,dir){const L=G.f.filter(f=>f.lives>0).length,last=L<3&&d.lives<2&&G.phase=='fight',fell=d.y<-900;old.call(this,a,d,dir);d.kd_=dir||(a!==d?sgn(d.x-a.x):0)||1;d.kw=fell?'f':!last&&(G.tick+d.side*5)%5==0?'s':'b';d.vx=d.kd_*64;d.vy=25;d.rot=0;poseOf(d);if(!fell){G.zz=last?46:13;KX.hold(d.x,GY-d.y-300,last?62:24,last?1.55:1.05,last)}else if(last)KX.hold(cl(d.x,-2600,2600),GY-200,40,.8,1)})(BR.ko);
 BR.fall=(old=>function(f){const x=f.x;old.call(this,f);KX.pillar(x,GY+2400,-Math.PI/2-cl(x/9000,-.3,.3),f,f.dead?1:.62)})(BR.fall);

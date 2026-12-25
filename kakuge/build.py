@@ -40,7 +40,7 @@ for q in sp.values():q.pop('c',0)   # nothing bends any more
 PO={c:{} for c in IDS if c not in 'kn'};P={c:{} for c in IDS+FID};base={};late={};foe={};oni={};plm={}   # late = the big menu pictures, fetched after the title is up
 LFX=set(re.findall(r"'(\w+)'",re.search(r'LFX=\[([^\]]*)\]',open('src/sculpt.js').read()).group(1)))   # what ひでいち borrows goes along with him too
 for f in sorted(os.listdir(A)):
-    if f.endswith('.webp') and not re.match(r'stage\d|b[rcv]_',f) and own(f[:-5])!=HOLD and not re.match(r'(A_|T_|b|u_e)'+HOLD+r'\.|'+HOLD+r'w?\d',f):k=f[:-5];(PO[k[2]] if re.match(r'[AT]_.$',k) and k[2] in PO else P[own(k)] if own(k) else plm if k[:2]=='w_' else oni if k[:3]=='u_o' else late if re.match(r'u_(e|b|r|l[012]|l3o)',k) else foe if k[:2]=='e_' else base)[k]=b64(A+f)
+    if f.endswith('.webp') and not re.match(r'stage\d|b[rcvsnh]_',f) and own(f[:-5])!=HOLD and not re.match(r'(A_|T_|b|u_e)'+HOLD+r'\.|'+HOLD+r'w?\d',f):k=f[:-5];(PO[k[2]] if re.match(r'[AT]_.$',k) and k[2] in PO else P[own(k)] if own(k) else plm if k[:2]=='w_' else oni if k[:3]=='u_o' else late if re.match(r'u_(e|b|r|l[012]|l3o)',k) else foe if k[:2]=='e_' else base)[k]=b64(A+f)
 for n in sorted(LFX):P['y']['v_'+n]=b64(A+'v_'+n+'.webp')
 J=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False)
 os.makedirs(R+'/data',exist_ok=True);packs={'base':'var DATA={im:{},au:{},ms:{},sd:{}};function MK_(o,c){Object.assign(DATA.ms,o);Object.assign(DATA.sd,c)}\nfunction PACK(o){for(var k in o)DATA.im[k]="data:image/webp;base64,"+o[k]}\nDATA.sp='+J(sp)+';\nDATA.rig='+RG(rd(A+'rig.json'))+';\nDATA.aj='+rd(A+'audio.json')+';\nPACK('+J(base)+');','snd':'DATA.au='+J({k:b64(A+k+'.mp3') for k in('sfx','battle','gold','menu')})+';'}
@@ -52,7 +52,7 @@ for c in FID:packs['f_'+c+'_'*c.isupper()]='PACK('+J(P[c])+');'+mk(c)
 for f in sorted(os.listdir(A)):
     m=re.match(r'stage(\d)\.webp$',f)
     if m:packs['g_'+m[1]]='PACK('+J({'stage'+m[1]+x:b64(A+'stage'+m[1]+x+'.webp') for x in('','f','s')})+');'
-for q in 'rcv':packs['g_b'+q]='PACK('+J({f[:-5]:b64(A+f) for f in sorted(os.listdir(A)) if f.startswith('b'+q+'_')})+');'   # the pieces of the brawl's places: the sky, the city, the fire
+for q in 'rcvsnh':packs['g_b'+q]='PACK('+J({f[:-5]:b64(A+f) for f in sorted(os.listdir(A)) if f.startswith('b'+q+'_')})+');'   # the pieces of the brawl's places: the sky, the city, the fire
 for k,v in packs.items():open(f'{R}/data/{k}.js','w',encoding='utf8').write(v)
 print({k:len(v)//1024 for k,v in packs.items()},'KB, all',sum(map(len,packs.values()))//1024)
 page=html.replace('/*FONTS*/',fonts)

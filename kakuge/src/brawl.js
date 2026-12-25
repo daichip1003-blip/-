@@ -5,20 +5,26 @@ const JK=()=>G&&G.br?1.4:1,meI=()=>G&&G.br?BR.me:NET.on?NET.me:0;
 const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','#3f8cff','#ffd23a','#45d06a'],LIVES:2,DROP:.3,
  // ---- the places. P = the ground and the ledges [left, right, height, {a: how far it slides, s: how fast}], SET = what stands behind the fighters,
  // FAR = what floats far away (never the same left and right), k = its pictures, G2 = the light at both ends
- ST:[{k:'br',P:[[-2050,2050,0],[-1620,-760,540],[760,1620,540],[-430,430,1040]],G2:[1,.72,.30],E:[.6,.55,.6],R:[[-260,-1560,500,3500,1500,.38,.38,.50],[120,-1660,170,3900,1600,.50,.48,.56],[0,-1720,-180,4060,1560,.74,.70,.74]],dust:[.72,.62,.55],
-   SET:[['pil',-1690,470,250,760,[.80,.78,.86]],['pil2',-1330,500,240,330,[.76,.74,.84]],['pil',1500,500,-270,640,[.78,.76,.86]]],
-   FAR:[['isl',2300,2500,30000,3000,3000,[.96,.86,.88]],['cl',-6000,-5200,26000,17000,5200,[1,.96,.95],2,.9],['cl2',9000,-4600,21000,15000,4600,[1,.95,.93],3,.9],['isl',-7800,900,19000,4300,4300,[.86,.76,.86]],['isl',8900,-500,14000,-3900,3900,[.80,.70,.80]],['cl2',-2000,-4300,12000,12000,3600,[1,.94,.92],4,.85],['cl',4000,-3900,8000,10000,3000,[1,.93,.92],6,.8],['isl',-6100,-2600,7600,2500,2500,[.70,.60,.72]]],
-   FR:[[-3000,-1500,-500,5200,1300,2.2],[2600,-1650,-700,4700,1200,3]],fc:[1,.95,.94,.55]},
+ // Every place is a painting far behind (hz = how far down its horizon lies) and a solid thing to stand on. LP = a lamp at both ends
+ ST:[
+  // the ruin above the clouds: three ledges, the classic
+  {k:'br',dm:0.8,hz:.555,P:[[-2050,2050,0],[-1620,-760,540],[760,1620,540],[-430,430,1040]],G2:[1,.78,.36],E:[.62,.58,.52],LP:1,dust:[.72,.62,.55],
+   SET:[['pil',-1250,430,1320,1,[.86,.82,.76]],['pil2',1080,470,430,1,[.84,.80,.74]],['pil',1840,470,900,-1,[.80,.76,.70]]],FAR:[['isl',-3300,-260,6500,2300,1,[.92,.86,.78]]]},
   // the roofs at night: one ledge slides from side to side, one hangs still above it
-  {k:'bc',P:[[-2050,2050,0],[-430,430,540,{a:1240,s:.0062}],[-400,400,1060]],G2:[.25,.75,1],E:[.7,.7,.8],R:[[0,-1720,-180,4060,1560,.80,.80,.92]],dust:[.55,.58,.70],
-   SET:[['pil2',-1300,480,760,340,[.62,.62,.76]],['pil',1560,500,330,1000,[.66,.62,.74]]],
-   FAR:[['isl',-15000,-9500,36000,15000,14000,[.60,.46,.72]],['isl2',2000,-10500,34000,15000,14500,[.60,.46,.72]],['isl',17000,-9000,33000,-15000,14000,[.58,.45,.70]],['isl2',-9800,-7600,20000,10500,10500,[.62,.55,.80]],['isl',9600,-8200,18000,-10000,10500,[.64,.56,.80]],['cl',-3000,-5600,15000,16000,3600,[.75,.62,.95],3,.45],['isl2',-7200,-6100,9500,-6400,7000,[.62,.60,.80]],['isl',6900,-6700,8200,6200,7000,[.58,.56,.78]]],
-   FR:[],fc:[.8,.75,1,.3]},
+  {k:'bc',dm:0.92,hz:.51,P:[[-2050,2050,0],[-430,430,540,{a:1240,s:.0062}],[-400,400,1060]],G2:[1,.42,.16],E:[.5,.5,.56],dust:[.55,.58,.70],
+   SET:[['pil',1450,450,1400,1,[.74,.76,.90]],['pil2',-1380,470,460,1,[.72,.74,.86]]],FAR:[]},
   // the valley of fire: two ledges that reach out over the edge, one low in the middle
-  {k:'bv',P:[[-2050,2050,0],[-2420,-1380,500],[1380,2420,500],[-560,560,620]],G2:[1,.42,.10],E:[.8,.6,.5],R:[[-200,-1560,480,3500,1500,.42,.34,.36],[0,-1720,-180,4060,1560,.92,.86,.84]],dust:[.62,.42,.36],sea:-3300,
-   SET:[['pil2',-980,520,900,400,[.60,.54,.56]],['pil',-1250,470,250,760,[.92,.84,.80]],['pil',1180,500,220,670,[.88,.80,.78]],['pil2',860,520,-620,300,[.56,.50,.52]]],
-   FAR:[['isl',4200,-3300,33000,13000,13000,[.62,.40,.38]],['cl2',2500,5200,31000,15000,5200,[.85,.62,.56],2,.8],['cl',4300,-4900,30500,21000,4600,[1.5,.62,.34],0,1],['cl2',900,-4500,29500,16000,3400,[1.3,.5,.28],0,.9],['isl2',-11500,-3300,24000,10500,9500,[.56,.36,.34]],['isl2',11800,-3300,17000,-8500,7600,[.48,.32,.32]],['cl',-3000,-4300,16000,14000,3600,[1,.62,.45],4,.5],['isl2',-7200,-3500,10500,5600,5200,[.42,.30,.32]]],
-   FR:[],fc:[1,.7,.6,.4]}],
+  {k:'bv',dm:0.8,hz:.52,P:[[-2050,2050,0],[-2420,-1380,500],[1380,2420,500],[-560,560,620]],G2:[1,.42,.10],E:[.7,.55,.5],dust:[.62,.42,.36],
+   SET:[['pil',-1130,440,900,1,[1.05,.95,.90]],['pil2',860,470,430,1,[.92,.84,.82]],['pil',1720,480,760,-1,[.95,.86,.82]]],FAR:[]},
+  // the roof of the school after class: a wide one on either side, nothing in the middle
+  {k:'bs',dm:0.8,hz:.505,P:[[-2050,2050,0],[-1560,-640,560],[640,1560,560]],G2:[1,.74,.40],E:[.66,.58,.50],dust:[.72,.64,.55],
+   SET:[['pil',-180,480,1420,1,[1.02,.92,.80]],['pil2',1080,440,300,1,[1,.90,.78]],['pil2',-1240,460,300,-1,[.96,.86,.76]]],FAR:[]},
+  // the shrine in the snow: three steps, each higher than the last
+  {k:'bn',dm:0.86,hz:.50,P:[[-2050,2050,0],[-1780,-860,470],[-520,420,900],[820,1720,1290]],G2:[1,.74,.36],E:[.52,.58,.72],LP:1,dust:[.86,.92,1],
+   SET:[['pil',1080,500,1120,1,[.80,.84,1]],['pil2',-560,470,620,1,[.80,.84,.98]]],FAR:[]},
+  // the harbour on the night of the festival: a ship's deck, two planks on ropes that swing past each other
+  {k:'bh',dm:0.86,hz:.525,P:[[-2050,2050,0],[-420,420,540,{a:1080,s:.0055}],[-380,380,1010,{a:-820,s:.0055}]],G2:[1,.70,.30],E:[.55,.44,.36],LP:1,dust:[.62,.56,.50],
+   SET:[['pil',-900,520,2100,1,[.92,.84,.78]],['pil2',1180,460,480,1,[.90,.80,.72]]],FAR:[['isl',4300,-420,8200,2500,1,[.80,.78,.86]]]}],
  si:-1,al_:1,S:null,
  // which one: never the same twice in a row. a match with friends names it beforehand
  roll(){let i;do i=Math.random()*this.ST.length|0;while(i===this.wt_);return this.wt_=i},
@@ -48,6 +54,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
    if(f.tst>0){f.ts0=Math.max(f.ts0||0,f.tst);if(--f.tst<=0)f.ts0=0;f.lag=Math.max(f.lag,f.hp);continue}
    this.aim(f);this.pin(f);if(f.ctl=='cpu')this.ai(f);else if(f.ctl=='p')this.inp(f);else if(f.ctl!='x')f.inp=blank();
    {const d=f.inp.r-f.inp.l;f.sdn=d&&d===f.sdr?(f.sdn||0)+1:0;f.sdr=d}
+   if(f.rp>0&&KX.perch(f))continue;
    // down and jump: through the ledge
    if((f.bs_||0)>0&&f.gr&&f.inp.d&&(f.inp.u||f.sdd>26)&&free(f)&&G.phase=='fight'){f.inp.u=0;f.buf.u=0;f.old.u=1;f.drp=f.bs_;f.drt=26;f.set('air');f.vy=-6;f.y-=4;f.sdd=0;f.bs=-9999}
    f.sdd=f.inp.d&&f.gr?(f.sdd||0)+1:0;
@@ -58,7 +65,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
   if(f.drt>0&&!--f.drt)f.drp=null;
   // hurt and held ones hang on to nothing: only what they really stand on counts
   let b=this.fl(f.x,f.y,f.gr?46:30,f.drp??undefined);if(f.st=='thrown'||f.held)b=Math.max(b,f.bs>-3000?f.bs:b);f.bs=b;f.bs_=b;
-  if(f.y>b+3&&['idle','walk','crouch','guard','dash','land','getup','down'].includes(f.st)&&!(f.st=='down'&&f.vy>0)){if(f.st=='down')f.set('launch');else{f.vx=cl(f.vx,-19,19);f.set('air')}}
+  if(!(f.rp>0)&&f.y>b+3&&['idle','walk','crouch','guard','dash','land','getup','down'].includes(f.st)&&!(f.st=='down'&&f.vy>0)){if(f.st=='down')f.set('launch');else{f.vx=cl(f.vx,-19,19);f.set('air')}}
   if(f.y<-1250&&!f.dead)this.fall(f);return true},
  fall(f){sfx('explode',.8,.7,f.x);const X=cl(f.x,-this.W,this.W);for(let i=0;i<3;i++)P({x:X,y:GY+900,vy:-rnd(20,40),l:26,s0:rnd(260,420),s1:60,k:STREAK,st:1,pal:pal0(f)});G.shk=Math.max(G.shk,14);const a=f.lby&&G.tick-f.lbt<300&&!f.lby.out?f.lby:null,v=Math.round(f.max*this.DROP);f.hp-=v;f.sinceHit=0;if(f.hp<=0){f.hp=0;this.ko(a||f,f,0)}else{const h=f.hp;this.back(f,1);f.hp=h}},
  back(f,keep){const g=f.gauge,hp=f.hp,t=f.tgt,w=f.wins,x=cl(f.x*.4,-1200,1200);f.dead=0;f.dd_=undefined;f.gone=0;f.reset();WHL.dress(f);if(keep){f.hp=hp;f.lag=hp}f.gauge=Math.max(g,f.gauge);f.wins=w;f.tgt=t;f.x=f.ox=x;f.y=f.oy=1750;f.vy=-4;f.bs=0;f.drp=null;f.set('air');f.inv=f.sv_=130;f.fz_=0;ring(f.x,GY-f.y-250,400,pal0(f),22,1)},
@@ -94,29 +101,32 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // an upright picture standing Z back: middle, foot, width, height
  bill(t,x,y,Z,w,h,c,a=1,add=0){const D=this.D_;if(D+Z<200)return;const k=D/(D+Z),[X,Y]=this.at(x,y,Z);if(Math.abs(X-CAM.x)-w*k/2>VW/2/CAM.z*1.05)return;quad(t,X,Y-h*k/2,w*k,h*k,0,0,0,1,1,c[0],c[1],c[2],a,add)},
  // a lying face from Z0 to Z1, cut into tiles so the picture on it keeps its true perspective
- flat(t,x0,x1,y,Z0,Z1,c,nx,nz,u0=0,u1=1){for(let j=nz-1;j>=0;j--){const za=mix(Z0,Z1,j/nz),zb=mix(Z0,Z1,(j+1)/nz),q=1-.22*(j/nz);for(let i=0;i<nx;i++){const u=i/nx,v=(i+1)/nx,a=mix(x0,x1,u),b=mix(x0,x1,v);quad4(t,[this.at(a,y,zb),this.at(b,y,zb),this.at(a,y,za),this.at(b,y,za)],[mix(u0,u1,u),1-(j+1)/nz,mix(u0,u1,v),1-j/nz],c[0]*q,c[1]*q,c[2]*q,1,0)}}},
+ flat(t,x0,x1,y,Z0,Z1,c,nx,nz,u0=0,u1=1,vs=1){for(let j=nz-1;j>=0;j--){const za=mix(Z0,Z1,j/nz),zb=mix(Z0,Z1,(j+1)/nz),q=1-.22*(j/nz);for(let i=0;i<nx;i++){const u=i/nx,v=(i+1)/nx,a=mix(x0,x1,u),b=mix(x0,x1,v);quad4(t,[this.at(a,y,zb),this.at(b,y,zb),this.at(a,y,za),this.at(b,y,za)],[mix(u0,u1,u),1-vs*(j+1)/nz,mix(u0,u1,v),1-vs*j/nz],c[0]*q,c[1]*q,c[2]*q,1,0)}}},
  wall(t,x0,x1,y0,y1,Z,c,v0=0,v1=1,u0=0,u1=1){const a=this.at(x0,y0,Z),b=this.at(x1,y1,Z);quad4(t,[[a[0],a[1]],[b[0],a[1]],[a[0],b[1]],[b[0],b[1]]],[u0,v0,u1,v1],c[0],c[1],c[2],1,0)},
- end(t,x,y0,y1,Z0,Z1,c){const a=this.at(x,y0,Z1),b=this.at(x,y0,Z0),d=this.at(x,y1,Z1),e=this.at(x,y1,Z0);if(x<0?b[0]<=a[0]:b[0]>=a[0])return;quad4(t,[a,b,d,e],[.0,0,.2,1],c[0],c[1],c[2],1,0)},
- bg(b){const T=this.tex(),z=CAM.z,W=VW/z,t=G.tick;this.D_=this.D();b=.45+.55*b;const C=(r,g,B)=>[r*b,g*b,B*b];
-  gl.disable(gl.BLEND);{const w=W*1.12,h=Math.max(1080/z*1.12,w*9/16);quad(T.sky,CAM.x-CAM.x/3700*W*.05,CAM.y-(CAM.y-(GY-500))*.05,w,h,0,0,0,1,1,b,b,b,1,0)}flush();gl.enable(gl.BLEND);
-  const S=this.S;if(S.sea)this.sea(T.sea,S.sea,b,t);
-  for(const o of S.FAR)this.bill(T[o[0]],o[1]+(o[7]?((t*o[7]+o[1]*3)%30000)-15000:0),o[2],o[3],o[4],o[5],C(...o[6]),o[8]||1);
-  const[x0,x1]=this.P[0],Z0=this.Z0,Z1=this.Z1,e=C(1,1,1),E=C(...S.E),rk=q=>this.bill(T.rock,q[0],q[1],q[2],q[3],q[4],C(q[5],q[6],q[7]));
-  S.R.slice(0,-1).forEach(rk);this.flat(T.top,x0,x1,0,Z0,Z1,e,12,6);
-  for(const o of S.SET)this.bill(T[o[0]],o[1],0,o[2],o[3],o[4],C(...o[5]));
-  this.end(T.side,x0,0,-190,Z0,Z1,E);this.end(T.side,x1,0,-190,Z0,Z1,E);
-  rk(S.R[S.R.length-1]);this.wall(T.side,x0-14,x1+14,6,-196,Z0,e);
-  for(let i=1;i<this.P.length;i++){const p=this.P[i],k=p[3]&&p[4]!=null?(p[4]-p[0])*(1-this.al_):0,a=p[0]+k,q=p[1]+k,y=p[2],za=-170,zb=230,top=this.at(a,y,za)[1]-this.at(a,y,zb)[1];
-   if(top<0)this.flat(T.ltop,a,q,y-70,za,zb,C(.34,.32,.42),4,2);this.end(T.lside,a,y,y-76,za,zb,E);this.end(T.lside,q,y,y-76,za,zb,E);if(top>0)this.flat(T.ltop,a,q,y,za,zb,e,4,3);this.wall(T.lside,a-8,q+8,y+4,y-80,za,e)}
+ end(t,x,y0,y1,Z0,Z1,c,v=1){const a=this.at(x,y0,Z1),b=this.at(x,y0,Z0),d=this.at(x,y1,Z1),e=this.at(x,y1,Z0);if(x<0?b[0]<=a[0]:b[0]>=a[0])return;quad4(t,[a,b,d,e],[.03,0,.2,v],c[0],c[1],c[2],1,0)},
+ bg(b){const T=this.tex(),z=CAM.z,t=G.tick,S=this.S;this.D_=this.D();b=.45+.55*b;const C=(r,g,B)=>[r*b,g*b,B*b];
+  // the painting: so far off that it hardly gets smaller when the eye draws back, its horizon as high as the eye of someone standing
+  gl.disable(gl.BLEND);{const Z=12000,k=this.D_/(this.D_+Z),w=Math.max(24600*k,VW/z*1.10),h=w*9/16,W=VW/2/z+50/z,H=540/z+40/z,cx=CAM.x*(1-k),cy=CAM.y+(GY-430-CAM.y)*k+(.5-S.hz)*h;quad(T.sky,cl(cx,CAM.x+W-w/2,CAM.x-W+w/2),cl(cy,CAM.y+H-h/2,CAM.y-H+h/2),w,h,0,0,0,1,1,b*S.dm,b*S.dm,b*S.dm,1,0)}flush();gl.enable(gl.BLEND);
+  for(const o of S.FAR){const h=o[4],u=o[2]+(o[0]=='isl'?26*Math.sin(t*.011):0);this.bill(T[o[0]],o[1],u,o[3],h/T[o[0]].r*o[5],h,C(...o[6]))}
+  const[x0,x1]=this.P[0],Z0=this.Z0,Z1=this.Z1,e=C(1,1,1),E=C(...S.E),n=5,w=(x1-x0)/n;
+  for(let i=0;i<n;i++)this.flat(T.top,x0+w*i,x0+w*(i+1),0,Z0,Z1,e,3,5,i&1,1-(i&1));
+  // what stands along the back edge
+  for(const o of S.SET){const h=o[3];this.bill(T[o[0]],o[1],-4,o[2],h/T[o[0]].r*o[4],h,C(...o[5]))}
+  if(S.LP)for(const s of[-1,1]){const x=(x1-90)*s,p=this.at(x,300,Z1-70),g=.8+.2*Math.sin(t*.06+s);this.bill(T.lmp,x,-4,Z1-70,-420/T.lmp.r*s,420,e);cellQ(GLOW,p[0],p[1],520,460,0,1*b,.62*b,.26*b,.42*g,1)}
+  this.end(T.side,x0,0,-420,Z0,Z1,E,.34);this.end(T.side,x1,0,-420,Z0,Z1,E,.34);
+  this.wall(T.side,x0-14,x1+14,6,6-(x1-x0+28)*T.side.r,Z0,e);
+  for(let i=1;i<this.P.length;i++){const p=this.P[i],k=p[3]&&p[4]!=null?(p[4]-p[0])*(1-this.al_):0,a=p[0]+k,q=p[1]+k,y=p[2],za=-170,zb=230,top=this.at(a,y,za)[1]-this.at(a,y,zb)[1],H=(q-a+16)*T.lside.r;
+   if(top<0)this.flat(T.top,a,q,y-H*.55,za,zb,C(.30,.29,.36),4,2,0,1,.5);this.end(T.lside,a,y,y-H*.5,za,zb,E,.5);this.end(T.lside,q,y,y-H*.5,za,zb,E,.5);if(top>0)this.flat(T.top,a,q,y,za,zb,e,4,3,0,1,.5);this.wall(T.lside,a-8,q+8,y+4,y+4-H,za,e);this.rim(a-4,q+4,y+3,za,.85)}
+  this.rim(x0,x1,4,Z0,.45);
   // a light at both ends of the ground: where it stops must be plain at a glance
-  const L=S.G2,g=.75+.25*Math.sin(t*.05);for(const x of[x0,x1]){const p=this.at(x,-20,Z0);cellQ(GLOW,p[0],p[1],340,300,0,L[0]*b,L[1]*b,L[2]*b,.55*g,1);cellQ(GLOW,p[0],p[1],110,90,0,1*b,.92*b,.7*b,.9*g,1)}},
- // the sea of fire far below: the picture lies flat, mirrored from tile to tile, and creeps
- sea(t,y,b,tk){const W=9000,D=this.D_,zs=[3200,5000,8000,13000,21000,34000,60000];for(let j=zs.length-2;j>=0;j--){const za=zs[j],zb=zs[j+1],w=VW/2/CAM.z*(D+zb)/D+W,s=(tk*3)%(W*2),n0=Math.floor((CAM.x-w-s)/W),n1=Math.ceil((CAM.x+w-s)/W),q=1+.55*j/5;for(let n=n0;n<n1;n++){const a=n*W+s,c=n&1;quad4(t,[this.at(a,y,zb),this.at(a+W,y,zb),this.at(a,y,za),this.at(a+W,y,za)],[c,j&1,1-c,1-(j&1)],q*b,q*b*(.9+.1*j),q*b,1,0)}}},
+  const L=S.G2,g=.75+.25*Math.sin(t*.05);for(const x of[x0,x1]){const p=this.at(x,-20,Z0);cellQ(GLOW,p[0],p[1],340,300,0,L[0]*b,L[1]*b,L[2]*b,.5*g,1);cellQ(GLOW,p[0],p[1],110,90,0,1*b,.92*b,.7*b,.9*g,1)}},
+ // the front edge of whatever can be stood on catches the light
+ rim(a,q,y,Z,k){const u=this.at(a,y,Z),v=this.at(q,y,Z),L=this.S.G2,m=(u[0]+v[0])/2,w=v[0]-u[0];cellQ(WHITE,m,u[1],w,5,0,.5+L[0]*.5,.5+L[1]*.5,.5+L[2]*.5,.62*k,1);cellQ(GLOW,m,u[1],w*1.15,54,0,L[0],L[1],L[2],.55*k,1)},
  // in front of everything, low: mist that slides by
- front(){const T=this.T;this.D_=this.D();const t=G.tick;const c=this.S.fc;for(const[x,y,Z,w,h,v]of this.S.FR)this.bill(T.cl,((x+t*v+9000)%18000)-9000,y,Z,w,h,c,c[3])},
+ front(){this.D_=this.D()},
  T:null,
  // fetched when that place comes up; the one before it is thrown away
- async load(i){if(this.T&&this.si===i)return;const k=this.ST[i].k,g='g_'+k;await pack(g);const T={},N=Object.keys(DATA.im).filter(n=>n.startsWith(k+'_'));for(const n of N){const m=new Image();m.src=DATA.im[n];await m.decode();T[n.slice(3)]=tex(m,{mip:1})}
+ async load(i){if(this.T&&this.si===i)return;const k=this.ST[i].k,g='g_'+k;await pack(g);const T={},N=Object.keys(DATA.im).filter(n=>n.startsWith(k+'_'));for(const n of N){const m=new Image();m.src=DATA.im[n];await m.decode();T[n.slice(3)]=tex(m,{mip:1});T[n.slice(3)].r=m.height/m.width}T.ltop=T.top;
   T.tag=this.COL.map(c=>{const e=document.createElement('canvas');e.width=e.height=64;const x=e.getContext('2d');x.beginPath();x.moveTo(8,14);x.lineTo(56,14);x.lineTo(32,54);x.closePath();x.lineJoin='round';x.lineWidth=12;x.strokeStyle='#000';x.stroke();x.fillStyle=c;x.fill();return tex(e,{mip:1})});this.free();this.T=T;this.si=i;if(MB)toss(g,n=>n.startsWith(k+'_'))},
  tex(){return this.T},
  free(){const T=this.T;if(!T)return;this.T=null;this.si=-1;for(const n in T)if(n!='tag')gl.deleteTexture(T[n]);T.tag.forEach(t=>gl.deleteTexture(t))},
