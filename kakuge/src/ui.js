@@ -152,7 +152,7 @@ async function bringCh(c){if(HERO.includes(c))faces(c).catch(()=>{});for(let n=0
 keepWin(c);tossCh(c)}
 // every picture of both fighters goes through the graphics card once before the bell
 function ready(l){try{begin();for(const k in SP)if(l.includes(k[0])&&SP[k].t&&!SP[k].wm){SP[k].wm=1;quad(SP[k].t,CAM.x,CAM.y,700,700,0,0,0,1,1,1,1,1,1,0);if(SP[k].n)quad(SP[k].n,0,0,4,4,0,0,0,1,1,1,1,1,1,0)}warmFx(l);end();render(1);gl.finish()}catch(e){console.warn(e)}}
-const dropCh=c=>{delete LC[c];LRU=LRU.filter(q=>q!=c);for(const n of fxOf(c))if(SHT[n]&&!Object.keys(LC).some(q=>fxOf(q).includes(n))){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
+const dropCh=c=>{delete LC[c];PLM.drop(c);LRU=LRU.filter(q=>q!=c);for(const n of fxOf(c))if(SHT[n]&&!Object.keys(LC).some(q=>fxOf(q).includes(n))){gl.deleteTexture(SHT[n].t);delete SHT[n]}for(const k in SP)if(isPose(k,c)){gl.deleteTexture(SP[k].t);gl.deleteBuffer(SP[k].i);SP[k].n&&gl.deleteTexture(SP[k].n);delete SP[k]}},
  // only the fighters in use stay on the graphics card. phones close a page that keeps more
  trimCh=(l,n=KEEP)=>{for(const c of[...LRU])if(LRU.length>n&&!l.includes(c)&&!(G&&!G.over&&(G.f.some(f=>f.ch==c)||G.tw&&G.tw.ch==c)))dropCh(c)};
 // a load that ends late must not clear away what was asked for after it

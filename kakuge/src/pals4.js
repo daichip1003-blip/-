@@ -9,7 +9,7 @@ const DISH=[['おにぎり','zon',118,20,45,1,0],['ラーメン','zra',168,26,70
  gulp=(f,i,z=1)=>{const q=DISH[i],h=Math.round(q[4]*z*(1+.3*AB.has(f,'Z1')));f.hp=Math.min(f.max,f.hp+h);if(q[5]>1)f.eat={m:q[5],t:q[6]};sfx('just',.8,1+i*.16,f.x);for(let j=0;j<6+i*3;j++)P({x:f.x+rnd(-110,110),y:GY-f.y-rnd(120,480),vy:-rnd(2,5),l:26,s0:rnd(20,40),s1:4,k:STAR,pal:PAL.green})},
  // the big one. y = how far its underside is above the floor
  burger=(x,y,w,a=1)=>{const[W,H]=FXD.zhb;cellQ(GLOW,x,GY+6,w*1.15*cl(1.1-y/1800,.3,1),w*.17,0,0,0,0,.7*a*cl(1.1-y/1500,.2,1),0);fxp('zhb',x,GY-y-w*H/W*.47,w,w*H/W,0,a)},
- dropBurger=(x,w,fall,stay)=>fxl(fall+stay+12,(e,u)=>{const k=cl(e.t/fall),q=e.t-fall,b=q>0&&q<14?34*Math.sin(q/14*Math.PI):0;burger(x,(1-k*k)*1500+b,w,cl((fall+stay+12-e.t)/12))},{back:true});
+ dropBurger=(x,w,fall,stay)=>fxl(fall+stay+12,(e,u)=>{const k=cl(e.t/fall),q=e.t-fall,b=q>0&&q<14?34*Math.sin(q/14*Math.PI):0;burger(x,(1-k*k)*1500+b,w,cl((fall+stay+12-e.t)/12))},{kp:1}); // what squashes them comes down in front of them
 {const at=(t,...l)=>l.includes(t),puff=(x,n=5,p=1)=>dust(x,n,p),
  S=o=>{for(const k in o){const m=o[k];m.nu=1;if(m.h)for(const h of m.h){if(m.h.length>2&&h.d<=20)h.k='l';h.d=Math.round(h.d*MK.Z)}if(m.air)m.T=m.T||60;MV.Z[k]=m}},
  pound=(x,R=1)=>{sfx('quake',.8*R,1.1,x);sfx('hitH',.7,.7,x);shake(20*R);puff(x,Math.round(8*R),1.3);shards(x,GY-10,Math.round(9*R),[.42,.40,.42],1);G.crack={x,t:0};fx2(22,(e,u,hf)=>{const g=1-(1-u)**2.2,w=(240+520*g)*R;turnRing('ar',x,GY+2,w,w*.17,hf,.42*cl((1-u)*1.5)*cl(u*8),{t:e.t/90})})},

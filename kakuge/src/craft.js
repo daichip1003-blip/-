@@ -85,6 +85,7 @@ const em=(c,z0,z1,sp)=>(e,u,x,y,d)=>{const z=z0+(z1-z0)*out(cl(u*2.2));flo(c,x,z
  J:(e,u,x,y,d)=>{for(let i=0;i<7;i++){const v=e.t,a=-.4+i*.62,q=26+i%3*12;pc('J',1,x+cs(a)*(60+v*15),y-sn(a)*(50+v*13)+v*v*.55,q,q,v*.13*(i%2?1:-1),.95*cl((1-u)*3))}},
  B:(e,u,x,y,d)=>0,Z:(e,u,x,y,d)=>0},
  HITP={W:(x,y)=>S.drops(x,y,8),J:(x,y)=>dust(x,4,1.2),Z:(x,y)=>flames(x,y,7,95,PAL.fire,9,5,26),B:(x,y)=>smoke(x,y,7,120,[.40,.32,.50],.5,7)};
+for(const k of['up','floor','ride','swirl','wave','stone'])S[k]=(old=>(f,...a)=>PLM.takes(f)?0:old(f,...a))(S[k]);
 const at=(c,m,fn)=>{const M_=MV[c]&&MV[c][m];if(!M_)return;const old=M_.fx;M_.fx=function(f,o,t,X,Y,F,q){old&&old.call(this,f,o,t,X,Y,F,q);if(has(c)&&f.ch==c)fn(f,o,t,X,F)}},
  w=(o)=>(f,O,t,X,F)=>{for(const k in o)if(t==k)o[k](f,O,X,F)};
 at('H','s1',w({1:f=>S.gather(f,11),10:f=>S.gate(f,18)}));at('H','s2',w({1:f=>S.gather(f,8,170,5)}));at('H','s3',w({4:f=>S.up(f,26,'hc5',560,40),5:(f,o,X,F)=>S.floor(f,24,420,X+F*40)}));at('H','s5',w({9:(f,o,X,F)=>S.floor(f,40,380,X+F*250)}));
@@ -97,9 +98,9 @@ at('L','s1',w({1:f=>S.gather(f,11,190,6),9:f=>S.gate(f,20)}));at('L','s2',w({1:f
 at('L','s5',w({2:f=>S.floor(f,30,460),4:(f,o)=>{fxl(30,(e,u)=>{const z=900-420*out(cl(u*2)),y=mid(o);flo('L',o.x,z,(1-out(cl(u*2)))*2,.8*cl(e.t/4)*cl((1-u)*4),y,1)},{back:true,kp:1});fxl(30,(e,u)=>{for(let i=0;i<2;i++)pc('L',2,f.x+(i?-70:70),GY-f.y-600-i*44,i?78:112,i?78:112,(i?-1.4:1)*e.t*.12+i*.2,.85*cl(e.t/3)*cl((1-u)*4))},{back:true,kp:1})}}));
 at('V','s1',w({1:f=>S.gather(f,11),9:f=>S.gate(f,20)}));at('V','s2',w({1:f=>S.floor(f,26,460),11:f=>S.gate(f,22,420,90)}));at('V','s3',w({5:(f,o,X,F)=>S.floor(f,34,520,X+F*105)}));at('V','s5',w({4:f=>S.floor(f,36,600)}));
 at('X','s1',w({1:f=>S.gather(f,11,190,5),9:f=>S.gate(f,20)}));at('X','s2',w({1:f=>S.floor(f,28,460),9:f=>S.gate(f,18,340,90)}));at('X','s3',w({2:f=>S.floor(f,34,480),3:f=>S.orbit(f,26,1,3,{w:100,r:220,dy:240,sp:.24})}));
-at('W','s1',w({8:f=>S.floor(f,36,380)}));at('W','s2',w({1:f=>S.gather(f,8,190,6),6:f=>S.wave(f,13,{w:460,dx:170,dy:330,r:-.5,vr:.06})}));at('W','s3',w({3:f=>S.floor(f,30,440),6:(f,o,X,F)=>S.spout(X+F*110,28,470,560)}));at('W','s5',w({4:(f,o,X)=>{S.wave(f,17,{w:420,dx:-90,dy:150});S.drops(X,GY,5,.7)},12:(f,o,X)=>S.drops(X,GY,5,.7),20:(f,o,X)=>S.drops(X,GY,5,.7),26:f=>S.wave(f,9,{w:380,dx:130,dy:300,r:-.3})}));
+at('W','s1',w({8:f=>S.floor(f,36,380)}));at('W','s2',w({1:f=>S.gather(f,8,190,6),6:f=>S.wave(f,13,{w:460,dx:170,dy:330,r:-.5,vr:.06})}));at('W','s3',w({3:f=>S.floor(f,30,440),6:(f,o,X,F)=>PLM.takes(f)?S.drops(X+F*110,GY,10):S.spout(X+F*110,28,470,560)}));at('W','s5',w({4:(f,o,X)=>{S.wave(f,17,{w:420,dx:-90,dy:150});S.drops(X,GY,5,.7)},12:(f,o,X)=>S.drops(X,GY,5,.7),20:(f,o,X)=>S.drops(X,GY,5,.7),26:f=>S.wave(f,9,{w:380,dx:130,dy:300,r:-.3})}));
 at('Z','s2',w({1:f=>S.gather(f,9,190),2:f=>S.floor(f,24,440)}));at('Z','s3',w({3:f=>S.floor(f,30,460),6:(f,o,X,F)=>{for(let i=0;i<3;i++)flames(X+F*(190+i*20),GY-60-i*170,4,110-i*18,PAL.fire,5,9,28)}}));at('Z','s5',w({2:f=>S.floor(f,50,560)}));
 for(const c in C){FXC[c]=[...(FXC[c]||[]),NM(c)];for(const m of['su','su2'])at(c,m,w({1:f=>{S.floor(f,46,820);S.gather(f,18,300,9)}}))}
 loadCh=(old=>l=>old(l).then(r=>{for(const c of l)if(ART[c]&&LC[c])bake(c);return r}))(loadCh);
-hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);if(h.k!='h'||!HIT[a.ch]||!has(a.ch)||a.gold>0||G.tick-(a.crT??-99)<9)return;a.crT=G.tick;const x=d.x,y=cl(GY-d.y-d.c.h*.56,120,GY-60),q=a.x<d.x?1:-1;fxl(22,(e,u)=>HIT[a.ch](e,u,x,y,q),{back:true,kp:1});HITP[a.ch]&&HITP[a.ch](x,y)})(hAfter);
+hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);if(h.k!='h'||a.gold>0||G.tick-(a.crT??-99)<9)return;if(PLM.has(a.ch)){a.crT=G.tick;PLM.hit(a,d);HITP[a.ch]&&HITP[a.ch](d.x,cl(GY-d.y-d.c.h*.56,120,GY-60));return}if(!HIT[a.ch]||!has(a.ch))return;a.crT=G.tick;const x=d.x,y=cl(GY-d.y-d.c.h*.56,120,GY-60),q=a.x<d.x?1:-1;fxl(22,(e,u)=>HIT[a.ch](e,u,x,y,q),{back:true,kp:1});HITP[a.ch]&&HITP[a.ch](x,y)})(hAfter);
 return{bake,S,HIT,ART}})();
