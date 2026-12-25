@@ -127,7 +127,7 @@ function multi(f,k){for(let i=1;i<=AB.has(f,'multi');i++)G.later.push({t:i*6,f:(
 // ---- fighter step
 const refund=f=>{const n=AB.has(f,'refu');if(n)f.gauge=35*n};
 function trySuper(f){if(f.gauge<100||G.phase!='fight'||!f.gr)return false;if(f.ch=='n'&&f.inp.g&&!f.goldUsed&&!f.gold){f.gauge=0;f.goldUsed=true;f.mv=f.m=null;f.set('goldc');G.cine={type:'gold',own:f.side,t:0,d:150};f.inv=200;sfx('gold',1);SND.music('gold',1.9);UI.golden();return true}
- f.gauge=0;const s2=f.face>0?f.inp.r:f.inp.l;f.sn=s2?1:0;f.start(s2?'su2':'su');refund(f);f.inv=30;f.sup=1;G.cine={type:'cut',own:f.side,t:0,d:56};sfx('cut',1);UI.cut(f);return true}
+ f.gauge=0;const s2=f.face>0?(f.J||f.inp).r:(f.J||f.inp).l;f.sn=s2?1:0;f.start(s2?'su2':'su');refund(f);f.inv=30;f.sup=1;G.cine={type:'cut',own:f.side,t:0,d:56};sfx('cut',1);UI.cut(f);return true}
 const PALT=['fire','blue','dark','green','white'],pal0=f=>PAL[f.ln?(CH[f.ln].hero?CH[f.ln].pal:'fire'):f.gold>0?'gold':f.c.sh?'shad':f.c.hero?f.c.pal:f.ch=='n'?'purp':PALT[+f.alt||0]];
 function special(f,I){AB.skill(f);const d=I.d,fw=f.face>0?I.r:I.l,bw=f.face>0?I.l:I.r;if(!f.gr){if(f.ads>1)return false;f.ads=2;f.start('s4');return true}f.start(d?'s3':fw?'s2':bw?'s5':'s1');return true}
 function atkFn(f,o){const t=f.t,m=f.mv,pl=pal0(f);if(f.m.nu)return mvStep(f,o,t,pl);
@@ -154,7 +154,10 @@ function atkFn(f,o){const t=f.t,m=f.mv,pl=pal0(f);if(f.m.nu)return mvStep(f,o,t,
  if(f.m&&f.m.weak&&f.gr&&t==({s2:27,s3:24,su:56,su2:90})[m]&&!G.opt.eq)f.weak=Math.max(f.weak,f.m.weak)}
 // a press is remembered this long (1/60 s) and comes out at the first chance
 const PRE={a:9,k:10,s:12,q:9,u:8,g:6};
-function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;if(f.wt0>0&&f.st=='atk'){f.wt0--;f.t=0}for(const k of['a','k','g','s','q','u']){if(I[k]&&!f.old[k])f.buf[k]=c.sh?k=='u'?4:6:PRE[k];else if(f.buf[k]>0&&!(k=='a'&&f.rst>0&&f.rst<14&&!c.sh))f.buf[k]--}Object.assign(f.old,I);
+function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;
+ // a thumb leaves the stick a hair before the button, or presses early and lets go: the direction held at the press (or up to four ticks before it) still belongs to it
+ if(!c.sh){const dr=I.l!=I.r||I.d;if(dr){f.dl=[I.l,I.r,I.d];f.dt=0}else f.dt=(f.dt??99)+1;if(I.a&&!f.old.a||I.k&&!f.old.k||I.s&&!f.old.s)f.dp=f.dt<=4?f.dl:null;f.dn_=!dr&&!!f.dp}
+ if(f.wt0>0&&f.st=='atk'){f.wt0--;f.t=0}for(const k of['a','k','g','s','q','u']){if(I[k]&&!f.old[k])f.buf[k]=c.sh?k=='u'?4:6:PRE[k];else if(f.buf[k]>0&&!(k=='a'&&f.rst>0&&f.rst<14&&!c.sh))f.buf[k]--}Object.assign(f.old,I);const J=!c.sh&&f.dn_&&(f.buf.a>0||f.buf.k>0||f.buf.s>0)?{...I,l:f.dp[0],r:f.dp[1],d:f.dp[2]}:I;f.J=J;
  f.ha=I.a?(f.ha||0)+1:0;if(f.brk>0)f.brk--;else if(f.st!='gstun')f.gd=f.st=='guard'?Math.max(12,f.gd-.16):Math.min(100,f.gd+.5);f.gh=(f.gh||0)*.995+(f.st=='guard'||f.st=='gstun'?.005:0);if(f.inv>0)f.inv--;if(!f.c.sh){if(f.st=='atk')f.wa=/^(aj|su)/.test(f.mv||'')?0:1+(f.touch||0);else{if(f.wa){f.rst=REST[f.wa-1]+(f.rsx||0);f.rsh=f.wa==3?1:0;f.wa=0}f.rsx=0}if(f.rst>0)f.rst=/^(hurt|launch|gstun)$/.test(f.st)?0:f.rst-1}if(f.fl>0)f.fl--;if(f.weak>0)f.weak--;if(f.just>0)f.just--;if(f.comboT>0&&!--f.comboT){const c=f.combo;if(c>=5)UI.say(c>=16?'神コンボ!!':c>=12?'エグい!!':c>=8?'ヤバい!':'ええやん!','just',50,f.side);f.combo=0;UI.combo(f)}if(o.st!='hurt'&&o.st!='launch'&&f.comboT>24&&f.combo>0&&!f.op.dead)f.comboT=24;if(f.heatT>0&&!--f.heatT)f.heat=0;f.sinceHit++;
  if(f.ch=='n'&&!G.opt.eq&&f.sinceHit>150&&f.hp>0&&f.hp<f.max&&G.phase=='fight')f.hp=Math.min(f.max,f.hp+.22);
  if(f.gold>0&&G.phase=='fight'){f.gold--;if(G.tick%3==0)flames(f.x+rnd(-90,90),GY-f.y-rnd(40,520),1,70,PAL.gold,2,5,30);if(G.tick%7==0)P({x:f.x+rnd(-160,160),y:GY-f.y-rnd(500),vy:-rnd(1,4),l:40,s0:rnd(30,70),s1:4,k:STAR,pal:PAL.gold});if(!f.gold){f.wth=180;f.gp=0;sfx('wither',1);SND.music('battle',.3);UI.say('しなしな…','ctr',90,f.side);smoke(f.x,GY-300,14,90,[.5,.5,.35])}}
@@ -170,16 +173,16 @@ function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;if(f.wt0>0&&f.st=='atk'){f.wt0
   if(f.pr('s')&&trySuper(f))break;
   if(I.g){if(f.st!='guard'){f.set('guard');f.gT=0}else f.gT++;if(f.pr('a')){f.start('th');break}if(f.buf.q>0){f.buf.q=0;f.st='idle';f.set('dash');f.dd=bw?-1:1;f.inv=bw?9:0;break}break}
   if(f.pr('q')){f.set('dash');f.dd=bw?-1:1;if(f.dd<0)f.inv=9;sfx('dash',.7,1,f.x);dust(f.x,3,.6);if(f.gold>0){flames(f.x,GY-300,14,120,PAL.gold,6,3,18);const X=cl(f.x+f.face*f.dd*420,-STG,STG);f.x=f.dd>0&&Math.abs(o.x-f.x)<620?o.x-f.face*170:X;f.x=cl(f.x,-STG,STG);flames(f.x,GY-300,14,120,PAL.gold,6,3,18);f.set('idle')}break}
-  if(!(f.rst>0)&&f.pr('a')){f.start(I.d?'up':fw?'fk':bw?mvIf(f,'bk','a1'):mvNow(f,'a1'));break}if(!(f.rst>0&&!f.rsh)&&f.pr('k')){special(f,I);break}
+  if(!(f.rst>0)&&f.pr('a')){const F1=f.face>0?J.r:J.l,B1=f.face>0?J.l:J.r;f.start(J.d?'up':F1?'fk':B1?mvIf(f,'bk','a1'):mvNow(f,'a1'));break}if(!(f.rst>0&&!f.rsh)&&f.pr('k')){special(f,J);break}
   if(f.buf.u>0){f.buf.u=0;f.set('js');break}
   // holding attack always ends in a charge, walking or not, and again after the last one
   if(!c.sh&&act&&f.ha>=20&&!(f.rst>0)){f.start('ch');break}
   if(I.d){f.st='crouch';break}
   if(fw||bw){f.st='walk';f.vx=mix(f.vx,f.face*(fw?c.walk:-c.back)*slowK*AB.spd(f)*eqN(f),G.mod=='ice'?.06:.36);const s=(f.c.sh&&!picOn(f)?0:META._.stride[f.ch])||f.c.sh.st;const w=f.wp;f.wp=((f.wp+f.vx*f.face/s)%1+1)%1;if((w<.5)!=(f.wp<.5))sfx('step',.35,f.ch=='n'?.7:1,f.x);f.wr++}else{if(f.st=='walk'&&f.wr>16)brake(f,.55);f.wr=0;f.st='idle'}break}
  case'js':if(f.t>=4){const fw=I.r-I.l;f.vy=c.jump;f.vx=c.sh?fw*9:fw?fw*Math.max(9,Math.min(16.5,f.vx*fw*1.6)):f.vx*.3;f.y=1;f.set('air');sfx('jump',.6);dust(f.x,3,.5)}break;
- case'air':if(!c.sh)f.faceOp();if(act){if(f.buf.a>0){f.buf.a=0;f.start(mvAir(f,I,'aj'));break}if(f.pr('k')){special(f,I);break}if(f.buf.u>0&&AB.jump(f)){f.buf.u=0;f.vy=c.jump*.92;if(f.ch=='m'){f.ads=(f.stp||0)<3?0:2;f.vx=f.vx*.6+(I.r-I.l)*6}sfx('jump',.7,1.2);ring(f.x,GY-f.y,170,pal0(f),14,0)}if(f.pr('q')&&!f.ads){f.ads=1;const d=(I.r-I.l)||f.face;f.vx=d*21;f.vy=5;sfx('dash',.7);ring(f.x,GY-f.y-250,120,PAL.grd,12,0)}f.vx+=(I.r-I.l)*.35;f.vx=cl(f.vx,-21,21)}if(f.gr&&f.t>1){f.set('land');f.stun=(f.fv||0)>26?5:3;sfx('land',.5,mass(f)>1.2?.75:1);dust(f.x,2,.5*mass(f))}break;
+ case'air':if(!c.sh)f.faceOp();if(act){if(f.buf.a>0){f.buf.a=0;f.start(mvAir(f,J,'aj'));break}if(f.pr('k')){special(f,J);break}if(f.buf.u>0&&AB.jump(f)){f.buf.u=0;f.vy=c.jump*.92;if(f.ch=='m'){f.ads=(f.stp||0)<3?0:2;f.vx=f.vx*.6+(I.r-I.l)*6}sfx('jump',.7,1.2);ring(f.x,GY-f.y,170,pal0(f),14,0)}if(f.pr('q')&&!f.ads){f.ads=1;const d=(I.r-I.l)||f.face;f.vx=d*21;f.vy=5;sfx('dash',.7);ring(f.x,GY-f.y-250,120,PAL.grd,12,0)}f.vx+=(I.r-I.l)*.35;f.vx=cl(f.vx,-21,21)}if(f.gr&&f.t>1){f.set('land');f.stun=(f.fv||0)>26?5:3;sfx('land',.5,mass(f)>1.2?.75:1);dust(f.x,2,.5*mass(f))}break;
  case'land':f.vx*=.7;if(!c.sh)f.faceOp();if(f.t>=f.stun)f.set('idle');break;
- case'dash':f.vx=eqN(f)*AB.spd(f)*f.face*f.dd*(c.sh?(f.dd>0?c.dash:c.dash*.92)*(1-(f.t/17)**2):f.dd>0?c.dash*.9*(1-(f.t/24)**2):c.dash*.62*(1-(f.t/18)**2))*slowK;if(f.dd>0&&act&&f.t>4){if(f.pr('a')){f.start(I.g?'th':I.d?'up':mvIf(f,'da','fk'));break}if(f.pr('k')){special(f,I);break}if(f.pr('s')&&trySuper(f))break}if(!c.sh&&act&&f.dd>0&&f.t>5){if(f.buf.u>0){f.buf.u=0;f.vx=cl(f.vx,-20,20);f.set('js');break}if(I.g&&f.t>9&&!(f.buf.a>0)){f.vx*=.5;f.set('guard');f.gT=0;break}}if(f.t>=(f.dd<0?17:c.sh?15:21))f.set('idle');break;
+ case'dash':f.vx=eqN(f)*AB.spd(f)*f.face*f.dd*(c.sh?(f.dd>0?c.dash:c.dash*.92)*(1-(f.t/17)**2):f.dd>0?c.dash*.9*(1-(f.t/24)**2):c.dash*.62*(1-(f.t/18)**2))*slowK;if(f.dd>0&&act&&f.t>4){if(f.pr('a')){f.start(I.g?'th':J.d?'up':mvIf(f,'da','fk'));break}if(f.pr('k')){special(f,J);break}if(f.pr('s')&&trySuper(f))break}if(!c.sh&&act&&f.dd>0&&f.t>5){if(f.buf.u>0){f.buf.u=0;f.vx=cl(f.vx,-20,20);f.set('js');break}if(I.g&&f.t>9&&!(f.buf.a>0)){f.vx*=.5;f.set('guard');f.gT=0;break}}if(f.t>=(f.dd<0?17:c.sh?15:21))f.set('idle');break;
  case'atk':{const m=f.m;if(!m){f.set('idle');break}
   // slipped behind while the blow is still being loaded? turn with them. a shadow does not, so getting behind one still pays
   if(!c.sh&&!f.touch&&f.t<(m.h?m.h[0].a:m.thr?m.thr[0]:8)&&(o.x-f.x)*f.face<-60){f.face*=-1;f.vx*=-1}
@@ -191,13 +194,13 @@ function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;if(f.wt0>0&&f.st=='atk'){f.wt0
   if(m.h&&G.phase=='fight'&&!(o.st=='launch'&&(o.jug||0)>1&&f.gr&&!c.sh&&/^a[1-6]$/.test(f.mv)))m.h.forEach((h,i)=>{if(f.t>=h.a&&f.t<=h.b&&f.hitIx<i){const b=hitbox(f,EXT(f,h)),u=hurtbox(o);let ok=over(b,u),q=null;if(h.x[0]>-100&&(ok||Math.abs(o.x-f.x)<760)){q=meet(f,o,f.y+h.y[0]-50,f.y+h.y[1]+70);if(q){const g=16-q.o;if(g>0){if(g<(f.c.sh?26:96)&&o.inv<=0){f.x+=f.face*Math.min(g,46);q=meet(f,o,f.y+h.y[0]-50,f.y+h.y[1]+70)}ok=q&&q.o>=14}else ok=true;if(ok&&q.n===0)ok=false}}if(ok){const far=m.nu&&(o.y>40||f.y>40||h.x[0]<-100),hx=far?mix(f.x,o.x,.8):q?q.x:cl(f.x+f.face*h.x[1]*.86,o.x-o.c.w*.6,o.x+o.c.w*.6),hy=GY-(far?cl(o.y+o.c.h*(.5+.12*(i%3-1)),o.y+90,Math.max(o.y+120,b[3])):q?m.nu?Math.max(q.y,o.y+210):q.y:cl((b[2]+b[3])/2,u[2]+60,u[3]-50));const r=hurt(f,o,h,hx,hy);if(r){if(f.rs)f.rs.t=99;if(q)f.aln=[h.y[0]-50,h.y[1]+70,0];f.hitIx=i;f.touch=r=='hit'?2:1}}}});
   if(f.st!='atk')break;
   // chains and cancels
-  const nrm=!m.sp&&!m.thr,after=m.h&&f.t>m.h[0].b;if(nrm&&f.gr&&act){if(after&&f.touch){if(f.pr('s')&&trySuper(f))break;if(f.buf.k>0){f.buf.k=0;special(f,I);break}}if(after&&(f.touch?f.t>m.h[0].b+2:f.t>=m.T-4)&&f.buf.a>0&&(m.nx?f.touch||m.nx=='a2':f.touch==2)){const n=mvNext(f,I);if(n){f.buf.a=0;f.start(n);break}}}
+  const nrm=!m.sp&&!m.thr,after=m.h&&f.t>m.h[0].b;if(nrm&&f.gr&&act){if(after&&f.touch){if(f.pr('s')&&trySuper(f))break;if(f.buf.k>0){f.buf.k=0;special(f,J);break}}if(after&&(f.touch?f.t>m.h[0].b+2:f.t>=m.T-4)&&f.buf.a>0&&(m.nx?f.touch||m.nx=='a2':f.touch==2)){const n=mvNext(f,J);if(n){f.buf.a=0;f.start(n);break}}}
   if(f.mv=='up'&&f.touch==2&&(f.buf.u>0||I.u)&&act){f.buf.u=0;f.mv=f.m=null;f.set('air');f.vy=c.jump*1.02;f.vx=f.face*cl(Math.abs(o.x-f.x)*.05,3,11);f.y=2;f.ads=0;sfx('jump',.8);ring(f.x,GY-30,200,pal0(f),14,.3);dust(f.x,4,.8);break}
-  if(!f.gr&&f.touch&&f.buf.a>0&&!m.sp){const n=mvAir(f,I,f.mv);if(n){f.buf.a=0;f.start(n);mvChase(f,o);break}}
-  if(m.sp&&f.touch&&f.t>8&&act&&f.buf.k>0&&mvMore(f,o,I)){f.buf.k=0;f.start('x');break}
-  if(m.sp&&f.touch&&f.t>8&&!f.mv.startsWith('su')&&f.mv!='s5b'&&act&&f.buf.k>0&&f.gauge>=AB.cost(f)){const dn=I.d,w=f.face>0?I.r:I.l,b=f.face>0?I.l:I.r,n=f.gr?dn?'s3':w?'s2':b?'s5':'s1':'s4';if(n!=f.mv){f.buf.k=0;f.gauge-=AB.cost(f);f.ads=0;flashAt(f.x,GY-f.y-320,120,PAL.grd,10);ring(f.x,GY-f.y-320,300,PAL.grd,16,.7);f.trail.push({x:f.x,y:f.y,k:f.pose,f:f.face,a:.7});sfx('just',.5,1.4);UI.say('技つなぎ','just',40,f.side);f.start(n);G.stop=6;break}}
+  if(!f.gr&&f.touch&&f.buf.a>0&&!m.sp){const n=mvAir(f,J,f.mv);if(n){f.buf.a=0;f.start(n);mvChase(f,o);break}}
+  if(m.sp&&f.touch&&f.t>8&&act&&f.buf.k>0&&mvMore(f,o,J)){f.buf.k=0;f.start('x');break}
+  if(m.sp&&f.touch&&f.t>8&&!f.mv.startsWith('su')&&f.mv!='s5b'&&act&&f.buf.k>0&&f.gauge>=AB.cost(f)){const dn=J.d,w=f.face>0?J.r:J.l,b=f.face>0?J.l:J.r,n=f.gr?dn?'s3':w?'s2':b?'s5':'s1':'s4';if(n!=f.mv){f.buf.k=0;f.gauge-=AB.cost(f);f.ads=0;flashAt(f.x,GY-f.y-320,120,PAL.grd,10);ring(f.x,GY-f.y-320,300,PAL.grd,16,.7);f.trail.push({x:f.x,y:f.y,k:f.pose,f:f.face,a:.7});sfx('just',.5,1.4);UI.say('技つなぎ','just',40,f.side);f.start(n);G.stop=6;break}}
   if(m.sp&&f.touch==2&&!f.mv.startsWith('su')&&f.gr&&act&&f.buf.s>0&&trySuper(f))break;
-  if(!f.gr&&nrm&&f.touch&&f.buf.k>0){f.buf.k=0;special(f,I);break}
+  if(!f.gr&&nrm&&f.touch&&f.buf.k>0){f.buf.k=0;special(f,J);break}
   if((f.mv=='aj'||f.mv=='aj2'||m.air)&&f.gr&&f.t>2){const l=m.ls||5;if(m.ld)m.ld(f,o,pal0(f));f.set('land');f.stun=l;f.mv=f.m=null;sfx('land',.5);break}
   if(f.mv=='a1'&&f.t>=m.T&&f.ha>=14&&f.gr&&act){f.start('ch');break}
   // the tail of a move can be walked, guarded or dashed out of, so the fighter answers the hand
