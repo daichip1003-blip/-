@@ -4,22 +4,22 @@ const RL={T:{
  k:{n:'もらい火',d:'技を当てると、近くの相手にも炎が燃えうつる。固まってる所ほど強い。',p:1.09,k:1,t:1,w:1,s:1,r:1.05},
  m:{n:'空は庭',d:'空中で4回もとべる。空中の攻撃は1.3倍。落とされても帰ってこれる。',p:0.96,k:1.05,t:1,w:1.12,s:1.08,r:1.1},
  a:{n:'動かん山',d:'ふっ飛びにくい。地鳴りは、同じ足場にいる全員をはね上げる。',p:1.23,k:1.15,t:.92,w:.52,s:.94,r:1.05},
- i:{n:'くだけ散る氷',d:'凍った相手をなぐると氷がはじけて、まわりの全員に刺さる。',p:1.28,k:1,t:0.94,w:1,s:1,r:1.1},
- e:{n:'道づれの糸',d:'技を当てた相手と、近くのもう1人を糸でつなぐ。片方のダメージが、もう片方にも通る。',p:1.11,k:.95,t:1,w:1,s:1,r:1.1},
+ i:{n:'くだけ散る氷',d:'凍った相手をなぐると氷がはじけて、まわりの全員に刺さる。',p:1.34,k:1,t:0.94,w:1,s:1,r:1.1},
+ e:{n:'道づれの糸',d:'技を当てた相手と、近くのもう1人を糸でつなぐ。片方のダメージが、もう片方にも通る。',p:1.19,k:.95,t:1,w:1,s:1,r:1.1},
  o:{n:'まとめ斬り',d:'1回の刀で斬る人数がふえるほど、威力が上がる。3人なら1.7倍。',p:0.98,k:1,t:1,w:1,s:1,r:1.12,b:['s2']},
  r:{n:'時のよどみ',d:'攻撃を当てた相手の時間が、しばらくおそくなる。',p:1.11,k:1,t:1,w:1,s:1,r:1.05},
- p:{n:'通りぬけ感電',d:'ダッシュで相手を通りぬけると、しびれさせる。何人でもまとめて。',p:1.23,k:1,t:1.02,w:1.1,s:1.06,r:1},
- y:{n:'ゲージどろぼう',d:'攻撃を当てると、相手の必殺ゲージをうばう。だれよりも先に超必殺。',p:1.13,k:1,t:1,w:1,s:1,r:1.05},
+ p:{n:'通りぬけ感電',d:'ダッシュで相手を通りぬけると、しびれさせる。何人でもまとめて。',p:1.47,k:1,t:1.02,w:1.1,s:1.06,r:1},
+ y:{n:'ゲージどろぼう',d:'攻撃を当てると、相手の必殺ゲージをうばう。だれよりも先に超必殺。',p:1.18,k:1,t:1,w:1,s:1,r:1.05},
  H:{n:'つらぬく帽子',d:'投げた帽子は、だれに当たっても止まらない。行きも帰りも全員に当たる。',p:1.16,k:1,t:1,w:1,s:1,r:1.05},
  B:{n:'罠だらけ',d:'トラバサミを4つまで置ける。かかった相手を次になぐると1.5倍。',p:1.04,k:1,t:1,w:1.05,s:1,r:1.05},
- U:{n:'人間ボーリング',d:'フライパンでふっ飛ばした相手が、ほかの相手もなぎたおす。',p:1.0,k:1.1,t:1,w:1.05,s:1,r:1.05},
- D:{n:'場をしずめる声',d:'一喝で、まわりの全員をいっぺんに押しのける。囲まれても平気。',p:1.01,k:1.12,t:.95,w:.72,s:.98,r:1.05,b:['s3']},
+ U:{n:'人間ボーリング',d:'フライパンでふっ飛ばした相手が、ほかの相手もなぎたおす。',p:1.04,k:1.1,t:1,w:1.05,s:1,r:1.05},
+ D:{n:'場をしずめる声',d:'一喝で、まわりの全員をいっぺんに押しのける。囲まれても平気。',p:0.96,k:1.12,t:.95,w:.72,s:.98,r:1.05,b:['s3']},
  J:{n:'いん石',d:'高い所から落ちるほど、まっさかさまの衝撃が大きくなる。足場の上が最強。',p:1.1,k:1.08,t:.96,w:.85,s:1,r:1},
  Q:{n:'背後をとる',d:'うしろから当てると1.5倍。小さいから、すきまをぬけて背中へ回れる。',p:0.85,k:1,t:1,w:1.15,s:1.08,r:1},
  L:{n:'弱点の計算',d:'同じ相手に3回当てると弱点が見える。次の技は1.6倍で、大きくふっ飛ぶ。',p:1,k:1,t:1,w:1,s:1,r:1.08},
- V:{n:'満員御礼',d:'まわりに相手が多いほど強く、速くなる。3人に囲まれた時がいちばん強い。',p:0.93,k:1.02,t:.98,w:1,s:1,r:1.12,b:['s2']},
- X:{n:'自分の図形',d:'円の内がわを使うと、そこが陣地になる。中では自分はかたく、相手はおそい。',p:1.09,k:1,t:1,w:1,s:1,r:1.08},
- W:{n:'場外の釣り人',d:'空中にいる相手、場外の相手には1.35倍。帰ってくる所をねらえ。',p:0.96,k:1.05,t:1,w:.95,s:1,r:1.1},
+ V:{n:'満員御礼',d:'まわりに相手が多いほど強く、速くなる。3人に囲まれた時がいちばん強い。',p:0.88,k:1.02,t:.98,w:1,s:1,r:1.12,b:['s2']},
+ X:{n:'自分の図形',d:'円の内がわを使うと、そこが陣地になる。中では自分はかたく、相手はおそい。',p:0.98,k:1,t:1,w:1,s:1,r:1.08},
+ W:{n:'場外の釣り人',d:'空中にいる相手、場外の相手には1.35倍。帰ってくる所をねらえ。',p:0.93,k:1.05,t:1,w:.95,s:1,r:1.1},
  Z:{n:'つまみ食い',d:'当てたダメージの一部を食べて回復する。だれかをたおすと大もり。',p:0.89,k:1.08,t:1,w:.86,s:1,r:1.05},
  F:{n:'身がわり',d:'大きい攻撃をくらう瞬間に、近くの相手と入れかわる。10秒に1回。',p:1.02,k:1,t:1,w:1,s:1,r:1.05},
  n:{n:'なす。',d:'なす。',p:1.75,k:1.3,t:.58,w:.6,s:1.02,r:1.05}},
@@ -49,7 +49,7 @@ const RL={T:{
   case'Q':if(!a.gr&&o.px==null&&a.mv!='s4'){a.vy=Math.max(a.vy,16);a.aj=0}break;
   case'Z':{const u=Math.min(d.hp<=0?230:1e9,v*.12+(d.hp<=0?120:0));a.hp=Math.min(a.max,a.hp+u);if(u>12)flashAt(a.x,GY-a.y-420,70,PAL.gold,12)}break}},
  // the others: every tick, once everybody has moved
- tick(){for(const f of G.f){if(f.out||f.dead||f.gone)continue;RL.sweep(f);RL.mercy(f);if(f.rlc>0)f.rlc--;if(f.btr>0)f.btr--;if(f.lmk>0&&!--f.lmk)f.lmc=0;if(f.sbc>0)f.sbc--;if(f.slw>0){f.slw--;if(G.tick%3==0&&!(f.fz_>0))f.fz_=1}if(f.ti&&f.ti.t>0){f.ti.t--;const p=G.f[f.ti.a],q=G.f[f.ti.b];if(!BR.al(p)||!BR.al(q)||Math.abs(p.x-q.x)>1900)f.ti.t=0}if(f.zo&&f.zo.t>0)f.zo.t--;if(f.fz_>1||f.tst>0)continue;
+ tick(){for(const f of G.f){if(f.out||f.dead||f.gone)continue;if(f.sv_>0)f.sv_--;RL.sweep(f);RL.mercy(f);if(f.rlc>0)f.rlc--;if(f.btr>0)f.btr--;if(f.lmk>0&&!--f.lmk)f.lmc=0;if(f.sbc>0)f.sbc--;if(f.slw>0){f.slw--;if(G.tick%3==0&&!(f.fz_>0))f.fz_=1}if(f.ti&&f.ti.t>0){f.ti.t--;const p=G.f[f.ti.a],q=G.f[f.ti.b];if(!BR.al(p)||!BR.al(q)||Math.abs(p.x-q.x)>1900)f.ti.t=0}if(f.zo&&f.zo.t>0)f.zo.t--;if(f.fz_>1||f.tst>0)continue;
    if(f.ch=='p'){if(f.st=='dash'){for(const o of RL.near(f,f.x,f.y,230))if(!(f.pd_||(f.pd_={}))[o.side]){f.pd_[o.side]=1;RL.blow(f,o,{d:26,k:'m',hs:30,bs:12,kb:2},1);bolt(f.x,GY-f.y-300,o.x,GY-o.y-300,pal0(f),1,10)}}else if(f.pd_)f.pd_=null}
    if(f.st=='atk'&&f.rat!=f.mvId){const t=f.t;
     if(f.ch=='a'&&f.mv=='s1'&&t>=19){f.rat=f.mvId;for(const o of G.f)if(o!==f&&BR.al(o)&&o.gr&&Math.abs(o.y-f.y)<60&&Math.abs(o.x-f.x)>260&&Math.abs(o.x-f.x)<1250)RL.blow(f,o,{d:44,k:'h',hs:26,bs:16,kb:8,up:17},2+(Math.abs(o.x-f.x)/90|0));for(let i=1;i<6;i++)for(const s of[-1,1])G.later.push({t:i*2,f(){dust(f.x+s*i*210,2,1.1,[.6,.55,.5])}});ring(f.x,GY-f.y-10,1100,pal0(f),24,1.4)}
@@ -105,7 +105,7 @@ hurt=(old=>(a,d,h,hx,hy,o={})=>{if(!G.br)return old(a,d,h,hx,hy,o);
  if(!RL.no&&a.ch=='o'&&o.px==null&&a.st=='atk'){if(a.rm_!=a.mvId){a.rm_=a.mvId;a.rs_={}}if(d.inv<=0)a.rs_[d.side]=1}
  if(!RL.no&&d.inv<=0&&RL.pw(a,d,h)>RL.of(a).p*RL.of(d).t*1.21)RL.pop(a);const hp=d.hp,ice=d.ice>0,L=d.lives,r=old(a,d,h,hx,hy,o);if(r!='hit')return r;const v=Math.max(0,hp-d.hp);
  // the more has been lost, the further it goes: from about the same as ever to twice as far
- if(!d.dead&&(d.st=='launch'||d.st=='hurt')){const T=RL.of(a).k*RL.of(d).w,g=1-cl(d.hp/d.max),u=T*(d.st=='launch'&&h.k=='h'?.92+1.0*g*g+.35*g:1);d.vx*=u;if(d.st=='launch'&&d.vy>0)d.vy*=Math.min(1.45,1+(u-1)*.45);if(d.st=='launch'&&h.k=='h'&&g>.6&&!RL.no){const z=6+Math.round(8*(g-.6)/.4);d.fz_=Math.max(d.fz_||0,z);if(o.px==null)a.fz_=Math.max(a.fz_||0,z);shake(20)}}
+ if(!d.dead&&(d.st=='launch'||d.st=='hurt')){const T=RL.of(a).k*RL.of(d).w,g=1-cl(d.hp/d.max),u=T*(d.st=='launch'&&h.k=='h'?.94+1.55*g*g+.4*g:1);d.vx*=u;if(d.st=='launch'&&d.vy>0)d.vy*=Math.min(1.45,1+(u-1)*.45);if(d.st=='launch'&&h.k=='h'&&g>.6&&!RL.no){const z=6+Math.round(8*(g-.6)/.4);d.fz_=Math.max(d.fz_||0,z);if(o.px==null)a.fz_=Math.max(a.fz_||0,z);shake(20)}}
  // tied to somebody: they feel it too
  if(!RL.no)for(const e of G.f)if(e.ti&&e.ti.t>0&&!e.out&&(e.ti.a==d.side||e.ti.b==d.side)&&a===e){const q=G.f[e.ti.a==d.side?e.ti.b:e.ti.a];if(BR.al(q)&&v>8){RL.blow(e,q,{d:v*.42/Math.max(.2,powr(e,q,{},{})),k:'m',hs:20,bs:10,kb:5},3,2*q.x-d.x)}}
  if(!RL.no)RL.hit(a,d,h,v,ice,o);return r})(hurt);
