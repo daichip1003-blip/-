@@ -30,7 +30,7 @@ const jkMark=f=>G.pj.find(p=>p.kind=='cdm'&&p.own==f.side&&!p.dead),
    if(t==1){f.inv=46;f.gt=0;f.hzx=o.x;sfx('grav',.8,1.3);fxl(156,()=>boxDraw(f,0),{back:true,kp:1});fxl(156,()=>boxDraw(f,1),{kp:1})}
    if(t<26)f.hzx=mix(f.hzx,cl(o.x+o.vx*3,-STG+60,STG-60),.4);if(t==14)sfx('swH',.8,.8,X);if(t>12&&t<30&&Math.abs(o.x-X)<460&&(o.x-X)*F>0)f.vx=-F*13;
    if(t==30){const x=f.hzx;sfx('just',1,1.4,X);jkSmoke(x-150,GY-200,1.3);jkSmoke(x+150,GY-300,1.3);sfx('quake',.7,1.2,x);shake(16);puff(x,9,1.6);
-     if(s2ok(o)&&Math.abs(o.x-x)<230&&o.y<420){if(s2gd(o)){f.touch=1;hurt(f,o,{d:Math.round(88*MK.F),k:'h',hs:26,bs:30,kb:26},o.x,GY-330,{sp:1,px:X,stop:10})}else{f.touch=2;f.gt=1;s2take(f,o);f.inv=100}}}
+     if(s2ok(o)&&Math.abs(o.x-x)<230&&o.y<420&&o.y>-300){if(s2gd(o)){f.touch=1;hurt(f,o,{d:Math.round(88*MK.F),k:'h',hs:26,bs:30,kb:26},o.x,GY-330,{sp:1,px:X,stop:10})}else{f.touch=2;f.gt=1;s2take(f,o);f.inv=100}}}
    if(t==38){sfx('guard',1,.7,f.hzx);sfx('hitH',.6,1.2,f.hzx);shake(12);if(f.gt)UI.say('さあ、中の人は?','just',56,f.side)}
    if(at(t,48,68,86)){const x=f.hzx;sfx('hitH',.7,1.3,x);sfx('swH',.8,1.4,X);shake(12);flashAt(x-F*230,GY-330,110,PAL.show,8);if(f.gt)s2nib(f,o,Math.round(30*MK.F),1)}
    if(t==112){const x=f.hzx;sfx('just',1,1.6,X);sfx('explode',1,1,x);sfx('gold',.7,1.3,x);rgbF(q[0],.45);shake(34);impact(x,GY-330,6,q[0],.16);jkSmoke(x,GY-300,2);jkDoves(x,GY-330,F,8,1.15);puff(x,12,1.8);if(f.gt){o.rot=0;o.y=0;s2end(f,o,{d:Math.round(150*MK.F),kb:14,up:27});f.cg=0;f.gt=0}}

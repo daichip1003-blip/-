@@ -83,7 +83,10 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // one swing goes through everybody it reaches, not only the one it was meant for
  more(f){if(f.st!='atk'||!f.m||!f.m.h||G.phase!='fight')return;if(f.mh_!=f.mvId){f.mh_=f.mvId;f.mh={}}for(const d of G.f){if(d===f||d===f.tgt||!this.al(d)||d.inv>0||d.held||Math.abs(d.x-f.x)>900)continue;f.m.h.forEach((h,i)=>{if(f.st!='atk'||f.t<h.a||f.t>h.b||(f.mh[d.side]??-1)>=i)return;const b=hitbox(f,EXT(f,h)),u=hurtbox(d);if(!over(b,u))return;const q=h.x[0]<=-100?null:meet(f,d,f.y+h.y[0]-50,f.y+h.y[1]+70);if(q&&(q.o<14||q.n===0))return;const t=f.touch;if(hurt(f,d,h,q?q.x:(f.x+d.x)/2,GY-(q?q.y:cl((b[2]+b[3])/2,u[2]+60,u[3]-50))))f.mh[d.side]=i;f.touch=t})}},
  // a shot looks for the nearest one that is not its owner
- pj(p){if(!G.br)return;this.pout();const a=G.f[p.own];this.pin(p);a.ptg=this.near(a,p.x,p.y+(p.y<200?0:-200))||a.tgt;this.pa=a},
+ pj(p){if(!G.br)return;this.pout();
+  // what is laid beyond the end of a ledge lies on the floor below it (over the void it is gone)
+  if(p.bs>0&&!p.vx&&/^(btrap|mtrap|trap|cdm)$/.test(p.kind)){const b=this.fl(p.x,p.bs,30);if(b<p.bs){if(b<-3000)p.dead=1;else{if(p.kind!='cdm')p.y-=p.bs-b;p.bs=b}}}
+  const a=G.f[p.own];this.pin(p);a.ptg=this.near(a,p.x,p.y+(p.y<200?0:-200))||a.tgt;this.pa=a},
  pout(){if(!G.br)return;if(this.pa){this.pa.ptg=null;this.pa=null}this.out()},
  // ---- the hands
  inp(f){if(BN.play)return BN.inp(f);if(f.side!=this.me)return void(f.inp=blank());readInp(f)},
