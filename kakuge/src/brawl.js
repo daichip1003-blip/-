@@ -86,6 +86,8 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  pj(p){if(!G.br)return;this.pout();
   // what is laid beyond the end of a ledge lies on the floor below it (over the void it is gone)
   if(p.bs>0&&!p.vx&&/^(btrap|mtrap|trap|cdm)$/.test(p.kind)){const b=this.fl(p.x,p.bs,30);if(b<p.bs){if(b<-3000)p.dead=1;else{if(p.kind!='cdm')p.y-=p.bs-b;p.bs=b}}}
+  // what stands upright stays on the ledge it was set up on: at the very end, never in the air beyond it
+  if(!p.vx&&(p.kind=='rod'||p.kind=='wall')&&this.fl(p.x,p.bs||0,2)<(p.bs||0)-2){let m=1e9,X=p.x;for(const[q,z,t]of this.P){if(Math.abs(t-(p.bs||0))>4)continue;const x=cl(p.x,q+45,z-45),d=Math.abs(x-p.x);if(d<m){m=d;X=x}}if(m<700)p.x=X;else p.dead=1}
   const a=G.f[p.own];this.pin(p);a.ptg=this.near(a,p.x,p.y+(p.y<200?0:-200))||a.tgt;this.pa=a},
  pout(){if(!G.br)return;if(this.pa){this.pa.ptg=null;this.pa=null}this.out()},
  // ---- the hands
