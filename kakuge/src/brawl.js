@@ -55,15 +55,15 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
    this.aim(f);this.pin(f);if(f.ctl=='cpu')this.ai(f);else if(f.ctl=='p')this.inp(f);else if(f.ctl!='x')f.inp=blank();
    {const d=f.inp.r-f.inp.l;f.sdn=d&&d===f.sdr?(f.sdn||0)+1:0;f.sdr=d}
    // these two know real heights only
-   this.out();if(f.rp>0&&KX.perch(f)||RL.hang(f))continue;this.pin(f);
+   this.out();if(f.rsp>0&&KX.perch(f)||RL.hang(f))continue;this.pin(f);
    step(f);this.more(f);this.out();if(G.stop>0){f.fz_=Math.max(f.fz_||0,Math.min(9,G.stop));G.stop=0}}
   this.push();stepPj();this.out();G.stop=0;stepFx(1)},
  // the floor under each of them, falling off the edge, coming back
  live(f){if(f.dead){if(f.dd_===undefined)f.dd_=0;f.dd_++;if(!f.gone){poseOf(f);const w=KX.leave(f);if(!w)return false;if(w==1&&f.kw=='b')KX.pillar(f.x,GY-f.y-200,f.kd_>0?Math.PI-.16:.16,f);f.gone=1;if(f.lives<1){f.out=1;f.dd_=undefined;return false}}if(f.dd_>=118&&f.lives>0&&G.phase=='fight'){this.back(f);return true}if(f.gone)return false}
   // hurt and held ones hang on to nothing: only what they really stand on counts
   let b=this.fl(f.x,f.y,f.gr?46:30);if(f.st=='thrown'||f.held)b=Math.max(b,f.bs>-3000?f.bs:b);f.bs=b;f.bs_=b;
-  if(!(f.rp>0)&&f.y>b+3&&['idle','walk','crouch','guard','dash','land','getup','down'].includes(f.st)&&!(f.st=='down'&&f.vy>0)){if(f.st=='down')f.set('launch');else{f.vx=cl(f.vx,-19,19);f.set('air')}}
-  /* the sky ends somewhere: nobody hangs above the picture */if(f.y>2700&&!f.dead&&!(f.rp>0)){f.y=2700;f.vy=f.vy>0?f.vy*(f.st=='launch'?-.55:0):f.vy}
+  if(!(f.rsp>0)&&f.y>b+3&&['idle','walk','crouch','guard','dash','land','getup','down'].includes(f.st)&&!(f.st=='down'&&f.vy>0)){if(f.st=='down')f.set('launch');else{f.vx=cl(f.vx,-19,19);f.set('air')}}
+  /* the sky ends somewhere: nobody hangs above the picture */if(f.y>2700&&!f.dead&&!(f.rsp>0)){f.y=2700;f.vy=f.vy>0?f.vy*(f.st=='launch'?-.55:0):f.vy}
   if(f.y<-1250&&!f.dead)this.fall(f);return true},
  fall(f){sfx('explode',.8,.7,f.x);const X=cl(f.x,-this.W,this.W);for(let i=0;i<3;i++)P({x:X,y:GY+900,vy:-rnd(20,40),l:26,s0:rnd(260,420),s1:60,k:STREAK,st:1,pal:pal0(f)});G.shk=Math.max(G.shk,14);const a=f.lby&&G.tick-f.lbt<300&&!f.lby.out?f.lby:null,v=Math.round(f.max*this.DROP);f.hp-=v;f.sinceHit=0;if(f.hp<=0){f.hp=0;this.ko(a||f,f,0)}else{const h=f.hp;this.back(f,1);f.hp=h}},
  back(f,keep){const g=f.gauge,hp=f.hp,t=f.tgt,w=f.wins,x=cl(f.x*.4,-1200,1200);f.dead=0;f.dd_=undefined;f.gone=0;f.reset();WHL.dress(f);if(keep){f.hp=hp;f.lag=hp}f.gauge=Math.max(g,f.gauge);f.wins=w;f.tgt=t;f.x=f.ox=x;f.y=f.oy=1750;f.vy=-4;f.bs=0;f.set('air');f.inv=f.sv_=130;f.fz_=0;ring(f.x,GY-f.y-250,400,pal0(f),22,1)},

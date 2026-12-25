@@ -3,25 +3,25 @@
 const RL={T:{
  k:{n:'もらい火',d:'技を当てると、近くの相手にも炎が燃えうつる。固まってる所ほど強い。',p:1.09,k:1,t:1,w:1,s:1,r:1.05},
  m:{n:'空は庭',d:'空中で4回もとべる。空中の攻撃は1.3倍。落とされても帰ってこれる。',p:0.96,k:1.05,t:1,w:1.12,s:1.08,r:1.1},
- a:{n:'動かん山',d:'ふっ飛びにくい。地鳴りは、同じ足場にいる全員をはね上げる。',p:1.07,k:1.15,t:.92,w:.52,s:.94,r:1.05},
+ a:{n:'動かん山',d:'ふっ飛びにくい。地鳴りは、同じ足場にいる全員をはね上げる。',p:1.23,k:1.15,t:.92,w:.52,s:.94,r:1.05},
  i:{n:'くだけ散る氷',d:'凍った相手をなぐると氷がはじけて、まわりの全員に刺さる。',p:1.28,k:1,t:0.94,w:1,s:1,r:1.1},
- e:{n:'道づれの糸',d:'技を当てた相手と、近くのもう1人を糸でつなぐ。片方のダメージが、もう片方にも通る。',p:1.06,k:.95,t:1,w:1,s:1,r:1.1},
- o:{n:'まとめ斬り',d:'1回の刀で斬る人数がふえるほど、威力が上がる。3人なら1.7倍。',p:1.07,k:1,t:1,w:1,s:1,r:1.12,b:['s2']},
+ e:{n:'道づれの糸',d:'技を当てた相手と、近くのもう1人を糸でつなぐ。片方のダメージが、もう片方にも通る。',p:1.11,k:.95,t:1,w:1,s:1,r:1.1},
+ o:{n:'まとめ斬り',d:'1回の刀で斬る人数がふえるほど、威力が上がる。3人なら1.7倍。',p:0.98,k:1,t:1,w:1,s:1,r:1.12,b:['s2']},
  r:{n:'時のよどみ',d:'攻撃を当てた相手の時間が、しばらくおそくなる。',p:1.11,k:1,t:1,w:1,s:1,r:1.05},
- p:{n:'通りぬけ感電',d:'ダッシュで相手を通りぬけると、しびれさせる。何人でもまとめて。',p:1.14,k:1,t:1.02,w:1.1,s:1.06,r:1},
+ p:{n:'通りぬけ感電',d:'ダッシュで相手を通りぬけると、しびれさせる。何人でもまとめて。',p:1.23,k:1,t:1.02,w:1.1,s:1.06,r:1},
  y:{n:'ゲージどろぼう',d:'攻撃を当てると、相手の必殺ゲージをうばう。だれよりも先に超必殺。',p:1.13,k:1,t:1,w:1,s:1,r:1.05},
- H:{n:'つらぬく帽子',d:'投げた帽子は、だれに当たっても止まらない。行きも帰りも全員に当たる。',p:1.08,k:1,t:1,w:1,s:1,r:1.05},
- B:{n:'罠だらけ',d:'トラバサミを4つまで置ける。かかった相手を次になぐると1.5倍。',p:1.09,k:1,t:1,w:1.05,s:1,r:1.05},
+ H:{n:'つらぬく帽子',d:'投げた帽子は、だれに当たっても止まらない。行きも帰りも全員に当たる。',p:1.16,k:1,t:1,w:1,s:1,r:1.05},
+ B:{n:'罠だらけ',d:'トラバサミを4つまで置ける。かかった相手を次になぐると1.5倍。',p:1.04,k:1,t:1,w:1.05,s:1,r:1.05},
  U:{n:'人間ボーリング',d:'フライパンでふっ飛ばした相手が、ほかの相手もなぎたおす。',p:1.0,k:1.1,t:1,w:1.05,s:1,r:1.05},
- D:{n:'場をしずめる声',d:'一喝で、まわりの全員をいっぺんに押しのける。囲まれても平気。',p:1.15,k:1.12,t:.95,w:.72,s:.98,r:1.05,b:['s3']},
- J:{n:'いん石',d:'高い所から落ちるほど、まっさかさまの衝撃が大きくなる。足場の上が最強。',p:1.02,k:1.08,t:.96,w:.85,s:1,r:1},
- Q:{n:'背後をとる',d:'うしろから当てると1.5倍。小さいから、すきまをぬけて背中へ回れる。',p:0.97,k:1,t:1,w:1.15,s:1.08,r:1},
+ D:{n:'場をしずめる声',d:'一喝で、まわりの全員をいっぺんに押しのける。囲まれても平気。',p:1.01,k:1.12,t:.95,w:.72,s:.98,r:1.05,b:['s3']},
+ J:{n:'いん石',d:'高い所から落ちるほど、まっさかさまの衝撃が大きくなる。足場の上が最強。',p:1.1,k:1.08,t:.96,w:.85,s:1,r:1},
+ Q:{n:'背後をとる',d:'うしろから当てると1.5倍。小さいから、すきまをぬけて背中へ回れる。',p:0.85,k:1,t:1,w:1.15,s:1.08,r:1},
  L:{n:'弱点の計算',d:'同じ相手に3回当てると弱点が見える。次の技は1.6倍で、大きくふっ飛ぶ。',p:1,k:1,t:1,w:1,s:1,r:1.08},
- V:{n:'満員御礼',d:'まわりに相手が多いほど強く、速くなる。3人に囲まれた時がいちばん強い。',p:1.08,k:1.02,t:.98,w:1,s:1,r:1.12,b:['s2']},
- X:{n:'自分の図形',d:'円の内がわを使うと、そこが陣地になる。中では自分はかたく、相手はおそい。',p:1.05,k:1,t:1,w:1,s:1,r:1.08},
+ V:{n:'満員御礼',d:'まわりに相手が多いほど強く、速くなる。3人に囲まれた時がいちばん強い。',p:0.93,k:1.02,t:.98,w:1,s:1,r:1.12,b:['s2']},
+ X:{n:'自分の図形',d:'円の内がわを使うと、そこが陣地になる。中では自分はかたく、相手はおそい。',p:1.09,k:1,t:1,w:1,s:1,r:1.08},
  W:{n:'場外の釣り人',d:'空中にいる相手、場外の相手には1.35倍。帰ってくる所をねらえ。',p:0.96,k:1.05,t:1,w:.95,s:1,r:1.1},
  Z:{n:'つまみ食い',d:'当てたダメージの一部を食べて回復する。だれかをたおすと大もり。',p:0.89,k:1.08,t:1,w:.86,s:1,r:1.05},
- F:{n:'身がわり',d:'大きい攻撃をくらう瞬間に、近くの相手と入れかわる。10秒に1回。',p:0.95,k:1,t:1,w:1,s:1,r:1.05},
+ F:{n:'身がわり',d:'大きい攻撃をくらう瞬間に、近くの相手と入れかわる。10秒に1回。',p:1.02,k:1,t:1,w:1,s:1,r:1.05},
  n:{n:'なす。',d:'なす。',p:1.75,k:1.3,t:.58,w:.6,s:1.02,r:1.05}},
  no:0,of:f=>RL.T[f.ch]||RL.T.F,
  near(f,x,y,r,no){return G.f.filter(o=>o!==f&&o!==no&&BR.al(o)&&o.inv<=0&&!o.held&&o.st!='thrown'&&o.st!='down'&&Math.hypot(o.x-x,(o.y-y)*.8)<r)},
@@ -65,7 +65,7 @@ const RL={T:{
   // once the push has spent itself, any button or push of the stick puts the body back in order in mid-air
   if(f.st=='launch'&&f.t>32&&f.vy<0&&f.y>f.bs_+260&&!f.held&&!(f.ice>0)){const I=f.inp;if(I.l||I.r||I.u||I.q||I.a||I.k||I.g){f.set('air');f.rot=0;f.bounce=0;f.spk=0;f.aj=Math.min(f.aj||0,0);f.ads=0;f.inv=Math.max(f.inv,8);f.vx=cl(f.vx,-17,17);ring(f.x,GY-f.y-280,170,KX.pal(f),12,.4)}}
   if(f.st=='launch'&&f.t<26){const I=f.inp;f.vx+=(I.r-I.l)*.6;f.vy+=((I.u||0)-(I.d||0))*.35}if(f.st!='air'&&f.adt>0){f.adt=0;f.alpha=1}},
- swap(d,a,h){if(d.ch!='F'||d.sbc>0||h.k!='h'||RL.no||d.m&&d.st=='atk'||['hurt','launch','down','getup','guard','gstun'].includes(d.st)||d.held||d.ice>0)return null;const o=RL.near(d,d.x,d.y,1500,a).sort((p,q)=>Math.abs(p.x-d.x)-Math.abs(q.x-d.x)||p.side-q.side)[0];if(!o||BR.busy(o)||o.rp>0)return null;d.sbc=600;RL.pop(d);for(const f of[d,o]){smoke(f.x,GY-f.y-280,6,150,[.72,.62,.9],.5,5);sparks(f.x,GY-f.y-300,0,14,.8,pal0(d))}[d.x,o.x]=[o.x,d.x];[d.y,o.y]=[o.y,d.y];[d.bs,o.bs]=[o.bs,d.bs];[d.bs_,o.bs_]=[o.bs_,d.bs_];d.ox=d.x;d.oy=d.y;o.ox=o.x;o.oy=o.y;d.inv=Math.max(d.inv,14);sfx('poof',.9,1.3,d.x);return o},
+ swap(d,a,h){if(d.ch!='F'||d.sbc>0||h.k!='h'||RL.no||d.m&&d.st=='atk'||['hurt','launch','down','getup','guard','gstun'].includes(d.st)||d.held||d.ice>0)return null;const o=RL.near(d,d.x,d.y,1500,a).sort((p,q)=>Math.abs(p.x-d.x)-Math.abs(q.x-d.x)||p.side-q.side)[0];if(!o||BR.busy(o)||o.rsp>0)return null;d.sbc=600;RL.pop(d);for(const f of[d,o]){smoke(f.x,GY-f.y-280,6,150,[.72,.62,.9],.5,5);sparks(f.x,GY-f.y-300,0,14,.8,pal0(d))}[d.x,o.x]=[o.x,d.x];[d.y,o.y]=[o.y,d.y];[d.bs,o.bs]=[o.bs,d.bs];[d.bs_,o.bs_]=[o.bs_,d.bs_];d.ox=d.x;d.oy=d.y;o.ox=o.x;o.oy=o.y;d.inv=Math.max(d.inv,14);sfx('poof',.9,1.3,d.x);return o},
 // somebody beyond the picture: an arrow in their colour at the edge
  edge(f){const z=CAM.z,W=VW/2/z,H=540/z,y=GY-f.y-280,m=70/z,x_=cl(f.x,CAM.x-W+m,CAM.x+W-m),y_=cl(y,CAM.y-H+190/z,CAM.y+H-m);if(Math.abs(f.x-CAM.x)<W+60&&Math.abs(y-CAM.y)<H+200||f.dead)return;const r=Math.atan2(y-y_,f.x-x_)-Math.PI/2,s=(f.side==BR.me?84:62)/z,c=KX.rgb(BR.COL[f.side]);cellQ(GLOW,x_,y_,s*3,s*3,0,...c,.7,1);flush();quad(BR.T.tag[f.side],x_,y_,s,s,r,0,0,1,1,1,1,1,1,0)},
  draw(){for(const f of G.f){if(f.gone||f.out)continue;if(G.phase=='fight')RL.edge(f);
@@ -90,7 +90,7 @@ RL.hang=f=>{const E=BR.G1,I=f.inp,O=f.old;if(f.gr)f.lgn=f.adg=f.ffl=0;if(f.lgc>0
  // held down on the way down: a dive
  if(I.d&&f.vy<3&&!f.ffl&&++f.fdn>4){f.ffl=1;f.vy=Math.min(f.vy,-27);P({x:f.x,y:GY-f.y-560,vy:6,l:14,s0:260,s1:40,k:STREAK,st:1,pal:PAL.white,a:.6})}else if(!I.d)f.fdn=0;return 0};
 // the clock has run out and nobody is ahead: one more touch decides
-RL.over=()=>{if(G.sdn)return 0;const m=Math.max(...G.f.map(f=>f.out?0:f.lives)),L=G.f.filter(f=>!f.out&&f.lives==m);if(L.length<2)return 0;G.sdn=1;G.time=60*25;let n=0;for(const f of G.f){if(f.out)continue;if(f.lives<m){f.lives=0;f.out=f.gone=1;f.rk=G.f.filter(q=>q.lives>=m).length+1;continue}f.lives=1;f.dead=0;f.dd_=undefined;f.gone=0;const g=f.gauge,w=f.wins;f.reset();WHL.dress(f);f.wins=w;f.gauge=g;f.hp=f.lag=1;f.x=f.ox=(n-(L.length-1)/2)*900;f.y=f.oy=0;f.bs=f.bs_=0;f.hg=f.rp=0;f.face=f.x>0?-1:1;f.set('idle');f.inv=f.sv_=70;f.tgt=null;n++}G.pj=[];G.later=[];UI.big('一発勝負','rd',90);sfx('round');rgbF([1,.3,.2],.4);return 1};
+RL.over=()=>{if(G.sdn)return 0;const m=Math.max(...G.f.map(f=>f.out?0:f.lives)),L=G.f.filter(f=>!f.out&&f.lives==m);if(L.length<2)return 0;G.sdn=1;G.time=60*25;let n=0;for(const f of G.f){if(f.out)continue;if(f.lives<m){f.lives=0;f.out=f.gone=1;f.rk=G.f.filter(q=>q.lives>=m).length+1;continue}f.lives=1;f.dead=0;f.dd_=undefined;f.gone=0;const g=f.gauge,w=f.wins;f.reset();WHL.dress(f);f.wins=w;f.gauge=g;f.hp=f.lag=1;f.x=f.ox=(n-(L.length-1)/2)*900;f.y=f.oy=0;f.bs=f.bs_=0;f.hg=f.rp=f.rsp=0;f.face=f.x>0?-1:1;f.set('idle');f.inv=f.sv_=70;f.tgt=null;n++}G.pj=[];G.later=[];UI.big('一発勝負','rd',90);sfx('round');rgbF([1,.3,.2],.4);return 1};
 powr=(old=>(a,d,h={},o={})=>old(a,d,h,o)*(G.br?RL.pw(a,d,h):1))(powr);
 hurt=(old=>(a,d,h,hx,hy,o={})=>{if(!G.br)return old(a,d,h,hx,hy,o);
  if(d.inv<=0&&!d.dead&&!d.out&&G.phase=='fight'){const s=RL.swap(d,a,h);if(s){d=s;hx=d.x;hy=GY-d.y-300}}
