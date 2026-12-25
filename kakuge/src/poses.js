@@ -44,7 +44,7 @@ n:{st:{run:'54',back:'54',gut:'62',fly:'64',up:'65',win:'66',thud:'76',thr:['74'
  bk:'74 76',da:'56 51 . 52',ef:'73 72 51',wl:'. . . . 73 72',x:'55 75'}};
 // pictures of somebody down low: blows go over them, as with the old crouch
 const LOWP=new Set(['20',...'k81 k76 k86 k65 m55 m51 a44 a63 a56 i54 e53 y42 y54 y53 p41 n76 H51 H54 H56 H46 H66 H63 B51 B54 B56 B46 B66 B63 U51 U54 U56 U46 U66 U63 D54 D56 D46 D66 D63 J25 J46 J54 J63 Q25 Q46 Q54 Q56 Q63 Q73 L25 L46 L56 V25 V46 V56 X25 X46 X56 W25 W46 W56 W63 Z25 Z46 Z56 F25 F46 F56'.split(' ')]);
-const KICKP=/^(.[12]3|k(42|55|85)|m(44|46|51|52)|a45|i5[12]|e(52|61)|p5[34]|n5[36]|[HBUD](42|53|55)|[JQ](42|54|56)|Q(55|64)|L(42|56)|X42|V42|Z42|F42)$/;
+const KICKP=/^(.[12]3|k(42|55|85)|m(44|46|51|52)|a45|i5[12]|e(52|61)|p5[34]|n5[36]|[HBUD](42|53|55)|[JQ](42|54|56)|Q(55|64)|L(42|56)|X42|V42|Z42|F42|[mk]A2[2-5])$/;
 const lowNow=f=>f.pose.endsWith('20')||LOWP.has(f.pose);
 for(const c in POS)for(const k in POS[c]){const m=MV[c]&&MV[c][k];if(k=='st')continue;if(!m||!m.p){console.warn('pose',c,k);continue}const w=POS[c][k].split(' '),p=m.p.map(q=>q.slice()),add=[];let i=0;for(const z of w){if(z.includes('=')){const[t,q]=z.split('=');add.push([+t,q])}else{if(!p[i])console.warn('pose',c,k,i);else if(z!='.')p[i][1]=z;i++}}
  // the table itself may be lent to ひでいち, so the fighter gets a copy

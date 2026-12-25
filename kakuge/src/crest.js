@@ -1,0 +1,6 @@
+// ---------- a great ornament of their own that grows out of the floor behind a fighter when the big one starts, and again when the match is won.
+// who has one: picture, width. it stays behind both and half transparent, so nobody disappears in front of it
+const CRS={L:['ger',1060],V:['scr',1060]},
+ crest=(f,L,al=.66,live)=>{const c=CRS[f.ch];if(!c)return;const[W,H]=FXD[c[0]],w=c[1],h=w*H/W;f.crx=f.x;fxl(L,(e,u)=>{if(live&&!live())e.off=(e.off||0)+.06;const g=1-(1-cl(e.t/16))**3,a=al*cl(e.t/7)*cl((1-u)*5)*(1-cl(e.off||0));if(a<=0)return;f.crx=mix(f.crx,f.x,.06);const p=1+.012*Math.sin(e.t*.09),y=GY+34-h*p/2+(1-g)*h*.72;cellQ(GLOW,f.crx,GY-h*.45,w*1.25,h*1.2,0,...pal0(f)[1],.20*a,1);fxp(c[0],f.crx,y,w*p*(.72+.28*g),h*p*(.72+.28*g),0,a)},{back:true,kp:1})};
+for(const c in CRS)for(const k of['su','su2']){const m=MV[c][k];if(!m||c=='V'&&k=='su2')continue;MV[c][k]={...m,fx:(old=>function(f,o,t,...q){if(t==1&&f.ch==c){const id=f.mvId;crest(f,Math.min(m.T,120),.56,()=>f.st=='atk'&&f.mvId==id);sfx('quake',.35,1.5,f.x)}return old.call(this,f,o,t,...q)})(m.fx)}}
+hFin=(old=>(t,a,d,pal)=>{const r=old(t,a,d,pal);if(a.fp=='31'&&CRS[a.ch]&&!G.fin.crs){G.fin.crs=1;crest(a,400,.72)}return r})(hFin);

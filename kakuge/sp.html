@@ -679,7 +679,7 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=a5581e23':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=14d88dce':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1702,7 +1702,7 @@ hStep=(old=>f=>{if(f.thru>0)f.thru--;if(f.clk>0)f.clk--;if(f.rwc>0)f.rwc--;const
  if(f.ch=='y'){if(f.cln>0){f.cln--;if(G.tick%9==0)flames(f.x-f.face*150+rnd(-50,50),GY-f.y-rnd(60,440),1,60,PAL.cloud,2,3,20)}if(f.shd_)for(const s of f.shd_)s.t++;for(const p of G.pj)if(p.own!=f.side&&CPY[p.kind]&&f.cpk!=p.kind&&!p.dead){f.cpk=p.kind;sfx('just',.5,.7);UI.say('もらった!','just',44,f.side)}}
  old(f)})(hStep);
 // a gentle trim so that the ten stand in their agreed order
-const BAL={m:1.5,k:1.12,a:.65,i:1.15,e:1.1,o:1.32,r:1.14,p:1.17,y:.92,n:1.13,H:1.19,B:1.36,U:1.26,D:1.08},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;m*=hMul4(a,d);if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
+const BAL={m:1.42,k:1.12,a:.65,i:1.15,e:1.1,o:1.32,r:1.14,p:1.17,y:.92,n:1.13,H:1.19,B:1.36,U:1.26,D:1.08},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;m*=hMul4(a,d);if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
 // what the little text over the gauge says
 const gimmick=f=>{switch(f.ch){case'k':return f.heat?'火力 '+'▲'.repeat(f.heat):'';case'o':return f.ki>=110?'研ぎ澄まし　次の一撃 1.5倍':'';case'r':return(f.fs>=480?'先読み OK':'')+(f.rwc>0?'':'　巻き戻し OK');case'p':return f.vol>=100?'帯電 MAX':'帯電 '+'▲'.repeat((f.vol||0)/25|0);case'y':return'コピー：'+CPN[f.cpk||'orb'];case'i':return'';case'B':return f.tau>0?'次の一撃 1.4倍':'';case'L':return f.cal?'計算 '+'▲'.repeat(f.cal)+(f.cal>2?' OK':''):'';case'V':return f.nt?'♪'.repeat(f.nt):'';case'W':return f.fish?FSH[f.fish.i][0]+' '+'●'.repeat(Math.max(0,f.fish.n)):'';case'F':return '★'.repeat(f.crd||0)+(f.crd>1?' 次は星':'')+(jkMark(f)?'　いれかわり OK':'');case'Z':return(f.ing?'材料 '+'●'.repeat(f.ing)+'　':'')+(f.eat?'攻撃アップ':'');case'D':return f.hp<f.max*.72?'怒り '+'▲'.repeat(1+(f.hp<f.max*.5)+(f.hp<f.max*.3)):'';default:return''}};
 // 「もう見た」: a hit he has already seen simply misses
@@ -2841,7 +2841,7 @@ n:{st:{run:'54',back:'54',gut:'62',fly:'64',up:'65',win:'66',thud:'76',thr:['74'
  bk:'74 76',da:'56 51 . 52',ef:'73 72 51',wl:'. . . . 73 72',x:'55 75'}};
 // pictures of somebody down low: blows go over them, as with the old crouch
 const LOWP=new Set(['20',...'k81 k76 k86 k65 m55 m51 a44 a63 a56 i54 e53 y42 y54 y53 p41 n76 H51 H54 H56 H46 H66 H63 B51 B54 B56 B46 B66 B63 U51 U54 U56 U46 U66 U63 D54 D56 D46 D66 D63 J25 J46 J54 J63 Q25 Q46 Q54 Q56 Q63 Q73 L25 L46 L56 V25 V46 V56 X25 X46 X56 W25 W46 W56 W63 Z25 Z46 Z56 F25 F46 F56'.split(' ')]);
-const KICKP=/^(.[12]3|k(42|55|85)|m(44|46|51|52)|a45|i5[12]|e(52|61)|p5[34]|n5[36]|[HBUD](42|53|55)|[JQ](42|54|56)|Q(55|64)|L(42|56)|X42|V42|Z42|F42)$/;
+const KICKP=/^(.[12]3|k(42|55|85)|m(44|46|51|52)|a45|i5[12]|e(52|61)|p5[34]|n5[36]|[HBUD](42|53|55)|[JQ](42|54|56)|Q(55|64)|L(42|56)|X42|V42|Z42|F42|[mk]A2[2-5])$/;
 const lowNow=f=>f.pose.endsWith('20')||LOWP.has(f.pose);
 for(const c in POS)for(const k in POS[c]){const m=MV[c]&&MV[c][k];if(k=='st')continue;if(!m||!m.p){console.warn('pose',c,k);continue}const w=POS[c][k].split(' '),p=m.p.map(q=>q.slice()),add=[];let i=0;for(const z of w){if(z.includes('=')){const[t,q]=z.split('=');add.push([+t,q])}else{if(!p[i])console.warn('pose',c,k,i);else if(z!='.')p[i][1]=z;i++}}
  // the table itself may be lent to ひでいち, so the fighter gets a copy
@@ -3121,9 +3121,9 @@ function stepTwin(){const w=G.tw;if(!w)return;const f=G.f[1],o=G.f[0];w.t++;w.al
 // ---------- the sculpted effects of the other nine: one still picture (or three steps of one) each, kept in motion here. they keep their own colours
 const FXS=['yb','ys1','ys2','ys3','rn','rc1','rc2','rc3','pb','pt1','pt2','pt3','oc','or','ey','eu','is','ib','ar','as1','as2','as3','mb','mt1','mt2','mt3','nh1','nh2','nh3','nh4','nh5','ac'];
 // size of each piece on its sheet, so the steps of one thing keep one scale
-const FXD={fcb:[300,416],fcf:[360,501],fbx:[522,705],fbo:[700,665],fdv:[400,389],ffn:[380,278],fst:[373,48],zon:[344,298],zra:[410,337],zst:[482,268],zhb:[519,378],ys1:[564,286],ys2:[742,547],ys3:[810,725],rc1:[700,680],rc2:[753,692],rc3:[934,730],pt1:[296,600],pt2:[491,758],pt3:[725,788],as1:[809,270],as2:[850,477],as3:[902,696],mt1:[433,413],mt2:[602,724],mt3:[591,646],nh1:[480,461],nh2:[440,434],nh3:[430,399],nh4:[387,403],nh5:[498,257],hc1:[714,454],hc2:[701,548],hc3:[686,564],hc4:[659,601],hc5:[774,425],hc6:[671,635],ht1:[642,404],ht2:[776,423],ht3:[412,483],ht4:[641,577],ht5:[419,736],ht6:[764,651],uf1:[685,660],uf2:[656,648],uf3:[676,657],uf4:[774,635],uf5:[679,603],uf6:[583,713],ds1:[608,616],ds2:[655,698],ds3:[715,524],ds4:[703,678],ds5:[737,535],ds6:[596,705],kk:[722,449],km:[647,613],tr1:[823,414],tr2:[701,344],em:[524,666],ew:[779,554],os:[746,217],ob:[249,721],rd:[674,610],rw:[499,663],yx:[692,664],ac:[686,456],mb:[339,281],lho:[721,519],lhg:[678,463],lar:[620,262],lba:[760,487],ldr:[340,299],vgp:[663,700],vkw:[734,410],vog:[568,722],vtp:[560,219],vvl:[384,560],vtm:[472,520],xsq:[419,420],xpr:[460,294],xco:[233,480],vn1:[220,260],vn2:[280,258],vgc:[228,410],vsw:[364,354],vst:[454,235],vrg:[445,194],xcp:[261,451],xtr:[300,282],wbt:[330,196],wiw:[420,138],wta:[440,269],wka:[500,229],wmg:[640,341],wsh:[593,401],wwh:[420,974]};
+const FXD={ger:[760,643],scr:[760,704],fcb:[300,416],fcf:[360,501],fbx:[522,705],fbo:[700,665],fdv:[400,389],ffn:[380,278],fst:[373,48],zon:[344,298],zra:[410,337],zst:[482,268],zhb:[519,378],ys1:[564,286],ys2:[742,547],ys3:[810,725],rc1:[700,680],rc2:[753,692],rc3:[934,730],pt1:[296,600],pt2:[491,758],pt3:[725,788],as1:[809,270],as2:[850,477],as3:[902,696],mt1:[433,413],mt2:[602,724],mt3:[591,646],nh1:[480,461],nh2:[440,434],nh3:[430,399],nh4:[387,403],nh5:[498,257],hc1:[714,454],hc2:[701,548],hc3:[686,564],hc4:[659,601],hc5:[774,425],hc6:[671,635],ht1:[642,404],ht2:[776,423],ht3:[412,483],ht4:[641,577],ht5:[419,736],ht6:[764,651],uf1:[685,660],uf2:[656,648],uf3:[676,657],uf4:[774,635],uf5:[679,603],uf6:[583,713],ds1:[608,616],ds2:[655,698],ds3:[715,524],ds4:[703,678],ds5:[737,535],ds6:[596,705],kk:[722,449],km:[647,613],tr1:[823,414],tr2:[701,344],em:[524,666],ew:[779,554],os:[746,217],ob:[249,721],rd:[674,610],rw:[499,663],yx:[692,664],ac:[686,456],mb:[339,281],lho:[721,519],lhg:[678,463],lar:[620,262],lba:[760,487],ldr:[340,299],vgp:[663,700],vkw:[734,410],vog:[568,722],vtp:[560,219],vvl:[384,560],vtm:[472,520],xsq:[419,420],xpr:[460,294],xco:[233,480],vn1:[220,260],vn2:[280,258],vgc:[228,410],vsw:[364,354],vst:[454,235],vrg:[445,194],xcp:[261,451],xtr:[300,282],wbt:[330,196],wiw:[420,138],wta:[440,269],wka:[500,229],wmg:[640,341],wsh:[593,401],wwh:[420,974]};
 // these belong to one fighter and are only on the graphics card while they are
-const FXC={F:['fcb','fcf','fbx','fbo','fdv','ffn','fst'],Z:['zon','zra','zst','zhb'],H:['hc1','hc2','hc3','hc4','hc5','hc6'],B:['ht1','ht2','ht3'],U:['uf2','uf3','uf4','uf5','uf6'],D:['ds1','ds2','ds3','ds4','ds5','ds6'],k:['kk','km'],p:['tr1','tr2'],e:['em','ew'],o:['os'],r:['rd','rw'],y:['yx'],L:['lho','lhg','lar','lba','ldr'],V:['vgp','vkw','vog','vtp','vvl','vtm','vn1','vn2','vgc','vsw','vst','vrg'],X:['xsq','xpr','xco','xcp','xtr'],W:['wbt','wiw','wta','wka','wmg','wsh','wwh']};
+const FXC={F:['fcb','fcf','fbx','fbo','fdv','ffn','fst'],Z:['zon','zra','zst','zhb'],H:['hc1','hc2','hc3','hc4','hc5','hc6'],B:['ht1','ht2','ht3'],U:['uf2','uf3','uf4','uf5','uf6'],D:['ds1','ds2','ds3','ds4','ds5','ds6'],k:['kk','km'],p:['tr1','tr2'],e:['em','ew'],o:['os'],r:['rd','rw'],y:['yx'],L:['ger','lho','lhg','lar','lba','ldr'],V:['scr','vgp','vkw','vog','vtp','vvl','vtm','vn1','vn2','vgc','vsw','vst','vrg'],X:['xsq','xpr','xco','xcp','xtr'],W:['wbt','wiw','wta','wka','wmg','wsh','wwh']};
 // the pictures of the supers ひでいち borrows: against a shadow their owner is not here to bring them
 const LFX=['kk','os','tr1','tr2','rd','rw'],fxOf=c=>[...(FXC[c]||[]),...(c=='y'?LFX:[])];
 // 0 stiff with a glint running over it, 1 a ring turning in its own plane (fa: half axes and tilt), 2 a long beam rushing right. hf cuts a ring into the half behind (-1) and in front (1)
@@ -3653,7 +3653,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=28;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=29;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='';
@@ -4036,7 +4036,7 @@ FLX.l={xW:330,xL:345,xO:130};delete FAX.l;
 const AFT={dash:[3,.46],atk:[2,.40],launch:[3,.30]};
 moStep=(old=>f=>{old(f);const k=picK(f),A=f.af||(f.af=[]);for(const q of A)q.a-=G.stop?.02:.105;f.af=A.filter(q=>q.a>.03);
  const st=f.st=='throw'||f.st=='rush'?'atk':f.st,w=AFT[st],v=Math.hypot(f.x-f.ox,f.y-f.oy),L=f.lk_;
- if(k&&w&&L&&!G.stop&&!G.fin&&!f.gone&&(L.k!=k&&st=='atk'||v>(st=='launch'?22:13)&&G.tick%3==0)){f.af.push({k:L.k,x:L.x,y:L.y,f:L.f,r:L.r,s:L.s,a:w[1]});if(f.af.length>w[0])f.af.shift()}
+ if(k&&w&&L&&!G.stop&&!G.fin&&!f.gone&&(L.k!=k&&st=='atk'&&k[1]!='A'&&L.k[1]!='A'||v>(st=='launch'?22:13)&&G.tick%3==0)){f.af.push({k:L.k,x:L.x,y:L.y,f:L.f,r:L.r,s:L.s,a:w[1]});if(f.af.length>w[0])f.af.shift()}
  f.lk_=k?{k,x:f.x+(f.lx||0)*f.face*(f.sc||1),y:f.y,f:f.face,r:f.st=='launch'||f.held==2?(f.q_?f.q_.r:f.rot)||0:0,s:f.sc||1}:null})(moStep);
 ghosts=(old=>(f,D,al)=>{if(ivOn(f)||!picK(f))return old(f,D,al);if(f.gone||!f.af||!f.af.length||G.fin)return;const c=pal0(f)[1],d0=D(f,0);for(const q of f.af)sprite(q.k,{...d0,f:null,x:q.x,y:q.y,face:q.f,rot:q.r,lean:0,sc:q.s,gho:1,alpha:q.a*(f.alpha??1),flash:[...c,.3]})})(ghosts);
 // ---------- weight in the sound. every blow = the recorded one, a little higher or lower each time, + a low push + a hard knock, made on the spot
@@ -4061,7 +4061,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='a5581e23',BD='12/25 10:02';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='14d88dce',BD='12/25 10:14';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
@@ -4883,5 +4883,32 @@ const DICE={t:0,put(){let b=$('#rnd');if(!b){b=document.createElement('button');
 select=(old=>m=>{DICE.stop();old(m);DICE.put()})(select);
 // pressed in the middle of the run: whatever the frame stands on is what the page shows
 choose=(old=>()=>{if(DICE.t){DICE.stop();pSel();SLS.see();return}old()})(choose);
+
+// ---------- a great ornament of their own that grows out of the floor behind a fighter when the big one starts, and again when the match is won.
+// who has one: picture, width. it stays behind both and half transparent, so nobody disappears in front of it
+const CRS={L:['ger',1060],V:['scr',1060]},
+ crest=(f,L,al=.66,live)=>{const c=CRS[f.ch];if(!c)return;const[W,H]=FXD[c[0]],w=c[1],h=w*H/W;f.crx=f.x;fxl(L,(e,u)=>{if(live&&!live())e.off=(e.off||0)+.06;const g=1-(1-cl(e.t/16))**3,a=al*cl(e.t/7)*cl((1-u)*5)*(1-cl(e.off||0));if(a<=0)return;f.crx=mix(f.crx,f.x,.06);const p=1+.012*Math.sin(e.t*.09),y=GY+34-h*p/2+(1-g)*h*.72;cellQ(GLOW,f.crx,GY-h*.45,w*1.25,h*1.2,0,...pal0(f)[1],.20*a,1);fxp(c[0],f.crx,y,w*p*(.72+.28*g),h*p*(.72+.28*g),0,a)},{back:true,kp:1})};
+for(const c in CRS)for(const k of['su','su2']){const m=MV[c][k];if(!m||c=='V'&&k=='su2')continue;MV[c][k]={...m,fx:(old=>function(f,o,t,...q){if(t==1&&f.ch==c){const id=f.mvId;crest(f,Math.min(m.T,120),.56,()=>f.st=='atk'&&f.mvId==id);sfx('quake',.35,1.5,f.x)}return old.call(this,f,o,t,...q)})(m.fx)}}
+hFin=(old=>(t,a,d,pal)=>{const r=old(t,a,d,pal);if(a.fp=='31'&&CRS[a.ch]&&!G.fin.crs){G.fin.crs=1;crest(a,400,.72)}return r})(hFin);
+
+// ---------- the pictures in between. some fighters have the steps of a punch, a kick, a jump, a guard and a turn drawn one by one (codes A..).
+// nothing about the blows changes: the added steps lie before the first and after the last moment that can hit
+const TWN={
+ m:{a1:'10>A15 16:00',a2:'12>A13 7:A12 18:A12 23:00',a3:'26:A24 28:A23 31:A25 35:A26 40:00',fk:'9:A22 12:A23 23:A24 26:A23 29:A25 34:A26 39:00',hv:'29:A24 31:A23 34:A25 38:A26 42:00',up:'31:A45',ch:'',s1:'5:A12 25:A12 30:00',s2:'44:A35',ef:'36:A35',da:'29:A35',wl:'32:A35',aj:'4:A22'},
+ k:{a1:'3:A12 12:A15 18:00',a2:'20:A14 28:00',a3:'32:A35 40:00',fk:'9:A22 12:A23 23:A24 26:A23 29:A25 34:A26 39:00',hv:'34:A35 42:00',up:'31:A45',s2:'44:A24 49:A25 54:A26 59:00',ef:'30:A35',da:'25:A35',s1:'35:A35',wl:'36:A35'}};
+// the tables get their final timing in quick(), so these go in right after it, once
+const twPut=c=>{const W=TWN[c];if(!W||W.on)return;W.on=1;for(const k in W){const m=MV[c][k];if(k=='on'||!W[k]||!m)continue;const sw={},add=W[k].split(' ').filter(z=>{const[a,b]=z.split('>');return!b||!(sw[a]=b)}).map(z=>{const[t,q]=z.split(':');return[+t,q]}),h=m.h||[],bad=add.filter(q=>h.some(b=>q[0]>=b.a&&q[0]<=b.b));if(bad.length)console.warn('tween',c,k,bad.join());MV[c][k]={...m,p:[...m.p.map(([t,q])=>[t,sw[q]||q]),...add].sort((a,b)=>a[0]-b[0])}}};
+quick=(old=>c=>{old(c);twPut(c)})(quick);
+const twPose=f=>{const t=/^(js|air|land|hurt)$/.test(f.st)?f.t:G.tick-f.tws,w=f.tw0,p=f.pose.slice(1),T=G.tick-(f.twt??-99);switch(f.st){
+ case'js':return'A41';
+ case'air':return f.ln?0:f.vy>12?'A42':f.vy>-7?'A43':f.y<150?'A45':'A44';
+ case'land':return f.stun>8?0:t<2?'A45':t<f.stun-2?'A46':'A45';
+ case'guard':return t<2&&w!='gstun'&&p=='03'?'A36':0;
+ case'crouch':return t<2?f.ch=='m'?'A46':'A45':0;
+ case'hurt':{const r=f.stun-t;return r<4?'A35':r<9&&t>6?'A33':0}
+ case'idle':case'walk':if(T<5)return'A32';if(t<3){if(w=='guard'||w=='gstun')return'A36';if(w=='crouch'||w=='land'||w=='getup')return'A45'}if(t<5&&(w=='hurt'||w=='dash'))return f.st=='idle'?'A35':0}
+ return 0};
+poseOf=(old=>f=>{old(f);if(!TWN[f.ch]||G.fin)return;if(f.st!==f.tw1){f.tw0=f.tw1;f.tw1=f.st;f.tws=G.tick}if(f.face!==f.twf){if(f.twf!=null&&(f.st=='idle'||f.st=='walk'))f.twt=G.tick;f.twf=f.face}const q=twPose(f);if(q)f.pose=f.ch+q})(poseOf);
+F.prototype.reset=(old=>function(){old.call(this);this.tw0=this.tw1=this.twf=null;this.twt=-99;this.tws=0})(F.prototype.reset);
 
 </script></body></html>
