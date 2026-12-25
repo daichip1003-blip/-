@@ -2,7 +2,7 @@
 // every fighter keeps the moves they have. each stands on a floor of their own (bs = how high it lies), and while one is being worked out
 // the whole world is moved down by that much, so "the ground" of every move is the ledge under their feet
 const JK=()=>G&&G.br?1.4:1,meI=()=>G&&G.br?BR.me:NET.on?NET.me:0;
-const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','#3f8cff','#ffd23a','#45d06a'],LIVES:2,DROP:.3,
+const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#f0382c','#3f8cff','#ffe04a','#3ddcae'],LIVES:2,DROP:.3,
  // ---- the places. P = the ground and the ledges [left, right, height, {a: how far it slides, s: how fast}], SET = what stands behind the fighters,
  // FAR = what floats far away (never the same left and right), k = its pictures, G2 = the light at both ends
  // Every place is a painting far behind (hz = how far down its horizon lies) and a solid thing to stand on. LP = a lamp at both ends

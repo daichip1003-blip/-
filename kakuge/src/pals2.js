@@ -110,3 +110,5 @@ hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,s=a.face,mid=(a.x+d.x)/2;if(c!='J'
   if(t>104&&t<136)F.cam=[a.x,GY-420,.86];if(t==138)sfx('poof',1,.8);if(t>138&&t<=164){a.sc=F.k0*mix(2.7,1,ss(138,162,t));a.fp='00';a.x=mix(a.x,cl(d.x-s*330,-STG,STG),.12);if(t%4==0)smoke(a.x+rnd(-120,120),GY-rnd(80,700),2,100,[.8,.82,.74],.4,3);F.cam=[mid,GY-320,1.05]}
   if(t==146){d.gone=0;F.dn=1;d.st='down';d.rot=0;d.sq=.5}if(t>150)G.dark=mix(G.dark,.2,.07);if(t==165)a.sc=F.k0;if(t==205)say()}
  if(t==330)finishGame()})(hFin);
+// nobody stands about at a slant: whatever tilt a blow or a thaw left behind goes away on the feet
+hStep=(old=>f=>{old(f);if(f.rot&&!f.held&&(f.st=='idle'||f.st=='walk'||f.st=='guard'||f.st=='crouch')){f.rot=Math.atan2(Math.sin(f.rot),Math.cos(f.rot))*.72;if(Math.abs(f.rot)<.01)f.rot=0}})(hStep);
