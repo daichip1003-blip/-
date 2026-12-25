@@ -39,11 +39,11 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // whoever holds the stick one way looks that way. a short push away still means "back + button"
  turn(f){const d=f.sdr;if(f.ctl=='cpu'||f.st=='guard')return false;if(d&&f.sdn>=6){f.face=d;return true}return!d&&f.tgt&&Math.abs(f.tgt.x-f.x)+Math.abs(f.tgt.y-f.y)>1100},
  // ---- one tick
- game(){this.ride();G.dark=Math.min(G.dark,.3);G.slow=0;G.slowE=0;G.z0=0;const last=G.phase=='ko';if(last&&G.t<36&&G.tick%3){stepFx(.4);return}
+ game(){this.ride();G.dark=Math.min(G.dark,.3);G.slow=0;G.slowE=0;G.z0=0;const last=G.phase=='ko';if(last&&G.t<12&&G.tick%3){stepFx(.4);return}
   G.t++;for(const q of G.later)q.t--;for(const q of G.later.filter(q=>q.t<=0))q.f();if(!G)return;G.later=G.later.filter(q=>q.t>0);
   if(G.phase=='intro'){if(G.t==1)for(const f of G.f)f.set('intro');if(G.t==24){UI.big('READY','rd',50);sfx('round')}if(G.t==84){UI.big('FIGHT!','ft',46);sfx('fight');G.phase='fight';G.t=0;for(const f of G.f)f.set('idle');SND.music('battle',.05)}}
   else if(G.phase=='fight'){G.time=Math.max(0,G.time-1);WHL.tick();if(!G.time)this.fin(1)}
-  else if(last){if(G.t==60&&!G.f[G.kow].out)G.f[G.kow].gr&&G.f[G.kow].set('win');if(G.t==170){G.over=true;later(()=>this.res(),60)}}
+  else if(last){{const w=G.f[G.kow];if(G.t>=78&&!w.out&&!w.wn_&&w.gr&&free(w)){w.wn_=1;w.set('win')}}if(G.t==200){G.over=true;later(()=>this.res(),60)}}
   for(const f of G.f){if(f.out)continue;if(!this.live(f))continue;if(f.fz_>0){f.fz_--;if(f.fl>0)f.fl--;continue}
    if(f.tst>0){f.ts0=Math.max(f.ts0||0,f.tst);if(--f.tst<=0)f.ts0=0;f.lag=Math.max(f.lag,f.hp);continue}
    this.aim(f);this.pin(f);if(f.ctl=='cpu')this.ai(f);else if(f.ctl=='p')this.inp(f);else if(f.ctl!='x')f.inp=blank();
@@ -54,7 +54,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
    step(f);this.more(f);this.out();if(G.stop>0){f.fz_=Math.max(f.fz_||0,Math.min(9,G.stop));G.stop=0}}
   this.push();stepPj();this.out();G.stop=0;stepFx(1)},
  // the floor under each of them, falling off the edge, coming back
- live(f){if(f.dead){if(f.dd_===undefined)f.dd_=0;if(++f.dd_==70){flashAt(f.x,GY-f.y-250,200,pal0(f),14);ring(f.x,GY-f.y-250,420,pal0(f),20,1);if(f.lives>0)f.gone=1;else{f.gone=1;f.out=1;f.dd_=undefined;return false}}if(f.dd_==110&&f.lives>0&&G.phase=='fight'){this.back(f);return true}if(f.gone)return false}
+ live(f){if(f.dead){if(f.dd_===undefined)f.dd_=0;f.dd_++;if(!f.gone){poseOf(f);const w=KX.leave(f);if(!w)return false;if(w==1&&f.kw=='b')KX.pillar(f.x,GY-f.y-200,f.kd_>0?Math.PI-.16:.16,f);f.gone=1;if(f.lives<1){f.out=1;f.dd_=undefined;return false}}if(f.dd_>=118&&f.lives>0&&G.phase=='fight'){this.back(f);return true}if(f.gone)return false}
   if(f.drt>0&&!--f.drt)f.drp=null;
   // hurt and held ones hang on to nothing: only what they really stand on counts
   let b=this.fl(f.x,f.y,f.gr?46:30,f.drp??undefined);if(f.st=='thrown'||f.held)b=Math.max(b,f.bs>-3000?f.bs:b);f.bs=b;f.bs_=b;
@@ -65,7 +65,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  ko(a,d,dir){d.lives--;d.dead=1;d.dd_=0;if(a!==d){a.kos=(a.kos||0)+1;a.gauge=Math.min(100,a.gauge+20)}d.gold=0;d.held=0;d.set('launch');d.vy=30;d.vx=(dir||0)*30;d.y=Math.max(d.y,(d.bs>-3000?d.bs:d.y)+4);d.bounce=0;d.inv=0;if(d.lives<1)d.rk=G.f.filter(f=>f.lives>0).length+1;sfx('ko',.9);rgbF([1,1,1],.4);shake(26);ring(d.x,GY-d.y-330,620,PAL.hit,30,2);sparks(d.x,GY-d.y-330,dir||1,110,1.6);impact(d.x,GY-d.y-330,5,[1,1,1],.12);
   for(const f of G.f)if(f.tgt===d)f.tgt=null;this.say(d,a);const L=G.f.filter(f=>f.lives>0);if(L.length<2&&G.phase=='fight')this.fin(0,L[0]||a)},
  score:f=>f.lives*10+f.hp/f.max+(f.kos||0)*.01,
- fin(tm,w){const L=[...G.f].filter(f=>f.lives>0).sort((a,b)=>this.score(b)-this.score(a));w=w||L[0]||G.f[0];L.forEach((f,i)=>f.rk=i+1);w.rk=1;G.phase='ko';G.t=0;G.kow=w.side;G.last=1;UI.big(tm?'TIME UP':'K.O.',tm?'rd':'ko',100);sfx('round');SND.music(null,.4)},
+ fin(tm,w){const L=[...G.f].filter(f=>f.lives>0).sort((a,b)=>this.score(b)-this.score(a));w=w||L[0]||G.f[0];L.forEach((f,i)=>f.rk=i+1);w.rk=1;G.phase='ko';G.t=0;G.kow=w.side;G.last=1;tm?UI.big('TIME UP','rd',100):G.later.push({t:16,f(){UI.big('K.O.','ko',100)}});sfx('round');SND.music(null,.4)},
  // bodies shove each other on the same floor only
  push(){const F=G.f.filter(f=>this.al(f));for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){const a=F[i],b=F[j];if(Math.abs(a.y-b.y)>150||!a.gr||!b.gr||[a,b].some(f=>['thrown','throw','down','launch','rush'].includes(f.st)||f.alpha<.9||f.thru>0||f.held))continue;const d=b.x-a.x,m=a.c.w+b.c.w+60;if(Math.abs(d)<m){const q=(m-Math.abs(d))/2*.7*(d<0?-1:1),ma=mass(a),mb=mass(b);a.x-=q*2*mb/(ma+mb);b.x+=q*2*ma/(ma+mb)}}},
  // one swing goes through everybody it reaches, not only the one it was meant for
@@ -82,9 +82,9 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
   // never over the edge on purpose, and back when it happens
   const E=this.G1;if(f.bs_<-3000){I.d=I.a=I.k=0;st(-X);if(f.vy<0){if(!f.ads||(f.aj||0)<1){I.u=1;f.old.u=0}if(f.y<200&&R()<.2){I.q=1;f.old.q=0}}}else if(Math.abs(X)>E-230&&sgn(I.r-I.l||f.vx)==sgn(X)&&(!top||1)){st(-X);if(I.q)I.q=0}},
  // ---- the eye
- cam(){const F=G.f.filter(f=>!f.out&&!(f.gone&&f.dd_>90));if(!F.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of F){const x=cl(f.x,-3000,3000),y=cl(f.y,-500,1900);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ cam(){const F=G.f.filter(f=>!f.out&&!(f.gone&&f.dd_>90));if(!F.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of F){const w=f.dead?2300:3000,x=cl(f.x,-w,w),y=cl(f.y,-500,f.dead?1200:1900);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const w=x1-x0+1000,h=y1-y0+1160,z=cl(Math.min(VW/w,1080/h),.36,.98),X=(x0+x1)/2,lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
-  if(G.phase=='ko'&&G.f[G.kow]&&!G.f[G.kow].out){const f=G.f[G.kow];CAM.x=mix(CAM.x,f.x,.05);CAM.y=mix(CAM.y,GY-f.y-300,.05);CAM.z=mix(CAM.z,1.05,.04)}else{CAM.x=mix(CAM.x,cl(X,-lx,lx),q);CAM.y=mix(CAM.y,Y,q);CAM.z=mix(CAM.z,z,q>.9?1:z<CAM.z?.09:.035)}
+  if(G.phase=='ko'&&G.f[G.kow]&&!G.f[G.kow].out&&G.t>(G.f.some(f=>f.dead&&!f.out)?92:58)){const f=G.f[G.kow];CAM.x=mix(CAM.x,f.x,.07);CAM.y=mix(CAM.y,GY-f.y-320,.07);CAM.z=mix(CAM.z,1.3,.05)}else{CAM.x=mix(CAM.x,cl(X,-lx,lx),q);CAM.y=mix(CAM.y,Y,q);CAM.z=mix(CAM.z,z,q>.9?1:z<CAM.z?.09:.035)}
   const s=G.shk*(calm?.35:.5)/CAM.z;CAM.sx=Math.sin(G.tick*1.45)*s;CAM.sy=Math.sin(G.tick*1.9+1)*s*.7},
  ord:()=>G.f.map((f,i)=>i).sort((a,b)=>(a==BR.me)-(b==BR.me)||(G.f[a].st=='atk')-(G.f[b].st=='atk')),
  // ---- the place is solid. the eye has a lens of 30 degrees and stands D away; whatever lies Z further back shrinks towards the middle of the
@@ -127,7 +127,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  hud(){const e=this.el(),n=G.f.length;document.body.classList.add('brw');$('#hud').classList.add('off');$('#pad').classList.remove('cin');e.className='on n'+n;e.innerHTML=G.f.map((f,i)=>`<div class="pl ${i<n/2?'p0':'p1'}${i==this.me?' me':''}" style="--pc:${this.COL[i]};--i:${i<n/2?i:n-1-i}"><span class="bar"><i class="lag"></i><i class="fill"></i></span><span class="face"><img alt=""></span><span class="gg"><u></u><b><i></i></b></span><b class="nn">${this.nm(f)}</b><s></s></div>`).join('')+'<em></em><q></q>';[...e.children].slice(0,n).forEach((d,i)=>{const f=G.f[i],c=el(f.ch);d.querySelector('.face').innerHTML=faceImg(f.ch,f.alt,168,176,1.02);d.style.setProperty('--sc',c[2]);d.style.setProperty('--sd',c[3])});this.E=[...e.children];const p=document.querySelector('.tb[data-k=k] path'),d=GL_[G.f[this.me].ch]||PIC.star;if(p&&p._d!==d){p._d=d;p.setAttribute('d',d)}this.L={}},
  nm(f){return f.nm||(f.side==this.me?store.d.nick||'あなた':f.ctl=='cpu'?'CPU':'ゲスト')},
  once(k,v,f){if(this.L[k]!==v){this.L[k]=v;f(v)}},
- tick(){if(!this.L||!this.E)return;for(const f of G.f){const i=f.side,e=this.E[i],o=(k,v,g)=>this.once(k+i,v,g),h=cl(f.hp/f.max);o('h',h.toFixed(3),v=>{e.querySelector('.fill').style.transform=`scaleX(${v})`;e.querySelector('.bar').classList.toggle('low',v<.25)});o('l',cl(f.lag/f.max).toFixed(2),v=>e.querySelector('.lag').style.transform=`scaleX(${v})`);o('g',(f.gauge/100).toFixed(2),v=>{e.querySelector('.gg i').style.transform=`scaleX(${v})`;e.classList.toggle('full',v>=1)});o('s',Math.max(0,f.lives),v=>e.querySelector('s').innerHTML='<i></i>'.repeat(v));o('o',f.out?1:0,v=>e.classList.toggle('out',!!v))}
+ tick(){if(!this.L||!this.E)return;for(const f of G.f){const i=f.side,e=this.E[i],o=(k,v,g)=>this.once(k+i,v,g),h=cl(f.hp/f.max);o('h',h.toFixed(3),v=>{e.querySelector('.fill').style.transform=`scaleX(${v})`;e.querySelector('.bar').classList.toggle('low',v<.25)});o('l',cl(f.lag/f.max).toFixed(2),v=>e.querySelector('.lag').style.transform=`scaleX(${v})`);o('g',(f.gauge/100).toFixed(2),v=>{e.querySelector('.gg i').style.transform=`scaleX(${v})`;e.classList.toggle('full',v>=1)});o('s',Math.max(0,f.lives),v=>{const s=e.querySelector('s'),n=s.childElementCount;s.innerHTML='<i></i>'.repeat(v);if(n>v)re(e,'kod')});o('o',f.out?1:0,v=>e.classList.toggle('out',!!v))}
   this.once('t',Math.ceil(G.time/60),v=>this.E[G.f.length].innerHTML=dgt(v));
   if(touch){const f=G.f[this.me],v=f.gauge>=100;once('sg',Math.floor(f.gauge),v=>{const e=document.querySelector('.tb[data-k=s]');e.style.setProperty('--g',v*3.6+'deg');e.querySelector('em').textContent=v<100?v+'%':'いける'});once('rdy',v,v=>{const e=document.querySelector('.tb[data-k=s]');e.classList.toggle('rdy',v);if(v)kick(e,[{transform:'scale(1.4)'},{transform:'none'}],320)});once('og',false,()=>document.querySelector('.tb[data-k=o]').style.display='none')}},
  say(d,a){const q=this.E&&this.E[G.f.length+1];if(!q)return;q.textContent=a===d?`${this.nm(d)} 落下`:`${this.nm(a)} が ${this.nm(d)} をたおした`;re(q,'on')},

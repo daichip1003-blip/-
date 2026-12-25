@@ -340,7 +340,7 @@ function render(al){if(!CP)return drawGame(0);const S=[],sw=(o,k,ok)=>{const v=o
 function camera(){const[a,b]=G.f;let x=(a.x+b.x)/2,d=Math.abs(a.x-b.x),z=cl(VW/(d+860+(VW-1920)*.5),VW/2838,1.1),y=GY+158-540/z-Math.max(0,Math.max(...[a,b].map(f=>f.m&&f.m.cap?Math.min(f.y,f.m.cap):f.y))-190)*.45,k=.13;const c=G.cine;
  if(G.phase=='intro'&&G.round==1&&!G.opt.quick){const N=G.io||0,A=a.ch=='n'?55+N:55,f=G.t<A?a:b;if(G.t<105+N){x=f.x;z=1.7;y=GY-330;k=G.t<3||G.t==A?1:.1;if(f.ch=='n'){const u=G.t-(f.side?55:0);z=u<51?1.02:u<96?1.2+.012*(u-51):1.28;y=u<51?GY-470:GY-(u<96?250:360);k=u<3?1:u<52?.1:.14}if(G.mir){x=(a.x+b.x)/2;y=GY-360;z=G.t<30?1.12:G.t<62?1.5:1.2;k=G.t<3?1:.16}}}
  if(c){const f=G.f[c.own];if(c.type=='gold'){const t=c.t;x=f.x;z=t<34?1.9:t<92?1.45:t<112?3.1:1.25;y=t<34?GY-470:t<92?GY-330:t<112?GY-520:GY-350;k=t==92||t==112?1:.14}else{x=f.x+f.face*120;z=1.5;y=GY-330;k=.2}}
- else if(G.phase=='ko'&&!G.fin&&G.t<40){const f=G.f[1-G.kow];x=mix(f.x,x,.3);z=1.45;y=GY-300-f.y*.5}
+ else if(G.phase=='ko'&&!G.fin&&G.t<40){const f=G.f[1-G.kow];x=mix(f.x,x,.3);z=G.last?1.34:1.45;y=GY-300-f.y*.5}
  if(G.tz)[x,y,z,k]=TZ.cam();
  if(G.bonus){x=a.x;z=1;y=GY-424}
  if(G.fin&&G.fin.cam){[x,y,z]=G.fin.cam;k=.12}else if(G.fin){const t=G.fin.t,w=G.f[G.fin.own],l=w.op;if(w.ch=='k'){if(t<62){x=(w.x+l.x)/2;z=1.35;y=GY-290}else if(t<250){x=l.x;z=1;y=t<104?Math.min(GY-l.y,GY-420):t<150?-250:-420;k=.12}else{x=mix(w.x,l.x,.25);z=1.02;y=t<290?-420:GY-424}}
