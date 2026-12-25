@@ -92,11 +92,11 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  inp(f){if(BN.play)return BN.inp(f);if(f.side!=this.me)return void(f.inp=blank());readInp(f)},
  ai(f){const o=f.op,lv=G.opt.lv||AI[1];if(!o||!this.al(o)){f.inp=blank();return}aiS(f,o,lv);const I=f.inp,A=f.ai,dx=o.x-f.x,dy=(o.y-Math.max(-300,0))-f.y,X=f.x,top=f.bs_>0;if(G.phase!='fight')return;const st=v=>{I.l=v<0?1:0;I.r=v>0?1:0},R=Math.random;
   // up to them, down to them
-  if(free(f)&&!I.a&&!I.k&&!I.s&&!I.g){if(dy>260&&Math.abs(dx)<760){st(dx);if(f.gr&&R()<.10)I.u=1}else if(dy<-260&&top){/* a ledge holds from above: walk off its nearer side, never the one over the void */const p=this.P.find((p,i)=>i&&p[2]==f.bs_&&X>p[0]-60&&X<p[1]+60),E=this.G1-80;let d=dx;if(p){d=X-(p[0]+p[1])/2||dx||1;if(d>0&&p[1]>E)d=-1;if(d<0&&p[0]<-E)d=1}st(d||1)}else if(Math.abs(dx)>900)st(dx)}
+  if(free(f)&&!I.a&&!I.k&&!I.s&&!I.g){if(dy>260&&Math.abs(dx)<760){st(Math.abs(dx)<70?0:dx);if(f.gr&&R()<.10)I.u=1}else if(dy<-260&&top){/* a ledge holds from above: walk off its nearer side, never the one over the void */const p=this.P.find((p,i)=>i&&p[2]==f.bs_&&X>p[0]-60&&X<p[1]+60),E=this.G1-80;let d=dx;if(p){d=X-(p[0]+p[1])/2||dx||1;if(d>0&&p[1]>E)d=-1;if(d<0&&p[0]<-E)d=1}st(d||1)}else if(A.apx=Math.abs(dx)>(A.apx?700:900)?1:0/* once on the way, keep going */)st(dx)}
   if(f.st=='launch'&&(Math.abs(X)>900||f.bs_<-3000||f.hz>75))st(-X||1);
-  if(f.st=='air'){if(dy>150&&f.vy<4&&f.vy>-14&&R()<.2){I.u=1;f.old.u=0}if(dy>120)st(dx)}
+  if(f.st=='air'){if(dy>150&&f.vy<4&&f.vy>-14&&R()<.2){I.u=1;f.old.u=0}if(dy>120)st(Math.abs(dx)<70?0:dx)}
   // never over the edge on purpose, and back when it happens
-  const E=this.G1;if(f.bs_<-3000){I.d=I.a=I.k=0;st(-X);if(f.vy<0){if(!f.ads||(f.aj||0)<1){I.u=1;f.old.u=0}if(f.y<200&&R()<.2){I.q=1;f.old.q=0}}}else if(Math.abs(X)>E-230&&sgn(I.r-I.l||f.vx)==sgn(X)&&(!top||1)){st(-X);if(I.q)I.q=0}},
+  const E=this.G1;if(f.bs_<-3000){I.d=I.a=I.k=0;st(-X);if(f.vy<0){if(!f.ads||(f.aj||0)<1){I.u=1;f.old.u=0}if(f.y<200&&R()<.2){I.q=1;f.old.q=0}}}else if(Math.abs(X)>E-230&&sgn(I.r-I.l||f.vx)==sgn(X)&&(!top||1)){/* at the brink stand still instead of turning to and fro */if(Math.abs(X)<E-120&&f.gr&&f.st!='dash')I.l=I.r=0;else st(-X);if(I.q)I.q=0}},
  // ---- the eye
  // the free strip between the stick and the buttons, in the units of the picture: one's own hero stays inside it
  clear(){if(!touch)return null;const f=G.f[this.me];if(!f||f.out||f.gone)return null;let c=this.cl_;const k=innerWidth+'/'+innerHeight+VW;if(!c||c.k!=k||G.tick%120==0){const S=document.querySelector('#stk'),B=[...document.querySelectorAll('#pad .tb')].filter(b=>b.offsetWidth),W=document.querySelector('#pad').offsetWidth;if(!S||!W||!B.length)return null;const H=Math.min(...B.map(b=>b.offsetLeft));c=this.cl_={k,l:(S.offsetLeft+S.offsetWidth)/W*VW+90,r:H/W*VW-90}}return c.r-c.l>200?{f,l:c.l,r:c.r}:null},
