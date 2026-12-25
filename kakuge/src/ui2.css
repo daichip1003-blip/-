@@ -332,3 +332,4 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 
 /* a long string: the bar beside the number turns gold at 10 and white hot at 20, with one short thump. the number itself does not grow, it would hide the fight */
 .cmb.c1:before{border-left-color:#ffc21c}.cmb.c2:before{border-left-color:#fff;background:linear-gradient(90deg,#7a1408e6 40%,#7a140800)}.cmb.tier{animation:tier .28s cubic-bezier(.2,.9,.3,1)}@keyframes tier{0%{translate:-26px 0;scale:1.22}60%{translate:4px 0;scale:.97}100%{translate:0;scale:1}}
+.sp #inf .mvb{position:relative}.sp #inf .mvb:before{content:"";position:absolute;inset:-18px 0 -46px}
