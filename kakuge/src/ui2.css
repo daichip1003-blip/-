@@ -406,3 +406,14 @@ body.wat #pad :is(#stk,.tb){visibility:hidden!important}
 /* in the room: the square code at the side */
 #cod .qr{position:absolute;right:70px;top:120px;width:400px;text-align:center}#cod .qr canvas{width:400px;height:400px;border-radius:14px;image-rendering:pixelated}#cod .qr p{margin:14px 0 0;font-size:32px;color:#ffe08a;white-space:nowrap}
 #cod.brr .out{right:520px!important}#cod.brr .msg{right:520px!important;font-size:34px}#cod.brr .keys{left:110px!important;right:540px!important}
+
+/* long lists glide under the finger */
+.hub #hub:has(.scw){bottom:26px;display:flex;flex-direction:column}#hub>:has(.scw){flex:1;min-height:0;display:flex;flex-direction:column}.scw{flex:1;min-height:0;overflow:hidden;touch-action:none;position:relative}.scw>*{will-change:transform}
+.scw.md{-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),#0000);mask-image:linear-gradient(#000 calc(100% - 80px),#0000)}
+#ttl .wm{display:none}
+.hs li{background:linear-gradient(90deg,var(--sc),var(--sd) 40%,#14161e 75%)}.rk li{background:linear-gradient(90deg,#14161e 90px,var(--sd) 90px,#14161e 60%)}
+.hub #mnu .mi small{margin:0 0 10px;line-height:1.1}.hub #mnu .mi:has(small){line-height:1.2;padding-bottom:4px}
+#cod.brr.noq :is(.out,.msg){right:60px!important}#cod.brr.noq .keys{left:360px!important;right:360px!important}
+/* the joints of the plate must not show as thin lines */
+#mnu .mi:not(.on){background:linear-gradient(#2e2f31,#2e2f31) center/calc(100% - 104px) calc(100% - 26px) no-repeat}
+#cod.brr.noq .keys .inv:not(.go){grid-column:1/-1}

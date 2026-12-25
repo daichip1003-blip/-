@@ -187,7 +187,7 @@ const BR={me:0,W:6400,LOW:-1900,HPX:1.5,TM:60*180,G1:2660,h:0,P:[],S0:[-1800,-62
  word(c,mo){const H=document.querySelector('#res .w span').getBoundingClientRect();let best=null;for(const[d,lo]of document.querySelector('#res').classList.contains('pod')?[[1,1],[1,0],[-1,1],[-1,0]]:[[1,0],[1,1],[-1,0],[-1,1]]){SAY.off();const mx=mo[0]-(d<0?150:0);SAY.put(c,mx,mo[1],d,lo?'wn lo':'wn',0);const e=[...SAY.l].pop();if(!e)return;e.style.animation='none';const B=e.getBoundingClientRect();e.style.animation='';const v=Math.max(0,Math.min(B.right,H.right)-Math.max(B.left,H.left))*Math.max(0,Math.min(B.bottom,H.bottom)-Math.max(B.top,H.top))/(H.width*H.height),x=e.offsetLeft-(d>0?mx+34:mx-34-e.offsetWidth),q=v+(Math.abs(x)>60?.2:0)+lo*.02+(d<0?.05:0);if(!best||q<best[0]-.001)best=[q,d,lo];if(q<=.021)return}
   SAY.off();SAY.put(c,mo[0]-(best[1]<0?150:0),mo[1],best[1],best[2]?'wn lo':'wn',0)},
  // alone or together: asked first, so nobody has to know where the friends are kept
- who(){show('mnu');SKIN.el('p');HD('#mnu','乱闘','BRAWL');$('#side').innerHTML='';menu('#mnu',[{t:'ひとりで',s:'CPU 3人と戦う',f:()=>this.pick()},{t:'友達と',s:'2〜4人。空いた席はCPU',f:()=>BN.menu()},{t:'もどる',f:()=>NET.menu()}],{back:()=>NET.menu()});bk(()=>NET.menu())},
+ who(){show('mnu');SKIN.el('p');HD('#mnu','乱闘','BRAWL');$('#side').innerHTML='';menu('#mnu',[{t:'みんなで乱闘',s:'全員がこれを押すだけ。4人まで',f:()=>BN.gather()},{t:'番号で集まる',s:'部屋を作る・番号で入る',f:()=>BN.menu()},{t:'ひとりで',s:'CPU 3人と戦う',f:()=>this.pick()},{t:'もどる',f:()=>NET.menu()}],{back:()=>NET.menu()});bk(()=>NET.menu())},
  pick(){this.leave();twoP=false;GH.w=null;ONI=0;select('br')}};
 let BRS=1;
 F.prototype.faceOp=(old=>function(){if(G&&G.br&&BR.turn(this))return;old.call(this)})(F.prototype.faceOp);

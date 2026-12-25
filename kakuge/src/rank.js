@@ -45,9 +45,9 @@ const RANK={ck:'kakuge_rk',tag:()=>RTAG,l:null,st:'',at:0,bz:0,
    const mine=this.me()==me&&key(),to=socks.filter(o=>o.need()&&o.w.readyState==1);if(mine&&to.length){const e=await this.note();if(e)await Promise.all(to.map(o=>new Promise(r=>{const t=setTimeout(r,5000);o.w.onmessage=m=>{if(String(m.data).startsWith('["OK"')){clearTimeout(t);r()}};o.w.send(JSON.stringify(['EVENT',e]))})))}
    socks.forEach(o=>{try{o.w.close()}catch(e){}});this.st=this.up?'ok':'no'})().catch(()=>{this.st='no'}).then(()=>{this.bz=0;this.fn&&this.fn();if(this.again){this.again=0;return this.sync(1)}})},
  row(r,i){return`<li ${r.g?`data-g="${r.k}" `:''}class="${r.me?'me':''} n${i}" style="--sc:${el(r.c)[2]};--sd:${el(r.c)[3]}"><b>${i}</b><div class="fc">${faceImg(r.c,0,130,108,.78)}</div><span>${r.n}</span><em>${CH[r.c].name}・${r.i}番</em>${r.g?'<u class="gh">影と戦う</u>':''}<i>${r.p.toLocaleString()}</i></li>`},
- html(){const l=this.board(),p=l.findIndex(r=>r.me)+1,s=this.st,cut=p>8?[...l.slice(0,5).map((r,i)=>[r,i+1]),0,...l.slice(p-2,p+1).map((r,i)=>[r,p-1+i])]:l.slice(0,8).map((r,i)=>[r,i+1]);
+ html(){const l=this.board(),p=l.findIndex(r=>r.me)+1,s=this.st,cut=[...l.slice(0,50).map((r,i)=>[r,i+1]),...(p>50?[0,...l.slice(Math.max(50,p-2),p+1).map((r,i)=>[r,Math.max(51,p-1)+i])]:[])];
   const m=s=='go'?'よみこみ中…':s=='no'?l.length?'つながらなかった。前に見た順位':'つながらなかった':s=='off'?'自分の記録だけ。みんなの順位は、Web版で見られる':l.length?`${l.length}人が挑戦中`:'';
-  return`<div class="rk"><small>RANKING</small><h3>みんなの順位${p?`<u>${p}<s>位</s></u>`:''}</h3><p>${m}</p><ol>${cut.map(q=>q?this.row(...q):'<li class="gap">・・・</li>').join('')||`<li class="gap">${s=='go'?'':s=='no'?'電波がもどったら、ここに順位が出る':'まだ誰もいない。1位になるなら今'}</li>`}</ol></div>`},
+  return`<div class="rk"><small>RANKING</small><h3>みんなの順位${p?`<u>${p}<s>位</s></u>`:''}</h3><p>${m}</p><div class="scw"><ol>${cut.map(q=>q?this.row(...q):'<li class="gap">・・・</li>').join('')||`<li class="gap">${s=='go'?'':s=='no'?'電波がもどったら、ここに順位が出る':'まだ誰もいない。1位になるなら今'}</li>`}</ol></div></div>`},
  // the nickname comes first
  ask(then,back){TYPE({h:'ニックネーム',e:'NICKNAME',v:store.d.nick||'',max:8,tip:'ランキングと対戦相手に見える。本名はやめとこう（8文字まで）',ok:v=>nickOk(v)?'':'1文字は入れて',back,then:v=>{const w=nickOk(v),ch=w!=store.d.nick;store.d.nick=w;store.save();if(ch){if(RANK.rk())RANK.sync(1);if(DAY.rk())DAY.sync(1)}then()}})},
  // after a run
