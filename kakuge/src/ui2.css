@@ -362,3 +362,6 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 /* what the hero is best at in the brawl */
 #inf.br p em{display:block;font-style:normal;font-weight:900;color:#ffd23a;font-size:1.18em;line-height:1.35}
 #brh q em{position:static;transform:none;font:inherit;color:#ff5a3c;margin-right:.6em;letter-spacing:0}#brh q i{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.35em}
+#res.ov.br4 td .fc{display:inline-block;position:relative;overflow:hidden;width:78px;height:62px;vertical-align:middle;margin:0 16px 0 -22px;background:linear-gradient(120deg,var(--pc),#15110c)}#res.ov.br4 td:nth-child(3){color:#ffd98a;font-size:28px}#res.ov.br4 tr.mine td:nth-child(3){color:#fff}
+#brh .str{position:absolute;left:44px;top:calc(100% - 56px);font-size:32px;font-weight:900;color:#fff;-webkit-text-stroke:6px #15110c;paint-order:stroke fill;white-space:nowrap;opacity:0}#brh .p1 .str{left:auto;right:44px}#brh .str.on{animation:str 1.3s both}@keyframes str{0%{opacity:0;transform:translateX(-26px)}10%,70%{opacity:1;transform:none}100%{opacity:0}}
+#res.ov.br4 td .fc img{position:absolute;max-width:none;width:auto}
