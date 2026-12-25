@@ -64,7 +64,7 @@ hPj=(old=>(p,a,d,pal,Y)=>{
   const wall=Math.abs(p.x)>STG-90&&sgn(p.x)==s;if(wall||p.t>150||p.cg&&p.t-p.ct>80||p.burst){p.dead=1;const y=GY-p.r;sfx('explode',.9,1.2,p.x);boom(p.x,y,420,pal,34);vfx('shock',p.x,y,1000,900,28,pal);shake(30);for(let i=0;i<14;i++){const q=rnd(TAU);P({x:p.x,y,vx:Math.cos(q)*rnd(8,26),vy:Math.sin(q)*rnd(8,26),l:rnd(20,36),s0:rnd(200,340),s1:80,asp:.05,rot:q,k:STREAK,pal})}if(p.cg){d.y=Math.max(d.y,60);s2end(a,d,{d:210,kb:wall?6:16,up:23,px:p.x-s*200})}}return null}
  if(p.kind=='train'){const s=p.s;p.q+=s*48;p.x=cl(p.q-s*300,-STG,STG);const tail=p.q-s*1790;if(p.t%2==0)bolt(p.q-s*rnd(1700),GY-390,p.q-s*rnd(1700),GY-rnd(420,640),pal,.6,8);shake(9);if(p.t%14==1)sfx('quake',.5,1.7,p.x);
   const in_=(p.q-d.x)*s>-60&&(d.x-tail)*s>0;if(in_&&d.y<470&&s2ok(d)&&!p.fin){if((d.x-tail)*s<330){p.fin=1;hurt(a,d,{d:130,k:'h',hs:30,bs:20,kb:18,up:25},d.x,GY-d.y-260,{sp:1,px:d.x-s*300,stop:16});impact(d.x,GY-300,5,pal[0],.14);sky(d.x,pal,1.6)}else if(p.t-p.last>=5){p.last=p.t;hurt(a,d,{d:30,k:'m',hs:26,bs:14,kb:6,up:d.gr?0:6,nj:1},d.x,GY-d.y-280,{sp:1,px:d.x-s*300,stop:2});bolt(d.x,GY-d.y-280,d.x+rnd(-300,300),GY-rnd(700),pal,.8,9)}}
-  if((tail-CAM.x)*s>1500)p.dead=1;return null}
+  if(tail*s>STG+1400)p.dead=1;return null}
  return old(p,a,d,pal,Y)})(hPj);
 hDraw=(old=>p=>{if(p.kind=='kball')return woolBall(p.x,GY-p.y,p.r,p.rl,pal0(G.f[p.own]));if(p.kind=='train')return trainDraw(p,pal0(G.f[p.own]));old(p)})(hDraw);
 hOver=(old=>f=>{old(f);if(f.tb>0&&!G.fin){const u=1-f.tb/300,y=GY-f.y-f.c.h-120,b=f.tb<60?1+.18*Math.sin(f.tb*.9):1;cellQ(WHITE,f.x,y,2,2,0,0,0,0,0,0);cellQ(GLOW,f.x,y,220*b,220*b,0,.05,.02,.12,.8,0);clockF(f.x,y,66*b,1,u*TAU*5,f.tb<60?PAL.fire:PAL.time)}})(hOver);
