@@ -683,7 +683,7 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=e927f126':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=fd26ea5c':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -3857,7 +3857,7 @@ function wirePad(){const p=$('#pad'),st=$('#stk'),kn=st.firstChild,own={};let si
  const KS={t:['g','a'],o:['g','s']},el=k=>document.querySelector(`.tb[data-k=${k}]`);
  const dn=k=>{const ks=KS[k]||[k];for(const q of ks){tap[0][q]=1;if(ks.length<2)TP[q]=1}skipIntro(k);const b=el(k),f=G&&G.f[NET.on?NET.me:0],no=k=='s'&&f&&f.gauge<100;b.classList.add('hit');kick(b,no?[{transform:'translateX(-9%)'},{transform:'translateX(9%)'},{transform:'none'}]:[{transform:'scale(.8)'},{transform:'scale(1.06)',offset:.6},{transform:'none'}],no?180:150)},up=k=>{if(!k)return;TP[k]=0;el(k).classList.remove('hit')};
  const at=(x,y,m)=>{let b=null,d=1e9;for(const k in PB){if(k=='o'&&el('o').style.display!='flex'&&!PE)continue;const[a,c,r]=PB[k],q=Math.hypot(x-a,y-c)/r;if(q<m&&q<d){d=q;b=k}}return b};
- const mv=(x,y)=>{let dx=x-ST0[0],dy=y-ST0[1],l=Math.hypot(dx,dy);const R=PR*.72;if(l>R*1.5){const k=(l-R*1.5)/l;stickAt([Math.max(ST0[0]+dx*k,PR*(rot?1.3:.6)),ST0[1]+dy*k]);dx=x-ST0[0];dy=y-ST0[1];l=Math.hypot(dx,dy)}const q=l>R?R/l:1;kn.style.transform=`translate(${dx*q/PR*227/2}%,${dy*q/PR*227/2}%)`;const a=dx/R,b=dy/R,u=TP.u;/* straight up is a jump, a lazy slant is still a walk; what is held lets go a little later than it took hold */const A=Math.abs(a),B=Math.abs(b),s=A>.36*B;TP.l=s&&a<(TP.l?-.2:-.28);TP.r=s&&a>(TP.r?.2:.28);TP.u=b<(u?-.4:-.52)&&B>.62*A;TP.d=b>(TP.d?.34:.45)&&B>.55*A;if(TP.u&&!u)tap[0].u=1};
+ const mv=(x,y)=>{let dx=x-ST0[0],dy=y-ST0[1],l=Math.hypot(dx,dy);const R=PR*.72;if(l>R*1.5){const k=(l-R*1.5)/l;stickAt([Math.max(ST0[0]+dx*k,PR*(rot?1.3:.6)),ST0[1]+dy*k]);dx=x-ST0[0];dy=y-ST0[1];l=Math.hypot(dx,dy)}const q=l>R?R/l:1;kn.style.transform=`translate(${dx*q/PR*227/2}%,${dy*q/PR*227/2}%)`;const a=dx/R,b=dy/R,u=TP.u;/* straight up is a jump, a lazy slant is still a walk; what is held lets go a little later than it took hold */const A=Math.abs(a),B=Math.abs(b),s=A>.36*B;TP.l=s&&a<(TP.l?-.2:-.28);TP.r=s&&a>(TP.r?.2:.28);TP.u=b<(u?-.4:-.52)&&B>.62*A;/* forward and down share the slant between them fairly */TP.d=b>(TP.d?.34:.45)&&B>(TP.d?.72:.84)*A;if(TP.u&&!u)tap[0].u=1};
  let dg=null;p.onclick=e=>{if(!PE||e.target.id=='pz')return;if(p.mvd){p.mvd=0;return}under(e)};
  p.onpointerdown=e=>{pzOk=sid===null&&!Object.keys(own).length&&performance.now()-lastT>350;if(e.target.id=='pz')return;p.mvd=0;e.preventDefault();const[x,y]=toRoot(e),W=rot?innerHeight:innerWidth;try{p.setPointerCapture(e.pointerId)}catch(z){}
   if(PE){const k=Math.hypot(x-HOME[0],y-HOME[1])<PR?'stk':at(x,y,1.1);if(k){const o=pcfg().pos[k]||[0,0];dg={id:e.pointerId,k,x,y,o}}return}
@@ -4081,7 +4081,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='e927f126',BD='12/25 15:46';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='fd26ea5c',BD='12/25 16:39';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
