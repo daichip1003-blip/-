@@ -8,7 +8,10 @@ const twPut=c=>{const W=TWN[c];if(!W||W.on)return;W.on=1;for(const k in W){const
 // everybody else makes do with what is there: after a kick the knee comes back before the foot is put down
 const KNE={H:'42',B:'42',U:'42',D:'42',J:'42',Q:'42',L:'42',V:'42',X:'42',Z:'42',F:'42',p:'46',a:'45'},KNX=/^(13|5[25])$/,
  twKnee=c=>{const S=MV[c];if(!KNE[c]||S.tw1)return;Object.defineProperty(S,'tw1',{value:1});for(const k of['a2','a3','fk','hv','ef','da','wl','jg','bk']){const m=S[k];if(!m||!m.h||!m.h.length||m.air)continue;const l=m.p[m.p.length-1],b=m.h[m.h.length-1].b;const low=l[1]=='56'&&m.p[0][1]=='20',n=low?'20':KNE[c];if(!low&&(!KNX.test(l[1])||!KICKP.test(c+l[1])))continue;const t=Math.max(b+3,m.T-13),e=Math.min(t+6,m.T-3);if(t<=l[0]||e<=t+2)continue;S[k]={...m,p:[...m.p,[t,n],[e,'00']]}}};
-quick=(old=>c=>{old(c);twPut(c);twKnee(c)})(quick);
+// after a punch the arm comes back to the face before it sinks into the stance
+const ARM='aierpyHBUDJQLVXF',
+ twArm=c=>{const S=MV[c];if(!ARM.includes(c)||S.tw2)return;Object.defineProperty(S,'tw2',{value:1});for(const k of['a1','a2','a3','hv','bk']){const m=S[k];if(!m||!m.h||!m.h.length||m.air)continue;const l=m.p[m.p.length-1],b=m.h[m.h.length-1].b;if(l[1]=='00'||l[1]=='20'||KICKP.test(c+l[1])||lowNow({pose:c+l[1]}))continue;const t=Math.max(b+3,m.T-9),e=t+4;if(t<=l[0]||e>=m.T)continue;S[k]={...m,p:[...m.p,[t,'03'],[e,'00']]}}};
+quick=(old=>c=>{old(c);twPut(c);twKnee(c);twArm(c)})(quick);
 const twPose=f=>{const t=/^(js|air|land|hurt)$/.test(f.st)?f.t:G.tick-f.tws,w=f.tw0,p=f.pose.slice(1),T=G.tick-(f.twt??-99);switch(f.st){
  case'js':return'A41';
  case'air':return f.ln?0:f.vy>12?'A42':f.vy>-7?'A43':f.y<150?'A45':'A44';
