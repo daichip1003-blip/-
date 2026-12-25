@@ -683,7 +683,7 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=564b714e':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=93b7e026':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1056,7 +1056,7 @@ const shake=(p)=>{G.shk=Math.max(G.shk,p);if(p>=22&&G.phase=='fight'&&!G.fin&&!G
 function newGame(o){VF=[];G={opt:o,f:[],pj:[],round:1,time:60*60,phase:'intro',t:0,stop:0,shk:0,slow:0,cine:null,fin:null,mode:o.mode,hpN:o.hpN||2200,tick:0,acc:0,dark:0,field:0,fz:0,over:false,later:[],slowE:0};G.f=[new F(o.p[0],0,o.alt||0,o.ctl[0]),new F(o.p[1],1,o.p[0]==o.p[1]?(o.alt==1?2:1):0,o.ctl[1])];G.f.forEach(f=>f.reset());PA=[];POST.rings=[]}
 // ---- hits
 // nobody is held helpless for longer than this: the blow after it throws them clear
-const LOCK=200;
+const LOCK=200,/* a shadow may keep its strings, but not hold somebody for four seconds. its great move keeps the long leash */lockOf=a=>a.c.sh&&!/^su/.test(a.mv||'')?115:LOCK;
 function clash(){const[a,b]=G.f;if(G.phase!='fight'||G.t<(G.cl||0))return;const h=f=>f.st=='atk'&&!f.touch&&f.gr&&f.m.h&&!f.m.sp&&f.mv!='a1'&&f.m.h[0];const p=h(a),q=h(b);if(!p||!q||a.t<p.a-2||a.t>p.b-1||b.t<q.a-2||b.t>q.b-1||Math.abs(a.x-b.x)>470)return;G.cl=G.t+420;const x=(a.x+b.x)/2,y=GY-420;G.stop=20;shake(26);sfx('guard',1,.7);sfx('hitH',1,1.3);sfx('just',.7);impact(x,y,4,[1,.95,.8],.14);sparks(x,y,0,150,1.5,PAL.hit);flashAt(x,y,170,PAL.gold,14);ring(x,y,520,PAL.hit,22,1.8);for(let i=0;i<5;i++)bolt(x,y,x+rnd(-420,420),y+rnd(-320,320),PAL.grd,.9);for(const f of[a,b]){f.mv=f.m=null;f.set('land');f.stun=11;f.vx=-f.face*21;gain(f,6)}UI.clash()}
 function hitbox(f,h){const a=f.x+f.face*h.x[0],b=f.x+f.face*h.x[1];return[Math.min(a,b),Math.max(a,b),f.y+h.y[0],f.y+h.y[1]]}
 function hurtbox(f){const w=f.c.w,lo=f.st=='crouch'||(f.st=='atk'&&lowNow(f));return[f.x-w,f.x+w,f.y,f.y+(lo?f.c.h*.62:f.gr?f.c.h:f.c.h*.85)]}
@@ -1079,7 +1079,7 @@ function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
   if(G.opt.free&&!just&&!d.side&&d.st=='guard'&&d.gT<=26)UI.say('早い! もっとひきつけて','ctr',50,0);
   if(just){for(let i=0;i<4;i++)bolt(hx,hy,hx+rnd(-330,330),hy+rnd(-300,220),PAL.grd,.7);G.slow=21;rgbF([.75,.9,1],.5);shake(12);for(let i=0;i<3;i++)P({x:hx,y:hy,l:16+i*4,s0:520-i*120,s1:120,rot:i*.52,vr:.02,k:STAR,pal:PAL.grd,a:.95});sparks(hx,hy,d.face,34,1.1,PAL.grd);POST.ln=.6;POST.lc=PAL.grd[1];d.st_.just++;gain(d,9);G.stop=8;sfx('parry',1,1,d.x);sfx('just',.55,1,d.x);flashAt(hx,hy,90,PAL.grd,12);ring(hx,hy,170,PAL.grd,16,.5);if(!o.px)a.vx=-a.face*13;d.gT=0;UI.say('ジャスト!','just',40,d.side);d.just=14;if(!o.px&&a.st=='atk')a.T0=Math.max(a.m.T,a.t+20);return'guard'}
   if(!just){d.gd-=h.d*(o.px?.16:.46)*(a.c.sh?.8:1);d.brk=40;if(d.c.thorn&&!o.px){a.hp=Math.max(1,a.hp-32);a.fl=4;a.flc=[1,.2,.3];a.vx=-a.face*16;UI.say('トゲ!','ctr',40,a.side);sparks(hx,hy,-dir,20,.8,PAL.shad)}
-   if(d.gd<=0){d.gd=100;d.brN=(d.brN||0)+1;d.set('hurt');d.stun=74;d.vx=dir*7;G.stop=18;shake(26);sfx('ko',.4,1.5);impact(hx,hy,4,PAL.grd[0],.12);ring(d.x,GY-330,460,PAL.grd,22,1.4);shards(d.x,GY-330,34,[.6,.8,1],1.2);UI.say('ガードが割れた!','ctr',70,a.side);return'hit'}}else{d.gd=Math.min(100,d.gd+30);AB.just(d,a)}
+   if(d.gd<=0){d.gd=100;d.brN=(d.brN||0)+1;d.set('hurt');d.stun=a.c.sh?50:74;d.vx=dir*7;G.stop=18;shake(26);sfx('ko',.4,1.5);impact(hx,hy,4,PAL.grd[0],.12);ring(d.x,GY-330,460,PAL.grd,22,1.4);shards(d.x,GY-330,34,[.6,.8,1],1.2);UI.say('ガードが割れた!','ctr',70,a.side);return'hit'}}else{d.gd=Math.min(100,d.gd+30);AB.just(d,a)}
   const chip=norm?0:Math.min(d.hp-1,Math.max(1,Math.round(h.d*.12*(a.dm||1)*(BAL[a.ch]||1))));d.hp-=chip;d.set('gstun');d.stun=h.bs;d.vx=dir*(h.kb*.75+3);G.stop=Math.max(G.stop,6);if(!inSu(a))gain(a,h.d*.035*(a.c.sh?1:BAL[a.ch]||1));gain(d,h.d*.04);sfx('guard',.9,rnd(.92,1.08),d.x);sparks(hx,hy,-dir,16,.6,PAL.grd);flashAt(hx,hy,46,PAL.grd,7);d.sv+=.02;
   if(d.ch=='n'&&!G.opt.eq&&!d.weak&&d.blk>=3&&!o.px){d.blk=0;G.stop=12;ring(d.x,GY-300,420,PAL.purp,22,1.4);shake(16);sfx('grav',1);flames(d.x,GY-300,24,120,PAL.purp,16,2);hurt(d,a,{d:44,k:'h',hs:26,bs:12,kb:24,up:12},(a.x+d.x)/2,GY-300,{sp:1});UI.say('自動反撃','just',50,d.side)}return'guard'}
  // damage
@@ -1095,8 +1095,8 @@ function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
  if(G.opt.free&&d.hp<1)d.hp=1;
  if(d.hp<=0&&!AB.revive(d)){d.hp=0;G.stop=26;ko(a,d,dir);return'hit'}
  if(arm&&d.gr){hAfter(a,d,h,o);d.fl=2;d.flc=d.gold>0?[1,.8,.3]:[.75,.5,1];return'hit'}
- d.mv=null;d.m=null;d.face=-dir;d.sup=0;if(h.up||!d.gr){d.jug=(d.jug||0)+(open&&!h.nj?1:0);d.vy=(h.up||12)*(d.c.heavy?.68:1)*Math.max(.55,1-.09*d.jug);if(!h.up)d.vy=Math.max(d.vy,11);d.vx=dir*h.kb*(d.gr?.8:.62)/Math.sqrt(mass(d));d.y=Math.max(d.y,2);d.set('launch');d.bounce=big&&h.kb>11;d.gbd=big&&!d.gbo&&!/^a\d/.test(a.mv||'')&&(d.jug||0)<4?1:0;if(h.dn&&d.y>40){d.vy=-30;d.vx=dir*7;d.spk=1}if(big&&h.kb>=16)d.hlk+=45;if((d.jug>6||d.hlk>LOCK)&&!(d.tst>0)){d.inv=60;if(d.hlk>LOCK){d.vy=17;d.vx=dir*21;d.spk=0;d.bounce=0}}}
- else{d.set('hurt');d.stun=Math.round(h.hs*Math.max(.55,1-.05*(a.combo-1)));d.kd=big?MO.kbH:MO.kbN;d.vx=dir*(h.kb+2)*(big?MO.kbB:1)*(MASS[d.ch]?MASS[d.ch]**-.35:1)*(o.px==null&&!a.c.sh?1+cl(a.vx*dir/90,0,.2):1);d.lv+=dir*d.face*-.03;if(d.hlk>LOCK&&!(d.tst>0)&&!d.ice){d.vy=15;d.vx=dir*22;d.y=2;d.inv=60;d.set('launch')}}
+ d.mv=null;d.m=null;d.face=-dir;d.sup=0;if(h.up||!d.gr){d.jug=(d.jug||0)+(open&&!h.nj?1:0);d.vy=(h.up||12)*(d.c.heavy?.68:1)*Math.max(.55,1-.09*d.jug);if(!h.up)d.vy=Math.max(d.vy,11);d.vx=dir*h.kb*(d.gr?.8:.62)/Math.sqrt(mass(d));d.y=Math.max(d.y,2);d.set('launch');d.bounce=big&&h.kb>11;d.gbd=big&&!d.gbo&&!/^a\d/.test(a.mv||'')&&(d.jug||0)<4?1:0;if(h.dn&&d.y>40){d.vy=-30;d.vx=dir*7;d.spk=1}if(big&&h.kb>=16)d.hlk+=45;if((d.jug>6||d.hlk>lockOf(a))&&!(d.tst>0)){d.inv=60;if(d.hlk>lockOf(a)){d.vy=a.c.sh?11:17;d.vx=dir*21;d.spk=0;d.bounce=0}}}
+ else{d.set('hurt');d.stun=Math.round(h.hs*Math.max(.55,1-.05*(a.combo-1)));d.kd=big?MO.kbH:MO.kbN;d.vx=dir*(h.kb+2)*(big?MO.kbB:1)*(MASS[d.ch]?MASS[d.ch]**-.35:1)*(o.px==null&&!a.c.sh?1+cl(a.vx*dir/90,0,.2):1);d.lv+=dir*d.face*-.03;if(d.hlk>lockOf(a)&&!(d.tst>0)&&!d.ice){d.vy=15;d.vx=dir*22;d.y=2;d.inv=60;d.set('launch')}}
  d.whv=(d.whv||0)+dir*-d.face*(big?.15:h.k=='m'?.10:.065)*(d.c.sh?1:(GY-hy-d.y>d.c.h*.6?1:-.7)*mass(d)**-.4);poseOf(d);if(d.c.sh){d.whk=1;for(let i=0;i<5;i++)skel(d);d.whk=0}hAfter(a,d,h,o);return'hit'}
 function ko(a,d,dir){const last=a.wins+1>=G.opt.need;a.wins++;d.set('launch');d.vy=16;d.vx=dir*13;d.y=2;d.face=-dir;d.dead=1;d.gold=0;d.bounce=1;G.phase='ko';G.t=0;G.kow=a.side;G.last=last;G.slow=50;rgbF([1,1,1],.75);shake(34);sfx('ko',1);ring(d.x,GY-330,620,PAL.hit,30,2);sparks(d.x,GY-330,dir,160,1.6);impact(d.x,GY-330,7,[1,1,1],.2);SND.music(null,.4);last&&G.mode!='sim'?(later(()=>G&&G.phase=='ko'&&UI.big('K.O.','ko',100),780)):UI.big('K.O.','ko',100);UI.hud();if(last&&G.mode!='sim')UI.cin(3000)}
 // ---- projectiles
@@ -1495,7 +1495,7 @@ MV.a=mvs(1.16,{a1:{p:[[0,'11'],[5,'10']],T:22,h:[hb(6,9,10,300,330,540,30,'l',{h
  s4:{p:[[0,'23'],[12,'20']],T:99,name:'鉄塊落とし',h:[hb(12,60,-140,160,-60,220,56,'h',{up:9,kb:8})]},
  s5:{p:[[0,'20'],[8,'31']],T:34,arm:1,name:'鋼体'},su:{p:[[0,'30'],[22,'20']],T:86,sp:1,arm:1}});
 MV.i=mvs(.98,{s1:{p:[[0,'11'],[11,'30']],T:42,name:'氷槍'},s2:{p:[[0,'20']],T:44,name:'氷上滑走',h:[hb(7,26,-20,270,-10,190,58,'h',{up:16,kb:10})]},
- s3:{p:[[0,'11'],[7,'22']],T:44,name:'氷柱'},s4:{p:[[0,'21'],[8,'23']],T:42,name:'つらら落とし'},s5:{p:[[0,'11'],[9,'10']],T:40,name:'氷壁'},su:{p:[[0,'31'],[18,'30']],T:82,sp:1}});
+ s3:{p:[[0,'11'],[7,'22']],T:64,name:'氷柱'},s4:{p:[[0,'21'],[8,'23']],T:42,name:'つらら落とし'},s5:{p:[[0,'11'],[9,'10']],T:40,name:'氷壁'},su:{p:[[0,'31'],[18,'30']],T:82,sp:1}});
 MV.e=mvs(1.32,{s1:{p:[[0,'11'],[9,'10'],[24,'30']],T:46,name:'糸引き'},s2:{p:[[0,'10'],[9,'21'],[20,'13']],T:46,name:'飛び糸',h:[hb(20,25,-20,320,200,540,66,'h',{up:13,kb:14})]},
  s3:{p:[[0,'20'],[6,'22']],T:46,name:'糸つり',h:[hb(7,16,-60,340,100,860,64,'h',{up:31,kb:2})]},s4:{p:[[0,'21'],[7,'23']],T:99,name:'糸すべり',h:[hb(9,60,-30,270,-40,280,54,'h',{up:12,kb:10})]},
  s5:{p:[[0,'20']],T:30,name:'毛糸の罠'},su:{p:[[0,'30'],[84,'20']],T:122,sp:1}});
@@ -1706,7 +1706,7 @@ hStep=(old=>f=>{if(f.thru>0)f.thru--;if(f.clk>0)f.clk--;if(f.rwc>0)f.rwc--;const
  if(f.ch=='y'){if(f.cln>0){f.cln--;if(G.tick%9==0)flames(f.x-f.face*150+rnd(-50,50),GY-f.y-rnd(60,440),1,60,PAL.cloud,2,3,20)}if(f.shd_)for(const s of f.shd_)s.t++;for(const p of G.pj)if(p.own!=f.side&&CPY[p.kind]&&f.cpk!=p.kind&&!p.dead){f.cpk=p.kind;sfx('just',.5,.7);UI.say('もらった!','just',44,f.side)}}
  old(f)})(hStep);
 // a gentle trim so that the ten stand in their agreed order
-const BAL={m:1.46,k:1.16,a:.65,i:1.11,e:1.1,o:1.32,r:1.14,p:1.17,y:.92,n:1.13,H:1.23,B:1.36,U:1.26,D:1.08},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;m*=hMul4(a,d);if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
+const BAL={m:1.46,k:1.12,a:.65,i:1.14,e:1.1,o:1.32,r:1.14,p:1.17,y:.92,n:1.13,H:1.23,B:1.36,U:1.26,D:1.08},hMul2=(a,d)=>{let m=BAL[a.ch]||1;if(a.rp>1&&!a.c.sh&&(a.ch!='n'||G.opt.eq))m*=Math.max(d.c.sh?.8:.3,.8**(a.rp-1));if(a.ch=='n'&&G.opt.eq)m*=NEQ;if(a.ch=='o'&&a.ki>=110)m*=1.55+.35*AB.has(a,'o1');if(d.tst>0)m*=.72;m*=hMul4(a,d);if(a.ch=='y'&&a.cln>0)m*=1+.12*AB.has(a,'y2');return m};
 // what the little text over the gauge says
 const gimmick=f=>{switch(f.ch){case'k':return f.heat?'火力 '+'▲'.repeat(f.heat):'';case'o':return f.ki>=110?'研ぎ澄まし　次の一撃 1.5倍':'';case'r':return(f.fs>=480?'先読み OK':'')+(f.rwc>0?'':'　巻き戻し OK');case'p':return f.vol>=100?'帯電 MAX':'帯電 '+'▲'.repeat((f.vol||0)/25|0);case'y':return'コピー：'+CPN[f.cpk||'orb'];case'i':return'';case'B':return f.tau>0?'次の一撃 1.4倍':'';case'L':return f.cal?'計算 '+'▲'.repeat(f.cal)+(f.cal>2?' OK':''):'';case'X':return G.f[1-f.side]&&rulOn(f,G.f[1-f.side])?'ちょうどの間合い':'';case'V':return f.nt?'♪'.repeat(f.nt):'';case'W':return f.fish?FSH[f.fish.i][0]+' '+'●'.repeat(Math.max(0,f.fish.n)):'';case'F':return '★'.repeat(f.crd||0)+(f.crd>1?' 次は星':'')+(jkMark(f)?'　いれかわり OK':'');case'Z':return(f.ing?'材料 '+'●'.repeat(f.ing)+'　':'')+(f.eat?'攻撃アップ':'');case'D':return f.hp<f.max*.72?'怒り '+'▲'.repeat(1+(f.hp<f.max*.5)+(f.hp<f.max*.3)):'';default:return''}};
 // 「もう見た」: a hit he has already seen simply misses
@@ -3665,7 +3665,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=32;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=33;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='';
@@ -4073,7 +4073,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='564b714e',BD='12/25 12:57';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='93b7e026',BD='12/25 13:39';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
