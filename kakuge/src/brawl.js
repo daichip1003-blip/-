@@ -48,27 +48,25 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  game(){this.ride();G.dark=Math.min(G.dark,.3);G.slow=0;G.slowE=0;G.z0=0;const last=G.phase=='ko';if(last&&G.t<12&&G.tick%3){stepFx(.4);return}
   G.t++;for(const q of G.later)q.t--;for(const q of G.later.filter(q=>q.t<=0))q.f();if(!G)return;G.later=G.later.filter(q=>q.t>0);
   if(G.phase=='intro'){if(G.t==1)for(const f of G.f)f.set('intro');if(G.t==24){UI.big('READY','rd',50);sfx('round')}if(G.t==84){UI.big('FIGHT!','ft',46);sfx('fight');G.phase='fight';G.t=0;for(const f of G.f)f.set('idle');SND.music('battle',.05)}}
-  else if(G.phase=='fight'){G.time=Math.max(0,G.time-1);WHL.tick();if(!G.time)this.fin(1)}
+  else if(G.phase=='fight'){G.time=Math.max(0,G.time-1);WHL.tick();if(!G.time&&!RL.over())this.fin(1)}
   else if(last){{const w=G.f[G.kow];if(G.t>=78&&!w.out&&!w.wn_&&w.gr&&free(w)){w.wn_=1;w.set('win')}}if(G.t==200){G.over=true;later(()=>this.res(),60)}}
   for(const f of G.f){if(f.out)continue;if(!this.live(f))continue;if(f.fz_>0){f.fz_--;if(f.fl>0)f.fl--;continue}
    if(f.tst>0){f.ts0=Math.max(f.ts0||0,f.tst);if(--f.tst<=0)f.ts0=0;f.lag=Math.max(f.lag,f.hp);continue}
    this.aim(f);this.pin(f);if(f.ctl=='cpu')this.ai(f);else if(f.ctl=='p')this.inp(f);else if(f.ctl!='x')f.inp=blank();
    {const d=f.inp.r-f.inp.l;f.sdn=d&&d===f.sdr?(f.sdn||0)+1:0;f.sdr=d}
-   if(f.rp>0&&KX.perch(f))continue;
-   // down and jump: through the ledge
-   if((f.bs_||0)>0&&f.gr&&f.inp.d&&(f.inp.u||f.sdd>26)&&free(f)&&G.phase=='fight'){f.inp.u=0;f.buf.u=0;f.old.u=1;f.drp=f.bs_;f.drt=26;f.set('air');f.vy=-6;f.y-=4;f.sdd=0;f.bs=-9999}
-   f.sdd=f.inp.d&&f.gr?(f.sdd||0)+1:0;
+   // these two know real heights only
+   this.out();if(f.rp>0&&KX.perch(f)||RL.hang(f))continue;this.pin(f);
    step(f);this.more(f);this.out();if(G.stop>0){f.fz_=Math.max(f.fz_||0,Math.min(9,G.stop));G.stop=0}}
   this.push();stepPj();this.out();G.stop=0;stepFx(1)},
  // the floor under each of them, falling off the edge, coming back
  live(f){if(f.dead){if(f.dd_===undefined)f.dd_=0;f.dd_++;if(!f.gone){poseOf(f);const w=KX.leave(f);if(!w)return false;if(w==1&&f.kw=='b')KX.pillar(f.x,GY-f.y-200,f.kd_>0?Math.PI-.16:.16,f);f.gone=1;if(f.lives<1){f.out=1;f.dd_=undefined;return false}}if(f.dd_>=118&&f.lives>0&&G.phase=='fight'){this.back(f);return true}if(f.gone)return false}
-  if(f.drt>0&&!--f.drt)f.drp=null;
   // hurt and held ones hang on to nothing: only what they really stand on counts
-  let b=this.fl(f.x,f.y,f.gr?46:30,f.drp??undefined);if(f.st=='thrown'||f.held)b=Math.max(b,f.bs>-3000?f.bs:b);f.bs=b;f.bs_=b;
+  let b=this.fl(f.x,f.y,f.gr?46:30);if(f.st=='thrown'||f.held)b=Math.max(b,f.bs>-3000?f.bs:b);f.bs=b;f.bs_=b;
   if(!(f.rp>0)&&f.y>b+3&&['idle','walk','crouch','guard','dash','land','getup','down'].includes(f.st)&&!(f.st=='down'&&f.vy>0)){if(f.st=='down')f.set('launch');else{f.vx=cl(f.vx,-19,19);f.set('air')}}
+  /* the sky ends somewhere: nobody hangs above the picture */if(f.y>2700&&!f.dead&&!(f.rp>0)){f.y=2700;f.vy=f.vy>0?f.vy*(f.st=='launch'?-.55:0):f.vy}
   if(f.y<-1250&&!f.dead)this.fall(f);return true},
  fall(f){sfx('explode',.8,.7,f.x);const X=cl(f.x,-this.W,this.W);for(let i=0;i<3;i++)P({x:X,y:GY+900,vy:-rnd(20,40),l:26,s0:rnd(260,420),s1:60,k:STREAK,st:1,pal:pal0(f)});G.shk=Math.max(G.shk,14);const a=f.lby&&G.tick-f.lbt<300&&!f.lby.out?f.lby:null,v=Math.round(f.max*this.DROP);f.hp-=v;f.sinceHit=0;if(f.hp<=0){f.hp=0;this.ko(a||f,f,0)}else{const h=f.hp;this.back(f,1);f.hp=h}},
- back(f,keep){const g=f.gauge,hp=f.hp,t=f.tgt,w=f.wins,x=cl(f.x*.4,-1200,1200);f.dead=0;f.dd_=undefined;f.gone=0;f.reset();WHL.dress(f);if(keep){f.hp=hp;f.lag=hp}f.gauge=Math.max(g,f.gauge);f.wins=w;f.tgt=t;f.x=f.ox=x;f.y=f.oy=1750;f.vy=-4;f.bs=0;f.drp=null;f.set('air');f.inv=f.sv_=130;f.fz_=0;ring(f.x,GY-f.y-250,400,pal0(f),22,1)},
+ back(f,keep){const g=f.gauge,hp=f.hp,t=f.tgt,w=f.wins,x=cl(f.x*.4,-1200,1200);f.dead=0;f.dd_=undefined;f.gone=0;f.reset();WHL.dress(f);if(keep){f.hp=hp;f.lag=hp}f.gauge=Math.max(g,f.gauge);f.wins=w;f.tgt=t;f.x=f.ox=x;f.y=f.oy=1750;f.vy=-4;f.bs=0;f.set('air');f.inv=f.sv_=130;f.fz_=0;ring(f.x,GY-f.y-250,400,pal0(f),22,1)},
  ko(a,d,dir){d.lives--;d.dead=1;d.dd_=0;if(a!==d){a.kos=(a.kos||0)+1;a.gauge=Math.min(100,a.gauge+20)}d.gold=0;d.held=0;d.set('launch');d.vy=30;d.vx=(dir||0)*30;d.y=Math.max(d.y,(d.bs>-3000?d.bs:d.y)+4);d.bounce=0;d.inv=0;if(d.lives<1)d.rk=G.f.filter(f=>f.lives>0).length+1;sfx('ko',.9);rgbF([1,1,1],.4);shake(26);ring(d.x,GY-d.y-330,620,PAL.hit,30,2);sparks(d.x,GY-d.y-330,dir||1,110,1.6);impact(d.x,GY-d.y-330,5,[1,1,1],.12);
   for(const f of G.f)if(f.tgt===d)f.tgt=null;this.say(d,a);const L=G.f.filter(f=>f.lives>0);if(L.length<2&&G.phase=='fight')this.fin(0,L[0]||a)},
  score:f=>f.lives*10+f.hp/f.max+(f.kos||0)*.01,
@@ -76,7 +74,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // bodies shove each other on the same floor only
  push(){const F=G.f.filter(f=>this.al(f));for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){const a=F[i],b=F[j];if(Math.abs(a.y-b.y)>150||!a.gr||!b.gr||[a,b].some(f=>['thrown','throw','down','launch','rush'].includes(f.st)||f.alpha<.9||f.thru>0||f.held))continue;const d=b.x-a.x,m=a.c.w+b.c.w+60;if(Math.abs(d)<m){const q=(m-Math.abs(d))/2*.7*(d<0?-1:1),ma=mass(a),mb=mass(b);a.x-=q*2*mb/(ma+mb);b.x+=q*2*ma/(ma+mb)}}},
  // one swing goes through everybody it reaches, not only the one it was meant for
- more(f){if(f.st!='atk'||!f.m||!f.m.h||G.phase!='fight')return;if(f.mh_!=f.mvId){f.mh_=f.mvId;f.mh={}}for(const d of G.f){if(d===f||d===f.tgt||!this.al(d)||d.inv>0||d.held||Math.abs(d.x-f.x)>900)continue;f.m.h.forEach((h,i)=>{if(f.st!='atk'||f.t<h.a||f.t>h.b||(f.mh[d.side]??-1)>=i)return;const b=hitbox(f,EXT(f,h)),u=hurtbox(d);if(!over(b,u))return;const q=meet(f,d,f.y+h.y[0]-50,f.y+h.y[1]+70);if(q&&(q.o<14||q.n===0))return;const t=f.touch;if(hurt(f,d,h,q?q.x:(f.x+d.x)/2,GY-(q?q.y:cl((b[2]+b[3])/2,u[2]+60,u[3]-50))))f.mh[d.side]=i;f.touch=t})}},
+ more(f){if(f.st!='atk'||!f.m||!f.m.h||G.phase!='fight')return;if(f.mh_!=f.mvId){f.mh_=f.mvId;f.mh={}}for(const d of G.f){if(d===f||d===f.tgt||!this.al(d)||d.inv>0||d.held||Math.abs(d.x-f.x)>900)continue;f.m.h.forEach((h,i)=>{if(f.st!='atk'||f.t<h.a||f.t>h.b||(f.mh[d.side]??-1)>=i)return;const b=hitbox(f,EXT(f,h)),u=hurtbox(d);if(!over(b,u))return;const q=h.x[0]<=-100?null:meet(f,d,f.y+h.y[0]-50,f.y+h.y[1]+70);if(q&&(q.o<14||q.n===0))return;const t=f.touch;if(hurt(f,d,h,q?q.x:(f.x+d.x)/2,GY-(q?q.y:cl((b[2]+b[3])/2,u[2]+60,u[3]-50))))f.mh[d.side]=i;f.touch=t})}},
  // a shot looks for the nearest one that is not its owner
  pj(p){if(!G.br)return;this.pout();const a=G.f[p.own];this.pin(p);a.ptg=this.near(a,p.x,p.y+(p.y<200?0:-200))||a.tgt;this.pa=a},
  pout(){if(!G.br)return;if(this.pa){this.pa.ptg=null;this.pa=null}this.out()},
@@ -84,13 +82,14 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  inp(f){if(BN.play)return BN.inp(f);if(f.side!=this.me)return void(f.inp=blank());readInp(f)},
  ai(f){const o=f.op,lv=G.opt.lv||AI[1];if(!o||!this.al(o)){f.inp=blank();return}aiS(f,o,lv);const I=f.inp,A=f.ai,dx=o.x-f.x,dy=(o.y-Math.max(-300,0))-f.y,X=f.x,top=f.bs_>0;if(G.phase!='fight')return;const st=v=>{I.l=v<0?1:0;I.r=v>0?1:0},R=Math.random;
   // up to them, down to them
-  if(free(f)&&!I.a&&!I.k&&!I.s&&!I.g){if(dy>260&&Math.abs(dx)<760){st(dx);if(f.gr&&R()<.10)I.u=1}else if(dy<-260&&top){if(Math.abs(dx)<420&&R()<.06){I.d=1;I.u=1}else st(dx||1)}else if(Math.abs(dx)>900)st(dx)}
+  if(free(f)&&!I.a&&!I.k&&!I.s&&!I.g){if(dy>260&&Math.abs(dx)<760){st(dx);if(f.gr&&R()<.10)I.u=1}else if(dy<-260&&top){/* a ledge holds from above: walk off its nearer side, never the one over the void */const p=this.P.find((p,i)=>i&&p[2]==f.bs_&&X>p[0]-60&&X<p[1]+60),E=this.G1-80;let d=dx;if(p){d=X-(p[0]+p[1])/2||dx||1;if(d>0&&p[1]>E)d=-1;if(d<0&&p[0]<-E)d=1}st(d||1)}else if(Math.abs(dx)>900)st(dx)}
+  if(f.st=='launch'&&lv.re!==0&&Math.abs(X)>900)st(-X);
   if(f.st=='air'){if(dy>150&&f.vy<4&&f.vy>-14&&R()<.2){I.u=1;f.old.u=0}if(dy>120)st(dx)}
   // never over the edge on purpose, and back when it happens
   const E=this.G1;if(f.bs_<-3000){I.d=I.a=I.k=0;st(-X);if(f.vy<0){if(!f.ads||(f.aj||0)<1){I.u=1;f.old.u=0}if(f.y<200&&R()<.2){I.q=1;f.old.q=0}}}else if(Math.abs(X)>E-230&&sgn(I.r-I.l||f.vx)==sgn(X)&&(!top||1)){st(-X);if(I.q)I.q=0}},
  // ---- the eye
  cam(){const F=G.f.filter(f=>!f.out&&!(f.gone&&f.dd_>90));if(!F.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of F){const w=f.dead?2300:3000,x=cl(f.x,-w,w),y=cl(f.y,-500,f.dead?1200:1900);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-  const w=x1-x0+1000,h=y1-y0+1160,z=cl(Math.min(VW/w,1080/h),.36,.98),X=(x0+x1)/2,lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
+  const w=x1-x0+1080,h=y1-y0+960,z=cl(Math.min(VW/w,1080/h),.36,1.12),X=(x0+x1)/2,lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
   if(G.phase=='ko'&&G.f[G.kow]&&!G.f[G.kow].out&&G.t>(G.f.some(f=>f.dead&&!f.out)?92:58)){const f=G.f[G.kow];CAM.x=mix(CAM.x,f.x,.07);CAM.y=mix(CAM.y,GY-f.y-320,.07);CAM.z=mix(CAM.z,1.3,.05)}else{CAM.x=mix(CAM.x,cl(X,-lx,lx),q);CAM.y=mix(CAM.y,Y,q);CAM.z=mix(CAM.z,z,q>.9?1:z<CAM.z?.09:.035)}
   const s=G.shk*(calm?.35:.5)/CAM.z;CAM.sx=Math.sin(G.tick*1.45)*s;CAM.sy=Math.sin(G.tick*1.9+1)*s*.7},
  ord:()=>G.f.map((f,i)=>i).sort((a,b)=>(a==BR.me)-(b==BR.me)||(G.f[a].st=='atk')-(G.f[b].st=='atk')),
@@ -126,11 +125,13 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  front(){this.D_=this.D()},
  T:null,
  // fetched when that place comes up; the one before it is thrown away
- async load(i){if(this.T&&this.si===i)return;const k=this.ST[i].k,g='g_'+k;await pack(g);const T={},N=Object.keys(DATA.im).filter(n=>n.startsWith(k+'_'));for(const n of N){const m=new Image();m.src=DATA.im[n];await m.decode();T[n.slice(3)]=tex(m,{mip:1});T[n.slice(3)].r=m.height/m.width}T.ltop=T.top;
+ async load(i){if(this.T&&this.si===i)return;const k=this.ST[i].k,g='g_'+k;await pack(g);const T={},N=Object.keys(DATA.im).filter(n=>n.startsWith(k+'_'));for(const n of N){const m=new Image();m.src=DATA.im[n];await m.decode();T[n.slice(3)]=tex(n.endsWith('_sky')?this.mute(m,.20,.03):m,{mip:1});T[n.slice(3)].r=m.height/m.width}T.ltop=T.top;
   T.tag=this.COL.map(c=>{const e=document.createElement('canvas');e.width=e.height=64;const x=e.getContext('2d');x.beginPath();x.moveTo(8,14);x.lineTo(56,14);x.lineTo(32,54);x.closePath();x.lineJoin='round';x.lineWidth=12;x.strokeStyle='#000';x.stroke();x.fillStyle=c;x.fill();return tex(e,{mip:1})});this.free();this.T=T;this.si=i;if(MB)toss(g,n=>n.startsWith(k+'_'))},
  tex(){return this.T},
+ // what lies far off loses some of its colour, so that people and blows are what the eye goes to
+ mute(m,s,k){const e=document.createElement('canvas');e.width=m.width;e.height=m.height;const x=e.getContext('2d');x.drawImage(m,0,0);x.globalCompositeOperation='saturation';x.globalAlpha=s;x.fillStyle='#808080';x.fillRect(0,0,e.width,e.height);x.globalCompositeOperation='source-over';x.globalAlpha=k;x.fillStyle='#0b0d18';x.fillRect(0,0,e.width,e.height);return e},
  free(){const T=this.T;if(!T)return;this.T=null;this.si=-1;for(const n in T)if(n!='tag')gl.deleteTexture(T[n]);T.tag.forEach(t=>gl.deleteTexture(t))},
- shd(f){if(f.gone)return;const b=this.fl(f.x,f.y,0);if(b<-3000)return;const u=f.y-b,s=cl(1-u/900,.2,1),w=(f.st=='down'?520:380),q=cl((this.at?(CAM.y-(GY-b)):0)/-900,-1,1),h=w*mix(.07,.16,cl(-q*-1,0,1));cellQ(GLOW,f.x,GY-b+4,w*s,h*s,0,0,0,0,.9*s,0);cellQ(GLOW,f.x,GY-b+4,w*.7*s,h*.7*s,0,0,0,0,.7*s,0)},
+ shd(f){if(f.gone)return;/* a breath of dark behind the body lifts it off whatever is painted there */cellQ(GLOW,f.x,GY-f.y-(f.st=='down'?90:290),f.st=='down'?760:560,f.st=='down'?300:880,0,0,0,.02,.42*(f.alpha??1),0);const b=this.fl(f.x,f.y,0);if(b<-3000)return;const u=f.y-b,s=cl(1-u/900,.2,1),w=(f.st=='down'?520:380),q=cl((this.at?(CAM.y-(GY-b)):0)/-900,-1,1),h=w*mix(.07,.16,cl(-q*-1,0,1));cellQ(GLOW,f.x,GY-b+4,w*s,h*s,0,0,0,0,.9*s,0);cellQ(GLOW,f.x,GY-b+4,w*.7*s,h*.7*s,0,0,0,0,.7*s,0)},
  tags(){this.front();const z=CAM.z;for(const f of G.f){if(f.gone||f.out||G.phase=='ko')continue;const me=f.side==this.me,s=(me?46:30)/z,y=GY-f.y-(f.c.H||560)*(f.sc||1)-40/z-(me?8*Math.sin(G.tick*.12)/z:0);quad(this.T.tag[f.side],f.x,y,s,s,0,0,0,1,1,1,1,1,1,0);if(f.sv_>0){f.sv_--;cellQ(RING,f.x,GY-f.y-270,620,680,0,.55,.85,1,.35+.2*Math.sin(G.tick*.3),1)}}},
  // ---- the bars. four plates along the top
  el(){let e=$('#brh');if(!e){e=document.createElement('div');e.id='brh';$('#ui').prepend(e)}return e},

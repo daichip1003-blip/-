@@ -357,3 +357,8 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 /* the brawl's result: who came where */
 #res.ov.br4 .w{top:110px!important}#res.ov.br4 .tip{top:440px!important;font-size:32px!important}#res.ov.br4 table{display:table;left:880px;top:530px;width:900px;font-size:32px}#res.ov.br4 td{height:62px;padding:0 22px;background:#0b0c11d0;text-align:left}#res.ov.br4 td:first-child{width:96px;border-left:10px solid var(--pc);font-weight:900}#res.ov.br4 td:nth-child(3){color:#fffa;font-size:26px}#res.ov.br4 td:last-child{text-align:right;font-weight:900}#res.ov.br4 tr.mine td{background:#c98a0ae0;color:#fff}
 #brh .pl.kod{animation:kod .7s both}@keyframes kod{0%{transform:none;filter:brightness(2.4)}12%{transform:translate(-14px,10px)}28%{transform:translate(12px,-6px)}46%{transform:translate(-7px,4px)}66%{transform:translate(4px,0)}100%{transform:none;filter:none}}
+/* sound level rows: tap chooses, holding turns */
+.vl.lv i{font-style:normal;padding:0 .35em;opacity:.75}.vl.lv small{font-size:.62em;opacity:.7;margin-right:.6em}.mi.hld .sld b{filter:brightness(1.25)}#mnu .mi{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+/* what the hero is best at in the brawl */
+#inf.br p em{display:block;font-style:normal;font-weight:900;color:#ffd23a;font-size:1.18em;line-height:1.35}
+#brh q em{position:static;transform:none;font:inherit;color:#ff5a3c;margin-right:.6em;letter-spacing:0}#brh q i{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.35em}
