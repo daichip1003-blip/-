@@ -1,6 +1,11 @@
 // ---------- the places of a fight of two. the painted place stands far back with its own horizon at the height of the eye, and the ground they
 // fight on is a real slab in front of it: seen from hip height, it ends behind them and at both sides (its picture is the painted floor itself)
 const FLR={vh:[.50,.395,.53,.50,.515,.50,.475,.47],E:1262,Z:1900,W:5320,Y:430,T:null,
+ // the light of each place on whoever stands in it: what falls on them at the left end and at the right end, and what the ground throws back up.
+ // faces stay bright: the light from above never goes far below 1
+ K:[[[1.12,.88,.84],[.84,.94,1.16],[.74,.66,.84]],[[.97,1,1.02],[1,1.02,1],[.70,.73,.72]],[[.92,.97,1.10],[.90,.95,1.09],[.78,.85,1]],[[1.05,1,.90],[.98,.95,.90],[.70,.62,.53]],[[.90,.95,1.04],[1.14,.97,.82],[.62,.63,.68]],[[.90,.97,1.09],[.88,.95,1.08],[.62,.60,.60]],[[1.08,1.01,.90],[1.08,1.01,.90],[.92,.74,.56]],[[1.12,.98,.92],[1.04,.96,.96],[.80,.70,.70]]],
+ KB:{br:[[1.10,1.02,.93],[1.02,.99,.99],[.80,.80,.90]],bc:[[.90,.93,1.12],[1.02,.90,1.10],[.64,.70,.96]],bv:[[1.06,.92,.84],[1.08,.92,.82],[1.30,.68,.42]]},
+ key(f){const L=G.br?this.KB[BR.S.k]:this.K[stI],[a,b,g]=L,W=G.br?2050:STG,u=cl(.5+f.x/W/2),m=v=>a.map((x,i)=>mix(x,b[i],v));return[m(cl(u-.28)),m(cl(u+.28)),g]},
  set(i,fs){if(this.T)this.T.forEach(t=>gl.deleteTexture(t));this.T=fs&&fs[0]?fs.map(f=>tex(f,{mip:1})):null},
  // where a point of the painting is
  pt(u,v){const D=BR.D(),k=D/(D+this.Z),h=this.W*9/16;return[CAM.x+((u-.5)*this.W-CAM.x)*k,CAM.y+(GY-this.Y-CAM.y+(v-this.vh[stI])*h)*k,k]},
