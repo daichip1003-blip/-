@@ -57,7 +57,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
    // these two know real heights only
    this.out();if(f.rsp>0&&KX.perch(f)||RL.hang(f))continue;this.pin(f);
    step(f);this.more(f);this.out();if(G.stop>0){f.fz_=Math.max(f.fz_||0,Math.min(9,G.stop));G.stop=0}}
-  this.push();stepPj();this.out();G.stop=0;stepFx(1)},
+  this.push();stepPj();this.pout();G.stop=0;stepFx(1)},
  // the floor under each of them, falling off the edge, coming back
  live(f){if(f.dead){if(f.dd_===undefined)f.dd_=0;f.dd_++;if(!f.gone){poseOf(f);const w=KX.leave(f);if(!w)return false;if(w==1&&f.kw=='b')KX.pillar(f.x,GY-f.y-200,f.kd_>0?Math.PI-.16:.16,f);f.gone=1;if(f.lives<1){f.out=1;f.dd_=undefined;return false}}if(f.dd_>=118&&f.lives>0&&G.phase=='fight'){this.back(f);return true}if(f.gone)return false}
   // hurt and held ones hang on to nothing: only what they really stand on counts
