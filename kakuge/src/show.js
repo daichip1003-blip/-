@@ -92,7 +92,7 @@ drawDec=(old=>()=>{old();const s=G.sw;if(!s)return;
  // the blow that decides it: while the world stands still the place behind them turns to one deep red
  if(s.ev&&s.ev.last&&!G.fin&&s.rd!==0){const a=s.rd??(s.rd=1),c=camU();cellQ(WHITE,c[0],c[1],(VW+700)/CAM.z,1700/CAM.z,0,.30,.012,.02,.86*a,0)}
  const D=1-G.dark*.7;
- if(s.qk>.04&&!G.field){const L=LAMPS[stI]||[],t=G.tick,q=Math.min(1,s.qk*1.2);for(let i=0;i<L.length;i++){const[u,v,w,c]=L[i],x=(u-.5)*BGW,y=GY+(v-.885)*BGH,sw=Math.sin(t*.21+i*1.7),fl=calm?0:.35*Math.max(0,Math.sin(t*.47+i*2.1));if(Math.abs(x-CAM.x)>VW/2/CAM.z+w*.4)continue;if(fl*q>.03)cellQ(GLOW,x,y,w*.6,w*.6,0,0,0,0,fl*q,0);cellQ(GLOW,x+sw*60*q,y+18,w*1.05,w*.95,0,c[0],c[1],c[2],.55*q*D,1);cellQ(GLOW,x*.86+sw*150*q,GY+30,w*2,w*.24,0,c[0],c[1],c[2],.30*q*D,1)}}
+ if(s.qk>.04&&!G.field){const L=LAMPS[stI]||[],t=G.tick,q=Math.min(1,s.qk*1.2);for(let i=0;i<L.length;i++){const[u,v,w,c]=L[i],[x,y]=FLR.pt(u,v),sw=Math.sin(t*.21+i*1.7),fl=calm?0:.35*Math.max(0,Math.sin(t*.47+i*2.1));if(Math.abs(x-CAM.x)>VW/2/CAM.z+w*.4)continue;if(fl*q>.03)cellQ(GLOW,x,y,w*.6,w*.6,0,0,0,0,fl*q,0);cellQ(GLOW,x+sw*60*q,y+18,w*1.05,w*.95,0,c[0],c[1],c[2],.55*q*D,1);cellQ(GLOW,x*.86+sw*150*q,GY+30,w*2,w*.24,0,c[0],c[1],c[2],.30*q*D,1)}}
  for(const c of s.cr){const a=cl((190-c.t)/60),n=c.t<8?Math.ceil(c.t/2):4;for(const l of c.L){if(l[5]>=n)continue;cellQ(WHITE,l[0],l[1]+2.4,l[2],l[3]*.7,l[4],.75,.72,.70,a*.20,0);cellQ(WHITE,l[0],l[1],l[2],l[3],l[4],.02,.015,.02,a*.82,0)}}
  for(const f of G.f){const q=f.q_;if(!q||f.gone)continue;if(q.cb>.05){const c=pal0(f)[1];cellQ(GLOW,q.x,GY+8,760+520*q.cb,150+60*q.cb,0,c[0],c[1],c[2],.85*q.cb,1)}shWind(q)}})(drawDec);
 // thin lines of air behind somebody who flies

@@ -1,0 +1,18 @@
+// ---------- the places of a fight of two. the painted place stands far back with its own horizon at the height of the eye, and the ground they
+// fight on is a real slab in front of it: seen from hip height, it ends behind them and at both sides (its picture is the painted floor itself)
+const FLR={vh:[.50,.395,.53,.50,.515,.50,.475,.47],E:1262,Z:1900,W:5320,Y:430,T:null,
+ set(i,fs){if(this.T)this.T.forEach(t=>gl.deleteTexture(t));this.T=fs&&fs[0]?fs.map(f=>tex(f,{mip:1})):null},
+ // where a point of the painting is
+ pt(u,v){const D=BR.D(),k=D/(D+this.Z),h=this.W*9/16;return[CAM.x+((u-.5)*this.W-CAM.x)*k,CAM.y+(GY-this.Y-CAM.y+(v-this.vh[stI])*h)*k,k]},
+ bg(b){const B=BR,m=b*BGL*ART.at.br,D=B.D_=B.D(),k=D/(D+this.Z),w=this.W*k,h=w*9/16,[x,y]=this.pt(.5,0),q=w/BGW,E=this.E,Z0=-250,Z1=520;
+  quad(ART.stage,x,y+h/2,w,h,0,0,0,1,1,m,m,m,1,0);gl.disable(gl.BLEND);flush();gl.enable(gl.BLEND);
+  if(CAM.y-540/CAM.z<y+676*q){const c=ART.sky?m:b;quad(ART.sky||SKY,ART.sky?x:CAM.x*.6,y-304*q,w*1.15,1960*q,0,0,0,1,1,c,c,c,1,0)}
+  const T=this.T;if(!T)return;const g=B.at(0,0,Z1)[1],l=m*1.16,c=[l,l,l],d=[m*.6,m*.6,m*.66],H=965;
+  // the air between the slab and what lies behind
+  {const X=CAM.x,w=(VW+900)/CAM.z,bot=CAM.y+560/CAM.z;for(let i=0;i<5;i++){const t=g-150+i*30;cellQ(WHITE,X,(t+bot)/2,w,bot-t,0,.012,.014,.026,.19,0)}}
+  B.flat(T[0],-H,H,0,Z0,Z1,c,8,6);B.flat(T[0],-E,-H,0,Z0,Z1,c,2,6,(E-H)/H/2,0);B.flat(T[0],H,E,0,Z0,Z1,c,2,6,1,1-(E-H)/H/2);
+  B.end(T[1],-E,0,-190,Z0,Z1,d);B.end(T[1],E,0,-190,Z0,Z1,d);B.wall(T[1],-E-6,0,3,-187,Z0,c,0,1,0,.834);B.wall(T[1],0,E+6,3,-187,Z0,c,0,1,.166,1);
+  // the far edge stands out against the dark behind it
+  {const K=D/(D+Z1);cellQ(WHITE,CAM.x-CAM.x*K,g,E*2*K,3.2,0,1,.97,.9,.34*b,1)}
+  // the near edge catches the light
+  const p=B.at(0,0,Z0)[1];cellQ(WHITE,CAM.x+(0-CAM.x)*D/(D+Z0),p-1,E*2*D/(D+Z0),3,0,1,.97,.9,.30*b,1)}};

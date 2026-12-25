@@ -94,8 +94,8 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // an upright picture standing Z back: middle, foot, width, height
  bill(t,x,y,Z,w,h,c,a=1,add=0){const D=this.D_;if(D+Z<200)return;const k=D/(D+Z),[X,Y]=this.at(x,y,Z);if(Math.abs(X-CAM.x)-w*k/2>VW/2/CAM.z*1.05)return;quad(t,X,Y-h*k/2,w*k,h*k,0,0,0,1,1,c[0],c[1],c[2],a,add)},
  // a lying face from Z0 to Z1, cut into tiles so the picture on it keeps its true perspective
- flat(t,x0,x1,y,Z0,Z1,c,nx,nz){for(let j=nz-1;j>=0;j--){const za=mix(Z0,Z1,j/nz),zb=mix(Z0,Z1,(j+1)/nz),q=1-.22*(j/nz);for(let i=0;i<nx;i++){const u=i/nx,v=(i+1)/nx,a=mix(x0,x1,u),b=mix(x0,x1,v);quad4(t,[this.at(a,y,zb),this.at(b,y,zb),this.at(a,y,za),this.at(b,y,za)],[u,1-(j+1)/nz,v,1-j/nz],c[0]*q,c[1]*q,c[2]*q,1,0)}}},
- wall(t,x0,x1,y0,y1,Z,c,v0=0,v1=1){const a=this.at(x0,y0,Z),b=this.at(x1,y1,Z);quad4(t,[[a[0],a[1]],[b[0],a[1]],[a[0],b[1]],[b[0],b[1]]],[0,v0,1,v1],c[0],c[1],c[2],1,0)},
+ flat(t,x0,x1,y,Z0,Z1,c,nx,nz,u0=0,u1=1){for(let j=nz-1;j>=0;j--){const za=mix(Z0,Z1,j/nz),zb=mix(Z0,Z1,(j+1)/nz),q=1-.22*(j/nz);for(let i=0;i<nx;i++){const u=i/nx,v=(i+1)/nx,a=mix(x0,x1,u),b=mix(x0,x1,v);quad4(t,[this.at(a,y,zb),this.at(b,y,zb),this.at(a,y,za),this.at(b,y,za)],[mix(u0,u1,u),1-(j+1)/nz,mix(u0,u1,v),1-j/nz],c[0]*q,c[1]*q,c[2]*q,1,0)}}},
+ wall(t,x0,x1,y0,y1,Z,c,v0=0,v1=1,u0=0,u1=1){const a=this.at(x0,y0,Z),b=this.at(x1,y1,Z);quad4(t,[[a[0],a[1]],[b[0],a[1]],[a[0],b[1]],[b[0],b[1]]],[u0,v0,u1,v1],c[0],c[1],c[2],1,0)},
  end(t,x,y0,y1,Z0,Z1,c){const a=this.at(x,y0,Z1),b=this.at(x,y0,Z0),d=this.at(x,y1,Z1),e=this.at(x,y1,Z0);if(x<0?b[0]<=a[0]:b[0]>=a[0])return;quad4(t,[a,b,d,e],[.0,0,.2,1],c[0],c[1],c[2],1,0)},
  bg(b){const T=this.tex(),z=CAM.z,W=VW/z,t=G.tick;this.D_=this.D();b=.45+.55*b;const C=(r,g,B)=>[r*b,g*b,B*b];
   gl.disable(gl.BLEND);{const w=W*1.12,h=Math.max(1080/z*1.12,w*9/16);quad(T.sky,CAM.x-CAM.x/3700*W*.05,CAM.y-(CAM.y-(GY-500))*.05,w,h,0,0,0,1,1,b,b,b,1,0)}flush();gl.enable(gl.BLEND);

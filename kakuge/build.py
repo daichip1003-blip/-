@@ -5,7 +5,7 @@ import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
 IDS='kmaieorpynHBUDJQLVXWZF';HOLD='-' # HOLD: a fighter whose files are to be left out (take it out of IDS and of HERO in meta.js as well)
-html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','pals.js','pals2.js','pals3.js','pals4.js','pals5.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','ghost.js','oni.js','foepic.js','figure.js','ui.js','craft.js','plume.js','clash.js','secret.js','event.js','shin.js','chat.js','quick.js','wheel.js','brawl.js','bnet.js','mirror.js','speaker.js','dice.js','crest.js','tween.js'))
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','pals.js','pals2.js','pals3.js','pals4.js','pals5.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','ghost.js','oni.js','foepic.js','figure.js','ui.js','craft.js','plume.js','clash.js','secret.js','event.js','shin.js','chat.js','quick.js','wheel.js','brawl.js','floor.js','bnet.js','mirror.js','speaker.js','dice.js','crest.js','tween.js'))
 if args:
     D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'+''.join(map(chr,[*range(0x3041,0x3097),*range(0x30a1,0x30fb)]))+'　☆★♪〜＆＋＝'
     for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
@@ -51,7 +51,7 @@ for c in PO:packs['a_'+c]='PACK('+J(PO[c])+');'   # the portraits of one fighter
 for c in FID:packs['f_'+c+'_'*c.isupper()]='PACK('+J(P[c])+');'+mk(c)
 for f in sorted(os.listdir(A)):
     m=re.match(r'stage(\d)\.webp$',f)
-    if m:packs['g_'+m[1]]='PACK('+J({'stage'+m[1]:b64(A+f)})+');'
+    if m:packs['g_'+m[1]]='PACK('+J({'stage'+m[1]+x:b64(A+'stage'+m[1]+x+'.webp') for x in('','f','s')})+');'
 for q in 'rcv':packs['g_b'+q]='PACK('+J({f[:-5]:b64(A+f) for f in sorted(os.listdir(A)) if f.startswith('b'+q+'_')})+');'   # the pieces of the brawl's places: the sky, the city, the fire
 for k,v in packs.items():open(f'{R}/data/{k}.js','w',encoding='utf8').write(v)
 print({k:len(v)//1024 for k,v in packs.items()},'KB, all',sum(map(len,packs.values()))//1024)
