@@ -37,7 +37,7 @@ const KX={K:null,B:[],
 KX.perch=f=>{const n=f.rsp--,I=f.inp,T=150-n;f.vx=f.vy=0;f.y=f.ry=1180+620*(1-Math.min(1,T/34))**3;if(f.st!='idle')f.set('idle');f.t++;poseOf(f);f.inv=Math.max(f.inv,70);f.sv_=f.inv;
  if(n>1&&!(T>26&&(I.l||I.r||I.u||I.d||I.a||I.k||I.q||I.s))&&!(f.ctl=='cpu'&&T>60))return 1;f.rsp=0;f.set('air');f.vy=I.u?16:-4;f.y-=6;f.old.u=1;f.buf.u=0;ring(f.x,GY-f.ry,220,KX.pal(f),16,.6);return 0};
 BR.back=(old=>function(f,keep){old.call(this,f,keep);f.rsp=150;f.y=f.oy=f.ry=1800;f.face=f.x>0?-1:1})(BR.back);
-KX.step_=function(){const T=BR.T;for(const f of G.f){if(!(f.rsp>0)||f.gone||f.out)continue;const c=this.rgb(BR.COL[f.side]),y=f.ry+(f.oy-f.y)*(1-BR.al_),x=f.x,q=.75+.25*Math.sin(G.tick*.12);cellQ(GLOW,x,GY-y+30,760,300,0,...c,.55*q,1);BR.flat(T.ltop,x-190,x+190,y,-150,190,[.9,.9,.9],2,2);BR.wall(T.lside,x-194,x+194,y+3,y-60,-150,[.8+c[0]*.4,.8+c[1]*.4,.8+c[2]*.4],0,1,.3,.6);cellQ(GLOW,x,GY-y+34,470,46,0,...c,.8*q,1)}};
+KX.step_=function(){const T=BR.T;for(const f of G.f){if(!(f.rsp>0)||f.gone||f.out)continue;const c=this.rgb(BR.COL[f.side]),y=f.ry+(f.oy-f.y)*(1-BR.al_),x=f.x,q=.75+.25*Math.sin(G.tick*.12);cellQ(GLOW,x,GY-y+60,700,260,0,...c,.45*q,1);BX.q('plt',x,GY-y+14,330,1)}};
 stepFx=(old=>(sp=1)=>{old(sp);KX.step(sp)})(stepFx);
 camera=(old=>()=>{old();const K=KX.K;if(K){if(G.br){const k=K.red?.22:.16,o=K.t<K.l-8?1:.4;CAM.x=mix(CAM.x,K.x,k*o);CAM.y=mix(CAM.y,K.y,k*o);CAM.z=mix(CAM.z,calm?mix(CAM.z,K.z,.5):K.z,k*o)}KX.see()}})(camera);
 // behind the fighters: whoever is still at it stays in plain sight
