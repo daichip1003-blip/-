@@ -380,3 +380,5 @@ body.wat #pad :is(#stk,.tb){visibility:hidden!important}
 /* wins since the room was opened */
 #res.ov.br4 td .tw{font-style:normal;font-size:24px;color:#ffe08a;margin-left:16px;opacity:.95}#res.ov.br4 tr.mine .tw{color:#fff}
 .brm em{position:absolute;z-index:2;right:12px;top:10px;font:900 26px/1 NJ;color:#fff;background:#0b0c11c0;padding:7px 12px 8px;border-radius:5px}
+/* how to come back, while it is needed */
+#brh q.tip{opacity:1;color:#ffe08a}
