@@ -49,7 +49,7 @@ const RL={T:{
   case'Q':if(!a.gr&&o.px==null&&a.mv!='s4'){a.vy=Math.max(a.vy,16);a.aj=0}break;
   case'Z':{const u=Math.min(d.hp<=0?230:1e9,v*.12+(d.hp<=0?120:0));a.hp=Math.min(a.max,a.hp+u);if(u>12)flashAt(a.x,GY-a.y-420,70,PAL.gold,12)}break}},
  // the others: every tick, once everybody has moved
- tick(){for(const f of G.f){if(f.out||f.dead||f.gone)continue;RL.sweep(f);if(f.rlc>0)f.rlc--;if(f.btr>0)f.btr--;if(f.lmk>0&&!--f.lmk)f.lmc=0;if(f.sbc>0)f.sbc--;if(f.slw>0){f.slw--;if(G.tick%3==0&&!(f.fz_>0))f.fz_=1}if(f.ti&&f.ti.t>0){f.ti.t--;const p=G.f[f.ti.a],q=G.f[f.ti.b];if(!BR.al(p)||!BR.al(q)||Math.abs(p.x-q.x)>1900)f.ti.t=0}if(f.zo&&f.zo.t>0)f.zo.t--;if(f.fz_>1||f.tst>0)continue;
+ tick(){for(const f of G.f){if(f.out||f.dead||f.gone)continue;RL.sweep(f);RL.mercy(f);if(f.rlc>0)f.rlc--;if(f.btr>0)f.btr--;if(f.lmk>0&&!--f.lmk)f.lmc=0;if(f.sbc>0)f.sbc--;if(f.slw>0){f.slw--;if(G.tick%3==0&&!(f.fz_>0))f.fz_=1}if(f.ti&&f.ti.t>0){f.ti.t--;const p=G.f[f.ti.a],q=G.f[f.ti.b];if(!BR.al(p)||!BR.al(q)||Math.abs(p.x-q.x)>1900)f.ti.t=0}if(f.zo&&f.zo.t>0)f.zo.t--;if(f.fz_>1||f.tst>0)continue;
    if(f.ch=='p'){if(f.st=='dash'){for(const o of RL.near(f,f.x,f.y,230))if(!(f.pd_||(f.pd_={}))[o.side]){f.pd_[o.side]=1;RL.blow(f,o,{d:26,k:'m',hs:30,bs:12,kb:2},1);bolt(f.x,GY-f.y-300,o.x,GY-o.y-300,pal0(f),1,10)}}else if(f.pd_)f.pd_=null}
    if(f.st=='atk'&&f.rat!=f.mvId){const t=f.t;
     if(f.ch=='a'&&f.mv=='s1'&&t>=19){f.rat=f.mvId;for(const o of G.f)if(o!==f&&BR.al(o)&&o.gr&&Math.abs(o.y-f.y)<60&&Math.abs(o.x-f.x)>260&&Math.abs(o.x-f.x)<1250)RL.blow(f,o,{d:44,k:'h',hs:26,bs:16,kb:8,up:17},2+(Math.abs(o.x-f.x)/90|0));for(let i=1;i<6;i++)for(const s of[-1,1])G.later.push({t:i*2,f(){dust(f.x+s*i*210,2,1.1,[.6,.55,.5])}});ring(f.x,GY-f.y-10,1100,pal0(f),24,1.4)}
@@ -60,10 +60,18 @@ const RL={T:{
    if(f.bal){if(f.st!='launch'||--f.bal.t<0)f.bal=null;else{const a=G.f[f.bal.by];for(const o of RL.near(a,f.x,f.y,250,f))if(!f.bal.h[o.side]){f.bal.h[o.side]=1;RL.blow(a,o,{d:58,k:'h',hs:26,bs:14,kb:17,up:13},1,f.x)}}}
    RL.fly(f)}},
  // the flight: a trail that tells the speed, and whatever is solid above throws the body back
+ // nobody is a ball for three: about two seconds of being beaten without a break and the rest goes through them until they are up.
+ // and a hold ends when the one who holds is beaten
+ mercy(f){const q=/^(hurt|launch|down|getup|thrown|gstun)$/.test(f.st)||f.held||f.ice>0||f.tst>0;f.hz=q?(f.hz||0)+1:Math.max(0,(f.hz||0)-3);
+  // who has hold of whom: the others keep their hands off, and it ends with the one who holds
+  const H=o=>o!==f&&BR.al(o)&&(o.st=='throw'||o.st=='rush'||o.st=='atk'&&o.m&&o.m.sp);
+  if(!f.held&&f.st!='thrown'){f.hby=null;f.hl_=0}else{let o=f.hby;if(!o)o=f.hby=G.f.find(o=>H(o)&&o.tgt===f)||(f.lby&&f.lby!==f?f.lby:null);
+   if(f.held&&o){if(H(o))f.hl_=0;else if(!(f.tst>0)&&!(f.ice>0)&&++f.hl_>(G.pj.some(p=>p.own==o.side&&Math.abs(p.x-f.x)<500)?90:24)){f.held=0;f.hby=null;f.hl_=0;f.rot=0;f.y+=4;f.set('launch');f.vy=9;f.vx=0;f.t=30}}}
+  if(f.hz>110&&f.st=='launch'&&!f.held&&!(f.tst>0)&&!(f.lby&&f.lby.st=='atk'&&f.lby.m&&f.lby.m.sp))f.inv=Math.max(f.inv,24)},
  fly(f){const v=Math.hypot(f.vx,f.vy);if(f.st=='launch'){if(v>25&&G.tick%2==0){P({x:f.x,y:GY-f.y-280,l:15,s0:230,s1:60,k:GLOW,pal:pal0(f),a:.4});if(G.tick%4==0)smoke(f.x,GY-f.y-260,1,110,[.80,.80,.84],.34,2)}
    if(f.vy>17&&f.py_!=null&&!(f.bnn>1))for(let i=1;i<BR.P.length;i++){const p=BR.P[i],u=p[2]-70;if(f.x>p[0]&&f.x<p[1]&&f.py_+430<=u&&f.y+430>u){f.y=u-430;f.vy*=-.62;f.vx*=.92;f.bnn=(f.bnn||0)+1;f.fz_=Math.max(f.fz_||0,5);sfx('hitH',.7,.8,f.x);dust(f.x,3,1);sparks(f.x,GY-u,0,18,.9,PAL.hit);shake(12);break}}}else f.bnn=0;f.py_=f.y;
   // once the push has spent itself, any button or push of the stick puts the body back in order in mid-air
-  if(f.st=='launch'&&f.t>32&&f.vy<0&&f.y>f.bs_+260&&!f.held&&!(f.ice>0)){const I=f.inp;if(I.l||I.r||I.u||I.q||I.a||I.k||I.g){f.set('air');f.rot=0;f.bounce=0;f.spk=0;f.aj=Math.min(f.aj||0,0);f.ads=0;f.inv=Math.max(f.inv,8);f.vx=cl(f.vx,-17,17);ring(f.x,GY-f.y-280,170,KX.pal(f),12,.4)}}
+  if(f.st=='launch'&&(f.t>32&&f.vy<0&&f.y>f.bs_+260||f.hz>110&&f.t>12&&f.y>f.bs_+60)&&!f.held&&!(f.ice>0)){const I=f.inp;if(I.l||I.r||I.u||I.q||I.a||I.k||I.g){f.set('air');f.rot=0;f.bounce=0;f.spk=0;f.aj=Math.min(f.aj||0,0);f.ads=0;f.inv=Math.max(f.inv,8);f.vx=cl(f.vx,-17,17);ring(f.x,GY-f.y-280,170,KX.pal(f),12,.4)}}
   if(f.st=='launch'&&f.t<26){const I=f.inp;f.vx+=(I.r-I.l)*.6;f.vy+=((I.u||0)-(I.d||0))*.35}if(f.st!='air'&&f.adt>0){f.adt=0;f.alpha=1}},
  swap(d,a,h){if(d.ch!='F'||d.sbc>0||h.k!='h'||RL.no||d.m&&d.st=='atk'||['hurt','launch','down','getup','guard','gstun'].includes(d.st)||d.held||d.ice>0)return null;const o=RL.near(d,d.x,d.y,1500,a).sort((p,q)=>Math.abs(p.x-d.x)-Math.abs(q.x-d.x)||p.side-q.side)[0];if(!o||BR.busy(o)||o.rsp>0)return null;d.sbc=600;RL.pop(d);for(const f of[d,o]){smoke(f.x,GY-f.y-280,6,150,[.72,.62,.9],.5,5);sparks(f.x,GY-f.y-300,0,14,.8,pal0(d))}[d.x,o.x]=[o.x,d.x];[d.y,o.y]=[o.y,d.y];[d.bs,o.bs]=[o.bs,d.bs];[d.bs_,o.bs_]=[o.bs_,d.bs_];d.ox=d.x;d.oy=d.y;o.ox=o.x;o.oy=o.y;d.inv=Math.max(d.inv,14);sfx('poof',.9,1.3,d.x);return o},
 // somebody beyond the picture: an arrow in their colour at the edge
@@ -90,7 +98,7 @@ RL.hang=f=>{const E=BR.G1,I=f.inp,O=f.old;if(f.gr)f.lgn=f.adg=f.ffl=0;if(f.lgc>0
  // held down on the way down: a dive
  if(I.d&&f.vy<3&&!f.ffl&&++f.fdn>4){f.ffl=1;f.vy=Math.min(f.vy,-27);P({x:f.x,y:GY-f.y-560,vy:6,l:14,s0:260,s1:40,k:STREAK,st:1,pal:PAL.white,a:.6})}else if(!I.d)f.fdn=0;return 0};
 // the clock has run out and nobody is ahead: one more touch decides
-RL.over=()=>{if(G.sdn)return 0;const m=Math.max(...G.f.map(f=>f.out?0:f.lives)),L=G.f.filter(f=>!f.out&&f.lives==m);if(L.length<2)return 0;G.sdn=1;G.time=60*25;let n=0;for(const f of G.f){if(f.out)continue;if(f.lives<m){f.lives=0;f.out=f.gone=1;f.rk=G.f.filter(q=>q.lives>=m).length+1;continue}f.lives=1;f.dead=0;f.dd_=undefined;f.gone=0;const g=f.gauge,w=f.wins;f.reset();WHL.dress(f);f.wins=w;f.gauge=g;f.hp=f.lag=1;f.x=f.ox=(n-(L.length-1)/2)*900;f.y=f.oy=0;f.bs=f.bs_=0;f.hg=f.rp=f.rsp=0;f.face=f.x>0?-1:1;f.set('idle');f.inv=f.sv_=70;f.tgt=null;n++}G.pj=[];G.later=[];UI.big('一発勝負','rd',90);sfx('round');rgbF([1,.3,.2],.4);return 1};
+RL.over=()=>{if(G.sdn)return 0;const m=Math.max(...G.f.map(f=>f.out?0:f.lives)),L=G.f.filter(f=>!f.out&&f.lives==m);if(L.length<2)return 0;G.sdn=1;G.time=60*25;let n=0;for(const f of G.f){if(f.out)continue;if(f.lives<m){f.lives=0;f.out=f.gone=1;f.rk=G.f.filter(q=>q.lives>=m).length+1;continue}f.lives=1;f.dead=0;f.dd_=undefined;f.gone=0;const g=f.gauge,w=f.wins;f.reset();WHL.dress(f);f.wins=w;f.gauge=g;f.hp=f.lag=1;f.x=f.ox=(n-(L.length-1)/2)*900;f.y=f.oy=0;f.bs=f.bs_=0;f.hg=f.rp=f.rsp=f.hz=0;f.face=f.x>0?-1:1;f.set('idle');f.inv=f.sv_=70;f.tgt=null;n++}G.pj=[];G.later=[];UI.big('一発勝負','rd',90);sfx('round');rgbF([1,.3,.2],.4);return 1};
 powr=(old=>(a,d,h={},o={})=>old(a,d,h,o)*(G.br?RL.pw(a,d,h):1))(powr);
 hurt=(old=>(a,d,h,hx,hy,o={})=>{if(!G.br)return old(a,d,h,hx,hy,o);
  if(d.inv<=0&&!d.dead&&!d.out&&G.phase=='fight'){const s=RL.swap(d,a,h);if(s){d=s;hx=d.x;hy=GY-d.y-300}}
@@ -116,3 +124,7 @@ BR.fall=(old=>function(f){f.fal=(f.fal||0)+1;return old.call(this,f)})(BR.fall);
 RL.title=L=>{const o={},S=f=>f.st_,hurtN=f=>S(f).hitAtk+S(f).hitOpen+S(f).hitJump+S(f).proj,T=[['かたき討ち',f=>f.kdn||0,1],['KO王',f=>f.kos||0,3],['落ちぐせ',f=>f.fal||0,3],['ジャスト名人',f=>S(f).just||0,3],['コンボ職人',f=>S(f).max||0,9],['ダメージ王',f=>S(f).dealt||0,1],['鉄のガード',f=>S(f).guard||0,9],['投げられ役',f=>S(f).thrown||0,3],['まっさきに狙われた',hurtN,25],['逃げ上手',f=>1e3-hurtN(f),1],['がんばった',f=>1,0]];for(const[n,v,m]of T){const q=L.filter(f=>!o[f.side]).sort((a,b)=>v(b)-v(a))[0];if(q&&v(q)>=m&&v(q)>=Math.max(...L.map(v)))o[q.side]=n}for(const f of L)o[f.side]??='がんばった';return o};
 // said where the hero is chosen
 pSel=(old=>()=>{old();const e=document.querySelector('#inf p'),T=RL.T[SL.cur];$('#inf').classList.toggle('br',SL.mode=='br');if(SL.mode=='br'&&e&&T&&SL.cur!='n')e.innerHTML=`<em>${T.n}</em>${T.d}`;if(SL.mode=='br'&&RL.SU[SL.cur])document.querySelectorAll('#inf li.su b').forEach((b,i)=>{const q=RL.SU[SL.cur][i];if(q)b.textContent+='・'+{m:'全体',l:'前方',f:'周辺'}[q[0]]})})(pSel);
+// not frozen again and again while already being beaten by everybody
+freeze=(old=>(a,d,n)=>{if(G.br&&d.hz>100){d.frz=0;return}return old(a,d,n)})(freeze);
+// four at once make four times the noise: the same sound twice in a moment is one sound, what is far from the picture is quieter
+sfx=(old=>(n,v=1,p=1,x=0)=>{if(G&&G.br){const L=RL.sn||(RL.sn={}),t=G.tick,q=L[n];if(q!=null&&t>=q&&t-q<3)return;L[n]=t;const d=x?Math.abs(x-CAM.x)-1200:0;if(d>0)v*=Math.max(.35,1-d/2600)}return old(n,v,p,x)})(sfx);
