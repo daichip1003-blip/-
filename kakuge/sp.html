@@ -683,7 +683,7 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=b2c37833':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=d3334bbb':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1075,11 +1075,11 @@ function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
  if(d.st=='atk'&&d.mv=='s5'&&(d.ch=='k'||d.ch=='o'||d.ch=='J')&&d.t>2&&d.t<30&&h.d<200){d.faceOp();d.start('s5b');d.inv=24;G.stop=18;sfx('just',1,.8);sfx(d.ch=='J'?'ko':'fire',1);impact(hx,hy,4,pal0(d)[0],.12);ring(d.x,GY-280,460,pal0(d),20,1.2);UI.say(d.ch=='o'?'見切った!':d.ch=='J'?'石頭!':'返した!','just',50,d.side);d.st_.just++;if(!o.px&&a.st=='atk')a.T0=Math.max(a.m.T,a.t+30);return'guard'}
  const facing=sgn((o.px??a.x)-d.x)==d.face||Math.abs((o.px??a.x)-d.x)<40;
  if((d.st=='guard'||d.st=='gstun')&&d.gr&&facing||d.c.shield&&d.gr&&facing&&['idle','walk'].includes(d.st)){const just=d.st=='guard'&&d.gT<=7;d.blk++;d.st_.guard++;
-  if(h.gb&&!just){d.set('hurt');d.stun=50;d.vx=dir*9;d.hp=Math.max(1,d.hp-Math.round(h.d*.4));G.stop=16;shake(24);sfx('ko',.35,1.6);sfx('hitH');impact(hx,hy,3,PAL.grd[0],.1);ring(hx,hy,360,PAL.grd,20,1.4);shards(hx,hy,26,[.6,.8,1],1);UI.say('ガード崩し!','ctr',55,a.side);return'hit'}
+  if(h.gb&&!just){d.set('hurt');d.stun=50;d.vx=dir*9;d.hp=Math.max(1,d.hp-Math.round(h.d*.4));G.stop=16;shake(24);sfx('ko',.35,1.6);sfx('brk',.8,1,d.x);sfx('hitH');impact(hx,hy,3,PAL.grd[0],.1);ring(hx,hy,360,PAL.grd,20,1.4);shards(hx,hy,26,[.6,.8,1],1);UI.say('ガード崩し!','ctr',55,a.side);return'hit'}
   if(G.opt.free&&!just&&!d.side&&d.st=='guard'&&d.gT<=26)UI.say('早い! もっとひきつけて','ctr',50,0);
   if(just){for(let i=0;i<4;i++)bolt(hx,hy,hx+rnd(-330,330),hy+rnd(-300,220),PAL.grd,.7);G.slow=21;rgbF([.75,.9,1],.5);shake(12);for(let i=0;i<3;i++)P({x:hx,y:hy,l:16+i*4,s0:520-i*120,s1:120,rot:i*.52,vr:.02,k:STAR,pal:PAL.grd,a:.95});sparks(hx,hy,d.face,34,1.1,PAL.grd);POST.ln=.6;POST.lc=PAL.grd[1];d.st_.just++;gain(d,9);G.stop=8;sfx('parry',1,1,d.x);sfx('just',.55,1,d.x);flashAt(hx,hy,90,PAL.grd,12);ring(hx,hy,170,PAL.grd,16,.5);if(!o.px)a.vx=-a.face*13;d.gT=0;UI.say('ジャスト!','just',40,d.side);d.just=14;if(!o.px&&a.st=='atk')a.T0=Math.max(a.m.T,a.t+20);return'guard'}
   if(!just){/* no single blow takes more than a third: a guard stands at least three */d.gd-=Math.min(d.c.sh?99:34,h.d*(o.px?.16:.46)*(a.c.sh?.8:1));d.brk=40;if(d.c.thorn&&!o.px){a.hp=Math.max(1,a.hp-32);a.fl=4;a.flc=[1,.2,.3];a.vx=-a.face*16;UI.say('トゲ!','ctr',40,a.side);sparks(hx,hy,-dir,20,.8,PAL.shad)}
-   if(d.gd<=0){d.gd=100;d.brN=(d.brN||0)+1;d.set('hurt');d.stun=a.c.sh?50:74;d.vx=dir*7;G.stop=18;shake(26);sfx('ko',.4,1.5);impact(hx,hy,4,PAL.grd[0],.12);ring(d.x,GY-330,460,PAL.grd,22,1.4);shards(d.x,GY-330,34,[.6,.8,1],1.2);UI.say('ガードが割れた!','ctr',70,a.side);return'hit'}}else{d.gd=Math.min(100,d.gd+30);AB.just(d,a)}
+   if(d.gd<=0){d.gd=100;d.brN=(d.brN||0)+1;d.set('hurt');d.stun=a.c.sh?50:74;d.vx=dir*7;G.stop=18;shake(26);sfx('ko',.4,1.5);sfx('brk',1,1,d.x);impact(hx,hy,4,PAL.grd[0],.12);ring(d.x,GY-330,460,PAL.grd,22,1.4);shards(d.x,GY-330,34,[.6,.8,1],1.2);UI.say('ガードが割れた!','ctr',70,a.side);return'hit'}}else{d.gd=Math.min(100,d.gd+30);AB.just(d,a)}
   const chip=norm?0:Math.min(d.hp-1,Math.max(1,Math.round(h.d*.12*(a.dm||1)*(BAL[a.ch]||1))));d.hp-=chip;d.set('gstun');d.stun=h.bs;d.vx=dir*(h.kb*.75+3);G.stop=Math.max(G.stop,6);if(!inSu(a))gain(a,h.d*.035*(a.c.sh?1:BAL[a.ch]||1));gain(d,h.d*.04);sfx('guard',.9,rnd(.92,1.08),d.x);sparks(hx,hy,-dir,16,.6,PAL.grd);flashAt(hx,hy,46,PAL.grd,7);d.sv+=.02;
   if(d.ch=='n'&&!G.opt.eq&&!d.weak&&d.blk>=3&&!o.px){d.blk=0;G.stop=12;ring(d.x,GY-300,420,PAL.purp,22,1.4);shake(16);sfx('grav',1);flames(d.x,GY-300,24,120,PAL.purp,16,2);hurt(d,a,{d:44,k:'h',hs:26,bs:12,kb:24,up:12},(a.x+d.x)/2,GY-300,{sp:1});UI.say('自動反撃','just',50,d.side)}return'guard'}
  // damage
@@ -4064,6 +4064,8 @@ const HEFT=(()=>{let nz;const last={};
   guard:(c,t,v,p,r)=>{hard(c,t,[720*r,1130*r,1810*r],.10,.10*v,p);low(c,t,150*r,70,.08,.26*v,p)},
   bnc:(c,t,v,p,r)=>{hard(c,t,[610*r,1015*r,1690*r,2540*r],.22,.17*v,p);crack(c,t,2100*r,1.4,.05,.5*v,p);low(c,t,130*r,45,.22,.75*v,p)},
   parry:(c,t,v,p,r)=>{hard(c,t,[1480*r,2230*r,3345*r,4470*r],.62,.15*v,p,'sine');hard(c,t+.045,[2960*r,4450*r],.42,.08*v,p,'sine');crack(c,t,5200,1.2,.045,.55*v,p);low(c,t,120*r,48,.20,.55*v,p)},
+  // a guard that breaks: high splinters, so that a phone can say it too
+  brk:(c,t,v,p,r)=>{crack(c,t,2600*r,.8,.11,1.9*v,p);hard(c,t,[1240*r,1870*r,2790*r],.26,.55*v,p);[.055,.10,.16,.23].forEach((d,i)=>{crack(c,t+d,(4300-i*620)*r,2.2,.06,(1.4-i*.22)*v,p);hard(c,t+d,[(3300-i*430)*r],.13,.24*v,p,'sine')});low(c,t,210*r,60,.22,.6*v,p)},
   ko:(c,t,v,p,r)=>{low(c,t,130*r,34,.55,.9*v,p);crack(c,t,700,.6,.16,.6*v,p)}};
  return(n,v,p,pan)=>{const c=SND.ctx,f=K[n];if(!f||!c||c.state!='running'||!SND.gs)return;const t=c.currentTime;if(t>=(last[n]||-1)&&t-(last[n]||-1)<.045)return;last[n]=t;f(c,t,Math.min(1,v),pan,cl(p,.6,1.6)*rnd(.95,1.05))}})();
 const heavySnd=()=>{SND.play=(old=>function(n,v=1,p=1,pan=0){HEFT(n,v,p,pan);return old.call(this,n,v,/^(hit|sw|land|guard|ko|cut|throw|dash|quake|explode)/.test(n)?p*rnd(.95,1.05):p,pan)})(SND.play);};
@@ -4073,7 +4075,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='b2c37833',BD='12/25 14:00';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='d3334bbb',BD='12/25 14:19';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
