@@ -58,7 +58,7 @@ const BN={on:0,play:0,host:0,num:'',S:[],me:0,cur:0,cn:null,W:[9e3,2.5e4],
  pace(){if(this.host||!this.F)return 1;const n=this.Q.length;return n>7?1.08:n>4?1.02:n<2?.96:1},
  // everybody back on the same spot, and nothing left of what each phone believed before: whatever a fighter has picked up since the start is dropped
  spot(){const z=G.f.map(f=>[f.x,Math.max(f.y,-900),f.hp,f.gauge,f.lives,f.kos||0,f.face,f.kdn||0,f.dead?Math.max(1,f.dd_||0):0].map(x=>Math.round(x)));z.push([G.time|0,G.t|0,G.mt|0]);return z},
- level(z,sd){GSEED=sd;this.ac=[{},{},{},{}];G.pj=[];G.later=[];G.stop=G.slow=G.zz=G.shk=0;G.cine=null;G.time=cl(z[4][0],0,7200);if(G.phase=='fight')G.t=z[4][1];G.mt=z[4][2];
+ level(z,sd){GSEED=sd;this.ac=[{},{},{},{}];G.pj=[];G.later=[];G.stop=G.slow=G.zz=G.shk=0;G.cine=null;G.lcu=-999;G.time=cl(z[4][0],0,7200);if(G.phase=='fight')G.t=z[4][1];G.mt=z[4][2];
   for(let i=1;i<BR.P.length;i++){const p=BR.P[i],m=p[3],h=BR.S.P[i];if(m){const x=Math.round(m.a*Math.sin(G.mt*m.s));p[4]=p[0]=h[0]+x;p[1]=h[1]+x}}
  BR.out();
   G.f.forEach((f,i)=>{const[x,y,hp,g,l,k,fc,kd,d]=z[i];if(f.out)return;if(l<1){f.lives=0;if(!f.dead){f.hp=0;f.dead=1;f.dd_=60;f.rk=G.f.filter((o,j)=>z[j][4]>0).length+1}return}const w=f.wins,N=new F(f.ch,f.side,f.alt,f.ctl);N.reset();
