@@ -1,7 +1,7 @@
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
-let VW=1920;const VH=1080,GY=965,TAU=Math.PI*2;
+let VW=1920,GY=965;const VH=1080,TAU=Math.PI*2;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const u=cl((x-a)/(b-a));return u*u*(3-2*u)},rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),sgn=v=>v<0?-1:1;
 const $=s=>document.querySelector(s);
 const cv=$('#gl'),GO={alpha:false,antialias:false,depth:false,powerPreference:'high-performance'},gl=(()=>{let g=null;try{g=cv.getContext('webgl2',GO)}catch(e){}return g||cv.getContext('webgl',GO)})(),GL2=!!(window.WebGL2RenderingContext&&gl instanceof WebGL2RenderingContext);

@@ -7,7 +7,7 @@ const GH={w:null,m:-1,st:'',id:-1,
  band:d=>d<300?0:d<680?1:2,
  kind(f){const m=f.mv||'';return m=='a1'?2:/^(fk|bk|up|af)$/.test(m)?3:m=='s1'?4:m=='s2'?5:m=='s3'?6:m=='s5'?7:m=='th'?11:-1},
  // only looks, never touches: the fight online must stay the same on both sides
- see(){if(!G||G.phase!='fight'||G.opt.free||G.bonus||twoP||this.w||G.mode=='sim')return;const f=G.f[NET.on?NET.me:0],o=f.op;if(f.ctl!='p'||!o)return;const d=Math.abs(o.x-f.x),B=this.band(d)*12,C=this.c,s=f.st;
+ see(){if(!G||G.phase!='fight'||G.opt.free||G.bonus||twoP||this.w||G.mode=='sim')return;const f=G.f[meI()],o=f.op;if(f.ctl!='p'||!o)return;const d=Math.abs(o.x-f.x),B=this.band(d)*12,C=this.c,s=f.st;
   if(o.st=='atk'&&o.mvId!=this.id&&o.t>=16&&d<430&&(free(f)||s=='guard'||s=='gstun')){this.id=o.mvId;C[37]++;if(s=='guard'||s=='gstun')C[36]++}
   if(s=='atk'&&f.mvId!=this.m){this.m=f.mvId;const k=this.kind(f);if(k>=0)C[B+k]+=2}else if(s!=this.st){if(s=='air'&&f.t<3)C[B+8]+=2;else if(s=='dash')C[B+9]+=2;else if(s=='guard'&&o.st!='atk')C[B+10]++}
   else if(G.tick%20==0){if(s=='walk')C[B+((o.x>f.x)==(f.inp.r>0)?0:1)]++;else if(s=='idle')C[B+10]+=.5}

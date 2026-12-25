@@ -281,7 +281,7 @@ hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);
 const RUL=[300,400],rulOn=(a,d)=>{const x=Math.abs(a.x-d.x);return x>=RUL[0]&&x<=RUL[1]};
 hMulJ=(old=>(a,d)=>old(a,d)*(a.ch=='X'&&!a.cg&&!/^su/.test(a.mv||'')&&rulOn(a,d)?1.28:1))(hMulJ);
 hAfter=(old=>(a,d,h,o)=>{old(a,d,h,o);if(a.ch=='X'&&!a.cg&&!/^su/.test(a.mv||'')&&h.d>12&&rulOn(a,d)){sfx('just',.45,1.6,d.x);if(G.tick-(a.rlT??-99)>50)UI.say('ぴったり!','just',40,a.side);a.rlT=G.tick}})(hAfter);
-hOver=(old=>f=>{old(f);const d=G.f[1-f.side];if(f.ch!='X'||G.phase!='fight'||G.fin||!f.gr||f.st=='down'||inSu(f)||!d)return;const x=Math.abs(f.x-d.x),al=cl((x-150)/90)*cl((640-x)/90),F=d.x<f.x?-1:1,on=rulOn(f,d);if(al<=0)return;const c=PAL.calc[on?0:1],y=GY+10,q=(on?.95:.5)*al;
+hOver=(old=>f=>{old(f);const d=f.op;if(f.ch!='X'||G.phase!='fight'||G.fin||!f.gr||f.st=='down'||inSu(f)||!d)return;const x=Math.abs(f.x-d.x),al=cl((x-150)/90)*cl((640-x)/90),F=d.x<f.x?-1:1,on=rulOn(f,d);if(al<=0)return;const c=PAL.calc[on?0:1],y=GY+10,q=(on?.95:.5)*al;
  ray(f.x+F*RUL[0],y,f.x+F*RUL[1],y,on?6:4,c,q);for(let i=0;i<=5;i++){const e=i%5?0:1,X=f.x+F*(RUL[0]+20*i);ray(X,y-(e?15:8),X,y+(e?15:8),e?5:3,c,q)}})(hOver);
 // ---- the last blow of the match
 hFin=(old=>(t,a,d,pal)=>{const F=G.fin,c=a.ch,s=a.face,mid=(a.x+d.x)/2;if(!'LVXW'.includes(c))return old(t,a,d,pal);F.cam=t<14?[mid,GY-300,1.35]:F.cam;
