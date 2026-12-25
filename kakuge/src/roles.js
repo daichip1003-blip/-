@@ -3,7 +3,7 @@
 const RL={T:{
  k:{n:'もらい火',d:'技を当てると、近くの相手にも炎が燃えうつる。固まってる所ほど強い。',p:1.09,k:1,t:1,w:1,s:1,r:1.05},
  m:{n:'空は庭',d:'空中で4回もとべる。空中の攻撃は1.3倍。落とされても帰ってこれる。',p:0.96,k:1.05,t:1,w:1.12,s:1.08,r:1.1},
- a:{n:'動かん山',d:'ふっ飛びにくい。地鳴りは、同じ足場にいる全員をはね上げる。',p:1.28,k:1.15,t:.92,w:.52,s:.94,r:1.05},
+ a:{n:'動かん山',d:'ふっ飛びにくい。地鳴りは、同じ足場にいる全員をはね上げる。',p:1.33,k:1.15,t:.92,w:.52,s:.94,r:1.05},
  i:{n:'くだけ散る氷',d:'凍った相手をなぐると氷がはじけて、まわりの全員に刺さる。',p:1.34,k:1,t:0.94,w:1,s:1,r:1.1},
  e:{n:'道づれの糸',d:'技を当てた相手と、近くのもう1人を糸でつなぐ。片方のダメージが、もう片方にも通る。',p:1.19,k:.95,t:1,w:1,s:1,r:1.1},
  o:{n:'まとめ斬り',d:'1回の刀で斬る人数がふえるほど、威力が上がる。3人なら1.7倍。見切った時も1.7倍。',p:1.03,k:1,t:1,w:1,s:1,r:1.12,b:['s2']},
@@ -13,7 +13,7 @@ const RL={T:{
  H:{n:'つらぬく帽子',d:'投げた帽子は、だれに当たっても止まらない。行きも帰りも全員に当たる。',p:0.98,k:1,t:1,w:1,s:1,r:1.05},
  B:{n:'罠だらけ',d:'トラバサミを4つまで置ける。かかった相手を次になぐると1.5倍。',p:1.04,k:1,t:1,w:1.05,s:1,r:1.05},
  U:{n:'人間ボーリング',d:'フライパンでふっ飛ばした相手が、ほかの相手もなぎたおす。',p:1.1,k:1.1,t:1,w:1.05,s:1,r:1.05},
- D:{n:'場をしずめる声',d:'一喝で、まわりの全員をいっぺんに押しのける。囲まれても平気。',p:1.07,k:1.12,t:.95,w:.72,s:.98,r:1.05,b:['s3']},
+ D:{n:'場をしずめる声',d:'一喝で、まわりの全員をいっぺんに押しのける。囲まれても平気。',p:1.12,k:1.12,t:.95,w:.72,s:.98,r:1.05,b:['s3']},
  J:{n:'いん石',d:'高い所から落ちるほど、まっさかさまの衝撃が大きくなる。足場の上が最強。',p:1.14,k:1.08,t:.96,w:.85,s:1,r:1},
  Q:{n:'背後をとる',d:'うしろから当てると1.5倍。小さいから、すきまをぬけて背中へ回れる。',p:1.1,k:1,t:1,w:1.15,s:1.08,r:1},
  L:{n:'弱点の計算',d:'同じ相手に3回当てると弱点が見える。次の技は1.6倍で、大きくふっ飛ぶ。',p:1,k:1,t:1,w:1,s:1,r:1.08},
@@ -91,6 +91,8 @@ RL.hang=f=>{const E=BR.G1,I=f.inp,O=f.old;if(f.gr)f.lgn=f.adg=f.ffl=0;if(f.lgc>0
   if(n>9){if(P('u')||P('q')||f.ctl=='cpu'&&n>16+f.side*5&&f.side%2)go=1;else if(P('a')||P('k'))go=4;else if(P('g')||I[s<0?'r':'l']||f.ctl=='cpu'&&n>18+f.side*5)go=2;else if(P('d')||I[s<0?'l':'r'])go=3}
   f.old={...I};if(!go)return 1;f.hg=0;f.lgc=36;f.buf={};if(go==1){f.y=-180;f.vy=f.c.jump*1.34;f.vx=-s*13;f.inv=Math.max(f.inv,10);sfx('jump',.7,1.1,f.x)}else if(go==2){f.x=f.ox=s*(E-120);f.y=f.oy=3;f.bs=f.bs_=0;f.vy=-2;f.vx=-s*4;f.inv=Math.max(f.inv,16);sfx('land',.5,1.2,f.x);dust(f.x,3,.7)}else if(go==4){f.x=f.ox=s*(E-90);f.y=f.oy=3;f.bs=f.bs_=0;f.vy=-2;f.inv=Math.max(f.inv,12);f.set('idle');f.start('up');sfx('swL',.6,1,f.x)}else f.vy=-8;return 1}
  if(f.st!='air')return 0;const X=Math.abs(f.x);
+ // out over the void with the stick held towards the stage: the way back answers at once, instead of drifting on outwards
+ if(X>E){const z=sgn(f.x);if((z>0?I.l:I.r)&&f.vx*z>-15)f.vx-=z*(f.vx*z>0?1.15:.45)*(f.lby&&G.tick-f.lbt<300?.15:1)/* sent out by a blow: much less of it, or nobody would ever fall */}
  if(X>E-10&&X<E+250&&f.y<-170&&f.y>-680&&f.vy<9&&!I.d&&!(f.lgc>0)&&(f.lgn||0)<4&&!(f.tst>0)){f.hg=240;f.hs=sgn(f.x);f.inv=Math.max(f.inv,f.lgn?6:44);f.lgn=(f.lgn||0)+1;f.aj=0;f.ads=0;f.adg=0;f.ffl=0;f.rot=0;f.buf={};sfx('guard',.5,1.5,f.x);flashAt(f.hs*E,GY-4,70,KX.pal(f),12);return 1}
  // guard in the air: gone for a moment, once until the next landing
  if(f.adt>0){f.adt--;f.buf={};if(f.adt>12)f.alpha=.45;else f.alpha=1}
@@ -110,7 +112,7 @@ hurt=(old=>(a,d,h,hx,hy,o={})=>{if(!G.br)return old(a,d,h,hx,hy,o);
  if(!RL.no)for(const e of G.f)if(e.ti&&e.ti.t>0&&!e.out&&(e.ti.a==d.side||e.ti.b==d.side)&&a===e){const q=G.f[e.ti.a==d.side?e.ti.b:e.ti.a];if(BR.al(q)&&v>8){RL.blow(e,q,{d:v*.42/Math.max(.2,powr(e,q,{},{})),k:'m',hs:20,bs:10,kb:5},3,2*q.x-d.x)}}
  if(!RL.no)RL.hit(a,d,h,v,ice,o);return r})(hurt);
 AB.spd=(old=>f=>old(f)*(G.br?RL.of(f).s*(f.ch=='V'?1+.04*RL.crowd(f):1)*(f.slw>0?.7:1)*(G.f.some(x=>x.ch=='X'&&x!==f&&RL.zin(x,f))?.6:1):1))(AB.spd);
-AB.jump=(old=>f=>{if(old(f))return true;if(G.br&&f.ch=='m'&&(f.aj||0)<4){f.aj=(f.aj||0)+1;return true}return false})(AB.jump);
+AB.jump=(old=>f=>{if(old(f))return true;if(G.br&&f.ch=='m'&&(f.aj||0)<3){f.aj=(f.aj||0)+1;return true}return false})(AB.jump);
 BR.back=(old=>function(f,k){old.call(this,f,k);f.hg=f.lgn=f.adg=f.ffl=f.adt=f.slw=f.lmk=f.lmc=f.btr=f.bnn=0;f.alpha=1;f.ti=f.zo=f.bal=f.sw=null;f.jt=-9999;f.py_=null})(BR.back);
 BR.push=(old=>function(){old.call(this);if(G.phase=='fight')RL.tick()})(BR.push);
 BR.tags=(old=>function(){this.front();RL.draw();old.call(this)})(BR.tags);
