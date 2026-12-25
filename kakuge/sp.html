@@ -683,7 +683,7 @@ body.mono #hud .face img{filter:grayscale(1) contrast(1.15)}
 <div class="scr" id="cod"><div class="shade"></div><div class="hd"></div><div class="out"></div><div class="msg"></div><div class="keys"></div><div class="foot">もどる</div></div>
 <div class="scr" id="how"><div class="pan"></div><div class="hd"></div><div class="how"></div><div class="foot"></div></div>
 <div id="nw"></div><div id="toast"></div></div></div><div id="pad"></div><div id="load"><div>よみこみ中</div><i><b></b></i></div></div>
-<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=93b7e026':'')+'"><\/script>')</script><script>
+<script>document.write('<script src="data/base.js'+(/github\.io$/.test(location.hostname)?'?v=b2c37833':'')+'"><\/script>')</script><script>
 // one page for both: a phone gets the phone edition, a computer the computer edition, so friends can open the same link
 const MB=+(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0);
 // ---------- rendering: WebGL1 batcher, skinned sprites, particles, post
@@ -1078,7 +1078,7 @@ function hurt(a,d,h,hx,hy,o={}){ // returns 'hit','guard',false
   if(h.gb&&!just){d.set('hurt');d.stun=50;d.vx=dir*9;d.hp=Math.max(1,d.hp-Math.round(h.d*.4));G.stop=16;shake(24);sfx('ko',.35,1.6);sfx('hitH');impact(hx,hy,3,PAL.grd[0],.1);ring(hx,hy,360,PAL.grd,20,1.4);shards(hx,hy,26,[.6,.8,1],1);UI.say('ガード崩し!','ctr',55,a.side);return'hit'}
   if(G.opt.free&&!just&&!d.side&&d.st=='guard'&&d.gT<=26)UI.say('早い! もっとひきつけて','ctr',50,0);
   if(just){for(let i=0;i<4;i++)bolt(hx,hy,hx+rnd(-330,330),hy+rnd(-300,220),PAL.grd,.7);G.slow=21;rgbF([.75,.9,1],.5);shake(12);for(let i=0;i<3;i++)P({x:hx,y:hy,l:16+i*4,s0:520-i*120,s1:120,rot:i*.52,vr:.02,k:STAR,pal:PAL.grd,a:.95});sparks(hx,hy,d.face,34,1.1,PAL.grd);POST.ln=.6;POST.lc=PAL.grd[1];d.st_.just++;gain(d,9);G.stop=8;sfx('parry',1,1,d.x);sfx('just',.55,1,d.x);flashAt(hx,hy,90,PAL.grd,12);ring(hx,hy,170,PAL.grd,16,.5);if(!o.px)a.vx=-a.face*13;d.gT=0;UI.say('ジャスト!','just',40,d.side);d.just=14;if(!o.px&&a.st=='atk')a.T0=Math.max(a.m.T,a.t+20);return'guard'}
-  if(!just){d.gd-=h.d*(o.px?.16:.46)*(a.c.sh?.8:1);d.brk=40;if(d.c.thorn&&!o.px){a.hp=Math.max(1,a.hp-32);a.fl=4;a.flc=[1,.2,.3];a.vx=-a.face*16;UI.say('トゲ!','ctr',40,a.side);sparks(hx,hy,-dir,20,.8,PAL.shad)}
+  if(!just){/* no single blow takes more than a third: a guard stands at least three */d.gd-=Math.min(d.c.sh?99:34,h.d*(o.px?.16:.46)*(a.c.sh?.8:1));d.brk=40;if(d.c.thorn&&!o.px){a.hp=Math.max(1,a.hp-32);a.fl=4;a.flc=[1,.2,.3];a.vx=-a.face*16;UI.say('トゲ!','ctr',40,a.side);sparks(hx,hy,-dir,20,.8,PAL.shad)}
    if(d.gd<=0){d.gd=100;d.brN=(d.brN||0)+1;d.set('hurt');d.stun=a.c.sh?50:74;d.vx=dir*7;G.stop=18;shake(26);sfx('ko',.4,1.5);impact(hx,hy,4,PAL.grd[0],.12);ring(d.x,GY-330,460,PAL.grd,22,1.4);shards(d.x,GY-330,34,[.6,.8,1],1.2);UI.say('ガードが割れた!','ctr',70,a.side);return'hit'}}else{d.gd=Math.min(100,d.gd+30);AB.just(d,a)}
   const chip=norm?0:Math.min(d.hp-1,Math.max(1,Math.round(h.d*.12*(a.dm||1)*(BAL[a.ch]||1))));d.hp-=chip;d.set('gstun');d.stun=h.bs;d.vx=dir*(h.kb*.75+3);G.stop=Math.max(G.stop,6);if(!inSu(a))gain(a,h.d*.035*(a.c.sh?1:BAL[a.ch]||1));gain(d,h.d*.04);sfx('guard',.9,rnd(.92,1.08),d.x);sparks(hx,hy,-dir,16,.6,PAL.grd);flashAt(hx,hy,46,PAL.grd,7);d.sv+=.02;
   if(d.ch=='n'&&!G.opt.eq&&!d.weak&&d.blk>=3&&!o.px){d.blk=0;G.stop=12;ring(d.x,GY-300,420,PAL.purp,22,1.4);shake(16);sfx('grav',1);flames(d.x,GY-300,24,120,PAL.purp,16,2);hurt(d,a,{d:44,k:'h',hs:26,bs:12,kb:24,up:12},(a.x+d.x)/2,GY-300,{sp:1});UI.say('自動反撃','just',50,d.side)}return'guard'}
@@ -1156,7 +1156,7 @@ function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;if(f.wt0>0&&f.st=='atk'){f.wt0
  if(f.ch=='n'&&!G.opt.eq&&f.sinceHit>150&&f.hp>0&&f.hp<f.max&&G.phase=='fight')f.hp=Math.min(f.max,f.hp+.22);
  if(f.gold>0&&G.phase=='fight'){f.gold--;if(G.tick%3==0)flames(f.x+rnd(-90,90),GY-f.y-rnd(40,520),1,70,PAL.gold,2,5,30);if(G.tick%7==0)P({x:f.x+rnd(-160,160),y:GY-f.y-rnd(500),vy:-rnd(1,4),l:40,s0:rnd(30,70),s1:4,k:STAR,pal:PAL.gold});if(!f.gold){f.wth=180;f.gp=0;sfx('wither',1);SND.music('battle',.3);UI.say('しなしな…','ctr',90,f.side);smoke(f.x,GY-300,14,90,[.5,.5,.35])}}
  if(f.wth>0)f.wth--;
- if(f.gr&&(free(f)||f.st=='idle')){f.jug=0;f.ads=0}
+ if(f.gr&&(free(f)||f.st=='idle')){f.jug=0;f.ads=0;f.stp=0}
  const slowK=f.wth>0?.5:1;AB.step(f);hStep(f);if(G.bonus&&f.side==0&&free(f)&&I.l!=I.r)f.face=I.l?-1:1;
  const act=G.phase=='fight';
  if(!c.sh&&act&&f.st=='atk'&&f.mv=='a1'&&f.t<=3&&f.gr&&I.g&&!f.touch){f.start('th')}
@@ -1174,7 +1174,7 @@ function step(f){const o=f.op,I=f.inp,c=f.c;f.t++;if(f.wt0>0&&f.st=='atk'){f.wt0
   if(I.d){f.st='crouch';break}
   if(fw||bw){f.st='walk';f.vx=mix(f.vx,f.face*(fw?c.walk:-c.back)*slowK*AB.spd(f)*eqN(f),G.mod=='ice'?.06:.36);const s=(f.c.sh&&!picOn(f)?0:META._.stride[f.ch])||f.c.sh.st;const w=f.wp;f.wp=((f.wp+f.vx*f.face/s)%1+1)%1;if((w<.5)!=(f.wp<.5))sfx('step',.35,f.ch=='n'?.7:1,f.x);f.wr++}else{if(f.st=='walk'&&f.wr>16)brake(f,.55);f.wr=0;f.st='idle'}break}
  case'js':if(f.t>=4){const fw=I.r-I.l;f.vy=c.jump;f.vx=c.sh?fw*9:fw?fw*Math.max(9,Math.min(16.5,f.vx*fw*1.6)):f.vx*.3;f.y=1;f.set('air');sfx('jump',.6);dust(f.x,3,.5)}break;
- case'air':if(!c.sh)f.faceOp();if(act){if(f.buf.a>0){f.buf.a=0;f.start(mvAir(f,I,'aj'));break}if(f.pr('k')){special(f,I);break}if(f.buf.u>0&&AB.jump(f)){f.buf.u=0;f.vy=c.jump*.92;if(f.ch=='m'){f.ads=0;f.vx=f.vx*.6+(I.r-I.l)*6}sfx('jump',.7,1.2);ring(f.x,GY-f.y,170,pal0(f),14,0)}if(f.pr('q')&&!f.ads){f.ads=1;const d=(I.r-I.l)||f.face;f.vx=d*21;f.vy=5;sfx('dash',.7);ring(f.x,GY-f.y-250,120,PAL.grd,12,0)}f.vx+=(I.r-I.l)*.35;f.vx=cl(f.vx,-21,21)}if(f.gr&&f.t>1){f.set('land');f.stun=(f.fv||0)>26?5:3;sfx('land',.5,mass(f)>1.2?.75:1);dust(f.x,2,.5*mass(f))}break;
+ case'air':if(!c.sh)f.faceOp();if(act){if(f.buf.a>0){f.buf.a=0;f.start(mvAir(f,I,'aj'));break}if(f.pr('k')){special(f,I);break}if(f.buf.u>0&&AB.jump(f)){f.buf.u=0;f.vy=c.jump*.92;if(f.ch=='m'){f.ads=(f.stp||0)<3?0:2;f.vx=f.vx*.6+(I.r-I.l)*6}sfx('jump',.7,1.2);ring(f.x,GY-f.y,170,pal0(f),14,0)}if(f.pr('q')&&!f.ads){f.ads=1;const d=(I.r-I.l)||f.face;f.vx=d*21;f.vy=5;sfx('dash',.7);ring(f.x,GY-f.y-250,120,PAL.grd,12,0)}f.vx+=(I.r-I.l)*.35;f.vx=cl(f.vx,-21,21)}if(f.gr&&f.t>1){f.set('land');f.stun=(f.fv||0)>26?5:3;sfx('land',.5,mass(f)>1.2?.75:1);dust(f.x,2,.5*mass(f))}break;
  case'land':f.vx*=.7;if(!c.sh)f.faceOp();if(f.t>=f.stun)f.set('idle');break;
  case'dash':f.vx=eqN(f)*AB.spd(f)*f.face*f.dd*(c.sh?(f.dd>0?c.dash:c.dash*.92)*(1-(f.t/17)**2):f.dd>0?c.dash*.9*(1-(f.t/24)**2):c.dash*.62*(1-(f.t/18)**2))*slowK;if(f.dd>0&&act&&f.t>4){if(f.pr('a')){f.start(I.g?'th':I.d?'up':mvIf(f,'da','fk'));break}if(f.pr('k')){special(f,I);break}if(f.pr('s')&&trySuper(f))break}if(!c.sh&&act&&f.dd>0&&f.t>5){if(f.buf.u>0){f.buf.u=0;f.vx=cl(f.vx,-20,20);f.set('js');break}if(I.g&&f.t>9&&!(f.buf.a>0)){f.vx*=.5;f.set('guard');f.gT=0;break}}if(f.t>=(f.dd<0?17:c.sh?15:21))f.set('idle');break;
  case'atk':{const m=f.m;if(!m){f.set('idle');break}
@@ -1512,7 +1512,7 @@ function hAtk(f,o){const t=f.t,m=f.mv,F_=f.face,c=f.ch,pal=pal0(f),X=f.x,Y=GY-f.
   if(m=='s1'){if(t==9){const n=1+AB.has(f,'multi');for(let i=0;i<n;i++)shoot(f,'blade',{x:X+F_*170,y:390+(i%2?1:-1)*i*48,vx:F_*(30-i),bk:F_,hits:AB.has(f,'m2')?4:2,life:76});sfx('swH',.9,1.4,X);f.vx=-F_*4}}
   if(m=='s2'){if([6,14,20,28].includes(t)){f.hitIx=[6,14,20,28].indexOf(t)-1;sfx('swL',.8,1.2)}if(t==4)vfx('swirl',0,0,520,680,32,pal,{fol:f,dx:F_*50,dy:290});if(t>4&&t<34){f.vx=F_*(Math.abs(o.x-X)>150?18:7);gust(2,1)}}
   if(m=='s3'){if(t==1)f.inv=8;if(t==4){f.vy=31;f.y=3;f.vx=F_*5;sfx('swH',1,1.3);sfx('tornado',.35,1.7);vfx('swirl',X+F_*40,GY-420,560,900,30,pal);vfx('dust',X,GY-70,560,190,34,PAL.iron)}if(t>3&&t<26){gust(1,.8);if(t%2)ring(X,Y-60,200,pal,14,0,.3)}if(t>22&&!f.gr){f.mv=f.m=null;f.set('air');f.ads=0;return}if(t>8&&f.gr){f.set('land');f.stun=12;f.mv=f.m=null}}
-  if(m=='s4'){if(t<7){f.vx*=.8;f.vy=2.2}else{f.vx=F_*21;f.vy=-21;gust(1,.8)}if(t==7){sfx('dash',.9,1.2);vfx('swirl',0,0,380,620,16,pal,{fol:f,dx:-F_*150,dy:480,rot:-F_*.8})}if(t>7&&f.touch){f.vy=20;f.y+=8;f.vx=-F_*4;f.ads=0;f.mv=f.m=null;f.set('air');ring(X,Y-80,220,pal,14,.4);return}if(t>7&&f.gr){f.vx=0;dust(X,5);f.set('land');f.stun=12;f.mv=f.m=null}}
+  if(m=='s4'){if(t<7){f.vx*=.8;f.vy=2.2}else{f.vx=F_*21;f.vy=-21;gust(1,.8)}if(t==7){sfx('dash',.9,1.2);vfx('swirl',0,0,380,620,16,pal,{fol:f,dx:-F_*150,dy:480,rot:-F_*.8})}if(t>7&&f.touch){f.vy=20;f.y+=8;f.vx=-F_*4;/* three stamps to a jump, then the feet have to touch the ground */f.stp=(f.stp||0)+1;f.ads=f.stp<3?0:2;f.mv=f.m=null;f.set('air');ring(X,Y-80,220,pal,14,.4);return}if(t>7&&f.gr){f.vx=0;dust(X,5);f.set('land');f.stun=12;f.mv=f.m=null}}
   if(m=='s5'){if(t==8){f.hst=360;sfx('tornado',.6,1.4);ring(X,GY-280,560,pal,24,1);gust(10,1.4);for(const q of[0,1])vfx('swirl',X+F_*(230+q*190),GY-300,430-q*80,620-q*90,28,pal,{rot:F_*Math.PI/2,vx:F_*(20+q*8),dl:q*4});shoot(f,'nova',{x:X+F_*160,y:260,r:300,life:9,h:{d:22,k:'h',hs:26,bs:12,kb:32,up:9}});UI.say('追い風!','just',50,f.side)}}
   if(m=='su'&&t==6){shoot(f,'tornado',{x:X+F_*220,y:200,vx:F_*10,hits:11,life:140});vfx('shock',X,GY-260,1300,1300,30,pal);sfx('tornado',1,1.2);rgbF(pal[1],.35);shake(24)}
  }else if(c=='a'){const slam_=(x,R)=>{sfx('quake',.9);shake(26);dust(x,16,1.7);shards(x,GY-10,20,[.4,.36,.36],1);ring(x,GY-20,440*R,pal,20,1.3);G.crack={x,t:0};scorch(x,200,pal,150);spikes('rock',x,3,230*R,PAL.fire,46,{sp:190})};
@@ -3665,7 +3665,7 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
 // ---------- two people, two devices. both machines run the very same fight; only button presses travel.
 // every press is stamped with a frame a little ahead (D), and a frame is played only when both sides' presses for it are here
 let GSEED=0;const grnd=(a,b)=>{if(!GSEED)return rnd(a,b);GSEED=GSEED+0x6D2B79F5|0;let t=Math.imul(GSEED^GSEED>>>15,1|GSEED);t=t+Math.imul(t^t>>>7,61|t)^t;return a+(b-a)*((t^t>>>14)>>>0)/4294967296};
-const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=33;
+const NB9='lrudakgsq',B32='0123456789abcdefghijklmnopqrstuv',NWIN=52,NVER=34;
 const enc9=I=>{let v=0;for(let i=0;i<9;i++)if(I[NB9[i]])v|=1<<i;return v};
 // this edition's rooms, plus the rooms of the other edition's link (VIA) through a tiny copy of that page
 const VIA='';
@@ -4073,7 +4073,7 @@ sprite=(old=>(k,d)=>{if(k[0]!='W')return old(k,d);const f=d.f,m=META[k];if(f)shP
 
 // ---------- the big files arrive one by one: sound, and one pack per fighter
 // the stamp of this build (build.py fills it in). On the plain web page the game asks for the newest stamp and reloads itself on the title screen, so nobody is left on an old copy
-const BV='93b7e026',BD='12/25 13:39';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+const BV='b2c37833',BD='12/25 14:00';let frT=-1e9;function fresh(){if(!OUT||!/^http/.test(location.protocol)||performance.now()-frT<2e4)return;frT=performance.now();fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BV).then(t=>{t=t.trim();if(/^\w{8}$/.test(t)&&t!=BV&&!location.search.includes(t)&&scr=='ttl')location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scr=='ttl')fresh()});
 const PK={},pack=n=>PK[n]||(PK[n]=window.ONE?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=`data/${n}.js`+(OUT?'?v='+BV:'');s.onload=()=>{s.remove();r()};s.onerror=()=>{delete PK[n];s.remove();j(new Error(n))};document.head.append(s)}));
 // ---------- sound
