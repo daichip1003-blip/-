@@ -129,4 +129,4 @@ pSel=(old=>()=>{old();const e=document.querySelector('#inf p'),T=RL.T[SL.cur];$(
 // not frozen again and again while already being beaten by everybody
 freeze=(old=>(a,d,n)=>{if(G.br&&d.hz>100){d.frz=0;return}return old(a,d,n)})(freeze);
 // four at once make four times the noise: the same sound twice in a moment is one sound, what is far from the picture is quieter
-sfx=(old=>(n,v=1,p=1,x=0)=>{if(G&&G.br){const L=RL.sn||(RL.sn={}),t=G.tick,q=L[n];if(q!=null&&t>=q&&t-q<3)return;L[n]=t;const d=x?Math.abs(x-CAM.x)-1200:0;if(d>0)v*=Math.max(.35,1-d/2600)}return old(n,v,p,x)})(sfx);
+sfx=(old=>(n,v=1,p=1,x=0)=>{if(G&&G.br){const L=RL.sn||(RL.sn={}),t=G.tick,q=L[n];if(q!=null&&t>=q&&t-q<3)return;L[n]=t;const d=x?Math.abs(x-CAM.x)-1200:0;if(d>0)v*=Math.max(.35,1-d/2600);if(x)x=(x-CAM.x)*CAM.z||1/* left and right as on the picture */}return old(n,v,p,x)})(sfx);

@@ -68,7 +68,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // the floor under each of them, falling off the edge, coming back
  live(f){if(f.dead){if(f.dd_===undefined)f.dd_=0;f.dd_++;if(!f.gone){poseOf(f);const w=KX.leave(f);if(!w)return false;if(w==1&&f.kw=='b')KX.pillar(f.x,GY-f.y-200,f.kd_>0?Math.PI-.16:.16,f);f.gone=1;if(f.lives<1){f.out=1;f.dd_=undefined;return false}}if(f.dd_>=118&&f.lives>0&&G.phase=='fight'){this.back(f);return true}if(f.gone)return false}
   // hurt and held ones hang on to nothing: only what they really stand on counts
-  let b=this.fl(f.x,f.y,f.gr?46:30);if(f.st=='thrown'||f.held)b=Math.max(b,f.bs>-3000?f.bs:b);f.bs=b;f.bs_=b;
+  let Y=f.y;/* a super that leaps comes down where the foe is, not on a ledge that happens to hang in between */if((f.st=='atk'||f.st=='rush')&&/^su/.test(f.mv||'')){if(f.sbi!==f.mvId){f.sbi=f.mvId;f.sb0=f.bs_}const o=f.tgt;Y=Math.min(Y,Math.max(f.sb0,o&&this.al(o)?o.bs_:-6000,-3000))}let b=this.fl(f.x,Y,f.gr?46:30);if(f.st=='thrown'||f.held)b=Math.max(b,f.bs>-3000?f.bs:b);f.bs=b;f.bs_=b;
   if(!(f.rsp>0)&&f.y>b+3&&['idle','walk','crouch','guard','dash','land','getup','down'].includes(f.st)&&!(f.st=='down'&&f.vy>0)){if(f.st=='down')f.set('launch');else{f.vx=cl(f.vx,-19,19);f.set('air')}}
   /* the sky ends somewhere: nobody hangs above the picture */if(f.y>2700&&!f.dead&&!(f.rsp>0)){f.y=2700;f.vy=f.vy>0?f.vy*(f.st=='launch'?-.55:0):f.vy}
   if(f.y<-1250&&!f.dead)this.fall(f);return true},
