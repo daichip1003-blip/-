@@ -48,5 +48,5 @@ BR.fall=(old=>function(f){const x=f.x;old.call(this,f);KX.pillar(x,GY+2400,-Math
 hurt=(old=>(a,d,h,hx,hy,o={})=>{const r=old(a,d,h,hx,hy,o);if(r=='hit'&&G.br&&/^su/.test(a.mv||'')&&a.zm_!==a.mvId&&!d.dead&&!(G.zz>0)){a.zm_=a.mvId;G.zz=9;KX.hold((a.x+d.x)/2,GY-d.y-300,20,.98,0)}return r})(hurt);
 ko=(old=>(a,d,dir)=>{old(a,d,dir);if(!G.br&&G.phase=='ko'&&G.last&&G.mode!='sim'){poseOf(d);KX.hold(d.x,GY-330,44,0,1)}})(ko);
 newGame=(old=>o=>{KX.K=null;KX.B=[];old(o)})(newGame);
-// one super right after another: the first is introduced in full, the next ones briefly, so four people do not keep waiting
-trySuper=(old=>f=>{const r=old(f);if(r&&G.br&&G.cine&&G.cine.type=='cut'){if(G.tick-(G.lcu??-999)<240){G.cine.d=28;document.querySelector('#cut').classList.add('q')}G.lcu=G.tick}return r})(trySuper);
+// in a brawl nothing but the pose is shown while everybody waits: .7 s for the first, .4 s for one right after it
+trySuper=(old=>f=>{const r=old(f);if(r&&G.br&&G.cine&&G.cine.type=='cut'){G.cine.d=G.tick-(G.lcu??-999)<240?24:42;G.lcu=G.tick}return r})(trySuper);
