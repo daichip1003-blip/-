@@ -6,7 +6,7 @@ const RL={T:{
  a:{n:'動かん山',d:'ふっ飛びにくい。地鳴りは、同じ足場にいる全員をはね上げる。',p:1.28,k:1.15,t:.92,w:.52,s:.94,r:1.05},
  i:{n:'くだけ散る氷',d:'凍った相手をなぐると氷がはじけて、まわりの全員に刺さる。',p:1.34,k:1,t:0.94,w:1,s:1,r:1.1},
  e:{n:'道づれの糸',d:'技を当てた相手と、近くのもう1人を糸でつなぐ。片方のダメージが、もう片方にも通る。',p:1.19,k:.95,t:1,w:1,s:1,r:1.1},
- o:{n:'まとめ斬り',d:'1回の刀で斬る人数がふえるほど、威力が上がる。3人なら1.7倍。',p:0.98,k:1,t:1,w:1,s:1,r:1.12,b:['s2']},
+ o:{n:'まとめ斬り',d:'1回の刀で斬る人数がふえるほど、威力が上がる。3人なら1.7倍。見切った時も1.7倍。',p:1.03,k:1,t:1,w:1,s:1,r:1.12,b:['s2']},
  r:{n:'時のよどみ',d:'攻撃を当てた相手の時間が、しばらくおそくなる。',p:1.18,k:1,t:1,w:1,s:1,r:1.05},
  p:{n:'通りぬけ感電',d:'ダッシュで相手を通りぬけると、しびれさせる。何人でもまとめて。',p:1.4,k:1,t:1.02,w:1.1,s:1.06,r:1},
  y:{n:'ゲージどろぼう',d:'攻撃を当てると、相手の必殺ゲージをうばう。だれよりも先に超必殺。',p:1.13,k:1,t:1,w:1,s:1,r:1.05},
@@ -15,7 +15,7 @@ const RL={T:{
  U:{n:'人間ボーリング',d:'フライパンでふっ飛ばした相手が、ほかの相手もなぎたおす。',p:1.1,k:1.1,t:1,w:1.05,s:1,r:1.05},
  D:{n:'場をしずめる声',d:'一喝で、まわりの全員をいっぺんに押しのける。囲まれても平気。',p:1.07,k:1.12,t:.95,w:.72,s:.98,r:1.05,b:['s3']},
  J:{n:'いん石',d:'高い所から落ちるほど、まっさかさまの衝撃が大きくなる。足場の上が最強。',p:1.14,k:1.08,t:.96,w:.85,s:1,r:1},
- Q:{n:'背後をとる',d:'うしろから当てると1.5倍。小さいから、すきまをぬけて背中へ回れる。',p:1.04,k:1,t:1,w:1.15,s:1.08,r:1},
+ Q:{n:'背後をとる',d:'うしろから当てると1.5倍。小さいから、すきまをぬけて背中へ回れる。',p:1.1,k:1,t:1,w:1.15,s:1.08,r:1},
  L:{n:'弱点の計算',d:'同じ相手に3回当てると弱点が見える。次の技は1.6倍で、大きくふっ飛ぶ。',p:1,k:1,t:1,w:1,s:1,r:1.08},
  V:{n:'満員御礼',d:'まわりに相手が多いほど強く、速くなる。3人に囲まれた時がいちばん強い。',p:0.94,k:1.02,t:.98,w:1,s:1,r:1.12,b:['s2']},
  X:{n:'自分の図形',d:'円の内がわを使うと、そこが陣地になる。中では自分はかたく、相手はおそい。',p:0.98,k:1,t:1,w:1,s:1,r:1.08},
@@ -33,7 +33,7 @@ const RL={T:{
  ext(f,h){/* the follow-up blow was made tall to catch one person sent up; among four it must not reach far over the raised arm */if(f.mv=='x'&&h.y[1]>740)return{...h,y:[h.y[0],740]};if(f.st!='atk'||!/^s\d/.test(f.mv||''))return h;const T=RL.of(f),q=T.b&&T.b.includes(f.mv);return T.r==1&&!q?h:{...h,x:[q?Math.min(h.x[0],-h.x[1]*.8):h.x[0]*(h.x[0]<0?T.r:1),h.x[1]*T.r]}},
  crowd:f=>G.f.reduce((n,o)=>n+(o!==f&&BR.al(o)&&Math.abs(o.x-f.x)<1000&&Math.abs(o.y-f.y)<800?1:0),0),
  // pure numbers: asked more than once for the same blow
- pw(a,d,h){const A=RL.of(a),D=RL.of(d);let m=A.p*D.t;switch(a.ch){case'm':if(!a.gr)m*=1.3;break;case'o':if(!RL.no&&a.rm_==a.mvId)m*=1+.35*Math.max(0,Object.keys(a.rs_).length-1);break;case'B':if(d.btr>0)m*=1.5;break;case'Q':if(d.face==sgn(d.x-a.x)&&Math.abs(d.x-a.x)>20)m*=1.5;break;case'L':if(d.lmk>0&&a.rl_===d.side)m*=1.6;break;case'V':m*=.94+.09*RL.crowd(a);break;case'W':if(!d.gr||Math.abs(d.x)>BR.G1)m*=1.35;break}
+ pw(a,d,h){const A=RL.of(a),D=RL.of(d);let m=A.p*D.t;switch(a.ch){case'm':if(!a.gr)m*=1.3;break;case'o':if(a.mv=='s5b')m*=1.7;else if(!RL.no&&a.rm_==a.mvId)m*=1+.35*Math.max(0,Object.keys(a.rs_).length-1);break;case'B':if(d.btr>0)m*=1.5;break;case'Q':if(d.face==sgn(d.x-a.x)&&Math.abs(d.x-a.x)>20)m*=1.5;break;case'L':if(d.lmk>0&&a.rl_===d.side)m*=1.6;break;case'V':m*=.94+.09*RL.crowd(a);break;case'W':if(!d.gr||Math.abs(d.x)>BR.G1)m*=1.35;break}
   if(d.ch=='X'&&RL.zin(d,d))m*=.72;return m},
  zin:(x,o)=>x.zo&&x.zo.t>0&&Math.abs(o.x-x.zo.x)<560&&Math.abs(o.y-x.zo.y)<460,
  line(x0,y0,x1,y1,w,c,a){cellQ(WHITE,(x0+x1)/2,(y0+y1)/2,Math.hypot(x1-x0,y1-y0),w,Math.atan2(y1-y0,x1-x0),c[0],c[1],c[2],a,0)},
