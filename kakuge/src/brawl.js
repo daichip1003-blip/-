@@ -134,7 +134,7 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  // ---- coming and going
  async start(o){if(this.ld)return;this.ld=1;const tok=this.tok={};SAY.off();NET.note('じゅんび中…');G=null;uiT=[];RUN.s=null;
   // four at once must not weigh more than two: everybody is loaded smaller, since the eye is further away
-  if(MB&&BRS==1){BRS=RICH?.9:.8;for(const c of[...LRU])dropCh(c)}
+  if(MB&&BRS==1){BRS=.74;for(const c of[...LRU])dropCh(c)}
   try{await Promise.all([loadCh(o.p),this.load(o.st)])}catch(e){this.ld=0;NET.note('');toast('読みこめなかった。電波を見て、もう1回');return title()}
   this.ld=0;NET.note('');if(this.tok!==tok)return;LASTO=o;const go=()=>{if(this.tok===tok){launch(o,true);if(o.bn)BN.armed()}};if(o.wh&&!o.wn)WHL.play(o.wh-1,()=>this.tok===tok,go);else go()},
  // the big pictures come back when the brawl is left
