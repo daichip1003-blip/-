@@ -26,7 +26,7 @@ const RL={T:{
  no:0,of:f=>RL.T[f.ch]||RL.T.F,
  near(f,x,y,r,no){return G.f.filter(o=>o!==f&&o!==no&&BR.al(o)&&o.inv<=0&&!o.held&&o.st!='thrown'&&o.st!='down'&&Math.hypot(o.x-x,(o.y-y)*.8)<r)},
  // a blow that comes out of the strength itself. it never sets off another one, and never touches the running combo
- blow(a,o,h,t=1,px){G.later.push({t,f(){if(!G||!G.br||G.phase!='fight'||!RL.al2(a)||!BR.al(o)||o.inv>0||o.held||o.st=='thrown')return;const c=[a.combo,a.comboT,a.cd];RL.no++;hurt(a,o,h,o.x,GY-o.y-300,{sp:1,ec:1,px:px==null?a.x:px});RL.no--;[a.combo,a.comboT,a.cd]=c}})},
+ blow(a,o,h,t=1,px){G.later.push({t,f(){if(!G||!G.br||G.phase!='fight'||!RL.al2(a)||!BR.al(o)||o.inv>0||o.held||o.st=='thrown')return;const c=[a.combo,a.comboT,a.cd];const q_=a.st_.dealt||0;RL.no++;hurt(a,o,h,o.x,GY-o.y-300,{sp:1,ec:1,px:px==null?a.x:px});RL.no--;if(a.sw)a.sw.a+=(a.st_.dealt||0)-q_;[a.combo,a.comboT,a.cd]=c}})},
  al2:f=>!f.out,
  ext(f,h){if(f.st!='atk'||!/^s\d/.test(f.mv||''))return h;const T=RL.of(f),q=T.b&&T.b.includes(f.mv);return T.r==1&&!q?h:{...h,x:[q?Math.min(h.x[0],-h.x[1]*.8):h.x[0]*(h.x[0]<0?T.r:1),h.x[1]*T.r]}},
  crowd:f=>G.f.reduce((n,o)=>n+(o!==f&&BR.al(o)&&Math.abs(o.x-f.x)<1000&&Math.abs(o.y-f.y)<800?1:0),0),
@@ -47,7 +47,7 @@ const RL={T:{
   case'Q':if(!a.gr&&o.px==null&&a.mv!='s4'){a.vy=Math.max(a.vy,16);a.aj=0}break;
   case'Z':{const u=Math.min(d.hp<=0?230:1e9,v*.12+(d.hp<=0?120:0));a.hp=Math.min(a.max,a.hp+u);if(u>12)flashAt(a.x,GY-a.y-420,70,PAL.gold,12)}break}},
  // the others: every tick, once everybody has moved
- tick(){for(const f of G.f){if(f.out||f.dead||f.gone)continue;if(f.rlc>0)f.rlc--;if(f.btr>0)f.btr--;if(f.lmk>0&&!--f.lmk)f.lmc=0;if(f.sbc>0)f.sbc--;if(f.slw>0){f.slw--;if(G.tick%3==0&&!(f.fz_>0))f.fz_=1}if(f.ti&&f.ti.t>0){f.ti.t--;const p=G.f[f.ti.a],q=G.f[f.ti.b];if(!BR.al(p)||!BR.al(q)||Math.abs(p.x-q.x)>1900)f.ti.t=0}if(f.zo&&f.zo.t>0)f.zo.t--;if(f.fz_>1||f.tst>0)continue;
+ tick(){for(const f of G.f){if(f.out||f.dead||f.gone)continue;RL.sweep(f);if(f.rlc>0)f.rlc--;if(f.btr>0)f.btr--;if(f.lmk>0&&!--f.lmk)f.lmc=0;if(f.sbc>0)f.sbc--;if(f.slw>0){f.slw--;if(G.tick%3==0&&!(f.fz_>0))f.fz_=1}if(f.ti&&f.ti.t>0){f.ti.t--;const p=G.f[f.ti.a],q=G.f[f.ti.b];if(!BR.al(p)||!BR.al(q)||Math.abs(p.x-q.x)>1900)f.ti.t=0}if(f.zo&&f.zo.t>0)f.zo.t--;if(f.fz_>1||f.tst>0)continue;
    if(f.ch=='p'){if(f.st=='dash'){for(const o of RL.near(f,f.x,f.y,230))if(!(f.pd_||(f.pd_={}))[o.side]){f.pd_[o.side]=1;RL.blow(f,o,{d:26,k:'m',hs:30,bs:12,kb:2},1);bolt(f.x,GY-f.y-300,o.x,GY-o.y-300,pal0(f),1,10)}}else if(f.pd_)f.pd_=null}
    if(f.st=='atk'&&f.rat!=f.mvId){const t=f.t;
     if(f.ch=='a'&&f.mv=='s1'&&t>=19){f.rat=f.mvId;for(const o of G.f)if(o!==f&&BR.al(o)&&o.gr&&Math.abs(o.y-f.y)<60&&Math.abs(o.x-f.x)>260&&Math.abs(o.x-f.x)<1250)RL.blow(f,o,{d:44,k:'h',hs:26,bs:16,kb:8,up:17},2+(Math.abs(o.x-f.x)/90|0));for(let i=1;i<6;i++)for(const s of[-1,1])G.later.push({t:i*2,f(){dust(f.x+s*i*210,2,1.1,[.6,.55,.5])}});ring(f.x,GY-f.y-10,1100,pal0(f),24,1.4)}
@@ -69,6 +69,10 @@ const RL={T:{
    if(f.lmk>0){const y=GY-f.y-330,s=330+30*Math.sin(G.tick*.2);cellQ(RING,f.x,y,s,s,0,1,.42,.2,.9,1);for(const r of[0,Math.PI/2])cellQ(WHITE,f.x,y,s*.9,5,r,1,.5,.3,.7,0)}
    if(f.slw>0){const y=GY-f.y-330,a=Math.min(1,f.slw/30)*.75,c=PAL.time[1];cellQ(RING,f.x,y,420,420,0,...c,a,1);RL.line(f.x,y,f.x+Math.cos(G.tick*.03)*120,y+Math.sin(G.tick*.03)*120,8,c,a);RL.line(f.x,y,f.x,y-160,6,c,a)}
    if(f.zo&&f.zo.t>0){const z=f.zo,a=Math.min(1,z.t/40),c=pal0(f)[1],y=GY-z.y;cellQ(GLOW,z.x,y,1300,170,0,...c,.35*a,1);cellQ(RING,z.x,y-2,1180,150,0,...c,.9*a,1);for(let i=0;i<4;i++){const q=G.tick*.02+i*Math.PI/2;cellQ(GLOW,z.x+Math.cos(q)*560,y+Math.sin(q)*70,70,50,0,...c,.9*a,1)}}}}};
+// ---- a super is meant for the whole crowd. m = all around the hero, l = everything in front, f = whoever stands near the one it strikes: [shape, reach, share]
+RL.SU={m:[['f',620,.6],['f',460,.5]],k:[['f',620,.4],['l',520,.4]],a:[['m',950,.6],['m',720,.7]],e:[['f',700,.5],['l',1700,.5]],i:[['m',1350,.5],['l',1900,.6]],o:[['l',950,.7],['l',1500,.6]],r:[['m',1500,.4],['f',560,.55]],p:[['m',1500,.5],['l',900,.35]],y:[['f',700,.5],['f',500,.4]],H:[['f',680,.6],['m',900,.35]],B:[['m',1200,.45],['f',460,.5]],U:[['f',460,.5],['l',950,.6]],D:[['m',1350,.6],['l',560,.5]],J:[['l',1050,.6],['f',950,.65]],Q:[['f',320,.35],['m',740,.6]],L:[['f',620,.5],['m',1400,.6]],V:[['m',1100,.55],['m',1500,.6]],X:[['m',950,.65],['f',620,.5]],W:[['f',540,.5],['m',1150,.5]],Z:[['f',650,.6],['l',1000,.5]],F:[['f',540,.5],['m',1250,.5]],n:[['f',950,.6],['m',1300,.5]]};
+RL.sweep=f=>{const now=f.st_.dealt||0,su=/^su/.test(f.mv||'')&&(f.st=='atk'||f.st=='rush');if(su&&f.swi!==f.mvId){f.swi=f.mvId;f.sw={k:f.mv.startsWith('su2')?1:0,t:60,a:now,s:f.face}}const w=f.sw;if(!w)return;if(su)w.t=60;else if(--w.t<0){f.sw=null;return}
+ const v=now-w.a;if(v<38&&!(v>8&&w.t==40))return;w.a=now;const S=(RL.SU[f.ch]||RL.SU.n)[w.k],T=BR.op(f);for(const o of G.f){if(o===f||o===T||!BR.al(o)||o.inv>0||o.held||o.st=='thrown'||o.st=='down'||Math.abs(o.y-(S[0]=='f'?T:f).y)>(S[0]=='m'?900:620))continue;const c=S[0]=='f'?T.x:f.x,d=o.x-c;if(Math.abs(d)>S[1]||S[0]=='l'&&d*w.s<-80)continue;const big=v>=110;RL.blow(f,o,{d:v*S[2]/Math.max(.2,powr(f,o,{},{})),k:big?'h':'m',hs:26,bs:16,kb:big?19:4,up:big?17:o.gr?0:7},2,c)}};
 // ---- hands on the edge, a slip in the air, a dive, and leaning against the blow
 RL.hang=f=>{const E=BR.G1,I=f.inp,O=f.old;if(f.gr)f.lgn=f.adg=f.ffl=0;if(f.lgc>0)f.lgc--;
  if(f.hg>0){const s=f.hs,n=240-f.hg;f.hg--;f.vx=f.vy=0;f.x=s*(E+64);f.y=-452;f.face=-s;f.t++;if(f.st!='air'||!f.hg){f.hg=0;f.lgc=40;return 0}poseOf(f);const P=k=>I[k]&&!O[k];let go=0;
@@ -95,7 +99,7 @@ hurt=(old=>(a,d,h,hx,hy,o={})=>{if(!G.br)return old(a,d,h,hx,hy,o);
  if(!RL.no)RL.hit(a,d,h,v,ice,o);return r})(hurt);
 AB.spd=(old=>f=>old(f)*(G.br?RL.of(f).s*(f.ch=='V'?1+.04*RL.crowd(f):1)*(f.slw>0?.7:1)*(G.f.some(x=>x.ch=='X'&&x!==f&&RL.zin(x,f))?.6:1):1))(AB.spd);
 AB.jump=(old=>f=>{if(old(f))return true;if(G.br&&f.ch=='m'&&(f.aj||0)<4){f.aj=(f.aj||0)+1;return true}return false})(AB.jump);
-BR.back=(old=>function(f,k){old.call(this,f,k);f.hg=f.lgn=f.adg=f.ffl=f.adt=f.slw=f.lmk=f.lmc=f.btr=f.bnn=0;f.alpha=1;f.ti=f.zo=f.bal=null;f.jt=-9999;f.py_=null})(BR.back);
+BR.back=(old=>function(f,k){old.call(this,f,k);f.hg=f.lgn=f.adg=f.ffl=f.adt=f.slw=f.lmk=f.lmc=f.btr=f.bnn=0;f.alpha=1;f.ti=f.zo=f.bal=f.sw=null;f.jt=-9999;f.py_=null})(BR.back);
 BR.push=(old=>function(){old.call(this);if(G.phase=='fight')RL.tick()})(BR.push);
 BR.tags=(old=>function(){this.front();RL.draw();old.call(this)})(BR.tags);
 // a hat goes through everybody, once on its way out and once on its way back
