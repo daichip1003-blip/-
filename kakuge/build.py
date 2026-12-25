@@ -5,14 +5,14 @@ import base64,json,os,re,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=R+'/assets/';S=R+'/src/';rd=lambda p:open(p,encoding='utf8').read()
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode();single='--single' in sys.argv;args=[a for a in sys.argv[1:] if a[0]!='-']
 IDS='kmaieorpynHBUDJQLVXWZF';HOLD='-' # HOLD: a fighter whose files are to be left out (take it out of IDS and of HERO in meta.js as well)
-html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','pals.js','pals2.js','pals3.js','pals4.js','pals5.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','ghost.js','oni.js','foepic.js','figure.js','ui.js','craft.js','plume.js','clash.js','secret.js','event.js','shin.js','chat.js','quick.js','wheel.js','brawl.js','floor.js','bnet.js','kofx.js','roles.js','pieces.js','watch.js','mirror.js','speaker.js','dice.js','crest.js','tween.js'))
+html=rd(S+'index.html').replace('/*CSS*/',rd(S+'ui.css')+rd(S+'ui2.css')).replace('/*RELAY*/',rd(S+'relay.js'));code='\n'.join(rd(S+f) for f in('gfx.js','vfx.js','flame.js','rig.js','motion.js','fight.js','shadow.js','heroes.js','heroes2.js','moves.js','supers.js','pals.js','pals2.js','pals3.js','pals4.js','pals5.js','nasu.js','poses.js','foes.js','sculpt.js','show.js','run.js','meta.js','look.js','skin.js','loop.js','rank.js','day.js','acc.js','net.js','sp.js','ghost.js','oni.js','foepic.js','figure.js','ui.js','craft.js','plume.js','clash.js','secret.js','event.js','shin.js','chat.js','quick.js','wheel.js','brawl.js','floor.js','qr.js','bnet.js','kofx.js','roles.js','pieces.js','watch.js','mirror.js','speaker.js','dice.js','crest.js','tween.js'))
 if args:
     D=args[0];jp=''.join(sorted(set(re.findall(r'[^\x00-\x7f]',html+code))))+''.join(map(chr,range(32,127)))+'ー、。！？…「」・／'+''.join(map(chr,[*range(0x3041,0x3097),*range(0x30a1,0x30fb)]))+'　☆★♪〜＆＋＝'
-    for fam,p in(('NJ','fnt/ttf/NotoSansJP_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('DG','fonts/dela-gothic-one.ttf'),('RG','fonts/reggae-one.ttf')):
+    for fam,p in(('NJ','fnt/ttf/MPLUS1_900Black.ttf'),('NS','fnt/ttf/NotoSerifJP_900Black.ttf'),('RG','fonts/reggae-one.ttf')):
         subprocess.run([sys.executable,'-m','fontTools.subset',D+'/'+p,'--text='+jp,'--flavor=woff2','--layout-features=kern','--output-file='+A+fam+'.woff2'],check=True)
     open(A+'AN.woff2','wb').write(open(D+'/fnt/anton/package/files/anton-latin-400-normal.woff2','rb').read())
 for f in os.listdir(A+'ui'):html=html.replace('/*'+f[:-5]+'*/','data:image/webp;base64,'+b64(A+'ui/'+f))   # frames of the bars, inside the CSS
-fonts=''.join(f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b64(A+f+'.woff2')}) format('woff2');font-weight:1 1000}}\n" for f in('NJ','NS','DG','RG','AN'))
+fonts=''.join(f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b64(A+f+'.woff2')}) format('woff2');font-weight:1 1000}}\n" for f in('NJ','NS','RG','AN'))
 # everybody stands about as tall as the others; only the two big ones are bigger
 SZ={'m':1.055,'o':1.045,'a':1.06,'H':.965,'B':.945,'U':.98,'p':1.015}
 def RG(s):
