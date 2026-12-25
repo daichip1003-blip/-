@@ -128,8 +128,8 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
   if(S.LP)for(const s of[-1,1]){const x=(x1-90)*s,p=this.at(x,300,Z1-70),g=.8+.2*Math.sin(t*.06+s);this.bill(T.lmp,x,-4,Z1-70,-420/T.lmp.r*s,420,e);cellQ(GLOW,p[0],p[1],520,460,0,1*b,.62*b,.26*b,.42*g,1)}
   this.end(T.side,x0,0,-420,Z0,Z1,E,.34);this.end(T.side,x1,0,-420,Z0,Z1,E,.34);
   this.wall(T.side,x0-14,x1+14,6,6-(x1-x0+28)*T.side.r,Z0,e);
-  for(let i=1;i<this.P.length;i++){const p=this.P[i],k=p[3]&&p[4]!=null?(p[4]-p[0])*(1-this.al_):0,a=p[0]+k,q=p[1]+k,y=p[2],za=-170,zb=230,top=this.at(a,y,za)[1]-this.at(a,y,zb)[1],H=(q-a+16)*T.lside.r;
-   if(top<0)this.flat(T.top,a,q,y-H*.55,za,zb,C(.30,.29,.36),4,2,0,1,.5);this.end(T.lside,a,y,y-H*.5,za,zb,E,.5);this.end(T.lside,q,y,y-H*.5,za,zb,E,.5);if(top>0)this.flat(T.top,a,q,y,za,zb,e,4,3,0,1,.5);this.wall(T.lside,a-8,q+8,y+4,y+4-H,za,e);this.rim(a-4,q+4,y+3,za,.85)}
+  for(let i=1;i<this.P.length;i++){const p=this.P[i],k=p[3]&&p[4]!=null?(p[4]-p[0])*(1-this.al_):0,a=p[0]+k,q=p[1]+k,y=p[2],za=-170,zb=230,top=this.at(a,y,za)[1]-this.at(a,y,zb)[1],cu=T.lside.r<.1?.325:.5,H=(q-a+16)*T.lside.r*.5/cu;
+   if(top<0)this.flat(T.top,a,q,y-H*.55,za,zb,C(.30,.29,.36),4,2,0,1,.5);this.end(T.lside,a,y,y-H*.5,za,zb,E,.5);this.end(T.lside,q,y,y-H*.5,za,zb,E,.5);if(top>0)this.flat(T.top,a,q,y,za,zb,e,4,3,0,1,.5);/* a slim one is made of its two ends, without the middle: thicker, and nothing in it is stretched */if(cu<.5){const m=(a+q)/2;this.wall(T.lside,a-8,m,y+4,y+4-H,za,e,0,1,0,cu);this.wall(T.lside,m,q+8,y+4,y+4-H,za,e,0,1,1-cu,1)}else this.wall(T.lside,a-8,q+8,y+4,y+4-H,za,e);this.rim(a-4,q+4,y+3,za,.85)}
   this.rim(x0,x1,4,Z0,.45);
   // a light at both ends of the ground: where it stops must be plain at a glance
   const L=S.G2,g=.75+.25*Math.sin(t*.05);for(const x of[x0,x1]){const p=this.at(x,-20,Z0);cellQ(GLOW,p[0],p[1],340,300,0,L[0]*b,L[1]*b,L[2]*b,.5*g,1);cellQ(GLOW,p[0],p[1],110,90,0,1*b,.92*b,.7*b,.9*g,1)}},
