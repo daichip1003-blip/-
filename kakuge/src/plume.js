@@ -5,7 +5,7 @@ const C={ // shadow, body, light
 k:['#7a1004','#ff5a1c','#fff0b0'],m:['#0b5a34','#3fd98a','#f0fff4'],a:['#3b3020','#b59a6e','#fff6e2'],i:['#0f4a80','#5cc4ff','#f6feff'],e:['#7a1246','#ff6aac','#fff0f7'],o:['#142a86','#4f86ff','#f0f6ff'],
 r:['#3a1478','#a474f4','#fff0c4'],p:['#8a5600','#ffcf1f','#fffde0'],y:['#2a0410','#c01c48','#ffd4dc'],n:['#2a0a5c','#9a4af0','#f4dcff'],H:['#075a54','#2fc9b8','#f0fffb'],B:['#2c1a44','#8a68b0','#f0e4ff'],
 U:['#8a2c02','#ff962a','#fff4c8'],D:['#5e0d0c','#d8452f','#ffe0cc'],J:['#40322a','#b08a72','#fff0e2'],Q:['#3a7008','#a8dc28','#fbffe0'],L:['#14506e','#58bde8','#f4fdff'],V:['#7a5008','#e6b84e','#fffbe6'],
-X:['#866200','#f8ca28','#fffbe2'],W:['#0c4a82','#3fa6e0','#f2fdff'],Z:['#8e2a06','#f5822c','#fff0c0']};
+X:['#866200','#f8ca28','#fffbe2'],W:['#0c4a82','#3fa6e0','#f2fdff'],Z:['#8e2a06','#f5822c','#fff0c0'],F:['#5a0f86','#c65cf0','#fff0c8']};
 // what each of them leaves on a heavy hit, and for each move [kind, piece, width, more]
 const T_={
 k:{hit:'a3',s2:['ride','c1',430],s3:['up','e3',470],s4:['dive','c1',360],s5:['aura','f2',560],su:['aura','f2',700],su2:['ride','c1',560]},
@@ -28,7 +28,8 @@ L:{hit:'f6',s1:['shot','c1',330],s2:['ride','c3',470],s3:['up','e1',400,{dx:0}],
 V:{hit:'a6',s2:['shot','c5',430],s3:['floor','d4',640],s4:['dive','c4',320],s5:['round','b5',460],su:['aura','f3',720],su2:['floor','d4',860]},
 X:{hit:'a4',s2:['ride','c2',470],s3:['up','e4',400],s4:['dive','c2',330],s5:['floor','d4',560],su:['aura','f1',740],su2:['aura','f3',740]},
 W:{hit:'a6',s1:['floor','d4',480],s2:['swing','b2',520],s3:['up','e1',430],s4:['dive','c5',300],s5:['ride','c5',430,{lo:1}],su:['ride','c5',560,{lo:1}],su2:['floor','d4',860]},
-Z:{hit:'a3',s2:['ride','c1',450],s3:['swing','b2',500,{up:1}],s4:['dive','c6',360],s5:['round','b6',560],su:['up','e5',430,{dx:-120}],su2:['aura','f2',700]}};
+Z:{hit:'a3',s2:['ride','c1',450],s3:['swing','b2',500,{up:1}],s4:['dive','c6',360],s5:['round','b6',560],su:['up','e5',430,{dx:-120}],su2:['aura','f2',700]},
+F:{hit:'a4',s3:['up','e2',360],s4:['aura','f5',520],s5:['aura','f1',560],su:['aura','f3',560],su2:['aura','f5',640]}};
 const SPIN={b6:1,f1:1,f3:1,f4:1,f6:1},hx=s=>[1,3,5].map(k=>parseInt(s.substr(k,2),16)),A={}; // A[c] = {t, uv of each piece}
 const list=c=>{const o=T_[c];return[...new Set([o.hit,...Object.keys(o).filter(k=>k!='hit').map(k=>o[k][1])])]};
 const out=u=>1-(1-u)**3,cs=Math.cos,sn=Math.sin;let CX=null;

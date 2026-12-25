@@ -7,7 +7,7 @@ const thin=c=>{let n=0,k=0;return(d,s)=>{if(k>1||(n=d>.042?n+1:Math.max(0,n-.5))
  laid=(x,e,X,Y)=>x.drawImage(e,X-e.width/2,Y-e.by);
 const SHN={on:0,D:7.9,RP:[[1,.12,.04],[1,.10,.03],[.7,.04,.02]],
  // is it time? (called with the result on its way)
- due(){return G&&!G.opt.shin&&!G.opt.hc&&!NET.on&&!twoP&&!GH.w&&G.mode=='cpu'&&!G.opt.free&&!G.opt.run&&G.kow==0&&LASTO.p[0]!='n'&&(ONI||store.d.lv>1&&!G.f[1].st_.dealt&&G.f[0].wins>1)},
+ due(){return G&&!G.opt.shin&&!G.opt.hc&&!NET.on&&!twoP&&!GH.w&&G.mode=='cpu'&&!G.opt.free&&!G.opt.run&&G.kow==0&&LASTO&&LASTO.p[0]!='n'&&(ONI||store.d.lv>1&&!G.f[1].st_.dealt&&G.f[0].wins>1)},
  opt(){const c=LASTO.p[0],o={...LASTO,p:[c,'f'],ctl:['p','cpu'],need:1,mode:'cpu',lv:AI[2],shin:1,hc:null,ran:1,ngt:0,hpN:2200};o.en={oni:1,hp:Math.round(1100*(ONIH[c]||1)*.46*({m:1.18,p:1.25,D:1.1,B:1.1}[c]||1)),dm:1,ag:1.6,sm:1.6,iq:1.25,br:3,nh:1,er:.2};return o},
  // everything is fetched while the winner still talks
  go(){const o=this.opt(),M0=M;this.im=null;this.rd=Promise.all([loadCh(o.p).catch(()=>{}),pack('e').then(()=>{const i=new Image;i.src=DATA.im.e_f;return i.decode().then(()=>this.im=i)}).catch(()=>{}),pack('o').then(()=>SND.dec&&(SND.bufs.onib||SND.dec('onib'))).catch(()=>{}),prepStage(FARM)]);
@@ -84,7 +84,7 @@ foe=(old=>o=>{if(!SL.ng||o.p[1]!='C')return old(o);const l=store.d.lv;store.d.lv
 launch=(old=>(o,q)=>{old(o,q);if(G&&o.ngt)G.mod='dark'})(launch);
 // ---------- yourself. five strong shadows beaten in a row with the same fighter, and the sixth is waiting in the mirror. it stands like you, and whatever
 // special you show it, it shows you right back
-const MEF={k:1.18,m:1.34,o:1.5,a:1.05,e:.87,i:1.2,r:1.1,Q:1.38,L:1.45,V:1.38,X:1.33,W:1.72,Z:1.9,p:1.5,y:1.18,H:1.7,B:1.55,U:1.64,D:1.08,J:1.28},MEE={NEED:5,D:7.2,
+const MEF={k:1.18,m:1.34,o:1.5,a:1.05,e:.87,i:1.2,r:1.1,Q:1.38,L:1.45,V:1.38,X:1.33,W:1.72,Z:1.9,F:1.5,p:1.5,y:1.18,H:1.7,B:1.55,U:1.64,D:1.08,J:1.28},MEE={NEED:5,D:7.2,
  // the row is counted on the result, and the mirror is due the next time this fighter goes for a strong one
  see(){if(!G||NET.on||twoP||GH.w||G.mode!='cpu'||G.opt.free||G.opt.run||G.opt.ngt||G.opt.shin||G.opt.me||ONI)return;const d=store.d,c=G.f[0].ch,r=d.me5||{c:'',n:0};d.me5=G.kow==0&&d.lv>1&&!G.opt.hc&&c!='n'?{c,n:r.c==c?r.n+1:1}:{c:'',n:0};store.save()},
  due(){const r=store.d.me5;return SL.mode=='cpu'&&!twoP&&!GH.w&&!ONI&&!NET.on&&store.d.lv>1&&r&&r.n>=this.NEED&&r.c==SL.p[0]},

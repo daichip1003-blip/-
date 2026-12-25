@@ -6,7 +6,7 @@ const CRF=(()=>{
 const C={ // dark, middle, light, edge
 H:['#1d4f7a','#7fd0ee','#f3fdff','#0c2038'],B:['#33204a','#8d6bb0','#eadcff','#150a22'],U:['#a83c06','#ffa42a','#fff3c0','#3d1403'],D:['#5e0d0c','#dd3a2a','#ffd9c4','#1f0405'],
 J:['#4b3b33','#a98a72','#eddcc8','#1c1411'],Q:['#3f7a10','#a9e02e','#f8ffd2','#17300a'],L:['#23546e','#7ccbe6','#f2fcff','#0a1c28'],V:['#8a5d10','#e9bd52','#fffbe6','#2e1d05'],
-X:['#8f6a05','#ffd433','#fffdea','#302303'],W:['#125a86','#56bfe4','#f0fdff','#06243a'],Z:['#9c2f08','#ff8a26','#ffeeb4','#381003']};
+X:['#8f6a05','#ffd433','#fffdea','#302303'],W:['#125a86','#56bfe4','#f0fdff','#06243a'],Z:['#9c2f08','#ff8a26','#ffeeb4','#381003'],F:['#6a1a96','#cf72f5','#fff2d4','#230634']};
 const T=TAU,cs=Math.cos,sn=Math.sin,NM=c=>'cr'+c;let g,K,sd=1;const R=(a,b)=>{sd=(sd*16807)%2147483647;return a+(b-a)*sd/2147483647};
 // a solid thing: dark edge, light from the upper left, a bright line inside the upper edge and a dark one inside the lower
 const solid=(fn,o={})=>{const c=o.c||K,r=o.r||230,G=g.createLinearGradient(-r*.5,-r,r*.5,r);G.addColorStop(0,c[2]);G.addColorStop(.42,c[1]);G.addColorStop(1,c[0]);const P=new Path2D;fn(P);g.lineJoin='round';g.strokeStyle=c[3];g.lineWidth=o.e??12;g.stroke(P);g.fillStyle=G;g.fill(P,o.eo?'evenodd':'nonzero');g.save();g.clip(P,o.eo?'evenodd':'nonzero');g.lineWidth=o.b??9;g.translate(3,4);g.strokeStyle='rgba(255,255,255,.75)';g.stroke(P);g.translate(-7,-9);g.strokeStyle='rgba(0,0,0,.28)';g.stroke(P);g.restore()},
