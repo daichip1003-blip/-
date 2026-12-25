@@ -14,7 +14,7 @@ const ARM='aierpyHBUDJQLVXF',
 quick=(old=>c=>{old(c);twPut(c);twKnee(c);twArm(c)})(quick);
 const twPose=f=>{const t=/^(js|air|land|hurt)$/.test(f.st)?f.t:G.tick-f.tws,w=f.tw0,p=f.pose.slice(1),T=G.tick-(f.twt??-99);switch(f.st){
  case'js':return'A41';
- case'air':return f.ln?0:f.vy>12?'A42':f.vy>-7?'A43':f.y<150?'A45':'A44';
+ case'air':return f.ln||f.hg>0?0:f.vy>12?'A42':f.vy>-7?'A43':f.y<150?'A45':'A44';
  case'land':return f.stun>8?0:t<2?'A45':t<f.stun-2?'A46':'A45';
  case'guard':return t<2&&w!='gstun'&&p=='03'?'A36':0;
  case'crouch':return t<2?f.ch=='m'?'A46':'A45':0;
