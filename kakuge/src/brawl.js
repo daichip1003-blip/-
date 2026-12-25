@@ -83,13 +83,13 @@ const BR={me:0,W:3700,G1:2050,h:0,P:[],S0:[-1400,-480,480,1400],COL:['#ff4a3d','
  ai(f){const o=f.op,lv=G.opt.lv||AI[1];if(!o||!this.al(o)){f.inp=blank();return}aiS(f,o,lv);const I=f.inp,A=f.ai,dx=o.x-f.x,dy=(o.y-Math.max(-300,0))-f.y,X=f.x,top=f.bs_>0;if(G.phase!='fight')return;const st=v=>{I.l=v<0?1:0;I.r=v>0?1:0},R=Math.random;
   // up to them, down to them
   if(free(f)&&!I.a&&!I.k&&!I.s&&!I.g){if(dy>260&&Math.abs(dx)<760){st(dx);if(f.gr&&R()<.10)I.u=1}else if(dy<-260&&top){/* a ledge holds from above: walk off its nearer side, never the one over the void */const p=this.P.find((p,i)=>i&&p[2]==f.bs_&&X>p[0]-60&&X<p[1]+60),E=this.G1-80;let d=dx;if(p){d=X-(p[0]+p[1])/2||dx||1;if(d>0&&p[1]>E)d=-1;if(d<0&&p[0]<-E)d=1}st(d||1)}else if(Math.abs(dx)>900)st(dx)}
-  if(f.st=='launch'&&lv.re!==0&&Math.abs(X)>900)st(-X);
+  if(f.st=='launch'&&(Math.abs(X)>900||f.bs_<-3000))st(-X);
   if(f.st=='air'){if(dy>150&&f.vy<4&&f.vy>-14&&R()<.2){I.u=1;f.old.u=0}if(dy>120)st(dx)}
   // never over the edge on purpose, and back when it happens
   const E=this.G1;if(f.bs_<-3000){I.d=I.a=I.k=0;st(-X);if(f.vy<0){if(!f.ads||(f.aj||0)<1){I.u=1;f.old.u=0}if(f.y<200&&R()<.2){I.q=1;f.old.q=0}}}else if(Math.abs(X)>E-230&&sgn(I.r-I.l||f.vx)==sgn(X)&&(!top||1)){st(-X);if(I.q)I.q=0}},
  // ---- the eye
  cam(){const F=G.f.filter(f=>!f.out&&!(f.gone&&f.dd_>90));if(!F.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of F){const w=f.dead?2300:3000,x=cl(f.x,-w,w),y=cl(f.y,-500,f.dead?1200:1900);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-  const w=x1-x0+1080,h=y1-y0+960,z=cl(Math.min(VW/w,1080/h),.36,1.12),X=(x0+x1)/2,lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
+  /* on a phone the thumbs cover both lower corners: keep people out from under them */const w=x1-x0+(touch?1480:1080),h=y1-y0+960,z=cl(Math.min(VW/w,1080/h),.36,1.12),X=(x0+x1)/2,lx=Math.max(0,3700-VW/2/z),vh=540/z;let Y=GY-(y0+y1)/2-250;Y=Math.min(Y,GY+(y0<-60?700:330)/Math.max(.6,z)-vh);const k=G.phase=='intro'?.05:.075,q=G.t<2&&G.phase=='intro'?1:k;
   if(G.phase=='ko'&&G.f[G.kow]&&!G.f[G.kow].out&&G.t>(G.f.some(f=>f.dead&&!f.out)?92:58)){const f=G.f[G.kow];CAM.x=mix(CAM.x,f.x,.07);CAM.y=mix(CAM.y,GY-f.y-320,.07);CAM.z=mix(CAM.z,1.3,.05)}else{CAM.x=mix(CAM.x,cl(X,-lx,lx),q);CAM.y=mix(CAM.y,Y,q);CAM.z=mix(CAM.z,z,q>.9?1:z<CAM.z?.09:.035)}
   const s=G.shk*(calm?.35:.5)/CAM.z;CAM.sx=Math.sin(G.tick*1.45)*s;CAM.sy=Math.sin(G.tick*1.9+1)*s*.7},
  ord:()=>G.f.map((f,i)=>i).sort((a,b)=>(a==BR.me)-(b==BR.me)||(G.f[a].st=='atk')-(G.f[b].st=='atk')),
