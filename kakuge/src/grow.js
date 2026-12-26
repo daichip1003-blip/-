@@ -1,7 +1,9 @@
 // ---------- growing: experience, levels, eggplants (the money of this game, never bought with real money), missions, the shop and the things for a fight.
 // everything is counted and only ever goes up, each phone for itself, so two phones of one account simply add up. levels, and what missions pay, are worked out
 // from those counts again every time: nothing can be paid twice or get lost on the way. so do not make the tables below pay less later
-const LOCKS=[...'DJQLVXWZF'],GPR=100,GST=100;
+const LOCKS=[...'DJQLVXWZF'],GST=100,
+ // what each costs goes by strength: how often they won when everybody met everybody, some 7000 fights of the machine against itself
+ GPC={J:100,L:100,D:120,Q:120,Z:120,W:150,X:180,F:180,V:200},AFF=()=>{const e=GROW.eggs();return LOCKS.filter(c=>!GROW.open(c)&&GPC[c]<=e).length};
 const GIT={atk:['力だんご','攻撃力 10%アップ','sword','R'],def:['かたせんべい','受けるダメージ 10%ダウン','shield','G'],gau:['気合いサイダー','必殺ゲージ半分からスタート','gauge','Y'],xp:['まなびノート','もらえる経験値 1.5倍','up','B']},GDU=[[1,8],[3,20]];
 const GMO={t:'1戦だけ',s:'影ノ十番勝負',d:'今日の影',o:'友達とタイマン',r:'みんなで乱闘'};
 // ---- missions. [count, words, the four goals]. # is the goal
@@ -29,17 +31,21 @@ const GROW={
  pay:l=>l<2?0:l%5?20:50,
  tier(m,q){const v=this.val(m,q[0]);let t=0;while(t<4&&v>=q[2][t])t++;return[t,v]},
  val(m,k){if(k=='wk')return HERO.filter(c=>this.n(m+'.w'+c)).length;if(k=='op')return Object.keys(ONR.sum().v).length;return this.n(m+'.'+k)},
- mis(){let e=0;for(const m in MIS)for(const q of MIS[m])for(let t=this.tier(m,q)[0];t--;)e+=MPAY[t];return e},
- eggs(){let e=GST+this.n('eg')-this.n('es')+this.mis();for(let l=this.lv().l;l>1;l--)e+=this.pay(l);return Math.max(0,e)},
+ mis(){const b=this.bx().m;let e=0;for(const m in MIS)for(const q of MIS[m])for(let t=Math.min(b[m+'.'+q[0]]|0,this.tier(m,q)[0]);t-->0;)e+=MPAY[t];return e},
+ // what has been taken out of the present box: levels up to l, steps of missions. whoever comes from before the box has had it all already
+ bx(){return store.d.bx||(store.d.bx=this.had(store.d.ct))},
+ had(ct){const k=store.d.ct;store.d.ct=ct||{};const m={};for(const[a,t]of this.snap())m[a]=t;const l=this.lv().l;store.d.ct=k;return{l,m}},
+ eggs(){let e=GST+this.n('eg')-this.n('es')+this.mis();for(const k of'dbop')e+=Math.min(this.n('g'+k),this.n('h'+k));for(let l=Math.min(this.bx().l,this.lv().l);l>1;l--)e+=this.pay(l);return Math.max(0,e)},
  open(c){return!LOCKS.includes(c)||this.n('u'+c)>0},
- have(k){return Math.max(0,this.n('b'+k)-this.n('v'+k))},
+ all(){return this.eggs()+GIFT.list().reduce((a,g)=>a+g[2],0)},
+ have(k){return Math.max(0,this.n('b'+k)+Math.min(this.n('c'+k),this.n('r'+k))-this.n('v'+k))},
  spend(v,k){if(this.eggs()<v)return 0;this.add('es',v);this.add(k);store.save();ACC.sync(1);return 1},
  // ---- the day
  day(){const n=DAY.n();let q=store.d.dq;if(!q||q.d!=n)q=store.d.dq={d:n,n:{},c:0};return q},
  today(){let s=DAY.n()*7919+13;const r=()=>(s=s*16807%2147483647)/2147483647,l=[],k=new Set();for(let i=0;i<9;i++)r();while(l.length<4){const i=r()*MDAY.length|0,q=MDAY[i];if(l.includes(i)||k.has(q[0]))continue;k.add(q[0]);l.push(i)}return l.map(i=>MDAY[i])},
  up(m,k,v=1){if(!(v>0))return;const d=this.day().n;this.add(m+'.'+k,v);d[k]=(d[k]||0)+Math.round(v);d[m+'.'+k]=(d[m+'.'+k]||0)+Math.round(v)},
  // ---- a fight is over. S: what happened in it
- done(m,S){const T=TRK.take();if(!T||S.sec<8||!(S.dealt>0||T.act))return null;const L0=this.lv(),e0=this.eggs(),t0=this.snap(),W=S.win?1:0,U=(k,v)=>this.up(m,k,v),d=store.d;
+ done(m,S){const T=TRK.take();if(!T||S.sec<8||!(S.dealt>0||T.act))return null;const L0=this.lv(),e0=this.all(),t0=this.snap(),W=S.win?1:0,U=(k,v)=>this.up(m,k,v),d=store.d;
   U('pl');U('wi',W);for(const c of[5,8,12])if(S.max>=c)U('c'+c);U('gu',S.guard);U('ju',S.just);U('pu',S.pun);U('th',T.th);U('sk',T.sk);U('su',T.su);U('hv',T.hv);U('fk',T.fk);U('up',T.up);U('aj',T.aj);U('dm',Math.min(S.dealt,2e4));
   const hr=T.act>5?T.hit/T.act:0;if(W){if(T.fin)U('f'+T.fin);if(S.clean)U('cl');if(S.sec<=40)U('qk');if(S.hp<=.2)U('cb');if(S.hp>=.5)U('hf');if(hr>=.6)U('hc');if(!S.guard)U('ng');if(!T.su)U('ns');if(!T.sk)U('nk');if(HERO.includes(S.ch)){this.add(m+'.w'+S.ch);if(!LOCKS.includes(S.ch))U('bs')}}
   {const w=d.wr=d.wr||{};w[m]=W?(w[m]|0)+1:0;if(w[m]&&w[m]%3==0)U('w3')}for(const k of S.own||[])U(...[].concat(k));
@@ -47,11 +53,11 @@ const GROW={
   const base={t:24,s:14,d:26,o:36,r:32}[m],P=[['対戦',base],['勝ち',W?Math.round(base*.7):0],['コンボ',Math.min(15,S.max)],['命中率',Math.round(hr*10)],['ガード',Math.min(8,S.guard)+Math.min(9,S.just*3)],['反撃・投げ',Math.min(8,(S.pun+T.th)*2)],['無傷',W&&S.clean?12:0]];
   let x=P.reduce((a,p)=>a+p[1],0);if(T.xp){P.push(['まなびノート',Math.round(x*.5)]);x=Math.round(x*1.5)}this.add('xp',x);let eg=0;
   // a win against a friend pays, ten times a day at the most: two friends letting each other win is no gold mine
-  if(m=='o'||m=='r'&&S.net){const q=this.day().n;if(W&&(q.ow|0)<10){q.ow=(q.ow|0)+1;this.add('eg',5);eg=5}}
+  if(m=='o'||m=='r'&&S.net){const q=this.day().n;if(W&&(q.ow|0)<10){q.ow=(q.ow|0)+1;this.add('go',5);eg=5}}
   const dn=this.daily(),news=[];for(const[k,q]of this.snap())if(q>(t0.get(k)||0))news.push([k,q]);
-  store.save();const L1=this.lv();return this.last={m,x,P,L0,L1,win:W,got:this.eggs()-e0,eg,dn,news}},
+  store.save();const L1=this.lv();return this.last={m,x,P,L0,L1,win:W,got:this.all()-e0,eg,dn,news}},
  snap(){const r=new Map();for(const m in MIS)for(const q of MIS[m]){const t=this.tier(m,q)[0];if(t)r.set(m+'.'+q[0],t)}return r},
- daily(){const q=this.day(),l=this.today(),o=[];l.forEach((m,i)=>{if(!(q.c>>i&1)&&(q.n[m[0]]||0)>=m[2]){q.c|=1<<i;this.add('eg',5);this.add('xp',20);o.push(m[1])}});if((q.c&15)==15&&!(q.c&16)){q.c|=16;this.add('eg',20);o.push('ぜんぶ達成!')}return o},
+ daily(){const q=this.day(),l=this.today(),o=[];l.forEach((m,i)=>{if(!(q.c>>i&1)&&(q.n[m[0]]||0)>=m[2]){q.c|=1<<i;this.add('gd',5);this.add('xp',20);o.push(m[1])}});if((q.c&15)==15&&!(q.c&16)){q.c|=16;this.add('gb',20);o.push('ぜんぶ達成!')}return o},
  // ---- the strip under a result
  strip(R,run){if(!R||scr!='res')return;$('#gx')?.remove();const e=document.createElement('div');e.id='gx';const up=R.L1.l-R.L0.l,a=R.L0.x/R.L0.m,b=up?1:R.L1.x/R.L1.m;e.innerHTML=`<b>Lv.<i>${R.L0.l}</i></b><span><u style="transform:scaleX(${a})"></u></span><em>＋${R.x}<small>経験値</small></em>${R.got?`<strong>${egg(R.got)}</strong>`:''}`;$('#res').append(e);const u=e.querySelector('u'),g=G;
   setTimeout(()=>{if(!e.isConnected)return;u.style.transform=`scaleX(${b})`;if(up)setTimeout(()=>{if(!e.isConnected)return;e.classList.add('lu');e.querySelector('i').textContent=R.L1.l;u.style.transition='none';u.style.transform='scaleX(0)';void u.offsetWidth;u.style.transition='';u.style.transform=`scaleX(${R.L1.x/R.L1.m})`;SND.play('gold',.8,1.25)},800)},500);
@@ -100,18 +106,18 @@ RUN.start=(old=>function(c,a){if(scr=='sel'&&GROW.ok()&&GROW.stock())return GROW
 // ---------- fighters that have to be opened first. in training everybody may be tried
 const FREE_=()=>SL.mode=='free'||SL.mode=='br'&&BR.tr_&&!BN.on;
 select=(old=>m=>{old(m);document.querySelectorAll('#slots .slot').forEach(b=>b.classList.toggle('lk',!GROW.open(b.dataset.c)));if(!FREE_()&&!GROW.open(SL.cur)){SL.cur='k';pSel();SLS.see(1)}})(select);
-pSel=(old=>()=>{old();const b=$('#go'),l=!GROW.open(SL.cur);b.classList.toggle('lk',l&&!FREE_());if(!SL.wait)b.innerHTML=l&&!FREE_()?egg(GPR):'決定';if(l)$('#inf .tp').insertAdjacentHTML('afterend',`<div class="lkn">${FREE_()?'お試し中。練習ではだれでも使える':'まだ使えない。練習なら試せる'}</div>`)})(pSel);
+pSel=(old=>()=>{old();const b=$('#go'),l=!GROW.open(SL.cur);b.classList.toggle('lk',l&&!FREE_());if(!SL.wait)b.innerHTML=l&&!FREE_()?egg(GPC[SL.cur]):'決定';if(l)$('#inf .tp').insertAdjacentHTML('afterend',`<div class="lkn">${FREE_()?'お試し中。練習ではだれでも使える':'まだ使えない。練習なら試せる'}</div>`)})(pSel);
 choose=(old=>()=>{const c=SL.cur;if(GROW.open(c)||FREE_()||SL.lock||SL.wait)return old();if(SL.mode=='net'||BN.on){SND.play('back',.9);const n=$('#inf .lkn');if(n){n.textContent='タイトルの「ショップ」で解放できる';n.classList.remove('sh');void n.offsetWidth;n.classList.add('sh')}return}const S=SL;SHOP.buy(c,ok=>{select(S.mode);SL.cur=ok?c:GROW.open(store.d.lc)?store.d.lc||'k':'k';pSel();SLS.see(1)})})(choose);
 NET.lock=(old=>function(c){return old.call(this,GROW.open(c)?c:this.opk=='k'?'m':'k')})(NET.lock);
 BN.last=(old=>()=>{const c=old();return GROW.open(c)?c:'k'})(BN.last);
 // ---------- the shop
 const SHOP={v:0,
- buy(c,then){const o=INFO[c],e=GROW.eggs(),ok=e>=GPR;show('mnu');SKIN.el(c);HD('#mnu',CH[c].name+'を解放する？','UNLOCK');menu('#mnu',[...(ok?[{t:'解放する',s:egg(GPR),f:()=>{if(!GROW.spend(GPR,'u'+c))return;SND.play('gold',1,1.1);buzz(60);show('mnu');HD('#mnu',CH[c].name+'が仲間になった!','NEW FIGHTER');menu('#mnu',[{t:'OK',f:()=>then(1)}],{back:()=>then(1)});this.art(c,1)}}]:[{t:'ミッションを見る',s:'エッグプラントをためる',f:()=>MYP.open(1)}]),{t:'もどる',f:()=>then(0)}],{back:()=>then(0)});this.art(c,0,ok?`いま ${egg(e)}`:`いま ${egg(e)}　あと ${egg(GPR-e)}`)},
+ buy(c,then){const o=INFO[c],e=GROW.eggs(),ok=e>=GPC[c];show('mnu');SKIN.el(c);HD('#mnu',CH[c].name+'を解放する？','UNLOCK');menu('#mnu',[...(ok?[{t:'解放する',s:egg(GPC[c]),f:()=>{if(!GROW.spend(GPC[c],'u'+c))return;SND.play('gold',1,1.1);buzz(60);show('mnu');HD('#mnu',CH[c].name+'が仲間になった!','NEW FIGHTER');menu('#mnu',[{t:'OK',f:()=>then(1)}],{back:()=>then(1)});this.art(c,1)}}]:[...(GROW.all()>e?[{t:'プレゼントを受け取る',s:egg(GROW.all()-e)+' 届いてる',f:()=>GIFT.open(()=>this.buy(c,then))}]:[]),{t:'ミッションを見る',s:'エッグプラントをためる',f:()=>MYP.open(1)}]),{t:'もどる',f:()=>then(0)}],{back:()=>then(0)});this.art(c,0,ok?`いま ${egg(e)}`:`いま ${egg(e)}　あと ${egg(GPC[c]-e)}`)},
  art(c,nw,t){$('#side').innerHTML=`<div class="shx ${nw?'nw':''}" style="--sc:${el(c)[2]};--sd:${el(c)[3]}"><div class="im"><img src="${pic('A_'+c)}" alt=""></div><h3>${CH[c].name}</h3><p>${nw?`「${CH[c].line}」`:INFO[c].d}</p>${t?`<h4>${t}</h4>`:''}</div>`},
  menu(v=0,back=title){this.v=v;G=null;SND.music('menu');show('mnu');document.body.classList.add('hub');SKIN.el('p');HD('#mnu','ショップ','SHOP');const again=()=>this.menu(this.v,back),dr=()=>{$('#hub').innerHTML=this.html();LGL.go(0,1)};
-  this.tap=e=>{const b=e.closest('[data-c],[data-i]');if(!b)return;SND.play('ok',.8);if(b.dataset.c){const c=b.dataset.c;if(GROW.open(c))return toast(CH[c].name+'は、もう使える');return this.buy(c,again)}const[k,g]=b.dataset.i.split('.'),p=GDU.find(q=>q[0]==g)[1];if(!GROW.spend(p,'b'+k+g))return void(SND.play('back',.9),toast(`エッグプラントが、あと${p-GROW.eggs()}たりない`));SND.play('gold',.6,1.4);const y=LGL.at();dr();LGL.go(y,1);toast(`<b>${GIT[k][0]}</b>（${g}戦）を買った`)};
-  dr();menu('#mnu',[{t:'キャラ',s:()=>`${LOCKS.filter(c=>GROW.open(c)).length} / ${LOCKS.length}人`,f:()=>{this.v=0;dr()}},{t:'アイテム',s:'たたかう前に使える',f:()=>{this.v=1;dr()}},{t:'マイページ',s:'レベル・ミッション・フレンド',f:()=>MYP.open(0)},{t:'もどる',f:back}],{i:v,back})},
- html(){return`<div class="shp"><div class="wal">${egg(GROW.eggs())}<small>エッグプラント</small></div><div class="scw"><div class="gr">${this.v?Object.keys(GIT).flatMap(k=>GDU.map(([g,p])=>`<button data-i="${k}.${g}">${icn(GIT[k][2],GIT[k][3])}<b>${GIT[k][0]}<s class="du">${g}戦</s></b><p>${GIT[k][1]}</p><u>${egg(p)}</u>${GROW.have(k+g)?`<em>もってる ${GROW.have(k+g)}</em>`:''}</button>`)).join('')+'<p class="nt">使えるのは「1戦だけ」と「影ノ十番勝負」。今日の影と友達との対戦では、だれも使えない</p>':LOCKS.map(c=>`<button data-c="${c}" class="ch ${GROW.open(c)?'ow':''}" style="--sc:${el(c)[2]};--sd:${el(c)[3]}"><div class="fc">${faceImg(c,0,190,190,.9)}</div><b>${CH[c].name}</b><u>${GROW.open(c)?'使える':egg(GPR)}</u></button>`).join('')}</div></div></div>`}};
-RECK.push('ct','dq','bio','pz','dwd');
-ACC.good=(old=>function(o){const r=old.call(this,o);if(!o)return r;if(o.ct)r.ct=GROW.gct(o.ct);const q=GROW.gdq(o.dq);if(q)r.dq=q;if(o.bio)r.bio=bioOk(o.bio);for(const k of['pz','dwd'])if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<1e6)r[k]=o[k];return r})(ACC.good);
-ACC.merge=(old=>function(a,b){const r=old.call(this,a,b);r.ct=GROW.mct(a.ct,b.ct);const q=GROW.mdq(a.dq,b.dq);if(q)r.dq=q;for(const k of['pz','dwd'])if(a[k]||b[k])r[k]=Math.max(a[k]||0,b[k]||0);return r})(ACC.merge);
+  this.tap=e=>{const b=e.closest('[data-c],[data-i]');if(!b)return;SND.play('ok',.8);if(b.dataset.c){const c=b.dataset.c;if(GROW.open(c))return toast(CH[c].name+'は、もう使える');return this.buy(c,again)}const[k,g]=b.dataset.i.split('.'),p=GDU.find(q=>q[0]==g)[1];if(!GROW.spend(p,'c'+k+g))return void(SND.play('back',.9),toast(`エッグプラントが、あと${p-GROW.eggs()}たりない`));SND.play('gold',.6,1.4);const y=LGL.at();dr();LGL.go(y,1);toast(`<b>${GIT[k][0]}</b>（${g}戦）を買った。プレゼントに届いた`)};
+  dr();menu('#mnu',[{t:'キャラ',s:()=>`${LOCKS.filter(c=>GROW.open(c)).length} / ${LOCKS.length}人`,f:()=>{this.v=0;dr()}},{t:'アイテム',s:'たたかう前に使える',f:()=>{this.v=1;dr()}},{t:'プレゼント',s:()=>{const n=GIFT.list().length;return n?n+'件 届いてる':'買ったものはここに届く'},f:()=>GIFT.open(()=>this.menu(this.v,back))},{t:'マイページ',s:'レベル・ミッション・フレンド',f:()=>MYP.open(0)},{t:'もどる',f:back}],{i:v,back})},
+ html(){return`<div class="shp"><div class="wal">${egg(GROW.eggs())}<small>エッグプラント</small></div><div class="scw"><div class="gr">${this.v?Object.keys(GIT).flatMap(k=>GDU.map(([g,p])=>`<button data-i="${k}.${g}">${icn(GIT[k][2],GIT[k][3])}<b>${GIT[k][0]}<s class="du">${g}戦</s></b><p>${GIT[k][1]}</p><u>${egg(p)}</u>${GROW.have(k+g)?`<em>もってる ${GROW.have(k+g)}</em>`:''}</button>`)).join('')+'<p class="nt">使えるのは「1戦だけ」と「影ノ十番勝負」。今日の影と友達との対戦では、だれも使えない</p>':[...LOCKS].sort((a,b)=>GPC[a]-GPC[b]).map(c=>`<button data-c="${c}" class="ch ${GROW.open(c)?'ow':''}" style="--sc:${el(c)[2]};--sd:${el(c)[3]}"><div class="fc">${faceImg(c,0,190,190,.9)}</div><b>${CH[c].name}</b><u>${GROW.open(c)?'使える':egg(GPC[c])}</u></button>`).join('')}</div></div></div>`}};
+RECK.push('bx','pfc','ct','dq','bio','pz','dwd');
+ACC.good=(old=>function(o){const r=old.call(this,o);if(!o)return r;if(o.ct)r.ct=GROW.gct(o.ct);const B=o.bx;if(B&&Number.isInteger(B.l)&&B.l>0&&B.l<1000&&B.m&&typeof B.m=='object'){r.bx={l:B.l,m:{}};for(const k of Object.keys(B.m).slice(0,200))if(/^[a-z]\.[a-zA-Z0-9]{1,6}$/.test(k)&&Number.isInteger(B.m[k])&&B.m[k]>0&&B.m[k]<5)r.bx.m[k]=B.m[k]}if(HERO.includes(o.pfc))r.pfc=o.pfc;const q=GROW.gdq(o.dq);if(q)r.dq=q;if(o.bio)r.bio=bioOk(o.bio);for(const k of['pz','dwd'])if(Number.isInteger(o[k])&&o[k]>=0&&o[k]<1e6)r[k]=o[k];return r})(ACC.good);
+ACC.merge=(old=>function(a,b){const r=old.call(this,a,b);r.ct=GROW.mct(a.ct,b.ct);{const x=a.bx||GROW.had(a.ct),y=b.bx||GROW.had(b.ct),m={...x.m};for(const k in y.m)m[k]=Math.max(m[k]||0,y.m[k]);r.bx={l:Math.max(x.l,y.l),m}}const q=GROW.mdq(a.dq,b.dq);if(q)r.dq=q;for(const k of['pz','dwd'])if(a[k]||b[k])r[k]=Math.max(a[k]||0,b[k]||0);return r})(ACC.merge);
