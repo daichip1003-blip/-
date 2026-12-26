@@ -1,6 +1,6 @@
 // ---------- 今日の影: one shadow a day, the same one for everybody, one fight, as often as you like. at midnight the board is empty again.
 // its board is the ranking next door with another label, so it needs nothing new from the network
-let DTAG='orekaku-day-1';
+let DTAG='orekaku-day-1';const DTAG0=20814;
 const DGIFT=['bolt','heal','multi','boom','jmp','echo','met','big','nasu','combo','spd','last','burn','crit'],DMOD=[null,'dark','low','ice','big','rain',null,'mate','heal'];
 // three fixed marks beside the places: something to reach that does not depend on how good the others are
 const DMED=[[7500,'金'],[5500,'銀'],[3000,'銅']],dmed=p=>{const i=DMED.findIndex(m=>p>=m[0]),k=i<0?3:i,n=DMED[k-1];return{m:k<3?DMED[k][1]:'',n:n?`${n[1]}メダルまで あと${(n[0]-p).toLocaleString()}点`:''}};
@@ -11,11 +11,11 @@ const DAY=Object.assign(Object.create(RANK),{l:null,st:'',at:0,bz:0,again:0,up:0
  lb(){const p=this.rk()?this.pos():0;return(p?p+'位　':'')+this.left()},
  // my note from another phone of the same account was better: it counts here too
  mine(r){if(r.i==this.n()%1000){store.d.dy={d:this.n(),p:r.p,c:r.c};store.save()}},
- tag:()=>DTAG,me(){const p=RANK.me();this.k=RANK.k;return p},
+ /* since this day every day has a board of its own; what stands on the one before is what midnight left there */tagOf:n=>n>=DTAG0?DTAG+':'+n:DTAG,tag(){return this.tagOf(this.n())},me(){const p=RANK.me();this.k=RANK.k;return p},
  rk(){const q=store.d.dy,n=this.n();return q&&q.d==n&&HERO.includes(q.c)?{p:q.p,c:q.c,i:n%1000}:null},
  clean(l){const i=this.n()%1000;return RANK.clean(l).filter(r=>r.i==i)},
  cache(){if(!this.l)try{this.l=JSON.parse(localStorage.getItem(this.ck)||'[]')}catch(e){this.l=[]}return this.l=this.clean(this.l)},
- row(r,i){return`<li ${r.g?`data-g="${r.k}" `:''}class="${r.me?'me':''} n${i}" style="--sc:${el(r.c)[2]};--sd:${el(r.c)[3]}"><b>${i}</b><div class="fc">${faceImg(r.c,0,130,108,.78)}</div><span>${r.n}</span><em>${CH[r.c].name}</em>${r.g?'<u class="gh">影と戦う</u>':''}<i>${r.p.toLocaleString()}</i></li>`},
+ row(r,i){return`<li data-k="${r.k}" ${r.g?`data-g="${r.k}" `:''}class="${r.me?'me':''} n${i}" style="--sc:${el(r.c)[2]};--sd:${el(r.c)[3]}"><b>${i}</b><div class="fc">${faceImg(r.c,0,130,108,.78)}</div><span>${r.n}</span><em>${CH[r.c].name}</em>${r.g?'<u class="gh">影と戦う</u>':''}<i>${r.p.toLocaleString()}</i></li>`},
  rule(d=this.of()){return[d.mod?MODS[d.mod][0]:'ふつうの場所',`力「${CB[d.gift][1]}」つき`]},
  html(){const l=this.board(),p=l.findIndex(r=>r.me)+1,s=this.st,d=this.of(),r=this.rule(d),cut=[...l.slice(0,50).map((r,i)=>[r,i+1]),...(p>50?[0,...l.slice(Math.max(50,p-2),p+1).map((r,i)=>[r,Math.max(51,p-1)+i])]:[])];
   return`<div class="rk dy"><div class="fo"><img src="${ICON[d.k]}" alt=""><div><small>TODAY　${this.left()}</small><h3>${CH[d.k].name}</h3><p>${d.mod?MODS[d.mod].join('：'):'しかけなし。真っ向勝負'}</p><p>もらえる力「${CB[d.gift][1]}」　${CB[d.gift][5]}</p><p class="pr">点のコツ：1回のコンボで大きくへらす・早く・無傷で</p></div></div><h4>今日の順位${p?`<u>${p}<s>位</s></u>`:''}</h4><div class="scw"><ol>${cut.map(q=>q?this.row(...q):'<li class="gap">・・・</li>').join('')||`<li class="gap">${s=='go'?'よみこみ中…':s=='no'?'つながらなかった。電波がもどったら順位が出る':'まだ誰もいない。1位になるなら今'}</li>`}</ol></div></div>`},

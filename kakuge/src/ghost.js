@@ -25,7 +25,7 @@ const GH={w:null,m:-1,st:'',id:-1,
   if(!free(f)||A.cd-->0)return;
   if(f.gauge>=100&&d<520&&R()<.4){A.q=[[R()<.5?'s':'s'+F,2]];A.cd=20;return}
   const k=this.pick(d);A.q=[[[F,14]],[[B,12]],[['a',2],['',7],['a',2],['',9],['a',2]],[[F+'a',2]],[['k',2]],[[F+'k',2]],[['dk',2]],[[B+'k',2]],[['u'+F,4]],[['q'+(d<250&&R()<.5?B:F),2]],d<400?[['g',16]]:[['',12]],[['g',2],['ga',2]]][k].map(q=>[...q]);A.cd=k<2?0:5+R()*12},
- tap(e){const li=e.target.closest&&e.target.closest('li[data-g]');if(!li||scr!='mnu')return;const r=(DAY.on?DAY:RANK).board().find(r=>r.k==li.dataset.g);if(!r||!this.ok(r.g))return;const go=()=>{document.body.classList.remove('hub');DAY.on=0;ONI=0;twoP=false;this.w={n:r.n,c:r.c,g:r.g,me:!!r.me};SND.play('ok',.9);select('cpu')};go()}};
+ tap(e){const li=e.target.closest&&e.target.closest('u.gh')&&e.target.closest('li[data-g]');if(!li||scr!='mnu')return;const r=(DAY.on?DAY:RANK).board().find(r=>r.k==li.dataset.g);if(!r||!this.ok(r.g))return;const go=()=>{document.body.classList.remove('hub');DAY.on=0;ONI=0;twoP=false;this.w={n:r.n,c:r.c,g:r.g,me:!!r.me};SND.play('ok',.9);select('cpu')};go()}};
 // a guarded rush always leaves the one who rushed open for a moment: the same rule for everybody (two of them could press on for ever)
 for(const c of HERO){const m=MV[c].s2,h=m&&m.h&&m.h[m.h.length-1];if(h)m.T=Math.max(m.T,h.b+h.bs+3)}
 // こうしろう's chaser let the next rush follow for ever: holding forward and pressing one button beat 4 in 10 of the strong shadows. now it ends like everybody else's

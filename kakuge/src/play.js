@@ -15,7 +15,7 @@ const PLAY=Object.assign(Object.create(RANK),{l:null,st:'',at:0,bz:0,again:0,up:
  // told to the others every five minutes of play, from the title
  late(){if(ACC.a&&this.sec()-this.snt>=300){this.snt=this.sec();this.sync(1)}},
  t:p=>p<3600?`${p/60|0}<s>分</s>`:`${p/3600|0}<s>時間</s>${p%3600/60|0}<s>分</s>`,
- row(r,i){return`<li class="${r.me?'me':''} n${i}" style="--sc:${el(r.c)[2]};--sd:${el(r.c)[3]}"><b>${i}</b><div class="fc">${faceImg(r.c,0,130,108,.78)}</div><span>${r.n}</span><i>${this.t(r.p)}</i></li>`},
+ row(r,i){return`<li data-k="${r.k}" class="${r.me?'me':''} n${i}" style="--sc:${el(r.c)[2]};--sd:${el(r.c)[3]}"><b>${i}</b><div class="fc">${faceImg(r.c,0,130,108,.78)}</div><span>${r.n}</span><i>${this.t(r.p)}</i></li>`},
  html(){const l=this.board(),p=l.findIndex(r=>r.me)+1,s=this.st,cut=[...l.slice(0,50).map((r,i)=>[r,i+1]),...(p>50?[0,[l[p-1],p]]:[])];
   return`<div class="rk pl"><small>PLAY TIME</small><h3>プレイ時間${p?`<u>${p}<s>位</s></u>`:''}</h3><p>${!ACC.a?'アカウントを作ると、ここに載る':s=='no'?'つながらなかった。前に見た順位':'いちばん長く遊んだ人に、秘密のコードを教える'}</p><div class="scw"><ol>${cut.map(q=>q?this.row(...q):'<li class="gap">・・・</li>').join('')||`<li class="gap">${s=='go'?'よみこみ中…':'まだ誰もいない。1分遊んだら載る'}</li>`}</ol></div></div>`}});
 for(const e of['pointerdown','pointermove','pointerup','keydown'])addEventListener(e,()=>{PLAY.lt=performance.now()},true);

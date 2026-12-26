@@ -35,7 +35,7 @@ const ACC={a:null,st:'',bz:0,
    const t=Date.now(),r=await this.talk(a.k,'',await this.note(a.k,STAG,await this.lock(a,{v:1,t,d:JSON.parse(s)})));if(r.took){a.t=t;a.h=this.last=s;this.at=Date.now();this.keep();this.st='ok'}else this.st='no'})().catch(()=>{this.st='no'}).then(()=>{this.bz=0;this.fn&&this.fn()})},
  async make(n,pw){const a=await this.derive(n,pw),old=await this.pull(a);if(old===null)throw Error('net');if(old)return this.enter(a,old);const ok=RANK.me()&&RANK.k,t=Date.now(),d=this.good({...this.pick(),nick:store.d.nick||n}),r=await this.talk(a.k,'',await this.note(a.k,STAG,await this.lock(a,{v:1,t,d})));if(!r.took)throw Error('net');
   // the record moves over: the old signature leaves an empty note, so nobody stands on the board twice
-  if(store.d.dy&&ok)this.talk(ok,'',await this.note(ok,DTAG,JSON.stringify({n:'',c:'k',p:0,i:1}))).catch(()=>{});
+  if(store.d.dy&&ok)this.talk(ok,'',await this.note(ok,DAY.tag(),JSON.stringify({n:'',c:'k',p:0,i:1}))).catch(()=>{});
   if(store.d.rk&&ok)this.talk(ok,'',await this.note(ok,RTAG,JSON.stringify({n:'',c:'k',p:0,i:1}))).catch(()=>{});
   try{localStorage.removeItem('kakuge_guest')}catch(e){}this.swap(a.k);this.a=a;this.put(d);a.t=t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);DAY.sync(1);return'new'},
  enter(a,old){try{if(!this.a)localStorage.setItem('kakuge_guest',JSON.stringify({d:this.pick(),k:RANK.me()&&RANK.k}))}catch(e){}this.swap(a.k);this.a=a;this.put(this.good(old.d));a.t=old.t;a.h=this.last=JSON.stringify(this.pick());this.at=Date.now();this.keep();RANK.sync(1);DAY.sync(1);return'in'},
@@ -61,4 +61,4 @@ const ONR={dev(){let v=null;try{v=localStorage.getItem('kakuge_dev');if(!/^[0-9a
  // on the VS screen: my wins and the friend's, each on its own side
  wl(){const s=this.sum();return[s.w,s.l]},
  vs(e,W){e.innerHTML='';W.forEach((b,i)=>{const q=!NET.on?null:i==NET.me?this.wl():NET.owl;b.innerHTML=q?`<small>通算</small><b>${q[0]+q[1]}</b>戦<b>${q[0]}</b>勝<b>${q[1]}</b>敗`:''});if(!NET.on)return;const x=this.sum().v[NET.onm||'？'],q=x&&[x[NET.me],x[1-NET.me]];e.innerHTML=q?`<small>対戦成績</small><b>${q[0]}<i>勝</i></b><b>${q[1]}<i>勝</i></b>`:'<small>初対戦</small>'},
- html(n=4){const s=this.sum(),t=s.w+s.l;return`<div class="sec">オンライン成績<em>ONLINE</em></div><ul><li>通算<b>${t?`${s.w}勝 ${s.l}敗　勝率${Math.round(s.w/t*100)}%`:'まだ対戦なし'}</b></li>${Object.entries(s.v).sort((a,b)=>b[1][2]-a[1][2]).slice(0,n).map(([k,x])=>`<li>対 ${k}<b>${x[0]}勝 ${x[1]}敗</b></li>`).join('')}</ul>`}};
+ html(n=4){const s=this.sum(),t=s.w+s.l;return`<div class="sec">オンライン成績<em>ONLINE</em></div><ul><li>通算<b>${t?`${s.w}勝 ${s.l}敗　勝率${Math.round(s.w/t*100)}%`:'まだ対戦なし'}</b></li>${Object.entries(s.v).sort((a,b)=>b[1][2]-a[1][2]).slice(0,n).map(([k,x])=>`<li data-n="${k}">対 ${k}<b>${x[0]}勝 ${x[1]}敗</b></li>`).join('')}</ul>`}};

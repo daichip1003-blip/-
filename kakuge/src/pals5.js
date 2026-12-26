@@ -1,6 +1,6 @@
 // ---------- the magician (F). throws cards, changes places with the one lying on the floor, and has a stick that gets longer. written in the format of moves.js
 Object.assign(PAL,{show:[[1,.95,1],[.80,.36,.96],[.30,.05,.42]]});PAL.show.cold=1;PAL.show.puff=[.82,.76,.86];
-Object.assign(CH,{F:{name:'Jake',hero:1,hp:990,walk:15.2,back:11.6,jump:28,dash:41,w:60,h:568,pal:'show',line:'It\'s showtime!',sup:'大脱出の箱',sup2:'スターカード'}});
+Object.assign(CH,{F:{name:'Jake',hero:1,hp:990,walk:15.2,back:11.6,jump:28,dash:41,w:60,h:568,pal:'show',line:'Hello, everybody Jake here',sup:'大脱出の箱',sup2:'スターカード'}});
 MASS.F=.97;MK.F=1.2;BAL.F=1.4;
 const jkMark=f=>G.pj.find(p=>p.kind=='cdm'&&p.own==f.side&&!p.dead),
  jkDrop=(f,x,y)=>{const q=jkMark(f);if(q)q.dead=1;shoot(f,'cdm',{x:cl(x,-STG+30,STG-30),y:Math.max(30,y),vy:0,hits:0,life:330})},
