@@ -1,12 +1,13 @@
 // ---------- what is new: a page of notices, the newest first. the first entry is the version this copy carries
-// only things players should know about; small repairs and moved buttons are not listed and keep the version
+// only things players should know about; small repairs and moved buttons are not listed and keep the version.
+// numbers: 1.<something big>.<something smaller>
 const NEWS=[
- {v:'3.1',d:'12/26',t:'スティックの直しと、お知らせ',l:['スティックを離しても、同じ方向に倒れたままになるバグを直した','試合が終わった画面で、ミッションを見れるようにした。クリアしたやつも出る','お知らせのページを作った。まだ見てない時は光る']},
- {v:'3.0',d:'12/26',t:'レベル・ミッション・ショップ・フレンド',l:['試合をすると経験値が入って、レベルが上がる。上がるとエッグプラントがもらえる','今日のミッションが毎日4つ。モードごとのミッションも30種類ずつ','ショップで、キャラの解放とアイテムの購入','かずき以降の9人はロック。最初から100エッグプラントあるから、1人はすぐ選べる。練習なら全員試せる','マイページとフレンド。オンラインのフレンドを対戦にさそえる','今日の影の1〜3位に、次の日エッグプラント','Jakeの口癖を「Hello, everybody Jake here」にした']},
- {v:'2.1',d:'12/26',t:'アカウントとランキング',l:['最初にアカウントを作るようにした','タイトルに「ランキング」ボタン。総プレイ時間の順位が見れる','影ノ十番勝負が、途中で読み込みのまま止まるのを直した','キャラの「決定」が、1回で反応するようにした']},
- {v:'2.0',d:'12/26',t:'みんなで乱闘',l:['「友達と対戦」に、最大4人の乱闘を追加','練習でも、乱闘をためせる','キャラの絵をくっきりさせた']}];
+ {v:'1.2.1',d:'12/26',t:'スティックの直しと、お知らせ',l:['スティックを離しても、同じ方向に倒れたままになるバグを直した','試合が終わった画面で、ミッションを見れるようにした。クリアしたやつも出る','お知らせのページを作った。まだ見てない時は光る']},
+ {v:'1.2.0',d:'12/26',t:'レベル・ミッション・ショップ・フレンド',l:['試合をすると経験値が入って、レベルが上がる。上がるとエッグプラントがもらえる','今日のミッションが毎日4つ。モードごとのミッションも30種類ずつ','ショップで、キャラの解放とアイテムの購入','かずき以降の9人はロック。最初から100エッグプラントあるから、1人はすぐ選べる。練習なら全員試せる','マイページとフレンド。オンラインのフレンドを対戦にさそえる','今日の影の1〜3位に、次の日エッグプラント','Jakeの口癖を「Hello, everybody Jake here」にした']},
+ {v:'1.1.1',d:'12/26',t:'アカウントとランキング',l:['最初にアカウントを作るようにした','タイトルに「ランキング」ボタン。総プレイ時間の順位が見れる','影ノ十番勝負が、途中で読み込みのまま止まるのを直した','キャラの「決定」が、1回で反応するようにした']},
+ {v:'1.1.0',d:'12/26',t:'みんなで乱闘',l:['「友達と対戦」に、最大4人の乱闘を追加','練習でも、乱闘をためせる','キャラの絵をくっきりさせた']}];
 const NWS={
- mark(){$('#nwb').classList.toggle('new',store.d.nwv!==NEWS[0].v)},
+ mark(){if(store.d.nwv=='3.1')store.d.nwv='1.2.1';/* the same notice under its first number */$('#nwb').classList.toggle('new',store.d.nwv!==NEWS[0].v)},
  open(){store.d.nwv=NEWS[0].v;store.save();MYP.frame('お知らせ','NEWS');SHOP.tap=()=>{};menu('#mnu',[{t:'もどる',f:title}],{back:title});
   $('#hub').innerHTML=`<div class="myp oth"><div class="scw"><div class="nws">${NEWS.map((n,i)=>`<section class="${i?'':'top_'}"><h4><b>Ver ${n.v}</b>${n.t}<em>${n.d}</em></h4><ul>${n.l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}</div></div></div>`;LGL.go(0,1)}};
 $('#nwb').onclick=()=>{SND.play('ok',.8);NWS.open()};
