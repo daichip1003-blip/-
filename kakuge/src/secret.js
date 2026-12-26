@@ -5,7 +5,7 @@ const SEC={v:{},sk:{},
  // small change: words and pokes that only make you smile. not counted, not called a secret
  T:{MOON:['月面','……月で戦いたい。英語で4文字'],SNOW:['雪','……雪、降らないかな。英語で'],ICE:['氷の床','……こおりの床。英語で3文字'],MONO:['白黒映画','……色のない昔。MO＿O'],HANABI:['花火','……夏の夜、ドーン。英語で6文字'],RETRO:['昔のゲーム','……カクカクの昔。RE＿RO'],sh:['影の姿','……おまえも影になれる。長押しで'],id:['待つ影','……はじまっても、動くな'],lg:['ロゴの太鼓','……ロゴを10回たたけ'],tp:['つつかれた勝者','……勝ったら、つついてみろ']},
  d(){return store.d.sec||(store.d.sec={})},n(){const d=this.d();return Object.keys(this.L).filter(k=>d[k]).length},
- found(k){const d=this.d(),q=this.L[k];if(d[k])return 0;d[k]=1;store.save();SND.play('gold',q?.7:.4,q?1.2:1.7);const n=this.n(),t=Object.keys(this.L).length;toast(q?`<b>隠し要素「${q[0]}」</b>　${n} / ${t}`:`小ネタ「${this.T[k][0]}」`,1);return 1},
+ found(k){const d=this.d(),q=this.L[k];if(d[k])return 0;d[k]=1;store.save();SND.coin(q?.7:.4,q?1.2:1.7);const n=this.n(),t=Object.keys(this.L).length;toast(q?`<b>隠し要素「${q[0]}」</b>　${n} / ${t}`:`小ネタ「${this.T[k][0]}」`,1);return 1},
  // whoever beats the demon, or the real last one, may stand there in gold
  gold(c){const d=this.d();if(c=='n'||(d.g||'').includes(c))return;d.g=(d.g||'')+c;store.save();toast(`${CH[c].name}の金の姿が使える。キャラ選択で絵を長押し`,1)},
  // one line for the page of codes
@@ -40,7 +40,7 @@ foe=(old=>o=>{old(o);if(SL.ng&&o.p[1]=='C')o.ngt=1})(foe);
 {let t0=0,c0='',n=0,nt=0;const hit=(e,r)=>e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
 addEventListener('pointerdown',e=>{if(scr=='sel'&&!twoP&&SL.mode!='net'&&!SL.lock&&!(e.target.closest&&e.target.closest('button,#inf'))&&hit(e,$('#art').getBoundingClientRect())){c0=SL.cur;clearTimeout(t0);t0=setTimeout(()=>{if(scr=='sel'&&SL.cur==c0&&!SL.lock)SEC.skin(c0)},650)}
  if(scr=='ttl'&&e.target.closest&&e.target.closest('.logo')&&!e.target.closest('button,small')){const w=performance.now();n=w-nt<900?n+1:1;nt=w;SND.play('don',.35+.05*n,1+.06*n);kick($('#ttl .lgo'),[{transform:'scale(.95)'},{transform:'scale(1.03)',offset:.5},{transform:'none'}],150);buzz(12);if(n==10){n=0;SND.play('cut',1);SEC.found('lg');if(SND.bufs.onib)SND.music('onib',.4);else if(SND.dec)SND.dec('onib').then(()=>scr=='ttl'&&SND.music('onib',0))}}
- if(scr=='res'&&G&&!twoP&&!NET.on&&!(e.target.closest&&e.target.closest('button'))&&hit(e,$('#rim').getBoundingClientRect())){const i=$('#rim');SND.play('hitM',.5,.9+.05*(SEC.tp||0));kick(i,[{translate:'0'},{translate:'14px 0'},{translate:'-8px 0'},{translate:'0'}],200);if(++SEC.tp==5){SEC.found('tp');SND.play('gold',.4,1.8)}}},true);
+ if(scr=='res'&&G&&!twoP&&!NET.on&&!(e.target.closest&&e.target.closest('button'))&&hit(e,$('#rim').getBoundingClientRect())){const i=$('#rim');SND.play('hitM',.5,.9+.05*(SEC.tp||0));kick(i,[{translate:'0'},{translate:'14px 0'},{translate:'-8px 0'},{translate:'0'}],200);if(++SEC.tp==5){SEC.found('tp');SND.coin(.4,1.8)}}},true);
 for(const t of['pointerup','pointercancel','scroll'])addEventListener(t,()=>clearTimeout(t0),true)}
 
 // RETRO: the faces on the gauges in dots too

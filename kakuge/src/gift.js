@@ -11,7 +11,7 @@ const GIFT={
  open(back=title){MYP.frame('プレゼント','PRESENTS');const all=()=>{const e=GROW.eggs(),l=this.list();if(!l.length)return;for(const g of l)this.take(g[0]);this.end(GROW.eggs()-e,l.filter(g=>g[4]).reduce((a,g)=>a+g[4],0));dr()},
   dr=()=>{const l=this.list(),y=LGL.at();$('#hub').innerHTML=`<div class="myp oth"><div class="wal gfw">${egg(GROW.eggs())}<small>もってる</small></div><div class="scw"><ul class="ms gf">${l.map(g=>`<li>${g[3]?icn(g[3][2],g[3][3]):'<s class="eg"></s>'}<span>${g[1]}</span><b>${g[3]?g[4]+'個':'＋'+g[2]}</b><button data-g="${g[0]}">受け取る</button></li>`).join('')||'<p class="nt">いまは空っぽ。レベルアップやミッションのごほうび、買ったアイテムがここに届く</p>'}</ul></div></div>`;LGL.go(y,1);menu('#mnu',[...(l.length?[{t:'ぜんぶ受け取る',s:`${l.length}件`,f:all}]:[]),{t:'ショップ',f:()=>SHOP.menu(0)},{t:'もどる',f:back}],{back})};
   SHOP.tap=e=>{const b=e.closest('[data-g]');if(!b)return;const g=this.list().find(q=>q[0]==b.dataset.g);if(!g)return;const v=GROW.eggs();this.take(g[0]);this.end(GROW.eggs()-v,g[4]||0);dr()};dr();LGL.go(0,1)},
- end(e,n){store.save();ACC.sync(1);SND.play('gold',.8,1.2);buzz(30);toast([e?egg(e):'',n?`アイテム ${n}個`:''].filter(Boolean).join('　')+' を受け取った')}};
+ end(e,n){store.save();clearTimeout(this.sy);this.sy=setTimeout(()=>ACC.sync(1),1500);SND.coin(.9,1,1);buzz(30);const T=performance.now();if(T-(this.lt||-1e9)<2e3){e+=this.se;n+=this.sn}this.lt=T;this.se=e;this.sn=n;toast([e?egg(e):'',n?`アイテム ${n}個`:''].filter(Boolean).join('　')+' を受け取った',0,'mnu','gift')}};
 $('#gfb').onclick=()=>{SND.play('ok',.8);GIFT.open()};
 title=(old=>()=>{old();GIFT.mark()})(title);
 // ---------- the face on one's own page: anybody who can be used may stand there
