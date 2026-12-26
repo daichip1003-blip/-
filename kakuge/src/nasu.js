@@ -1,0 +1,56 @@
+// ---------- なすびボーイ: he does not walk in, the sky lets go of him
+const NBP=PAL.purp,lift=(x,n,c=[1,1,1])=>{for(let i=0;i<n;i++)P({x:x+rnd(-420,420),y:GY-rnd(4,30),vx:rnd(-.4,.4),vy:-rnd(.8,3.4),g:-.02,dr:.012,l:rnd(50,95),s0:rnd(16,52),s1:rnd(12,40),rot:rnd(TAU),vr:rnd(-.05,.05),k:24+(Math.random()*8|0),add:0,a:1,pal:[c]})},
+wisp=(x,y,n,pal=NBP)=>{for(let i=0;i<n;i++)P({x:x+rnd(-110,110),y:y+rnd(-30,30),vx:rnd(-.6,.6),vy:-rnd(1.6,4.2),dr:.012,l:rnd(34,60),s0:rnd(60,120),s1:rnd(150,240),rot:rnd(TAU),vr:rnd(-.03,.03),k:FLAME+(Math.random()*4|0),a:.34,pal,back:1})};
+const nbIntro=()=>G.phase=='intro'&&G.round==1&&!G.opt.quick&&G.f.find(f=>f.ch=='n');
+function nbIn(f,t){if(G.t>=208){f.ip='00';G.nd=0;return}const X=f.x;G.nd=t<150?.80:0;f.lean=0;
+ if(t==1){vfx('hole',X,GY-880,1000,620,92,NBP,{back:true});sfx('grav',1,.6)}
+ if(t<46){f.y=1500;f.alpha=0;f.ip='21';if(t>8&&t%7==0){const x=X+rnd(-620,620);bolt(x,GY-1100,x+rnd(-90,90),GY,NBP,1.3,13);light(x,NBP[1],.9);sfx('move',.5,.5,x);dust(x,3,.8,[.42,.3,.55])}if(t%3==0)lift(X,2,[.8,.7,.95]);shake(t*.22)}
+ else if(t<51){f.alpha=1;f.y=1150*(1-(t-45)/6);jet(X,GY-f.y-500,1,10,300,NBP,6)}
+ else if(t==51){f.y=0;f.ip='20';G.stop=9;shake(54);rgbF([.8,.6,1],.6);sfx('quake',1);sfx('explode',.9,.8);G.crack={x:X,t:0};spikes('rock',X,7,330,NBP,96,{back:true});boom(X,GY-150,620,NBP,54,{back:true});vfx('dust',X,GY-140,1500,520,64,PAL.iron);shards(X,GY-20,30,[.32,.27,.36],1.5);for(let i=0;i<5;i++)bolt(X+rnd(-300,300),GY-1100,X+rnd(-90,90),GY,NBP,1.5,18);scorch(X,360,NBP,220);f.c2=150;f.v2=10}
+ else{f.y=0;if(t<120&&t%4==0)lift(X,2,[.85,.75,1]);if(t%5==0)wisp(X,GY-60,2)}
+ if(t==82){const m=META[f.pose];sfx('just',1,.6);light(X,NBP[1],1)}
+ if(t>=82&&t<96){const k=Math.sin((t-82)/14*Math.PI),y=GY-(f.ip=='20'?385:510);G.nbe={x:X+f.face*44,y,k}}else G.nbe=null;
+ if(t==96){f.ip='31';f.c2=-190*f.face;f.v2=-22*f.face;f.whv=.08;sfx('don',1,.6);sfx('grav',.9,.8);shake(30);rgbF([.75,.55,1],.45);for(const s of[-1,-.6,.6,1])bolt(X+s*520,GY-1150,X+s*420,GY,NBP,1.6,20);vfx('storm',X,GY-420,2100,1300,40,NBP,{back:true,a:.8});flames(X,GY-60,8,120,NBP,16,8,34);UI.nbName()}
+ if(t==136)f.ip='00'}
+// what always hangs around him
+function nbAura(){if(!G||G.fin||Q.parts<.35)return;for(const f of G.f){if(f.ch!='n'||f.gone||f.wth>0||G.phase=='intro'||f.st=='down')continue;const g=f.gold>0,p=g?PAL.gold:NBP;if(G.tick%8==0)wisp(f.x,GY-f.y-rnd(40,200),1,p);if(G.tick%46==0){const y=GY-f.y-rnd(150,430),s=rnd()<.5?-1:1;bolt(f.x+s*60,y,f.x+s*rnd(150,230),y+rnd(-130,90),p,.38,9)}f.stl=f.st=='idle'?(f.stl||0)+1:0;if(f.stl>70&&G.tick%16==0)lift(f.x,1,g?[1,.85,.5]:[.8,.72,.95])}}
+function nbDraw(){const e=G.nbe;if(e){cellQ(GLOW,e.x,e.y,900*e.k,60,0,.75,.4,1,e.k,1);cellQ(GLOW,e.x,e.y,300*e.k,150*e.k,0,.9,.75,1,e.k,1)}const c=G.cine;if(c&&c.type=='gold'&&c.t>=106){const f=G.f[c.own],a=cl((c.t-106)/5)*cl((152-c.t)/26);cellQ(GLOW,f.x,GY-700,620*a+60,3200,0,1,.62,.16,a*.8,1);cellQ(GLOW,f.x,GY-700,220*a+20,3400,0,1,.93,.7,a*.9,1)}}
+// ---- his blows. nobody else is this fast, nobody else hits this hard, and vegetables fly.
+// in an equal match every number of his is cut down to this share, his legs to eqN (moves.js)
+const NEQ=.5;
+let NZ=[];const nzFly=(x,y,F,n,pw=1)=>{n=Math.ceil(n*Q.parts);for(let i=0;i<n&&NZ.length<18;i++)NZ.push({x,y,vx:F*rnd(6,26)*pw+rnd(-6,6),vy:-rnd(6,24)*pw,r:rnd(TAU),q:rnd(-.3,.3),s:rnd(.38,.8),t:0,l:rnd(30,52)})};
+stepV=(old=>sp=>{old(sp);for(const z of NZ){z.t+=sp;z.vy+=1.1*sp;z.x+=z.vx*sp;z.y+=z.vy*sp;z.r+=z.q*sp;if(z.y>GY-18&&z.vy>0){z.y=GY-18;z.vy*=-.45;z.vx*=.7}}NZ=NZ.filter(z=>z.t<z.l)})(stepV);
+hFinDraw=(old=>()=>{old();if(!NZ.length)return;const g=G.f.some(f=>f.ch=='n'&&f.gold>0)?NASUG:NASU;for(const z of NZ)quad(g,z.x,z.y,96*z.s,144*z.s,z.r,0,0,1,1,1.1,1.05,1.1,cl((z.l-z.t)/10),0)})(hFinDraw);
+{const nq=f=>f.gold>0?PAL.gold:NBP,veg=(f,x,y,s,r,a=1)=>quad(f.gold>0?NASUG:NASU,x,y,512*s,768*s,r,0,0,1,1,1.05,1,1.05,a,0),at=(t,...l)=>l.includes(t);
+ // the air in front of the fist is torn open
+ const tear=(f,x,y,F,z=1)=>{const q=nq(f);boom(x,y,130*z,q,18);for(let i=0;i<Math.ceil(2*z);i++)bolt(x-F*60,y,x+F*rnd(160,380)*z,y+rnd(-200,200),q,.7*z,10)};
+ const N={
+ a1:{p:[[0,'11'],[1,'10']],T:15,h:[HB(2,4,0,310,300,560,40,'l',{hs:22,bs:12,kb:6})],nx:'a2',go:14,sw:'swH'},
+ a2:{p:[[0,'11'],[2,'12']],T:17,h:[HB(3,5,0,310,300,560,43,'m',{hs:25,bs:13,kb:6})],nx:'a3',go:14,sw:'swH'},
+ a3:{p:[[0,'15'],[3,'13']],T:20,h:[HB(4,6,0,310,180,520,48,'m',{hs:26,bs:13,kb:6})],nx:'a4',go:16,sw:'swH'},
+ a4:{p:[[0,'11'],[2,'10']],T:19,h:[HB(3,5,0,320,300,560,48,'m',{hs:27,bs:13,kb:5})],nx:'a5',go:16,sw:'swH'},
+ a5:{p:[[0,'24'],[3,'12']],T:22,h:[HB(4,7,0,330,240,600,58,'m',{hs:30,bs:14,kb:5})],nx:'a6',go:16,sw:'swH',fx(f,o,t,X,Y,F){if(t==4)tear(f,X+F*280,GY-400,F,.8)}},
+ a6:{p:[[0,'14'],[6,'12']],T:36,h:[HB(7,12,0,370,200,620,105,'h',{up:16,bs:18,kb:28})],go:22,sw:'swH',fx(f,o,t,X,Y,F){if(t==7){tear(f,X+F*320,GY-400,F,1.6);sfx('explode',.6,1);jet(X+F*300,GY-400,F,760,400,nq(f),14,{back:true});if(f.touch==0)nzFly(X+F*300,GY-380,F,5)}}},
+ fk:{p:[[0,'14'],[4,'12']],T:32,arm:1,h:[HB(5,10,0,350,220,580,88,'h',{up:12,bs:17,kb:24})],go:24,sw:'swH',fx(f,o,t,X,Y,F){if(t==5){tear(f,X+F*300,GY-400,F,1);nzFly(X+F*280,GY-380,F,3)}}},
+ up:{p:[[0,'24'],[3,'22']],T:32,h:[HB(4,12,-100,250,250,820,76,'h',{up:26,bs:16,kb:4})],go:10,sw:'swH',fx(f,o,t,X,Y,F){if(t==4){const q=nq(f);bolt(X+F*110,GY,X+F*140,GY-950,q,1.1,12);jet(X+F*90,GY-500,F,10,10,q,1);nzFly(X+F*100,GY-560,F,3,.7)}}},
+ aj:{air:1,p:[[0,'21'],[2,'23']],T:28,h:[HB(3,16,-40,270,-30,360,54,'m',{hs:25,kb:9})],sw:'swH'},
+ aj2:{air:1,p:[[0,'14'],[4,'12']],T:32,h:[HB(5,14,-20,330,-40,480,80,'h',{up:12,dn:1,gbn:1,kb:9})],sw:'swH',fx(f,o,t,X,Y,F){if(t==5)tear(f,X+F*260,Y-380,F,.9)}},
+ bk:{name:'重力づかみ',p:[[0,'31'],[13,'20']],T:36,arm:1,iv:[1,6],h:[HB(14,19,-240,390,-10,600,95,'h',{up:20,kb:10})],nw:1,fx(f,o,t,X,Y,F,q){if(t==1){sfx('grav',.9,1.2);G.dark=Math.max(G.dark,.35)}
+   if(t<13){const d=X+F*190-o.x,R=G.opt.eq?520:1000;if(Math.abs(d)<R&&o.inv<=0&&!['guard','gstun','down','getup','thrown'].includes(o.st)&&o.hp>0)o.x+=d*(G.opt.eq?.08:.2);const a=rnd(TAU);P({x:X+F*190+Math.cos(a)*420,y:GY-330+Math.sin(a)*300,vx:-Math.cos(a)*32,vy:-Math.sin(a)*23,l:12,s0:220,s1:60,asp:.12,rot:a,k:STREAK,pal:q})}
+   if(t==14){sfx('quake',.8);shake(24);G.crack={x:X+F*180,t:0};spikes('rock',X+F*190,3,280,q,40,{sp:240});nzFly(X+F*190,GY-60,0,5,1.1);dust(X+F*180,10,1.6)}},dr(f,o,t,X,y,F){if(t<15){const g=cl(t/5)*cl((15-t)/3);drawV(VM.hole,X+F*190,y-330,430*g+4,430*g+4,0,0,nq(f),1)}}},
+ da:{name:'なすダンプ',p:[[0,'11'],[3,'12'],[15,'14'],[19,'12']],T:36,arm:1,run:1,v:[[1,42],[12,22],[19,8],[22,1]],h:[...seq(3,3,4,-40,330,60,580,30,'m',{hs:28,kb:24}),HB(20,25,-20,370,100,620,90,'h',{up:15,kb:30})],fx(f,o,t,X,Y,F,q){if(t==1)sfx('dash',1,.7);if(t<16&&t%4==1)jet(X+F*170,GY-320,F,720,480,q,12,{back:true});if(t<18&&t%3==0)dust(X-F*80,2,1.2);if(t==20){tear(f,X+F*300,GY-380,F,1.5);sfx('explode',.6,.9);nzFly(X+F*280,GY-360,F,5)}}},
+ ef:{name:'なすガトリング',p:[[0,'11'],[3,'30'],[24,'10']],T:38,v:[[1,0]],h:[HB(4,7,0,300,200,560,30,'m',{hs:28,kb:4})],fx(f,o,t,X,Y,F){if(t>3&&t<21&&t%2==0){const i=(t-4)/2;shoot(f,'naz',{x:X+F*200,y:370+[0,90,-60,50,-100,20,120,-30,70][i%9],vx:F*38,vy:[0,-1,1,-2,2,0,-3,1,-1][i%9],d:36,life:40});sfx('swH',.5,1.2+i*.05);flashAt(X+F*210,GY-400,40,nq(f),5);if(i%3==0)shake(8)}}},
+ af:{name:'大なすスイング',air:1,p:[[0,'22'],[4,'12']],T:34,r:[[1,0],[4,-.06],[18,1]],nw:1,h:[HB(4,16,-300,400,-80,620,82,'h',{up:14,kb:22})],fx(f,o,t,X,Y,F,q){if(t==3){sfx('swH',1,.7);f.vx=F*15;f.vy=Math.max(f.vy,6);vfx('slash',X+F*60,Y-260,F*1000,960,16,q,{rot:-F*.4})}},dr(f,o,t,X,y,F){if(t<20){const r=kf(f.m.r,t)*TAU*F+F*1.2,z=300;veg(f,X+Math.sin(r)*z,y-250-Math.cos(r)*z,.62,r+Math.PI,cl((20-t)/4))}}},
+ ad:{name:'なす隕石',air:1,dv:48,dt:7,ls:12,p:[[0,'24'],[7,'20']],h:[HB(7,60,-200,220,-160,420,95,'h',{up:13,dn:1,gbn:1,kb:5})],fx(f,o,t,X,Y,F,q){if(t==7)sfx('drop',.8,1.4);if(t>7&&t%2)P({x:X+rnd(-140,140),y:Y-rnd(200,600),vy:-8,l:12,s0:360,s1:120,asp:.12,rot:Math.PI/2,k:STREAK,pal:q})},dr(f,o,t,X,y){veg(f,X,y+20,.60*cl(t/6),0)},ld(f,o,q){const x=f.x;blast(f,x,100,330,62,'h',{up:19,kb:11});sfx('quake',1);sfx('explode',.8,1.1);shake(30);G.crack={x,t:0};boom(x,GY-140,360,q,34);spikes('rock',x,4,300,q,46,{back:true});nzFly(x,GY-40,0,8,1.3);dust(x,14,2)}},
+ jg:{name:'なす百裂',p:[[0,'11'],[2,'10'],[4,'12'],[6,'10'],[8,'12'],[10,'10'],[12,'12'],[14,'10'],[16,'24'],[20,'22']],T:36,yo:[[0,0],[6,110],[16,130],[20,190],[33,0]],h:[...seq(7,3,2,-60,350,130,1050,14,'m',{...SOFT,up:7}).map((h,i)=>({...h,a:3+i*2,b:3+i*2})),HB(20,26,-120,360,120,1100,98,'h',{up:22,kb:12})],nw:1,fx(f,o,t,X,Y,F,q){if(t>2&&t<17&&t%2){const y=GY-o.y-rnd(120,460);sfx('hitL',.5,1.2+t*.03);hitFx(o.x+rnd(-70,70),y,F,'l',q)}if(t==20){tear(f,o.x,GY-o.y-250,F,1.4);nzFly(o.x,GY-o.y-250,F,6);sfx('explode',.6,1.2)}}},
+ wl:{name:'なす壁ドン',p:[[0,'11'],[2,'10'],[6,'12'],[10,'10'],[14,'31'],[23,'30']],T:46,v:[[1,8],[3,0]],h:[...seq(3,3,4,0,330,160,600,28,'m',{hs:30,kb:0}),HB(24,30,-20,480,0,700,130,'h',{up:19,kb:9})],fx(f,o,t,X,Y,F,q){if(t==16)sfx('drop',.7,1.6);if(t==24){sfx('quake',1);sfx('explode',.8,1);shake(34);tear(f,o.x,GY-330,F,1.6);impact(o.x,GY-330,4,q[0],.12);nzFly(o.x,GY-330,-F,8,1.1);shards(o.x+F*60,GY-300,14,[.4,.33,.45],1.2)}},dr(f,o,t,X,y,F){if(t<15||t>38)return;const u=cl((t-15)/9);veg(f,mix(X-F*700,o.x-F*90,u*u),y-330,.72,F*Math.PI/2,cl((38-t)/8))}},
+ x:{name:'ブラックなす',sp:1,p:[[0,'31'],[26,'30']],T:50,iv:[1,28],h:[...[6,11,16,21].map(a=>HB(a,a+2,-600,1200,0,1100,22,'m',{hs:34,up:6,nj:1,kb:0})),HB(27,33,-600,1200,0,1100,150,'h',{up:23,kb:13})],nw:1,fx(f,o,t,X,Y,F,q){if(t==2){sfx('grav',1,.8);f.bhx=o.x}if(t<27&&HELD.has(o.st)&&f.touch){G.dark=Math.max(G.dark,.5);o.x=mix(o.x,wrapS(f.bhx||o.x),.3);if(o.st=='launch'){o.y=mix(o.y,300,.2);o.vy=2;o.vx=0;o.rot+=.2}const a=rnd(TAU);P({x:o.x+Math.cos(a)*420,y:GY-430+Math.sin(a)*420,vx:-Math.cos(a)*36,vy:-Math.sin(a)*36,l:11,s0:240,s1:50,asp:.12,rot:a,k:STREAK,pal:q})}if(t==27){sfx('explode',1,.9);impact(o.x,GY-o.y-260,5,q[0],.14);shake(36);boom(o.x,GY-o.y-260,420,q,34);for(let i=0;i<4;i++)bolt(o.x,GY-o.y-260,o.x+rnd(-520,520),GY-o.y-260+rnd(-420,300),q,1.2,14);nzFly(o.x,GY-o.y-260,0,10,1.5)}},dr(f,o,t,X,y){if(t>2&&t<28){const g=cl((t-2)/7)*(1+.05*Math.sin(t));drawV(VM.hole,o.x,GY-o.y-260,560*g,560*g,0,0,nq(f),.9)}}}};
+ // the whole table is written at full speed and played slower: the eye has to be able to follow every blow
+ const SLOW={bk:1.2,da:1.25,ef:1.25,wl:1.3,jg:1.35,af:1.2,ad:1,x:1.1},slow=(m,z)=>{if(z==1)return;const r=v=>Math.round(v*z),K=l=>l&&l.map(([t,...q])=>[t?r(t):0,...q]);
+  m.T=r(m.T);m.p=K(m.p);if(m.go)m.go=r(m.go);for(const q of['r','yo','tw'])if(m[q])m[q]=K(m[q]);if(m.v)m.v=m.v.map(([t,v])=>[t>1?r(t):t,v/z]);for(const q of['iv','thru','pass'])if(m[q])m[q]=[m[q][0]>1?r(m[q][0]):m[q][0],r(m[q][1])];
+  if(m.h)for(const h of m.h){h.a=r(h.a);h.b=Math.max(h.a,r(h.b))}
+  // every step of the effects still happens exactly once
+  const f0=m.fx,d0=m.dr;if(f0)m.fx=(f,o,t,...q)=>{const u=Math.floor(t/z+1e-6);if(u>0&&u!=Math.floor((t-1)/z+1e-6))f0(f,o,u,...q)};if(d0)m.dr=(f,o,t,...q)=>d0(f,o,t/z,...q)};
+ for(const k in N)slow(N[k],SLOW[k]||1.6);
+ for(const k in N){const m=N[k];m.nu=1;m.qk=1;if(m.h)for(const h of m.h)h.d=Math.round(h.d*MK.n);MV.n[k]=m}}
+
