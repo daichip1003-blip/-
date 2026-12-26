@@ -417,3 +417,7 @@ body.wat #pad :is(#stk,.tb){visibility:hidden!important}
 /* the joints of the plate must not show as thin lines */
 #mnu .mi:not(.on){background:linear-gradient(#2e2f31,#2e2f31) center/calc(100% - 104px) calc(100% - 26px) no-repeat}
 #cod.brr.noq .keys .inv:not(.go){grid-column:1/-1}
+#mnu .menu:has(.big)>.mi.big:nth-child(-n+2){min-height:176px!important;font-size:70px!important}#mnu .menu:has(.big)>.mi.big small{font-size:32px!important}
+#mnu .menu:has(.big)>.mi:not(.big){min-height:88px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;font-size:40px!important}
+#cod.wt .keys:has(.nb){grid-template-columns:1fr 1fr}#cod.wt .keys:has(.nb) .wp{grid-column:auto;font-size:36px}
+#cod.brr.noq .keys:has(.wp) .inv:not(.go){grid-column:auto}
