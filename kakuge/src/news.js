@@ -1,4 +1,5 @@
 // ---------- what is new: a page of notices, the newest first. the first entry is the version this copy carries
+// only things players should know about; small repairs and moved buttons are not listed and keep the version
 const NEWS=[
  {v:'3.1',d:'12/26',t:'スティックの直しと、お知らせ',l:['スティックを離しても、同じ方向に倒れたままになるバグを直した','試合が終わった画面で、ミッションを見れるようにした。クリアしたやつも出る','お知らせのページを作った。まだ見てない時は光る']},
  {v:'3.0',d:'12/26',t:'レベル・ミッション・ショップ・フレンド',l:['試合をすると経験値が入って、レベルが上がる。上がるとエッグプラントがもらえる','今日のミッションが毎日4つ。モードごとのミッションも30種類ずつ','ショップで、キャラの解放とアイテムの購入','かずき以降の9人はロック。最初から100エッグプラントあるから、1人はすぐ選べる。練習なら全員試せる','マイページとフレンド。オンラインのフレンドを対戦にさそえる','今日の影の1〜3位に、次の日エッグプラント','Jakeの口癖を「Hello, everybody Jake here」にした']},
