@@ -421,3 +421,6 @@ body.wat #pad :is(#stk,.tb){visibility:hidden!important}
 #mnu .menu:has(.big)>.mi:not(.big){min-height:88px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;font-size:40px!important}
 #cod.wt .keys:has(.nb){grid-template-columns:1fr 1fr}#cod.wt .keys:has(.nb) .wp{grid-column:auto;font-size:36px}
 #cod.brr.noq .keys:has(.wp) .inv:not(.go){grid-column:auto}
+
+/* chosen, and the pictures are on their way */
+#go.w{font-size:44px;letter-spacing:6px;text-indent:6px;animation:gow .7s ease-in-out infinite alternate}@keyframes gow{to{opacity:.55}}
