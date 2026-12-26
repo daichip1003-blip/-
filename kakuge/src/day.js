@@ -13,7 +13,7 @@ const DAY=Object.assign(Object.create(RANK),{l:null,st:'',at:0,bz:0,again:0,up:0
  mine(r){if(r.i==this.n()%1000){store.d.dy={d:this.n(),p:r.p,c:r.c};store.save()}},
  /* since this day every day has a board of its own; what stands on the one before is what midnight left there */tagOf:n=>n>=DTAG0?DTAG+':'+n:DTAG,tag(){return this.tagOf(this.n())},me(){const p=RANK.me();this.k=RANK.k;return p},
  rk(){const q=store.d.dy,n=this.n();return q&&q.d==n&&HERO.includes(q.c)?{p:q.p,c:q.c,i:n%1000}:null},
- clean(l){const i=this.n()%1000;return RANK.clean(l).filter(r=>r.i==i)},
+ clean(l){const i=this.n()%1000;return RANK.clean(l).filter(r=>r.i==i&&r.p<=2e4/* one fight cannot bring more than some 14000: such a number was not played, and the first three are paid */)},
  cache(){if(!this.l)try{this.l=JSON.parse(localStorage.getItem(this.ck)||'[]')}catch(e){this.l=[]}return this.l=this.clean(this.l)},
  row(r,i){return`<li data-k="${r.k}" ${r.g?`data-g="${r.k}" `:''}class="${r.me?'me':''} n${i}" style="--sc:${el(r.c)[2]};--sd:${el(r.c)[3]}"><b>${i}</b><div class="fc">${faceImg(r.c,0,130,108,.78)}</div><span>${r.n}</span><em>${CH[r.c].name}</em>${r.g?'<u class="gh">影と戦う</u>':''}<i>${r.p.toLocaleString()}</i></li>`},
  rule(d=this.of()){return[d.mod?MODS[d.mod][0]:'ふつうの場所',`力「${CB[d.gift][1]}」つき`]},
