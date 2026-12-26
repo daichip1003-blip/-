@@ -24,9 +24,16 @@ RECK.push('pl');
 ACC.good=(old=>function(o){const r=old.call(this,o);if(o&&o.pl)r.pl=PLAY.ok(o.pl);return r})(ACC.good);
 ACC.merge=(old=>function(a,b){const r=old.call(this,a,b);r.pl=PLAY.merge(a.pl,b.pl);return r})(ACC.merge);
 ACC.swap=(old=>function(k){old.call(this,k);PLAY.reset()})(ACC.swap);
-title=(old=>()=>{old();setTimeout(()=>scr=='ttl'&&PLAY.late(),2600)})(title);
-// ---------- the first screen of somebody without an account. whoever has one never sees it, and whoever comes in through a friend's link goes straight to the friend
+// its own page, and a small button at the top of the title. the mark on the button stays until the page has been looked at, and comes back when my place has changed since
+Object.assign(PLAY,{menu(){G=null;SND.music('menu');show('mnu');document.body.classList.add('hub');SKIN.el('p');HD('#mnu','ランキング','RANKING');const dr=()=>{if(scr!='mnu'||!document.querySelector('#hub .pl')&&dr.on)return;dr.on=1;$('#hub').innerHTML=this.html();LGL.keep();store.d.rkv=this.pos();store.save()};this.fn=dr;$('#hub').innerHTML='';this.sync();dr();LGL.go(0,1);menu('#mnu',[{t:'もどる',f:title}],{back:title})},
+ mark(){$('#plb').classList.toggle('new',store.d.rkv===undefined||this.pos()!==store.d.rkv)}});
+$('#plb').onclick=()=>{SND.play('ok',.8);PLAY.menu()};
+title=(old=>()=>{old();PLAY.fn=()=>scr=='ttl'&&PLAY.mark();PLAY.mark();setTimeout(()=>{if(scr=='ttl'){PLAY.late();PLAY.sync()}},2600)})(title);
+// ---------- the first screen of somebody without an account: the game begins once there is one. the same name and password as before open the old one again.
+// only when the line is down it lets everybody through, and asks again next time
 const SIGNUP={on:0,due:()=>!ACC.a&&ACC.can()&&(location.protocol!='file:'||window.SGT),
- open(){if(!this.due())return title();this.on=1;const out=()=>{this.on=0;title()},me=()=>ACC.a?out():this.open();show('mnu');SKIN.el('i');HD('#mnu','アカウントを作ろう','WELCOME');
-  menu('#mnu',[{t:'新しく作る',s:'名前とパスワードを決めるだけ',f:()=>ACC.form(1,me)},{t:'ログイン',s:'もう作ってある',f:()=>ACC.form(0,me)},{t:'あとで',s:'このまま遊ぶ',f:out}],{back:out});
-  $('#side').innerHTML=`<div class="sec">秘密のコード<em>SECRET</em></div><ul class="stp"><li>いちばん長く遊んだ人に、秘密のコードを教える</li><li>順位に載るのは、アカウントがある人だけ</li></ul><div class="sec">しくみ<em>ABOUT</em></div><ul class="stp"><li>記録と設定が残る。スマホをかえても続きから</li><li>電話番号もメールもいらない</li><li>名前は順位に出る。本名はやめとこう</li></ul>`;bk(out)}};
+ open(then){if(then)this.then=then;if(!this.due())return this.out();this.on=1;const me=()=>ACC.a?this.out():this.open();show('mnu');SKIN.el('i');HD('#mnu','アカウントを作ろう','WELCOME');
+  menu('#mnu',[{t:'登録してはじめる',s:'名前とパスワードを決めるだけ',f:()=>ACC.form(1,me)},...(this.no?[{t:'今回はこのまま遊ぶ',s:'電波が悪くて、登録できない時だけ',f:()=>this.out()}]:[])]);
+  $('#side').innerHTML=`<div class="sec">秘密のコード<em>SECRET</em></div><ul class="stp"><li>いちばん長く遊んだ人に、秘密のコードを教える</li><li>順位は、タイトルの「ランキング」で見れる</li></ul><div class="sec">しくみ<em>ABOUT</em></div><ul class="stp"><li>登録は最初の1回だけ。記録と設定が残る</li><li>電話番号もメールもいらない</li><li>名前は順位に出る。本名はやめとこう</li><li>前に作った人は、同じ名前とパスワードで入れる</li></ul>`;if($('#bk'))$('#bk').hidden=true},
+ out(){this.on=this.no=0;const f=this.then;this.then=null;title();f&&f()}};
+ACC.make=(old=>async function(...a){try{return await old.apply(this,a)}catch(e){if(SIGNUP.on)SIGNUP.no=1;throw e}})(ACC.make);
