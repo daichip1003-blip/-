@@ -18,7 +18,7 @@ menu(vw){GH.w=null;const d=this.sd();this.s=null;twoP=false;G=null;uiT=[];SEED=0
  orbDraw(){if(G.orb)for(const o of G.orb){if(o.t<0||o.t>420&&o.t%10<5)continue;const y=GY-o.y,r=30+Math.min(26,o.v*3);cellQ(GLOW,o.x,y,r*3.4,r*3.4,0,...PAL.purp[1],.8,1);cellQ(GLOW,o.x,y,r*1.5,r*1.5,0,.12,.02,.2,.9,0);cellQ(RING,o.x,y,r*1.4,r*1.4,0,...PAL.purp[0],1,1);cellQ(GLOW,o.x-r*.2,y-r*.25,r*.5,r*.5,0,1,1,1,1,1)}},
  sweep(){for(const o of G.orb||[]){this.s.coin+=o.v;G.got+=o.v}if(G.bud&&!G.bst){const v=Math.round(G.bud*.4);this.s.coin+=v;G.got+=v}G.orb=[]},
  // the lords change from run to run. the tenth is always the same one
- pool(i){const b=RUN.s&&RUN.s.bo;return i>9?i%5==4?[LORD[((i-14)/5|0)%5]]:DEEP:POOL[i].length==2?[b&&b[i]||POOL[i][0]]:POOL[i]},
+ pool(i){const b=RUN.s&&RUN.s.bo;return i>9?i%5==4?[LORD[((i-14)/5|0)%5]]:DEEP:POOL[i].length==2?[b&&b[i]||POOL[i][0]].map(k=>/* the page went down twice before this one: the other one comes */k==RUN.s?.ban?POOL[i].find(q=>q!=k):k):POOL[i]},
  // two different faces, none of those met lately
  pick2(p){const s=this.s,sn=s.sn||(s.sn=[]);let l=p.filter(k=>!sn.includes(k));if(l.length<2)l=p.filter(k=>k!=sn[sn.length-1]);return pickN(l,2)},
  won(ok){const s=this.s,[a,b]=G.f,c=b.c;if(ok)FOEM.win(b.ch);s.g=a.gauge;s.rvd=a.rvd;s.mx=Math.max(s.mx,a.st_.max);if(!ok)return later(()=>this.over(),300);if(s.tut)this.tutEnd('','');this.sweep();(s.sn||(s.sn=[])).push(b.ch);if(s.sn.length>9)s.sn.shift();
@@ -32,10 +32,10 @@ menu(vw){GH.w=null;const d=this.sd();this.s=null;twoP=false;G=null;uiT=[];SEED=0
  // what you hold, and the one card that would make it click
  owned(){const s=this.s,own=k=>s.ab[k]&&CB[k];$('#crd .own').innerHTML=s.duo.map(n=>`<span class="du">${n}</span>`).join('')+Object.keys(s.ab).filter(own).map(k=>`<span class="mi0">${icn(LOOK[k][0],LOOK[k][1])}${s.ab[k]>1?s.ab[k]:''}</span>`).join('')},
  take(c){const nw=this.add(c);if(nw){SND.play('gold',.9,1.2);$('#crd .sub').innerHTML=`<span class="gold min">合体「${nw[0]}」</span>　${nw[3]}`;M=null;document.querySelector('#crd .menu').innerHTML='';this.owned();return void setTimeout(()=>scr=='crd'&&this.route(),2100)}this.route()},
- route(){const s=this.s,i=s.i,p=this.pool(i),boss=p.length==1;if(s.hp==null)s.hp=this.mxhp();s.pend=null;this.keep();if(boss&&s.shp!=i)return this.shop();const fc=boss?p:this.pick2(p);for(const k of fc)if(FPI.has(k)&&!LC[k])pack(pkN(k)).catch(()=>{});const en=(type,mod)=>({k:fc[type=='e'?1:0]||fc[0],type,mod:mod=='mate'&&CH[fc[type=='e'?1:0]||fc[0]].twin||mod=='big'&&'gYT'.includes(fc[type=='e'?1:0])?'dark':mod});if(boss){s.next=en('n');return this.show([s.next])}
+ route(){const s=this.s,i=s.i,p=this.pool(i),boss=p.length==1;if(s.hp==null)s.hp=this.mxhp();s.pend=null;this.keep();if(boss&&s.shp!=i)return this.shop();const p2=p.filter(k=>k!=s.ban),fc=boss?p:this.pick2(p2.length?p2:p);for(const k of fc)if(FPI.has(k)&&!LC[k])pack(pkN(k)).catch(()=>{});const en=(type,mod)=>({k:fc[type=='e'?1:0]||fc[0],type,mod:mod=='mate'&&CH[fc[type=='e'?1:0]||fc[0]].twin||mod=='big'&&'gYT'.includes(fc[type=='e'?1:0])?'dark':mod});if(boss){s.next=en('n');return this.show([s.next])}
   const mk=i>3?['low','dark','rain','ice','mate','heal','big','mate','heal']:['low','dark','rain','ice','big'],md=n=>i>1?mk[R0()*Math.min(n,mk.length)|0]:null,opts=[en('n',R0()<(i>9?.85:i>4?.5:.25)?md(i>4?7:5):null),en('e',md(10))];const x=i<2?null:i%5==3||i==6?{type:'b'}:s.pct!=i&&R0()<.35?{type:'p'}:R0()<.45?{type:'h'}:null;if(x)opts.push(x);this.show(opts)},
  show(o){const s=this.s,hp=Math.round(100*s.hp/this.mxhp());show('crd');SKIN.el(s.ch);$('#crd .hd').innerHTML=`次は ${s.i+1}番<em>NEXT</em>`;$('#crd .sub').innerHTML=`<b class="num">${s.pt.toLocaleString()}</b>点　体力 ${hp}%　`+(o.length>1?'どっちに行く?':'逃げ道はない');
-  const fight=n=>()=>{s.next=n;this.go()},card=n=>{const c=n.k&&CH[n.k];switch(n.type){
+  const fight=n=>()=>{s.next=n;if(store.d.run){store.d.run.nx=n.k;store.save()}this.go()},card=n=>{const c=n.k&&CH[n.k];switch(n.type){
    case'p':return{cls:lookCls('pact'),t:lookCard('pact'),f:()=>this.pact()};
    case'b':return{cls:lookCls('egg'),t:lookCard('egg'),f:fight(n)};
    case'h':return{cls:lookCls('rest'),t:lookCard('rest'),f:()=>{s.hp=Math.min(this.mxhp(),s.hp+this.mxhp()*.5);SND.play('gold',.4,1.8);s.i++;this.route()}}}
