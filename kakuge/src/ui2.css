@@ -424,3 +424,4 @@ body.wat #pad :is(#stk,.tb){visibility:hidden!important}
 
 /* chosen, and the pictures are on their way */
 #go.w{font-size:44px;letter-spacing:6px;text-indent:6px;animation:gow .7s ease-in-out infinite alternate}@keyframes gow{to{opacity:.55}}
+.rk.pl i s{font-size:.6em;text-decoration:none;margin:0 2px}

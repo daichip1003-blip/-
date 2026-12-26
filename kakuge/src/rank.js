@@ -49,6 +49,6 @@ const RANK={ck:'kakuge_rk',tag:()=>RTAG,l:null,st:'',at:0,bz:0,
   const m=s=='go'?'よみこみ中…':s=='no'?l.length?'つながらなかった。前に見た順位':'つながらなかった':s=='off'?'自分の記録だけ。みんなの順位は、Web版で見られる':l.length?`${l.length}人が挑戦中`:'';
   return`<div class="rk"><small>RANKING</small><h3>みんなの順位${p?`<u>${p}<s>位</s></u>`:''}</h3><p>${m}</p><div class="scw"><ol>${cut.map(q=>q?this.row(...q):'<li class="gap">・・・</li>').join('')||`<li class="gap">${s=='go'?'':s=='no'?'電波がもどったら、ここに順位が出る':'まだ誰もいない。1位になるなら今'}</li>`}</ol></div></div>`},
  // the nickname comes first
- ask(then,back){TYPE({h:'ニックネーム',e:'NICKNAME',v:store.d.nick||'',max:8,tip:'ランキングと対戦相手に見える。本名はやめとこう（8文字まで）',ok:v=>nickOk(v)?'':'1文字は入れて',back,then:v=>{const w=nickOk(v),ch=w!=store.d.nick;store.d.nick=w;store.save();if(ch){if(RANK.rk())RANK.sync(1);if(DAY.rk())DAY.sync(1)}then()}})},
+ ask(then,back){TYPE({h:'ニックネーム',e:'NICKNAME',v:store.d.nick||'',max:8,tip:'ランキングと対戦相手に見える。本名はやめとこう（8文字まで）',ok:v=>nickOk(v)?'':'1文字は入れて',back,then:v=>{const w=nickOk(v),ch=w!=store.d.nick;store.d.nick=w;store.save();if(ch){if(RANK.rk())RANK.sync(1);if(DAY.rk())DAY.sync(1);if(PLAY.rk())PLAY.sync(1)}then()}})},
  // after a run
  async done(){const a=this.pos();await this.sync(1);const B=this.board(),p=this.pos(),t=B.length,u=B[p-2];if(p&&scr=='res'&&this.st=='ok')toast(`${this.ck=='kakuge_dy'?'今日の順位':'ランキング'} <b>${p}位</b>　${t}人中${u?`　あと${(u.p-B[p-1].p+1).toLocaleString()}点で <b>${u.n}</b> をぬく`:''}`,p<=3,'res')}};
