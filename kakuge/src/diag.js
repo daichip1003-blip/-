@@ -1,0 +1,12 @@
+// ---------- what went wrong, kept on this phone only: the last few errors, where they happened and how often. it is shown to nobody until its owner copies it
+const DIAG={l:[],hot:0,ht:0,
+ load(){try{const l=JSON.parse(localStorage.getItem('kakuge_log')||'[]');this.l=Array.isArray(l)?l.filter(e=>e&&typeof e.m=='string').slice(-12):[]}catch(e){this.l=[]}},
+ where(){try{return scr+(G?' '+G.mode+(G.br?'乱':'')+' '+G.f.map(f=>f.ch).join('')+' '+G.phase+' '+(G.tick/60|0)+'秒':'')}catch(e){return'?'}},
+ add(m,st){m=String(m).slice(0,140);const p=(String(st||'').match(/:\d+:\d+/)||[''])[0],n=Date.now(),q=this.l[this.l.length-1];if(q&&q.m==m&&q.p==p&&n-q.t<6e4){q.n++;q.t=n;if(q.n%50)return}else{this.l.push({m,p,n:1,t:n,w:this.where(),v:typeof BV=='string'?BV:''});if(this.l.length>12)this.l.shift()}try{localStorage.setItem('kakuge_log',JSON.stringify(this.l))}catch(e){}},
+ // the same error in every picture means that the fight stands still for good: better the title than a dead screen
+ stuck(){const n=performance.now();if(n-this.ht>400)this.hot=0;this.ht=n;if(++this.hot<90)return;this.hot=0;try{if(scr!='game'&&scr!='vs')return;title();toast('試合が止まったから、タイトルにもどした')}catch(e){}},
+ text(){let g='';try{const e=gl.getExtension('WEBGL_debug_renderer_info');g=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):''}catch(e){}const d=t=>new Date(t+324e5).toISOString().slice(5,16).replace('T',' ');return[`俺格 バグ報告　Ver ${NEWS[0].v} (${BV} / ${BD})`,`端末 ${navigator.userAgent}`,`画面 ${innerWidth}×${innerHeight} x${devicePixelRatio}　${g}`,`画質 ${store.d.ql} ${store.d.lite?'軽':''}　メモリ ${navigator.deviceMemory||'?'}　音 ${SND.ctx?SND.ctx.state:'なし'}`,...(this.l.length?['記録',...this.l.map(e=>`${d(e.t)} ×${e.n} [${e.w}] ${e.m} ${e.p} ${e.v}`)]:['記録なし'])].join('\n')},
+ open(){const back=()=>NWS.open();document.body.classList.remove('hub');show('mnu');HD('#mnu','バグを報告','REPORT');menu('#mnu',[{t:'送る・コピー',s:'作った人に送って',f:()=>SHARE(this.text())},{t:'もどる',f:back}],{back});$('#side').innerHTML=`<div class="sec">送るもの<em>REPORT</em></div><ul><li>ゲームのバージョン</li><li>スマホの種類と画面</li><li>最近のエラー<b>${this.l.length}件</b></li></ul><div class="sec">いっしょに書いてほしいこと</div><ul><li>どの画面で、何をしてたら、どうなったか</li></ul><p class="nt">名前・パスワード・自己紹介は入ってない</p>`}};
+DIAG.load();
+addEventListener('error',e=>{if(!e.message||e.message=='Script error.')return;DIAG.add(e.message,e.error&&e.error.stack||`:${e.lineno}:${e.colno}`);DIAG.stuck()});
+addEventListener('unhandledrejection',e=>{const r=e.reason;DIAG.add('P '+(r&&r.message||r),r&&r.stack)});

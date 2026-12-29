@@ -9,7 +9,7 @@ const NEWS=[
  {v:'1.1.0',d:'12/26',t:'みんなで乱闘',l:['「友達と対戦」に、最大4人の乱闘を追加','練習でも、乱闘をためせる','キャラの絵をくっきりさせた']}];
 const NWS={
  mark(){if(store.d.nwv=='3.1')store.d.nwv='1.2.1';/* the same notice under its first number */$('#nwb').classList.toggle('new',store.d.nwv!==NEWS[0].v)},
- open(){store.d.nwv=NEWS[0].v;store.save();MYP.frame('お知らせ','NEWS');SHOP.tap=()=>{};menu('#mnu',[{t:'もどる',f:title}],{back:title});
+ open(){store.d.nwv=NEWS[0].v;store.save();MYP.frame('お知らせ','NEWS');SHOP.tap=()=>{};menu('#mnu',[{t:'バグを報告',s:'くわしい情報をコピー',f:()=>DIAG.open()},{t:'もどる',f:title}],{i:1,back:title});
   $('#hub').innerHTML=`<div class="myp oth"><div class="scw"><div class="nws">${NEWS.map((n,i)=>`<section class="${i?'':'top_'}"><h4><b>Ver ${n.v}</b>${n.t}<em>${n.d}</em></h4><ul>${n.l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}</div></div></div>`;LGL.go(0,1)}};
 $('#nwb').onclick=()=>{SND.play('ok',.8);NWS.open()};
 $('.logo small').onclick=e=>{e.stopPropagation();SND.play('ok',.8);NWS.open()};
